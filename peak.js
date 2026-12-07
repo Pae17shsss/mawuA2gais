@@ -730,7 +730,8 @@
       ${lokal ? `<div class="notice" style="margin:0 0 10px">${t('Alamat ini hanya berlaku di komputer ini. Unggah app ke Netlify dulu, lalu buka halaman ini dari alamat Netlify-nya.')}</div>` : ''}
       <canvas id="pk-qr" class="pk-qr pk-qrapp" width="720" height="720" aria-label="QR"></canvas>
       <p class="small" style="text-align:center;margin:8px 0 2px;word-break:break-all"><b>${esc(url)}</b></p>
-      <ol class="small muted pk-steps"><li>${t('Buka kamera HP, arahkan ke kode ini, lalu ketuk tautan yang muncul.')}</li><li>${t('Android (Chrome): menu ⋮ → Instal aplikasi.')}</li><li>${t('iPhone (Safari): tombol Bagikan → Tambah ke Layar Utama.')}</li></ol>
+      <ol class="small muted pk-steps"><li>${t('Buka kamera HP, arahkan ke kode ini, lalu ketuk tautan yang muncul.')}</li><li>${t('Android (Chrome): menu ⋮ → Instal aplikasi.')}</li><li>${t('iPhone (Chrome): ikon Bagikan di bilah alamat → Tambahkan ke Layar Utama → Tambah.')}</li><li>${t('iPhone (Safari): tombol Bagikan → Tambahkan ke Layar Utama → Tambah.')}</li></ol>
+      <p class="small" style="text-align:center;margin:0 0 10px"><a href="pasang-iphone.html">${t('Panduan bergambar untuk iPhone')}</a></p>
       <div class="row wrap" style="justify-content:center"><button class="btn sec" data-pk="qrpng">${ICON('download')} ${t('Simpan gambar QR')}</button><button class="btn sec" data-pk="qrlink">${ICON('upload')} ${t('Bagikan tautan')}</button></div>`, 'pk-qrsheet');
     try { qrDraw(document.getElementById('pk-qr'), url, 'Byte', 'M'); } catch (e) {}
   }

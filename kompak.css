@@ -1,0 +1,114 @@
+/* ========== kompak.css — tampilan rapat untuk HP (iPhone lebih dulu) ==========
+   Dimuat paling akhir. Hanya berlaku di layar ≤ 560 px, jadi tablet dan komputer tidak berubah.
+   Cara kerjanya: token jarak (--s3/--s4/--s5) dirapatkan, lalu beberapa pola yang paling memakan
+   tempat (kotak menu besar, keterangan langkah, maskot beranda) diberi versi ringkas. */
+
+@media (max-width:560px){
+  :root{--s3:10px;--s4:12px;--s5:16px;--r-tile:16px;--r-lg:18px;--r-card:20px}
+
+  /* bingkai halaman */
+  .app{padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+  .topbar{margin:0 -10px;padding:calc(7px + env(safe-area-inset-top,0px)) 12px 7px}
+  .main,#main{gap:12px}
+  .card{padding:13px}
+  .card h1{font-size:22px;line-height:1.2}
+  .card h2{font-size:17px}
+  .u2-group{gap:8px}
+  .u2-eyebrow{font-size:17px}
+
+  /* beranda: kartu sapaan */
+  .u2-hero .hero-mascot .mascot,.u2-hero .hero-mascot svg{width:62px!important;height:62px!important}
+  .u2-hero .bubble{margin-top:22px!important;font-size:13px;padding:7px 11px}
+  .btn.u2-cta{min-height:52px;padding:8px 14px 8px 16px}
+  .u2-cta-t > span{font-size:16px}
+  .btn.u2-cta2,.u2-hero .btn.u2-cta2{min-height:40px;padding:8px 14px}
+  .u2-hero .hero-stats{padding-top:10px}
+
+  /* kotak menu (Beranda › Jelajahi, Kelas › Mode belajar, menu Saya):
+     ikon kecil di samping judul, keterangan maksimal dua baris */
+  .u2-bento > .u2-tile:not(.u2-xl):not(.u2-wide),
+  .u2-feats > .u2-tile:not(.u2-sm),
+  .grid2:has(> .unit) > .unit{
+    display:grid!important;grid-template-columns:30px minmax(0,1fr);column-gap:9px;row-gap:2px;align-items:center;
+    padding:10px 11px;min-height:0!important;border-radius:16px
+  }
+  .u2-bento > .u2-tile:not(.u2-xl):not(.u2-wide) > .ic-tile,
+  .u2-feats > .u2-tile:not(.u2-sm) > .ic-tile,
+  .grid2:has(> .unit) > .unit > .ic-tile{width:30px;height:30px;border-radius:9px;align-self:start}
+  .u2-bento > .u2-tile:not(.u2-xl):not(.u2-wide) > .ic-tile .ic-svg,
+  .u2-feats > .u2-tile:not(.u2-sm) > .ic-tile .ic-svg,
+  .grid2:has(> .unit) > .unit > .ic-tile .ic-svg{width:16px;height:16px}
+  .u2-bento > .u2-tile:not(.u2-xl):not(.u2-wide) .u2-tx > b,
+  .u2-feats > .u2-tile:not(.u2-sm) .u2-tx > b{font-size:13.5px}
+  .u2-bento > .u2-tile:not(.u2-xl):not(.u2-wide) .u2-tx > span,
+  .u2-feats > .u2-tile:not(.u2-sm) .u2-tx > span{font-size:11.5px;line-height:1.35}
+  .grid2:has(> .unit){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .grid2:has(> .unit) > .unit > b{font-size:13.5px;line-height:1.25}
+  .grid2:has(> .unit) > .unit > .u-t{grid-column:2;font-size:11.5px;line-height:1.35}
+  .u2-bento,.u2-feats{gap:8px}
+  .u2-tile.u2-xl,.u2-tile.u2-wide{padding:12px}
+
+  /* rute hari ini: keterangan hanya untuk langkah yang sedang dikerjakan */
+  .step-b{padding:8px 10px}
+  .step.done .step-why{display:none}
+  .step-b b{font-size:14px}
+
+  /* misi harian */
+  .qcard .qhead > svg{width:52px;height:52px}
+
+  /* daftar berkolom yang lebar minimum kolomnya 240–300 px: di HP selalu satu kolom yang boleh menyempit,
+     supaya layar 320 px (iPhone SE generasi 1) tidak bisa digeser ke samping */
+  .ar-grid,.lg-grid,.pg-lcards,.rzrow,.slgrid,.tf-fmt,.tf-hrow,.tf-scs,.tm-sets,.twgrid,.nt-list{grid-template-columns:minmax(0,1fr)}
+
+  /* Kelas › peta lesson */
+  .kl-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+  .kl-course{gap:8px}
+  .kl-ch h2{font-size:19px}
+  .kl-lc{gap:10px;padding:10px 12px 10px 14px;border-radius:16px}
+  .kl-lnum{width:38px;height:38px;border-radius:12px;font-size:17px}
+  .kl-lnum .ic-svg{width:20px;height:20px}
+  .kl-lc b.hz{font-size:18px;margin:0}
+  .kl-lt{font-size:12.5px;margin-bottom:5px}
+  .kl-lbar{height:5px;margin-bottom:4px}
+  .kl-lc .small.muted{font-size:11.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* menu Saya: baris pengaturan */
+  .set{padding:9px 0;gap:6px 10px}
+  .set .l b{font-size:13.5px}
+  .set .l span{font-size:12px;line-height:1.35}
+  .set .l{flex-basis:150px}
+
+  /* sesi latihan */
+  .s-top{padding-top:calc(6px + env(safe-area-inset-top,0px))}
+  .s-card{padding:14px}
+  .q-hz{font-size:min(17vw,64px)}
+  .q-hz.sm{font-size:min(12vw,46px)}
+  .summary .sum-hero svg{max-height:120px}
+}
+
+/* layar sangat kecil: iPhone SE, mini */
+@media (max-width:380px){
+  :root{--s3:8px;--s4:10px;--s5:14px}
+  .card{padding:12px}
+  .u2-bento > .u2-tile:not(.u2-xl):not(.u2-wide) .u2-tx > span,
+  .u2-feats > .u2-tile:not(.u2-sm) .u2-tx > span{-webkit-line-clamp:1}
+  .u2-hero .hero-mascot .mascot,.u2-hero .hero-mascot svg{width:54px!important;height:54px!important}
+  .btn.u2-cta{min-height:48px}
+  .tab{font-size:9.5px}
+}
+
+/* layar HP menyamping: kepala halaman tidak memakan separuh layar */
+@media (max-height:480px) and (orientation:landscape){
+  .topbar{padding-top:6px;padding-bottom:6px}
+  .u2-hero .hero-mascot{display:none}
+}
+
+/* Mode app terpasang di iPhone: bilah status di atas; isi tidak boleh tertutup notch / Dynamic Island */
+@supports (padding:max(0px)){
+  html.pl-standalone .topbar{padding-top:max(8px,env(safe-area-inset-top,0px))}
+}
+
+/* layar sentuh: tidak ada efek "hover" yang tertinggal setelah diketuk */
+@media (hover:none){
+  .u2-tile:hover,.unit:hover,.step-b:hover{transform:none}
+}

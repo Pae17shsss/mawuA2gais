@@ -177,6 +177,19 @@
     closeModal(); S.mis = keepM; S.guru = JSON.parse(keepG);
   });
 
+  await T('iPhone: kalimat panjang dipotong sesudah tanda baca, tanpa regex lookbehind', () => {
+    const s = '今天天氣很好，我們一起去公園散步吧。你要不要跟我們一起來？好啊，我們現在就出發，不要再等了，快一點走吧！';
+    const c = TTS.chunks(s); ya(c.length >= 2, 'terpotong'); eq(c.join(''), s.replace(/\s/g, ''), 'tidak ada huruf yang hilang');
+    ya(c.every(x => x.length <= 40), 'tiap potongan pendek'); ya(/[。？！]$/.test(c[0]), 'potongan pertama berakhir di tanda baca');
+    ya(!/\(\?<[=!]/.test(TTS.chunks.toString()), 'tanpa lookbehind');
+  });
+  await T('iPhone: panduan pasang menampilkan 3 langkah dan bisa beralih Chrome/Safari', async () => {
+    XB_PLUS.ios.guide('chrome'); await sl(80); const sh = document.querySelector('.pl-ios-sheet'); ya(sh, 'panduan terbuka');
+    eq(sh.querySelectorAll('.pl-ios-steps li').length, 3, 'jumlah langkah'); ya(/bilah alamat/.test(sh.textContent), 'langkah Chrome');
+    sh.querySelector('[data-v=safari]').click(); await sl(80); ya(/Safari/.test(document.querySelector('.pl-ios-steps li').textContent), 'langkah Safari');
+    ya(document.querySelector('.pl-ios-sheet a[href="pasang-iphone.html"]'), 'tautan panduan lengkap'); closeModal();
+  });
+
   /* ---------- rencana & sesi ---------- */
   await T('rencana harian: kata baru 0–40', () => { const p = planToday(); ya(p && p.new >= 0 && p.new <= 40, 'new = ' + (p && p.new)); });
   await T('sesi pintar: bisa disusun, dibuka, dan ditutup', async () => {

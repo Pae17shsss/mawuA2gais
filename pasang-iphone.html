@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pasang Xiǎobù di iPhone</title>
+<meta name="description" content="Cara memasang Xiǎobù Kelas di iPhone lewat Chrome atau Safari, langkah demi langkah, plus jawaban untuk masalah umum.">
+<meta name="theme-color" content="#fff6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1218" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="format-detection" content="telephone=no">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=LXGW+WenKai+TC&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fff6f8; --card:#ffffff; --ink:#2b1c24; --ink2:#6d5862; --ink3:#9c8790; --line:#f0dce4;
+    --rose:#d93a74; --rose-soft:#fde4ec; --rose-deep:#a8235a; --jade:#1f8f68; --jade-soft:#dff3eb; --amber:#b9770e;
+    --mock:#f4ecf0; --mock2:#e9dde3; color-scheme:light dark;
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --paper:#140e12; --card:#1e161b; --ink:#f5e9ee; --ink2:#c7b3bc; --ink3:#8f7a84; --line:#33262d;
+    --rose:#ff6b9d; --rose-soft:#3a1d2b; --rose-deep:#ff9cbf; --jade:#5fd0a6; --jade-soft:#17302a; --amber:#e8b04f;
+    --mock:#2a2026; --mock2:#382a32;
+  }}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;
+    padding:calc(18px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+  .wrap{max-width:560px;margin:0 auto}
+  .hz{font-family:"LXGW WenKai TC","PingFang TC","Noto Sans TC",serif}
+  a{color:var(--rose-deep)}
+  :focus-visible{outline:2.5px solid var(--rose);outline-offset:2px;border-radius:6px}
+
+  header{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;align-items:center;margin-bottom:18px}
+  header img{width:64px;height:64px;border-radius:15px;grid-row:1/3;box-shadow:0 6px 18px -8px rgba(160,30,80,.45)}
+  header .mark{font-size:14px;color:var(--ink2)}
+  header .mark .hz{font-size:17px;color:var(--rose)}
+  h1{margin:0;font-size:27px;line-height:1.15;letter-spacing:-.015em}
+  .lede{margin:0 0 16px;color:var(--ink2);max-width:46ch}
+  .open{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px/1 inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
+  .btn.pri{background:var(--rose);border-color:var(--rose);color:#fff}
+  @media (prefers-color-scheme:dark){.btn.pri{color:#25000f}}
+
+  .need{display:flex;gap:10px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:13.5px;color:var(--ink2);margin-bottom:22px}
+  .need b{color:var(--ink)}
+
+  h2{font-size:19px;margin:28px 0 10px;letter-spacing:-.01em}
+  .switch{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:14px;background:var(--mock);margin:0 0 14px}
+  .switch button{min-height:42px;border:0;border-radius:11px;background:transparent;color:var(--ink2);font:700 14.5px/1 inherit;cursor:pointer}
+  .switch button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  body[data-br="chrome"] .only-safari,body[data-br="safari"] .only-chrome{display:none}
+
+  .pre{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:13px 14px;border-radius:16px;background:var(--rose-soft);margin-bottom:16px;font-size:14px}
+  .pre svg{width:24px;height:24px;color:var(--rose-deep)}
+  .pre p{margin:0}
+
+  ol.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:s}
+  ol.steps > li{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;counter-increment:s}
+  .shot{background:var(--mock);padding:14px 14px 12px;display:flex;justify-content:center}
+  .shot svg{width:100%;max-width:340px;height:auto;display:block}
+  .say{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:13px 14px 15px}
+  .say::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--rose);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+  @media (prefers-color-scheme:dark){.say::before{color:#25000f}}
+  .say p{margin:0}
+  .say b{font-weight:700}
+  .ink3{color:var(--ink3)}
+  .say small{display:block;color:var(--ink3);font-size:12.5px;margin-top:4px;line-height:1.45}
+
+  /* satu-satunya gerak di halaman: cincin di titik yang harus diketuk */
+  .tap{fill:none;stroke:var(--rose);stroke-width:3}
+  @media (prefers-reduced-motion:no-preference){
+    .tap{transform-box:fill-box;transform-origin:center;animation:tap 1.8s ease-out infinite}
+    @keyframes tap{0%{opacity:1;transform:scale(.85)}70%{opacity:0;transform:scale(1.35)}100%{opacity:0}}
+  }
+
+  ul.after{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  ul.after li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:14px}
+  ul.after svg{width:20px;height:20px;color:var(--jade);margin-top:1px}
+  ul.after small{display:block;color:var(--ink3);font-size:12.5px;margin-top:2px}
+
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px}
+  summary{list-style:none;cursor:pointer;padding:13px 40px 13px 14px;font-weight:700;font-size:14.5px;position:relative}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid var(--ink3);border-bottom:2px solid var(--ink3);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+  details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+  details > div{padding:0 14px 14px;color:var(--ink2);font-size:14px}
+  details p{margin:0 0 8px}
+  details p:last-child{margin:0}
+  .path{font-weight:600;color:var(--ink)}
+
+  .pc{display:none}
+  @media (min-width:760px){
+    .pc{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-bottom:22px}
+    .pc canvas{width:132px;height:132px;border-radius:10px;background:#fff;image-rendering:pixelated}
+    .pc p{margin:0;font-size:14px;color:var(--ink2)}
+  }
+  footer{margin-top:30px;font-size:12.5px;color:var(--ink3);text-align:center}
+</style>
+</head>
+<body data-br="chrome">
+<div class="wrap">
+  <header>
+    <img src="icon-192.png" alt="" width="64" height="64">
+    <div class="mark"><span class="hz">小步</span> Xiǎobù Kelas</div>
+    <h1>Pasang Xiǎobù di iPhone</h1>
+  </header>
+  <p class="lede">Tiga ketukan, sekali saja. Setelah itu Xiǎobù punya ikon sendiri di Layar Utama, terbuka layar penuh, tetap jalan tanpa internet, dan progresmu tidak dihapus otomatis oleh browser.</p>
+  <div class="open"><a class="btn pri" href="./">Buka Xiǎobù</a><a class="btn" href="#kendala">Ada kendala?</a></div>
+
+  <div class="pc"><canvas id="qr" width="10" height="10" aria-label="Kode QR alamat Xiǎobù"></canvas><p><b>Membuka halaman ini di komputer?</b><br>Pindai kode ini dengan kamera iPhone, ketuk tautannya, lalu ikuti langkah di bawah dari iPhone.</p></div>
+
+  <div class="need"><span aria-hidden="true">📱</span><div><b>Butuh iOS 16.4 atau lebih baru untuk Chrome.</b> Cek di Pengaturan → Umum → Mengenai → Versi iOS. Versi lebih lama tetap bisa lewat Safari.</div></div>
+
+  <h2>Pilih browser yang sedang kamu pakai</h2>
+  <div class="switch" role="group" aria-label="Browser">
+    <button type="button" data-br="chrome" aria-pressed="true">Chrome</button>
+    <button type="button" data-br="safari" aria-pressed="false">Safari</button>
+  </div>
+
+  <div class="pre">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+    <p><b>Sudah belajar di browser?</b> Salin kode progres dulu: di Xiǎobù buka <b>Saya → Pindahkan &amp; amankan progres → Salin kode</b>. App yang baru terpasang punya penyimpanan sendiri dan mulai kosong — tempel kodenya di sana lewat <b>Tempel kode progres</b>.</p>
+  </div>
+
+  <ol class="steps">
+    <!-- Langkah 1: tombol Bagikan -->
+    <li class="only-chrome">
+      <div class="shot"><svg viewBox="0 0 340 128" aria-hidden="true">
+        <rect x="0" y="0" width="340" height="128" rx="16" fill="var(--card)"/>
+        <text x="20" y="26" font-size="12" font-weight="700" fill="var(--ink)" font-family="system-ui">9:41</text>
+        <rect x="292" y="17" width="26" height="12" rx="3" fill="none" stroke="var(--ink)" stroke-width="1.4"/><rect x="294" y="19" width="18" height="8" rx="1.5" fill="var(--ink)"/>
+        <rect x="14" y="44" width="312" height="46" rx="23" fill="var(--mock2)"/>
+        <g fill="none" stroke="var(--ink3)" stroke-width="1.6"><rect x="32" y="60" width="10" height="9" rx="2"/><path d="M34 60v-3a3 3 0 0 1 6 0v3"/></g>
+        <text x="52" y="72" font-size="14" fill="var(--ink2)" font-family="system-ui">pae17shsss.github.io</text>
+        <circle class="tap" cx="296" cy="67" r="19"/><circle cx="296" cy="67" r="19" fill="none" stroke="var(--rose)" stroke-width="2.5"/>
+        <g transform="translate(284 55)" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 9.5H7a2 2 0 0 0-2 2v6.5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5a2 2 0 0 0-2-2h-1.5M12 3.5v11M8.6 6.6 12 3.2l3.4 3.4"/></g>
+        <text x="170" y="114" font-size="11.5" fill="var(--ink3)" text-anchor="middle" font-family="system-ui">bilah alamat Chrome</text>
+      </svg></div>
+      <div class="say"><p>Buka Xiǎobù di Chrome, lalu ketuk <b>ikon Bagikan</b> (kotak dengan panah ke atas) di ujung kanan bilah alamat.<small>Tidak ada ikonnya? Ketuk <b>⋯</b> (Lainnya) di pojok kanan bawah, lalu pilih <b>Bagikan</b>. Kalau bilah alamatmu ada di bawah, ikonnya ikut di bawah.</small></p></div>
+    </li>
+    <li class="only-safari">
+      <div class="shot"><svg viewBox="0 0 340 128" aria-hidden="true">
+        <rect x="0" y="0" width="340" height="128" rx="16" fill="var(--card)"/>
+        <rect x="14" y="20" width="312" height="40" rx="20" fill="var(--mock2)"/>
+        <text x="170" y="45" font-size="14" fill="var(--ink2)" text-anchor="middle" font-family="system-ui">pae17shsss.github.io</text>
+        <g fill="none" stroke="var(--ink3)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M40 82l-7 7 7 7M74 82l7 7-7 7"/><rect x="250" y="80" width="18" height="18" rx="4"/><rect x="284" y="80" width="18" height="18" rx="4"/></g>
+        <circle class="tap" cx="170" cy="89" r="19"/><circle cx="170" cy="89" r="19" fill="none" stroke="var(--rose)" stroke-width="2.5"/>
+        <g transform="translate(158 77)" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 9.5H7a2 2 0 0 0-2 2v6.5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5a2 2 0 0 0-2-2h-1.5M12 3.5v11M8.6 6.6 12 3.2l3.4 3.4"/></g>
+        <text x="170" y="120" font-size="11.5" fill="var(--ink3)" text-anchor="middle" font-family="system-ui">bilah bawah Safari</text>
+      </svg></div>
+      <div class="say"><p>Buka Xiǎobù di Safari, lalu ketuk <b>tombol Bagikan</b> di bilah bawah.<small>Di iOS 26 tombolnya tersembunyi: ketuk <b>⋯</b> di bilah bawah dulu, lalu <b>Bagikan</b>.</small></p></div>
+    </li>
+
+    <!-- Langkah 2: Tambahkan ke Layar Utama -->
+    <li>
+      <div class="shot"><svg viewBox="0 0 340 196" aria-hidden="true">
+        <rect x="0" y="0" width="340" height="196" rx="16" fill="var(--card)"/>
+        <g font-family="system-ui" font-size="10" fill="var(--ink3)" text-anchor="middle">
+          <circle cx="50" cy="34" r="18" fill="var(--mock2)"/><text x="50" y="66">AirDrop</text>
+          <circle cx="110" cy="34" r="18" fill="var(--mock2)"/><text x="110" y="66">Pesan</text>
+          <circle cx="170" cy="34" r="18" fill="var(--mock2)"/><text x="170" y="66">WhatsApp</text>
+          <circle cx="230" cy="34" r="18" fill="var(--mock2)"/><text x="230" y="66">Mail</text>
+        </g>
+        <rect x="14" y="80" width="312" height="104" rx="12" fill="var(--mock)"/>
+        <text x="28" y="102" font-size="13" fill="var(--ink2)" font-family="system-ui">Salin</text>
+        <line x1="28" y1="114" x2="312" y2="114" stroke="var(--line)"/>
+        <rect x="20" y="118" width="300" height="34" rx="9" fill="var(--rose-soft)"/>
+        <circle class="tap" cx="296" cy="135" r="15"/>
+        <text x="28" y="140" font-size="13.5" font-weight="800" fill="var(--ink)" font-family="system-ui">Tambahkan ke Layar Utama</text>
+        <g transform="translate(285 124)" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="2" width="18" height="18" rx="4"/><path d="M11 6.5v9M6.5 11h9"/></g>
+        <line x1="28" y1="156" x2="312" y2="156" stroke="var(--line)"/>
+        <text x="28" y="175" font-size="13" fill="var(--ink2)" font-family="system-ui">Cari di Halaman</text>
+      </svg></div>
+      <div class="say"><p>Di lembar yang muncul, gulir ke bawah dan ketuk <b>Tambahkan ke Layar Utama</b> <span class="ink3">(Add to Home Screen)</span>.<small>Tidak ada di daftar? Gulir paling bawah, ketuk <b>Edit Tindakan</b>, lalu tambahkan. Di Chrome versi lama pilihan ini bisa ada langsung di menu ⋯.</small></p></div>
+    </li>
+
+    <!-- Langkah 3: konfirmasi -->
+    <li>
+      <div class="shot"><svg viewBox="0 0 340 168" aria-hidden="true">
+        <defs><clipPath id="ic"><rect x="22" y="62" width="52" height="52" rx="12"/></clipPath></defs>
+        <rect x="0" y="0" width="340" height="168" rx="16" fill="var(--card)"/>
+        <text x="20" y="32" font-size="13.5" fill="var(--ink3)" font-family="system-ui">Batal</text>
+        <text x="170" y="32" font-size="13" font-weight="700" fill="var(--ink)" text-anchor="middle" font-family="system-ui">Tambahkan ke Layar Utama</text>
+        <circle class="tap" cx="300" cy="27" r="22"/>
+        <rect x="270" y="13" width="60" height="28" rx="14" fill="var(--rose)"/>
+        <text x="300" y="32" font-size="13" font-weight="800" fill="#fff" text-anchor="middle" font-family="system-ui">Tambah</text>
+        <rect x="14" y="50" width="312" height="76" rx="12" fill="var(--mock)"/>
+        <image href="icon-192.png" x="22" y="62" width="52" height="52" clip-path="url(#ic)"/>
+        <text x="88" y="84" font-size="15" font-weight="700" fill="var(--ink)" font-family="system-ui">Xiǎobù</text>
+        <text x="88" y="104" font-size="11.5" fill="var(--ink3)" font-family="system-ui">pae17shsss.github.io</text>
+        <text x="22" y="152" font-size="13" fill="var(--ink2)" font-family="system-ui">Buka sebagai App Web</text>
+        <rect x="276" y="138" width="46" height="26" rx="13" fill="var(--jade)"/><circle cx="309" cy="151" r="11" fill="#fff"/>
+      </svg></div>
+      <div class="say"><p>Biarkan namanya <b>Xiǎobù</b>, lalu ketuk <b>Tambah</b> di pojok kanan atas.<small>Kalau ada sakelar <b>Buka sebagai App Web</b> (iOS 26), biarkan menyala — tanpa itu Xiǎobù terbuka seperti tab browser biasa.</small></p></div>
+    </li>
+
+    <!-- Langkah 4: buka dari ikon -->
+    <li>
+      <div class="shot"><svg viewBox="0 0 340 150" aria-hidden="true">
+        <defs><clipPath id="ic2"><rect x="146" y="40" width="48" height="48" rx="11"/></clipPath></defs>
+        <rect x="0" y="0" width="340" height="150" rx="16" fill="var(--card)"/>
+        <g fill="var(--mock2)"><rect x="30" y="40" width="48" height="48" rx="11"/><rect x="88" y="40" width="48" height="48" rx="11"/><rect x="204" y="40" width="48" height="48" rx="11"/><rect x="262" y="40" width="48" height="48" rx="11"/></g>
+        <circle class="tap" cx="170" cy="64" r="32"/>
+        <image href="icon-192.png" x="146" y="40" width="48" height="48" clip-path="url(#ic2)"/>
+        <text x="170" y="106" font-size="11.5" font-weight="700" fill="var(--ink)" text-anchor="middle" font-family="system-ui">Xiǎobù</text>
+        <text x="170" y="136" font-size="11.5" fill="var(--ink3)" text-anchor="middle" font-family="system-ui">Layar Utama</text>
+      </svg></div>
+      <div class="say"><p>Mulai sekarang buka Xiǎobù dari <b>ikonnya di Layar Utama</b>, bukan dari Chrome atau Safari.<small>Progres di app terpasang terpisah dari browser. Kalau tadi menyalin kode, tempel di layar sambutan → <b>Tempel kode progres</b>.</small></p></div>
+    </li>
+  </ol>
+
+  <h2>Supaya lancar sejak hari pertama</h2>
+  <ul class="after">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6"/></svg><div><b>Ketuk layar sekali sebelum suara pertama.</b><small>iPhone baru mengizinkan suara setelah ada sentuhan. Naikkan volume; kalau tetap diam, coba matikan mode Senyap.</small></div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6"/></svg><div><b>Pasang suara Mandarin Taiwan.</b><small><span class="path">Pengaturan → Aksesibilitas → Konten Lisan → Suara → Tionghoa → Chinese (Taiwan) → Mei-Jia</span>, lalu unduh. Pelafalannya jauh lebih alami.</small></div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6"/></svg><div><b>Izinkan mikrofon untuk latihan bicara.</b><small>Kalau iPhone tidak bisa mengenali ucapan di app terpasang, Xiǎobù otomatis beralih ke mode "dengar model, lalu nilai sendiri".</small></div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6"/></svg><div><b>Salin kode progres sesekali.</b><small>Saya → Pindahkan &amp; amankan progres. Kode itu cadangan kalau HP diganti atau app terhapus.</small></div></li>
+  </ul>
+
+  <h2 id="kendala">Kalau ada kendala</h2>
+  <details><summary>Tidak ada pilihan "Tambahkan ke Layar Utama"</summary><div>
+    <p>Gulir lembar Bagikan sampai paling bawah dan ketuk <b>Edit Tindakan</b> untuk menambahkannya.</p>
+    <p>Di Chrome, pilihan ini baru ada mulai iOS 16.4. Untuk iOS yang lebih lama, buka alamat yang sama di Safari.</p>
+    <p>Tab Samaran (Incognito) atau Penjelajahan Pribadi tidak bisa memasang app. Buka di tab biasa.</p>
+  </div></details>
+  <details><summary>Progresku hilang setelah dipasang</summary><div>
+    <p>Tidak hilang — app di Layar Utama punya penyimpanan sendiri, terpisah dari Chrome. Buka Xiǎobù di Chrome, salin kode progres, lalu tempel di app terpasang (layar sambutan → <b>Tempel kode progres</b>, atau Saya → Pindahkan &amp; amankan progres).</p>
+  </div></details>
+  <details><summary>Suara tidak keluar</summary><div>
+    <p>Ketuk layar sekali, naikkan volume, dan coba matikan mode Senyap. Lalu pasang suara Mei-Jia (lihat di atas) dan buka ulang app.</p>
+    <p>Di menu Saya → Suara & nada kamu bisa memilih suara dan mencoba contohnya.</p>
+  </div></details>
+  <details><summary>Latihan bicara tidak menilai ucapanku</summary><div>
+    <p>Pengenal suara iPhone kadang tidak tersedia untuk app yang dipasang ke Layar Utama, atau butuh internet. Xiǎobù lalu menampilkan tombol <b>Pas / Mirip / Belum</b>: dengarkan model, ucapkan, dan nilai sendiri. Nilaimu tetap tersimpan.</p>
+  </div></details>
+  <details><summary>Bagaimana memperbarui app?</summary><div>
+    <p>Otomatis. Tutup Xiǎobù sepenuhnya (geser ke atas dari bawah layar, lalu geser kartunya ke atas), kemudian buka lagi. Versi baru terambil saat ada internet.</p>
+  </div></details>
+  <details><summary>Menghapus atau memasang ulang</summary><div>
+    <p>Tekan lama ikon Xiǎobù → <b>Hapus App</b>. Progres di app itu ikut terhapus, jadi salin kode progres dulu.</p>
+  </div></details>
+
+  <div class="open" style="margin-top:22px"><a class="btn pri" href="./">Buka Xiǎobù</a></div>
+  <footer>Xiǎobù Kelas · <span class="hz">小步</span> · panduan ini mengikuti tampilan iOS 16.4 sampai iOS 26; letak tombol bisa sedikit berbeda di versi lain.</footer>
+</div>
+<script>
+(function () {
+  var ua = navigator.userAgent || '';
+  var ios = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var br = ios && !/CriOS|FxiOS|EdgiOS/.test(ua) ? 'safari' : 'chrome';
+  var btns = document.querySelectorAll('.switch button');
+  function set(v) { document.body.setAttribute('data-br', v); for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', String(btns[i].getAttribute('data-br') === v)); }
+  for (var i = 0; i < btns.length; i++) btns[i].addEventListener('click', function () { set(this.getAttribute('data-br')); });
+  set(br);
+  /* kode QR alamat app, hanya untuk layar komputer */
+  if (matchMedia('(min-width:760px)').matches) {
+    var s = document.createElement('script'); s.src = 'qr.js?v=k170';
+    s.onload = function () {
+      try {
+        var url = location.origin + location.pathname.replace(/pasang-iphone\.html$/, '');
+        var q = qrcode(0, 'M'); q.addData(url); q.make(); var n = q.getModuleCount(), sc = 5, pad = 4;
+        var cv = document.getElementById('qr'); cv.width = cv.height = (n + pad * 2) * sc; var x = cv.getContext('2d');
+        x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.fillStyle = '#2b1c24';
+        for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) x.fillRect((c + pad) * sc, (r + pad) * sc, sc, sc);
+      } catch (e) {}
+    };
+    document.head.appendChild(s);
+  }
+})();
+</script>
+</body>
+</html>

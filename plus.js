@@ -283,6 +283,62 @@
   }
   PL.guru = { state: gS, link: GL, profile: gProfile, connect: gConnect, disconnect: gDisconnect, msg: gMsg, start: gStart, test: () => GT };
 
+  /* =====================================================================
+     4. iPHONE
+     Di iPhone semua browser (Safari, Chrome, Firefox) memakai mesin WebKit dan tidak ada tombol "Instal"
+     otomatis. Bagian ini mengenali iPhone, browser, dan versi iOS, lalu menunjukkan cara memasang yang tepat.
+     Catatan penting: app yang dipasang ke Layar Utama punya penyimpanan sendiri, terpisah dari browser —
+     progres di Chrome tidak ikut pindah, jadi panduan ini mengajak menyalin kode progres lebih dulu.
+     ===================================================================== */
+  // ?ios=1 / ?ios=safari menyamar sebagai iPhone, khusus untuk menguji tampilan ini dari komputer
+  const FAKE = (location.search.match(/[?&]ios=(1|chrome|safari|old)/) || [])[1];
+  const UA = FAKE ? (FAKE === 'safari' ? 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) Safari/604.1' : FAKE === 'old' ? 'Mozilla/5.0 (iPhone; CPU iPhone OS 16_1 like Mac OS X) CriOS/120 Mobile' : 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) CriOS/131 Mobile') : (navigator.userAgent || '');
+  const IOS = /iphone|ipad|ipod/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+  const IOS_BR = !IOS ? '' : /CriOS/.test(UA) ? 'chrome' : /FxiOS/.test(UA) ? 'firefox' : /EdgiOS/.test(UA) ? 'edge' : 'safari';
+  const IOS_V = (() => { const m = UA.match(/OS (\d+)[_.](\d+)/); return m ? [+m[1], +m[2]] : null; })();
+  const IOS_OLD = !!IOS_V && (IOS_V[0] < 16 || (IOS_V[0] === 16 && IOS_V[1] < 4));   // Chrome baru bisa memasang app mulai iOS 16.4
+  const standalone = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  document.documentElement.classList.toggle('pl-ios', IOS);
+  document.documentElement.classList.toggle('pl-standalone', standalone());
+  const SVG = (w, h, body) => `<svg class="pl-ill" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">${body}</svg>`;
+  const I_SHARE = 'M8.5 9.5H7a2 2 0 0 0-2 2v6.5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5a2 2 0 0 0-2-2h-1.5M12 3.5v11M8.6 6.6 12 3.2l3.4 3.4';
+  const I_ADD = 'M5 5h14v14H5zM12 8.5v7M8.5 12h7';
+  /* gambar kecil tiap langkah, digambar dengan SVG supaya tajam di layar Retina dan tetap ringan */
+  const ILL = {
+    chrome: SVG(200, 64, `<rect x="4" y="12" width="192" height="40" rx="20" fill="var(--surface2,#f4e9ee)"/><text x="22" y="37" font-size="13" fill="var(--ink2,#7b6670)" font-family="system-ui">pae17shsss.github.io</text>
+      <circle cx="172" cy="32" r="17" fill="none" stroke="var(--acc,#d93a74)" stroke-width="2.5"/><g transform="translate(160 20)" fill="none" stroke="var(--ink,#2b1c24)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${I_SHARE}"/></g>`),
+    safari: SVG(200, 64, `<rect x="4" y="8" width="192" height="48" rx="14" fill="var(--surface2,#f4e9ee)"/><g fill="none" stroke="var(--ink3,#a8929c)" stroke-width="1.8" stroke-linecap="round"><path d="M24 26l-6 6 6 6M44 26l6 6-6 6"/><rect x="140" y="24" width="16" height="16" rx="3"/><rect x="164" y="24" width="16" height="16" rx="3"/></g>
+      <circle cx="100" cy="32" r="17" fill="none" stroke="var(--acc,#d93a74)" stroke-width="2.5"/><g transform="translate(88 20)" fill="none" stroke="var(--ink,#2b1c24)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${I_SHARE}"/></g>`),
+    sheet: SVG(200, 92, `<rect x="4" y="4" width="192" height="84" rx="14" fill="var(--surface2,#f4e9ee)"/><text x="18" y="25" font-size="11.5" fill="var(--ink3,#a8929c)" font-family="system-ui">Salin</text><line x1="14" y1="34" x2="186" y2="34" stroke="var(--line,#ead9e0)"/>
+      <rect x="10" y="38" width="180" height="26" rx="8" fill="var(--acc-soft,#fbe1ea)" stroke="var(--acc,#d93a74)" stroke-width="1.5"/><text x="18" y="55" font-size="11.5" font-weight="700" fill="var(--ink,#2b1c24)" font-family="system-ui">Tambahkan ke Layar Utama</text>
+      <g transform="translate(166 39) scale(.95)" fill="none" stroke="var(--ink,#2b1c24)" stroke-width="1.8" stroke-linejoin="round"><path d="${I_ADD}"/></g><text x="18" y="80" font-size="11.5" fill="var(--ink3,#a8929c)" font-family="system-ui">Cari di Halaman</text>`),
+    add: SVG(200, 64, `<rect x="4" y="6" width="192" height="52" rx="14" fill="var(--surface2,#f4e9ee)"/><text x="16" y="36" font-size="12" fill="var(--ink3,#a8929c)" font-family="system-ui">Batal</text>
+      <defs><clipPath id="pl-ic-clip"><rect x="78" y="16" width="32" height="32" rx="8"/></clipPath></defs><image href="icon-192.png" x="78" y="16" width="32" height="32" clip-path="url(#pl-ic-clip)"/><rect x="146" y="20" width="44" height="24" rx="12" fill="var(--acc,#d93a74)"/><text x="168" y="36" font-size="12" font-weight="800" fill="#fff" text-anchor="middle" font-family="system-ui">Tambah</text>`)
+  };
+  function iosSteps(br) {
+    const s1 = br === 'chrome'
+      ? [ILL.chrome, t('Ketuk ikon Bagikan di ujung kanan bilah alamat. Kalau tidak ada, ketuk ⋯ (Lainnya) lalu Bagikan.')]
+      : [ILL.safari, br === 'safari' ? t('Ketuk tombol Bagikan di bilah bawah Safari (di iOS 26: ketuk ⋯ dulu, lalu Bagikan).') : t('Ketuk tombol Bagikan di browser ini (biasanya di bilah bawah atau di menu ⋯).')];
+    return [s1,
+      [ILL.sheet, t('Gulir daftar ke bawah, lalu ketuk Tambahkan ke Layar Utama. Kalau tidak terlihat, ketuk Edit Tindakan dan aktifkan.')],
+      [ILL.add, t('Pastikan "Buka sebagai App Web" menyala bila ada, lalu ketuk Tambah. Ikon Xiǎobù muncul di Layar Utama.')]];
+  }
+  function iosGuide(br) {
+    br = br || (IOS_BR === 'safari' ? 'safari' : 'chrome');
+    const inApp = standalone();
+    const tab = (k, l) => `<button class="${br === k ? 'on' : ''}" data-a="iosguide" data-v="${k}" aria-pressed="${br === k}">${l}</button>`;
+    const old = IOS_OLD && br === 'chrome' ? `<div class="notice pl-warn">${t('iPhone ini memakai iOS {v}. Chrome baru bisa memasang app mulai iOS 16.4 — pakai Safari, atau perbarui iOS di Pengaturan → Umum → Pembaruan Perangkat Lunak.', { v: IOS_V.join('.') })}</div>` : '';
+    openModal(`<div class="pl-ios-g"><h2>${t('Pasang Xiǎobù di iPhone')}</h2>
+      ${inApp ? `<div class="notice">${t('Xiǎobù sudah terpasang dan sedang terbuka sebagai app ✓')}</div>` : `
+      <p class="small muted" style="margin:0 0 10px">${t('Hasilnya app layar penuh dengan ikon sendiri, tetap jalan tanpa internet, dan progres tidak dihapus otomatis oleh browser.')}</p>
+      <div class="seg pl-ios-tabs" role="group" aria-label="${t('Browser')}">${tab('chrome', 'Chrome')}${tab('safari', 'Safari')}</div>${old}
+      <div class="pl-ios-pre"><b>${t('Sudah belajar di browser ini?')}</b> ${t('Salin kode progres dulu. App yang terpasang mulai kosong — tempel kodenya di sana lewat "Tempel kode progres".')}<button class="btn sec small" data-a="copycode">${t('Salin kode')}</button></div>
+      <ol class="pl-ios-steps">${iosSteps(br).map(([ill, txt]) => `<li><span class="pl-ios-ill">${ill}</span><span class="pl-ios-tx">${esc(txt)}</span></li>`).join('')}</ol>
+      <p class="small muted" style="margin:6px 0 0">${t('Setelah itu buka Xiǎobù dari ikonnya di Layar Utama, bukan dari Chrome.')}</p>`}
+      <div class="row wrap" style="justify-content:center;margin-top:12px"><a class="btn ghost" href="pasang-iphone.html">${t('Panduan lengkap & masalah umum')}</a></div></div>`, 'pl-ios-sheet');
+  }
+  PL.ios = { is: IOS, browser: IOS_BR, version: IOS_V, old: IOS_OLD, standalone, guide: iosGuide };
+
   /* ---------- kait ke mesin sesi ---------- */
   const answer0 = answer;
   answer = function (ok) {
@@ -318,6 +374,8 @@
     guruset: () => { const el = document.getElementById('pl-gcode'); const c = gCode(el && el.value); if (c.length < 4) return toast(t('Masukkan kode dari app Guru (minimal 4 huruf).')); gDisconnect(); gS().code = c; save(); gConnect(); render(); },
     guruoff: () => { gDisconnect(); gS().code = ''; save(); render(); },
     gururetry: () => { gDisconnect(); gConnect(); },
+    iosguide: b => iosGuide(b && b.dataset && b.dataset.v),
+    ioshide: () => { S.iosHide = Date.now(); save(); decorate(); },
     gurustart: () => gStart(),
     gurufile: () => gShare({ files: [new File([JSON.stringify({ xbg: 1, p: gProfile() })], 'xiaobu-profil-' + todayKey() + '.json', { type: 'application/json' })], title: 'Xiǎobù', text: t('Profil belajar Xiǎobù saya — buka di app Guru lewat "Impor file murid".') }),
     guruout: async b => { const g = gS(); const r = g.out.find(x => x.id === b.dataset.v); if (!r) return; if (await gShare({ title: 'Xiǎobù', text: t('Hasil tes saya: {a}/{n}', { a: r.ok, n: r.n }), url: gBase() + 'guru.html?hasil=' + b64u(r) })) { g.out = g.out.filter(x => x.id !== r.id); save(); render(); } },
@@ -361,6 +419,11 @@
     const first = m.querySelector('section') || m.firstElementChild; const put = html => { if (first) first.insertAdjacentHTML('afterend', html); else m.insertAdjacentHTML('beforeend', html); };
     if (ROUTE === 'memory') { put(spkCard()); put(misCard()); }
     if (ROUTE === 'me') put(guruCard());
+    if (ROUTE === 'me' && !standalone()) {
+      const h = [...m.querySelectorAll('section.card h2')].find(x => x.textContent.trim() === t('Pasang di HP'));
+      if (h) h.closest('section').insertAdjacentHTML('beforeend', `<div class="row wrap pl-x" style="margin-top:10px"><button class="btn ${IOS ? 'pri' : 'sec'} small" data-a="iosguide">${ICON('info')} ${IOS ? t('Panduan bergambar untuk iPhone') : t('Pakai iPhone? Lihat panduannya')}</button></div>`);
+    }
+    if (ROUTE === 'home' && IOS && !standalone() && !S.iosHide) put(`<section class="card glass pl-x pl-card pl-iosnag"><div class="row" style="gap:10px;align-items:center"><span class="pl-iosnag-ic">${SVG(24, 24, `<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${I_SHARE}"/></g>`)}</span><div class="grow" style="min-width:0"><b>${t('Pasang Xiǎobù di iPhone')}</b><div class="small muted">${t('Layar penuh, jalan offline, progres lebih aman')}</div></div><button class="btn pri small" data-a="iosguide">${t('Caranya')}</button><button class="btn ghost small pl-x-close" data-a="ioshide" aria-label="${t('Tutup')}">✕</button></div></section>`);
     if (ROUTE === 'home' && gS().pend) put(`<section class="card glass pl-x pl-card pl-pend"><div class="row" style="gap:12px;align-items:center"><span style="font-size:26px">📨</span><div class="grow" style="min-width:0"><b>${t('Tes dari guru menunggu')}</b><div class="small muted">${esc(gS().pend.ti || t('Tes kosakata'))} · ${t('{n} soal', { n: gS().pend.items.length })}</div></div><button class="btn pri" data-a="guruoffer">${t('Buka')}</button></div></section>`);
   }
   PL.decorate = decorate;

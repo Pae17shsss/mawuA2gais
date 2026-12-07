@@ -613,9 +613,9 @@ Object.assign(I18N, {
   '⚠️ Progres tidak bisa disimpan di browser ini. Di iPhone, matikan mode Penjelajahan Pribadi, lalu buka ulang app.':
     ['⚠️ Progress cannot be saved in this browser. On iPhone, turn off Private Browsing and reopen the app.',
      '⚠️ Hindi ma-save ang progress sa browser na ito. Sa iPhone, i-off ang Private Browsing at buksan ulit ang app.'],
-  'Di Chrome iPhone: ketuk tombol Bagikan (kotak dengan panah ke atas) di kanan bawah → gulir → Tambah ke Layar Utama → Tambah. App akan terbuka layar penuh, tanpa bilah browser.':
-    ['On iPhone Chrome: tap the Share button (box with an up arrow) at the bottom right → scroll → Add to Home Screen → Add. The app then opens full screen, with no browser bar.',
-     'Sa iPhone Chrome: pindutin ang Share (kahon na may pataas na arrow) sa kanan sa ibaba → mag-scroll → Add to Home Screen → Add. Bubukas ito nang full screen, walang browser bar.'],
+  'Di Chrome iPhone: ketuk ikon Bagikan (kotak dengan panah ke atas) di ujung kanan bilah alamat — kalau tidak ada, ketuk ⋯ lalu Bagikan → gulir → Tambahkan ke Layar Utama → Tambah. App akan terbuka layar penuh, tanpa bilah browser.':
+    ['On iPhone Chrome: tap the Share icon (box with an up arrow) at the right end of the address bar — if it is not there, tap ⋯ then Share → scroll → Add to Home Screen → Add. The app then opens full screen, with no browser bar.',
+     'Sa iPhone Chrome: pindutin ang Share icon (kahon na may pataas na arrow) sa dulong kanan ng address bar — kung wala, pindutin ang ⋯ tapos Share → mag-scroll → Add to Home Screen → Add. Bubukas ito nang full screen, walang browser bar.'],
   'Di iPhone: ketuk tombol Bagikan di browsermu → Tambah ke Layar Utama.': ['On iPhone: tap the Share button in your browser → Add to Home Screen.', 'Sa iPhone: pindutin ang Share sa browser mo → Add to Home Screen.'],
   'Di Safari iPhone: ketuk tombol Bagikan (kotak dengan panah ke atas) → Tambah ke Layar Utama → Tambah.': ['On iPhone Safari: tap Share (box with an up arrow) → Add to Home Screen → Add.', 'Sa iPhone Safari: pindutin ang Share → Add to Home Screen → Add.'],
   'Di iPhone, semua browser memakai mesin Safari, jadi cara memasangnya sama lewat tombol Bagikan. Setelah terpasang, app berjalan offline dan progres tersimpan di HP. Jangan pakai mode Penjelajahan Pribadi, karena progres tidak bisa disimpan di sana.':
@@ -637,7 +637,7 @@ Object.assign(I18N_VI, {
   'Semua istilah pabrik sudah kamu kenal — lanjut latih saja.': 'Bạn đã biết hết từ nhà máy — cứ luyện tiếp thôi.',
   'Pelajari beberapa istilah dulu ya.': 'Hãy học vài từ trước đã.',
   '⚠️ Progres tidak bisa disimpan di browser ini. Di iPhone, matikan mode Penjelajahan Pribadi, lalu buka ulang app.': 'Không lưu được tiến độ trên trình duyệt này. Trên iPhone, hãy tắt chế độ Duyệt web riêng tư rồi mở lại ứng dụng.',
-  'Di Chrome iPhone: ketuk tombol Bagikan (kotak dengan panah ke atas) di kanan bawah → gulir → Tambah ke Layar Utama → Tambah. App akan terbuka layar penuh, tanpa bilah browser.': 'Trên Chrome iPhone: chạm nút Chia sẻ (ô có mũi tên lên) ở góc dưới bên phải → kéo xuống → Thêm vào màn hình chính → Thêm. Ứng dụng sẽ mở toàn màn hình, không còn thanh trình duyệt.',
+  'Di Chrome iPhone: ketuk ikon Bagikan (kotak dengan panah ke atas) di ujung kanan bilah alamat — kalau tidak ada, ketuk ⋯ lalu Bagikan → gulir → Tambahkan ke Layar Utama → Tambah. App akan terbuka layar penuh, tanpa bilah browser.': 'Trên Chrome iPhone: chạm biểu tượng Chia sẻ (ô có mũi tên lên) ở đầu bên phải thanh địa chỉ — nếu không thấy, chạm ⋯ rồi Chia sẻ → kéo xuống → Thêm vào màn hình chính → Thêm. Ứng dụng sẽ mở toàn màn hình, không còn thanh trình duyệt.',
   'Di iPhone: ketuk tombol Bagikan di browsermu → Tambah ke Layar Utama.': 'Trên iPhone: chạm nút Chia sẻ trong trình duyệt → Thêm vào màn hình chính.',
   'Di Safari iPhone: ketuk tombol Bagikan (kotak dengan panah ke atas) → Tambah ke Layar Utama → Tambah.': 'Trên Safari iPhone: chạm Chia sẻ → Thêm vào màn hình chính → Thêm.',
   'Di iPhone, semua browser memakai mesin Safari, jadi cara memasangnya sama lewat tombol Bagikan. Setelah terpasang, app berjalan offline dan progres tersimpan di HP. Jangan pakai mode Penjelajahan Pribadi, karena progres tidak bisa disimpan di sana.': 'Trên iPhone mọi trình duyệt đều chạy bằng nhân Safari nên cách cài đều qua nút Chia sẻ. Sau khi cài, ứng dụng chạy ngoại tuyến và tiến độ lưu trên máy. Tránh chế độ riêng tư vì không lưu được tiến độ.',
@@ -7967,7 +7967,7 @@ function vMe() {
   const iosOther = ios && /FxiOS|EdgiOS|OPiOS/.test(ua);
   return `<section class="card glass"><h1>${S.name ? esc(S.name) : t('Profil')}</h1><p class="muted" style="margin:8px 0 12px">${t('Peringkat')} ${r.n} · ${t(r.name)} · ✨ ${fmtN(S.xp)} XP · ${t('Target A2')} ${fmtDate(targetDate())}</p>
     <div class="grid2"><button class="unit" data-a="goto" data-v="stats" style="min-height:0;align-items:flex-start">${TILE('stats', 'tint c3')}<b>${t('Statistik & lencana')}</b><span class="u-t">${t('Kalender, akurasi, insight')}</span></button><button class="unit" data-a="goto" data-v="tones" style="min-height:0;align-items:flex-start">${TILE('tone', 'tint c8')}<b>${t('Panduan nada')}</b><span class="u-t">${t('4 nada, sandhi, nada Taiwan')}</span></button></div></section>
-  ${standalone ? '' : `<section class="card glass"><h2>${t('Pasang di HP')}</h2><p class="small muted" style="margin:0 0 10px">${iosChrome ? t('Di Chrome iPhone: ketuk tombol Bagikan (kotak dengan panah ke atas) di kanan bawah → gulir → Tambah ke Layar Utama → Tambah. App akan terbuka layar penuh, tanpa bilah browser.') : iosOther ? t('Di iPhone: ketuk tombol Bagikan di browsermu → Tambah ke Layar Utama.') : ios ? t('Di Safari iPhone: ketuk tombol Bagikan (kotak dengan panah ke atas) → Tambah ke Layar Utama → Tambah.') : t('Di Chrome: menu ⋮ → Instal aplikasi / Tambahkan ke layar utama.')}</p>
+  ${standalone ? '' : `<section class="card glass"><h2>${t('Pasang di HP')}</h2><p class="small muted" style="margin:0 0 10px">${iosChrome ? t('Di Chrome iPhone: ketuk ikon Bagikan (kotak dengan panah ke atas) di ujung kanan bilah alamat — kalau tidak ada, ketuk ⋯ lalu Bagikan → gulir → Tambahkan ke Layar Utama → Tambah. App akan terbuka layar penuh, tanpa bilah browser.') : iosOther ? t('Di iPhone: ketuk tombol Bagikan di browsermu → Tambah ke Layar Utama.') : ios ? t('Di Safari iPhone: ketuk tombol Bagikan (kotak dengan panah ke atas) → Tambah ke Layar Utama → Tambah.') : t('Di Chrome: menu ⋮ → Instal aplikasi / Tambahkan ke layar utama.')}</p>
     ${ios ? `<div class="gtip">${ICON('info')}<span>${t('Di iPhone, semua browser memakai mesin Safari, jadi cara memasangnya sama lewat tombol Bagikan. Setelah terpasang, app berjalan offline dan progres tersimpan di HP. Jangan pakai mode Penjelajahan Pribadi, karena progres tidak bisa disimpan di sana.')}</span></div>
     <div class="gtip">${ICON('speaker')}<span>${t('Suara Mandarin di iPhone: Pengaturan → Aksesibilitas → Konten Lisan → Suara → Tionghoa → Chinese (Taiwan) Mei-Jia, lalu unduh. Ketuk sekali layar app sebelum memutar suara pertama kali.')}</span></div>` : ''}${deferredInstall ? `<button class="btn pri" data-a="install">${t('Pasang sekarang')}</button>` : ''}</section>`}
   <section class="card glass"><h2>${t('Bahasa')}</h2>
@@ -9666,7 +9666,7 @@ setTimeout(() => { const f = () => { try { loadCtx(); } catch (e) {} }; if ('req
 /* ========== KELAS · 華語準備級課程(一) L1–6 + 當代中文課程 第一冊 L6–16 — Xiǎobù Kelas V0.2 ==========
    Materi diambil dari PDF kelas: kosakata (inti + tambahan), dialog, grammar, latihan.
    Semua kata lesson memakai mesin yang sama (SRS, suara, arcade), tapi arti & pengecoh diambil dari lesson. */
-const KLS_VER = 'V1.8';
+const KLS_VER = 'V1.9';
 ICON_PATHS.class = '<path d="M3 8.2 12 4l9 4.2-9 4.2z"/><path d="M6.6 10v4.6c0 1.6 2.4 3 5.4 3s5.4-1.4 5.4-3V10"/><path d="M21 8.2v5.4"/>';
 ICON_PATHS.cards = '<rect x="3.2" y="6.4" width="12.4" height="14" rx="2.2"/><path d="M8.4 6.4V5a1.8 1.8 0 0 1 1.8-1.8h8.6A1.8 1.8 0 0 1 20.6 5v11.2a1.8 1.8 0 0 1-1.8 1.8h-3.2"/>';
 ICON_PATHS.mic = '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.6 11a6.4 6.4 0 0 0 12.8 0M12 17.4V21M8.6 21h6.8"/>';
@@ -21633,10 +21633,13 @@ TTS.unlock = function () { const first = !this.unlocked; vpUnlockBase.call(this)
 TTS.run = 0; TTS.lastEnd = 0;
 TTS.chunks = function (text) {
   const s = String(text).replace(/[()（）]/g, '').trim(); if (s.length <= 34) return [s];
-  const parts = s.split(/(?<=[。！？!?；;…\n])/).map(x => x.trim()).filter(Boolean); const out = [];
+  // potong SESUDAH tanda baca. Sengaja tanpa regex lookbehind: Safari/Chrome iPhone sebelum iOS 16.4 gagal mem-parse
+  // seluruh app.js bila ada satu regex lookbehind, dan app jadi layar kosong.
+  const cut = (str, re) => str.replace(re, '$1\u0000').split('\u0000');
+  const parts = cut(s, /([。！？!?；;…\n])/g).map(x => x.trim()).filter(Boolean); const out = [];
   parts.forEach(p => {
     if (p.length <= 34) { out.push(p); return; }
-    let cur = ''; p.split(/(?<=[，,、：:])/).forEach(q => { if (cur && (cur + q).length > 34) { out.push(cur); cur = q; } else cur += q; }); if (cur) out.push(cur);
+    let cur = ''; cut(p, /([，,、：:])/g).forEach(q => { if (cur && (cur + q).length > 34) { out.push(cur); cur = q; } else cur += q; }); if (cur) out.push(cur);
   });
   // gabungkan potongan yang sangat pendek supaya intonasi tidak putus-putus
   const m = []; out.forEach(p => { if (m.length && (m[m.length - 1].length < 8 || p.length < 4) && (m[m.length - 1] + p).length <= 40) m[m.length - 1] += p; else m.push(p); });

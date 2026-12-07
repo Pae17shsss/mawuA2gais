@@ -122,10 +122,13 @@ TTS.unlock = function () { const first = !this.unlocked; vpUnlockBase.call(this)
 TTS.run = 0; TTS.lastEnd = 0;
 TTS.chunks = function (text) {
   const s = String(text).replace(/[()（）]/g, '').trim(); if (s.length <= 34) return [s];
-  const parts = s.split(/(?<=[。！？!?；;…\n])/).map(x => x.trim()).filter(Boolean); const out = [];
+  // potong SESUDAH tanda baca. Sengaja tanpa regex lookbehind: Safari/Chrome iPhone sebelum iOS 16.4 gagal mem-parse
+  // seluruh app.js bila ada satu regex lookbehind, dan app jadi layar kosong.
+  const cut = (str, re) => str.replace(re, '$1\u0000').split('\u0000');
+  const parts = cut(s, /([。！？!?；;…\n])/g).map(x => x.trim()).filter(Boolean); const out = [];
   parts.forEach(p => {
     if (p.length <= 34) { out.push(p); return; }
-    let cur = ''; p.split(/(?<=[，,、：:])/).forEach(q => { if (cur && (cur + q).length > 34) { out.push(cur); cur = q; } else cur += q; }); if (cur) out.push(cur);
+    let cur = ''; cut(p, /([，,、：:])/g).forEach(q => { if (cur && (cur + q).length > 34) { out.push(cur); cur = q; } else cur += q; }); if (cur) out.push(cur);
   });
   // gabungkan potongan yang sangat pendek supaya intonasi tidak putus-putus
   const m = []; out.forEach(p => { if (m.length && (m[m.length - 1].length < 8 || p.length < 4) && (m[m.length - 1] + p).length <= 40) m[m.length - 1] += p; else m.push(p); });
