@@ -33,5 +33,15 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: ${{ steps.rilis.outputs.folder }}
-      - id: deploy
+      # GitHub kadang belum "melihat" paket yang baru diunggah ("No artifacts named github-pages"),
+      # jadi langkah terbit dicoba sekali lagi setelah jeda sebelum dianggap gagal.
+      - id: deploy1
+        continue-on-error: true
         uses: actions/deploy-pages@v4
+      - if: steps.deploy1.outcome == 'failure'
+        run: sleep 45
+      - id: deploy2
+        if: steps.deploy1.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+      - id: deploy
+        run: echo "page_url=${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url }}" >> "$GITHUB_OUTPUT"
