@@ -1,0 +1,497 @@
+# Kosakata A2 (TOCFL) — dari PDF "Vocabulary for A2" (19 hlm)
+# Format: hanzi|pinyin|kelas kata|arti Indonesia
+
+## 一、Umum (diri, keluarga, sekolah, rumah, alam, aktivitas, transport, kesehatan, belanja)
+出生|chūshēng|Vp|lahir
+不同|bùtóng|Vs|berbeda
+住址|zhùzhǐ|N|alamat tempat tinggal
+母語|mǔyǔ|N|bahasa ibu
+表|biǎo|N|jam tangan
+鐘|zhōng|M|jam (penggolong waktu)
+鐘／時鐘|zhōng／shízhōng|N|jam
+傳真|chuánzhēn|N|faksimile
+白天|báitian|N|siang hari
+半夜|bànyè|N|tengah malam
+夜晚|yèwǎn|N|malam hari
+日子|rìzi|N|hari; tanggal
+夜|yè|N|malam
+春季|chūnjì|N|musim semi
+時|shí|N|waktu
+不久|bùjiǔ|N|tidak lama
+剛才|gāngcái|Adv|tadi; barusan
+早點|zǎodiǎn|Adv|lebih awal
+正好|zhènghǎo|Adv／Vs|kebetulan; tepat
+年紀|niánjì|N|usia
+男人|nánrén|N|laki-laki
+女人|nǚrén|N|perempuan
+父親|fùqīn|N|ayah
+母親|mǔqīn|N|ibu
+父母|fùmǔ|N|orang tua
+外公|wàigōng|N|kakek dari pihak ibu
+外婆|wàipó|N|nenek dari pihak ibu
+伯伯／伯|bóbo／bó|N|paman (kakak laki-laki ayah)
+伯父|bófù|N|paman (kakak laki-laki ayah)
+伯母|bómǔ|N|bibi (istri kakak laki-laki ayah)
+叔叔／叔|shúshu／shú|N|paman (adik laki-laki ayah)
+姑姑|gūgu|N|bibi (saudara perempuan ayah)
+孫女|sūnnǚ|N|cucu perempuan
+孫子|sūnzi|N|cucu laki-laki
+關係|guānxì|N|hubungan
+害怕|hàipà|Vs|takut
+開心|kāixīn|Vs|senang; gembira
+擔心|dānxīn|Vst|khawatir
+傷心|shāngxīn|Vs-sep|sedih
+美麗|měilì|Vs|cantik; indah
+帥|shuài|Vs|tampan; keren
+笨|bèn|Vs|bodoh
+認真|rènzhēn|Vs|serius; bersungguh-sungguh
+敢|gǎn|Vaux|berani
+急|jí|Vs|terburu-buru; cemas
+禮貌|lǐmào|N|sopan santun
+害羞|hàixiū|Vs|malu; pemalu
+關心|guānxīn|Vst|peduli; memperhatikan
+心情|xīnqíng|N|suasana hati
+幸福|xìngfú|Vs|bahagia
+差|chà|Vs-pred|kurang; buruk
+兄弟|xiōngdì|N|saudara laki-laki
+阿姨|āyí|N|bibi; tante
+身邊|shēnbiān|N|di samping; sekitar
+身高|shēngāo|N|tinggi badan
+長大|zhǎngdà|Vp|tumbuh dewasa
+經理|jīnglǐ|N|manajer
+教書|jiāoshū|V-sep|mengajar
+開會|kāihuì|V-sep|mengadakan rapat
+加班|jiābān|V-sep|lembur
+危險|wéixiǎn|Vs|berbahaya
+安全|ānquán|Vs／N|aman; keamanan
+成功|chénggōng|Vs|berhasil; sukses
+報告|bàogào|V／N|melaporkan; laporan
+資料|zīliào|N|data; informasi
+管理|guǎnlǐ|V|mengelola; mengatur
+做法／作法|zuòfǎ|N|cara; metode
+看法|kànfǎ|N|pendapat; pandangan
+辦|bàn|V|mengurus; melakukan
+打工|dǎgōng|V-sep|bekerja paruh waktu
+選|xuǎn|V|memilih
+嚴重|yánzhòng|Vs|serius; parah
+正式|zhèngshì|Vs|resmi; formal
+查|chá|V|memeriksa; mencari
+考|kǎo|V|ujian; menguji
+例如|lìrú|Prep|misalnya; contohnya
+例（子）|lì(zi)|N|contoh
+題目|tímù|N|soal; topik
+題|tí|M|nomor soal; soal
+答案|dáàn|N|jawaban
+念書／唸書|niànshū|V-sep|belajar; bersekolah
+歷史|lìshǐ|N|sejarah
+數學|shùxué|N|matematika
+書法|shūfǎ|N|kaligrafi
+英語|yīngyǔ|N|bahasa Inggris
+作文|zuòwén|N／Vi|karangan; mengarang
+漢字|hànzì|N|aksara Han; huruf Mandarin
+詞|cí|N|kata
+文法|wénfǎ|N|tata bahasa
+加上|jiāshàng|V|menambahkan
+減|jiǎn|Vst|mengurangi
+乘|chéng|V|mengalikan
+除|chú|Prep／Vst／V|membagi dengan; dibagi
+國小|guóxiǎo|N|sekolah dasar (SD)
+中學|zhōngxué|N|sekolah menengah
+學院|xuéyuàn|N|akademi; fakultas
+大學生|dàxuéshēng|N|mahasiswa
+教授|jiàoshòu|N|profesor; dosen
+放假|fàngjià|V-sep|libur
+春假|chūnjià|N|liburan musim semi
+暑假|shǔjià|N|liburan musim panas
+寒假|hánjià|N|liburan musim dingin
+假|jià|N|liburan
+畢業|bìyè|Vp-sep|lulus
+學期|xuéqí|N|semester
+服務|fúwù|V|melayani
+室友|shìyǒu|N|teman sekamar
+操場|cāochǎng|N|lapangan sekolah
+校園|xiàoyuán|N|kampus; lingkungan sekolah
+位子|wèizi|N|tempat duduk
+書桌|shūzhuō|N|meja belajar
+書包|shūbāo|N|tas sekolah
+書架|shūjià|N|rak buku
+本子|běnzi|N|buku catatan
+尺|chǐ|N|penggaris
+討論|tǎolùn|V|berdiskusi
+同意|tóngyì|Vst|setuju
+了解／瞭解|liǎojiě|Vst|memahami; mengerti
+無聊|wúliáo|Vs|membosankan
+有趣|yǒuqù|Vs|menarik; menyenangkan
+有意思|yǒuyìsi|Vs|menarik; menyenangkan
+原因|yuányīn|N|alasan; penyebab
+遍|biàn|M|kali (sekali dari awal sampai akhir)
+改|gǎi|V|mengubah; memperbaiki
+忘記|wàngjì|Vpt|lupa
+程度|chéngdù|N|tingkat; taraf
+趕快|gǎnkuài|Adv|cepat-cepat; segera
+以上|yǐshàng|N|di atas
+以下|yǐxià|N|di bawah
+意見|yìjiàn|N|pendapat
+用功|yònggōng|Vs|rajin belajar
+研究|yánjiù|N／V|penelitian; meneliti
+教育|jiàoyù|N／V|pendidikan; mendidik
+選擇|xuǎnzé|N／V|pilihan; memilih
+建議|jiànyì|N／V|saran; menyarankan
+知識|zhīshì|N|pengetahuan
+座|zuò|M|penggolong bangunan / gunung
+臥室|wòshì|N|kamar tidur
+臥房|wòfáng|N|kamar tidur
+浴室|yùshì|N|kamar mandi
+院（子）|yuàn(zi)|N|halaman
+書房|shūfáng|N|ruang belajar
+洗衣機|xǐyījī|N|mesin cuci
+餐桌|cānzhuō|N|meja makan
+打開|dǎkāi|Vp|membuka
+箱／箱子|xiāng／xiāngzi|M／N|kotak; kardus
+層|céng|M|lantai; tingkat; lapisan
+櫃（子）|guì(zi)|N|lemari
+大門|dàmén|N|gerbang utama; pintu utama
+鄰居|línjū|N|tetangga
+熱鬧|rènao|Vs|ramai
+吵|chǎo|Vs|berisik
+亂|luàn|Vs|berantakan
+房東|fángdōng|N|pemilik rumah; tuan tanah
+房屋|fángwū|N|rumah; bangunan
+搬家|bānjiā|V-sep|pindah rumah
+開水|kāishuǐ|N|air matang; air mendidih
+鄉下|xiāngxià|N|pedesaan
+傘|sǎn|N|payung
+朵|duǒ|M|penggolong bunga / awan
+蚊（子）|wén(zi)|N|nyamuk
+自然|zìrán|Vs|alami
+月亮|yuèliàng|N|bulan
+星星|xīngxing|N|bintang
+環境|huánjìng|N|lingkungan
+晴天|qíngtiān|N|cuaca cerah
+暖和|nuǎnhuo|Vs|hangat
+涼快|liángkuài|Vs|sejuk
+涼|liáng|Vs|dingin; sejuk
+乾|gān|Vp|kering
+濕／溼|shī|Vs|basah; lembap
+度|dù|M|derajat
+颱風|táifēng|N|topan; taifun
+季節|jìjié|N|musim
+環保|huánbǎo|N|pelestarian lingkungan
+垃圾|lèsè|N|sampah
+汙染|wūrǎn|V|mencemari
+底|dǐ|N|bagian bawah; dasar
+底下|dǐxia|N|di bawah
+內|nèi|N|dalam
+深|shēn|Vs|dalam
+淺|qiǎn|Vs|dangkal
+發生|fāshēng|Vpt|terjadi
+照顧|zhàogù|V|merawat; menjaga
+生活|shēnghuó|N|kehidupan
+日記|rìjì|N|buku harian
+流|liú|V|mengalir
+流汗|liúhàn|V-sep|berkeringat
+夢|mèng|N|mimpi
+枕頭|zhěntou|N|bantal
+鬧鐘|nàozhōng|N|jam alarm
+拖鞋|tuōxié|N|sandal
+毛巾|máojīn|N|handuk
+刷子／刷|shuāzi／shuā|N／V|sikat; menyikat
+肥皂|féizào|N|sabun
+牙膏|yágāo|N|pasta gigi
+衛生紙|wèishēngzhǐ|N|tisu toilet
+籃子|lánzi|N|keranjang
+假日|jiàrì|N|hari libur
+結束|jiéshù|Vp|selesai; mengakhiri
+完|wán|Vp|selesai; habis
+散步|sànbù|V-sep|berjalan-jalan
+慢跑|mànpǎo|Vi|joging
+野餐|yěcān|Vi|piknik
+爬|pá|Vi|memanjat
+拍|pāi|V|memotret; menepuk
+抓|zhuā|V|menangkap
+座位|zuòwèi|N|tempat duduk
+新聞|xīnwén|N|berita
+體育|tǐyù|N|olahraga
+經常|jīngcháng|Adv|sering
+雜誌|zázhì|N|majalah
+美術|měishù|N|seni rupa
+畫家|huàjiā|N|pelukis
+興趣|xìngqù|N|minat; hobi
+收|shōu|V|menerima; mengumpulkan
+談|tán|V|membicarakan
+聊|liáo|V|mengobrol
+遲到|chídào|Vp|terlambat
+樂器|yuèqì|N|alat musik
+吉他|jítā|N|gitar
+可怕|kěpà|Vs|menakutkan
+輕鬆|qīngsōng|Vs|santai; rileks
+情形|qíngxíng|N|keadaan; situasi
+消息|xiāoxí|N|kabar; berita
+看起來|kànqǐlái|Adv|kelihatannya; tampaknya
+舞|wǔ|N|tarian
+游|yóu|Vi|berenang
+游泳池|yóuyǒngchí|N|kolam renang
+遊戲|yóuxì|N／Vi|permainan; bermain
+茶館／茶館兒|cháguǎn／cháguǎnr|N|kedai teh
+門票|ménpiào|N|tiket masuk
+陪|péi|V|menemani
+利用|lìyòng|V|memanfaatkan
+好處|hǎochù|N|keuntungan; manfaat
+壞處|huàichù|N|kerugian; dampak buruk
+目的|mùdì|N|tujuan
+要求|yāoqiú|N／V|permintaan; meminta
+合作|hézuò|Vs|bekerja sama
+主人|zhǔrén|N|tuan rumah
+請客|qǐngkè|V-sep|mentraktir
+約|yuē|V|berjanji; membuat janji
+約會|yuēhuì|N／Vi|kencan; berkencan
+派對|pàiduì|N|pesta
+祝|zhù|V|mengucapkan (doa/harapan)
+留|liú|V|meninggalkan; menyimpan
+封|fēng|M|penggolong surat
+信箱|xìnxiāng|N|kotak surat
+郵票|yóupiào|N|perangko
+回信|huíxìn|V-sep|membalas surat
+郵件|yóujiàn|N|surat; kiriman pos
+弄|nòng|V|melakukan; mengurus
+放心|fàngxīn|Vs-sep|merasa tenang; tidak khawatir
+偷|tōu|V|mencuri
+滿|mǎn|Vp|penuh
+丟|diū|V|membuang; kehilangan
+換|huàn|V|mengganti; menukar
+一塊／一塊兒|yíkuài／yíkuàir|Adv|bersama-sama
+同時|tóngshí|N|pada saat yang sama
+保護|bǎohù|V|melindungi
+出門|chūmén|V-sep|pergi keluar
+現代|xiàndài|N／Vs|zaman modern; modern
+傳統|chuántǒng|Vs|tradisional
+除夕|chúxì|N|malam Tahun Baru Imlek
+春節|chūnjié|N|Tahun Baru Imlek
+節日|jiérì|N|hari raya; hari perayaan
+帶來|dàilái|V|membawa
+當中|dāngzhōng|N|di tengah; di antara
+法律|fǎlǜ|N|hukum
+方面|fāngmiàn|N|aspek; bidang
+開玩笑|kāiwánxiào|V-sep|bercanda; bergurau
+可惜|kěxí|Vs|sayang sekali
+老太太|lǎotàitai|N|nenek; wanita tua
+有名|yǒumíng|Vs|terkenal
+自由|zìyóu|N／Vs|kebebasan; bebas
+社會|shèhuì|N|masyarakat
+時差|shíchā|N|perbedaan waktu
+市區|shìqū|N|pusat kota
+溫泉|wēnquán|N|pemandian air panas
+公路|gōnglù|N|jalan raya
+速度|sùdù|N|kecepatan
+到處|dàochù|Adv|di mana-mana
+地點|dìdiǎn|N|lokasi; tempat
+巴士|bāshì|N|bus
+加油|jiāyóu|Vi|memberi semangat
+摩托車／機車|mótuōchē／jīchē|N|sepeda motor
+船／船兒|chuán／chuánr|N|kapal; perahu
+地鐵|dìtiě|N|kereta bawah tanah
+捷運|jiéyùn|N|MRT
+停車場|tíngchēchǎng|N|tempat parkir
+月台|yuètái|N|peron
+搭|dā|V|naik; menumpang
+飛|fēi|Vi|terbang
+下|xià|V|turun
+上|shàng|V|naik
+這些|zhèxiē|Det|ini (jamak)
+那些|nàxiē|Det|itu (jamak)
+東方|dōngfāng|N|Timur
+非洲|fēizhōu|N|Afrika
+美洲|měizhōu|N|Amerika
+歐洲|ōuzhōu|N|Eropa
+亞洲|yàzhōu|N|Asia
+大陸|dàlù|N|daratan; benua
+動|dòng|Vp|bergerak
+起|qǐ|Ptc|mulai; bangkit
+停|tíng|Vp|berhenti
+中心|zhōngxīn|N|pusat
+簽證|qiānzhèng|N|visa
+行李|xíngli|N|bagasi
+背包|bēibāo|N|ransel
+鎖|suǒ|N／V|kunci (gembok); mengunci
+入口|rùkǒu|N|pintu masuk
+出口|chūkǒu|N|pintu keluar
+油|yóu|N|minyak; bensin
+鑰匙|yàoshi|N|kunci
+方向|fāngxiàng|N|arah
+交通|jiāotōng|N|transportasi; lalu lintas
+標準|biāozhǔn|N／Vs|standar; baku
+拍照|pāizhào|V-sep|mengambil foto; berfoto
+腿|tuǐ|N|kaki; tungkai
+背|bèi|N|punggung
+脖（子）|bó(zi)|N|leher
+汗|hàn|N|keringat
+臉色|liǎnsè|N|warna wajah; raut wajah
+救護車|jiùhùchē|N|ambulans
+咳嗽|késòu|Vi|batuk
+發燒|fāshāo|Vp-sep|demam
+頭痛|tóutòng|Vs|sakit kepala
+疼|téng|Vs|sakit; nyeri
+保險|bǎoxiǎn|N|asuransi
+掛號|guàhào|V-sep|mendaftar untuk berobat
+牙刷|yáshuā|N|sikat gigi
+藥房|yàofáng|N|apotek
+救命|jiùmìng|V-sep|tolong!; selamatkan nyawa
+影響|yǐngxiǎng|N／V|pengaruh; memengaruhi
+感覺|gǎnjué|N／Vst|perasaan; merasa
+精神|jīngshén|N|semangat; kondisi mental
+正常|zhèngcháng|Vs|normal
+花|huā|V|menghabiskan (uang/waktu)
+有錢|yǒuqián|Vs|kaya; punya uang
+生意|shēngyì|N|bisnis; usaha
+商人|shāngrén|N|pedagang; pengusaha
+老闆娘／老板娘|lǎobǎnniáng|N|pemilik toko perempuan; istri pemilik toko
+店員|diànyuán|N|pegawai toko
+訂|dìng|V|memesan
+訂位|dìngwèi|V-sep|memesan tempat; reservasi
+得到|dédào|Vpt|mendapatkan; memperoleh
+困難|kùnnán|N／Vs|kesulitan; sulit
+百貨公司|bǎihuò gōngsī|N|department store
+夜市|yèshì|N|pasar malam
+逛|guàng|V|jalan-jalan; melihat-lihat
+逛街|guàngjiē|V-sep|jalan-jalan; berbelanja
+排隊|páiduì|V-sep|mengantre
+客滿|kèmǎn|Vp|penuh (semua tempat terisi)
+刷卡|shuākǎ|V-sep|membayar dengan kartu
+提|tí|V|mengangkat; menjinjing
+流行|liúxíng|Vs|populer; sedang tren
+藍色|lánsè|N|biru
+綠色|lǜsè|N|hijau
+紅色|hóngsè|N|merah
+黑色|hēisè|N|hitam
+毛衣|máoyī|N|sweter; baju wol
+雨衣|yǔyī|N|jas hujan
+內衣|nèiyī|N|pakaian dalam
+上衣|shàngyī|N|atasan; baju
+皮鞋|píxié|N|sepatu kulit
+手套|shǒutào|N|sarung tangan
+口袋|kǒudài|N|kantong; saku
+小費|xiǎofèi|N|uang tip
+打折|dǎzhé|V-sep|memberi diskon
+零錢|língqián|N|uang receh
+零用錢|língyòngqián|N|uang saku
+存|cún|V|menabung; menyimpan
+毛|máo|M|satuan uang (0,1 yuan)
+高級|gāojí|Vs|kelas atas; berkualitas tinggi
+一般|yìbān|Vs|biasa; umum
+合適|héshì|Vs|cocok; sesuai
+適合|shìhé|Vst|cocok untuk; sesuai dengan
+圓|yuán|Vs|bulat
+光|guāng|Vp|habis sama sekali
+死|sǐ|Vp|mati
+髒|zāng|Vs|kotor
+破|pò|Vp|rusak; sobek
+袋|dài|M|kantong (penggolong)
+套|tào|M|set (penggolong)
+
+## 二、食物與水果 (Makanan & buah)
+沙拉|shālā|N|salad
+牛排|niúpái|N|steik
+海鮮|hǎixiān|N|makanan laut
+火腿|huǒtuǐ|N|ham
+熱狗|règǒu|N|hot dog
+饅頭|mántou|N|roti kukus (mantou)
+米|mǐ|N|beras
+豆腐|dòufu|N|tahu
+橘（子）|jú(zi)|N|jeruk
+葡萄|pútao|N|anggur
+芒果|mángguǒ|N|mangga
+烏龍茶|wūlóngchá|N|teh oolong
+豆漿|dòujiāng|N|susu kedelai
+可樂|kělè|N|kola
+奶茶|nǎichá|N|teh susu
+汽水|qìshuǐ|N|minuman bersoda
+冰塊／冰塊兒|bīngkuài／bīngkuàir|N|es batu
+甜點|tiándiǎn|N|makanan penutup
+餅乾|bǐnggān|N|biskuit; kue kering
+鹽|yán|N|garam
+味／味兒|wèi／wèir|N|rasa
+聞|wén|V|mencium bau
+臭|chòu|Vs|bau busuk
+
+## 三、量詞與數量詞 (Penggolong & jumlah)
+口|kǒu|M|penggolong jumlah anggota keluarga
+罐|guàn|M|kaleng (penggolong)
+顆|kē|M|butir (benda kecil bulat)
+任何|rènhé|Det|apa pun; mana pun
+許多|xǔduō|Det|banyak
+
+## 四、烹飪與相關詞 (Memasak & kata fungsi)
+新鮮|xīnxian|Vs|segar
+熟|shóu|Vs|matang; masak
+炒|chǎo|V|menumis
+炸|zhá|V|menggoreng (minyak banyak)
+嚐／嘗|cháng|V|mencicipi
+裝|zhuāng|V|mengisi; mengemas
+不用|búyòng|Adv|tidak perlu
+不但|búdàn|Conj|tidak hanya
+不必|búbì|Vaux|tidak perlu
+不得了|bùdéliǎo|Vs|luar biasa; sangat parah
+不管|bùguǎn|Conj|tidak peduli
+只好|zhǐhǎo|Adv|terpaksa; hanya bisa
+或|huò|Conj|atau
+可能|kěnéng|N|kemungkinan
+而且|érqiě|Conj|selain itu; apalagi
+原來|yuánlái|Adv|ternyata; rupanya
+也許|yěxǔ|Adv|mungkin; barangkali
+必須|bìxū|Adv|harus; wajib
+多麼|duōme|Adv|betapa; alangkah
+這樣|zhèyàng|Vs|seperti ini; begini
+那樣|nàyàng|Adv／Vs|seperti itu; begitu
+等／等等|děng／děngděng|Ptc|dan lain-lain
+別的|biéde|Det|yang lain
+除了|chúle|Prep|selain; kecuali
+從來|cónglái|Adv|sejak dulu; selama ini
+大概|dàgài|Adv|kira-kira; mungkin
+還好|háihǎo|Adv|untunglah; lumayan
+極|jí|Adv|sangat; amat
+接著|jiēzhe|Adv|kemudian; selanjutnya
+結果|jiéguǒ|Conj|akibatnya; akhirnya
+立刻|lìkè|Adv|segera; langsung
+沒想到|méixiǎngdào|—|tidak menyangka
+其實|qíshí|Adv|sebenarnya
+其中|qízhōng|Det|di antaranya
+完全|wánquán|Adv|sepenuhnya; sama sekali
+相當|xiāngdāng|Adv|cukup; lumayan; sangat
+一切|yíqiè|Det|segala sesuatu; semuanya
+已|yǐ|Adv|sudah; telah
+尤其|yóuqí|Adv|terutama; khususnya
+越|yuè|Adv|semakin
+整|zhěng|Det|seluruh; satu penuh
+正|zhèng|Adv|sedang; tepat
+只要|zhǐyào|Conj|asalkan
+最好|zuìhǎo|Adv|sebaiknya
+同樣|tóngyàng|Adv／Vs-attr|sama; dengan cara yang sama
+
+## 五、程度、副詞與其他 (Derajat, adverbia & lainnya)
+空|kōng|Vs|kosong; hampa
+空|kòng|Vs|ada waktu luang
+連|lián|Conj／Vst|bahkan; termasuk
+倍|bèi|N|kali lipat
+包括|bāokuò|Vst|termasuk; mencakup
+步|bù|M|langkah
+當時|dāngshí|N|saat itu
+等到|děngdào|Prep|sampai; hingga
+煩|fán|Vs|kesal; merepotkan
+剛好|gānghǎo|Vs|tepat sekali; kebetulan
+或者|huòzhě|Conj|atau
+哇|wā|Ptc|wah!
+需|xū|Vst|membutuhkan
+須|xū|Adv|harus; perlu
+直接|zhíjiē|Vs|langsung
+總|zǒng|Adv|selalu; secara keseluruhan
+泡|pào|V|merendam; menyeduh
+且|qiě|Conj|dan; serta
+比方|bǐfāng|N|contoh
+比方說|bǐfāng shuō|Vst|misalnya
+傳|chuán|V|menyampaikan; meneruskan
+另|lìng|Det|yang lain
+另外|lìngwài|Conj／Det|selain itu; tambahan
+左右|zuǒyòu|N|sekitar; kurang lebih
+當|dāng|Prep|ketika; pada saat
+類|lèi|M|jenis; macam
+樣|yàng|M|macam; jenis

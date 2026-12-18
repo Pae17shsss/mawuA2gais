@@ -177,6 +177,11 @@
     closeModal(); S.mis = keepM; S.guru = JSON.parse(keepG);
   });
 
+  await T('data: setiap kata (A1 sampai C1) punya arti Indonesia dan Inggris, bukan hanya label kelas kata', () => {
+    const kosong = W.filter(w => !w.semi && !w.kl && !(w.m && w.m[0] && w.m[1]));
+    eq(kosong.length, 0, 'kata tanpa arti: ' + kosong.slice(0, 5).map(w => w.w).join(' '));
+    eq(W[791].p, 'chà', '差 bernada 4'); eq(W[3063].p, 'guólì', '國立'); eq(W[3064].p, 'guòjié', '過節'); ya(W[5428].p, '供給 berpinyin');
+  });
   await T('iPhone: kalimat panjang dipotong sesudah tanda baca, tanpa regex lookbehind', () => {
     const s = '今天天氣很好，我們一起去公園散步吧。你要不要跟我們一起來？好啊，我們現在就出發，不要再等了，快一點走吧！';
     const c = TTS.chunks(s); ya(c.length >= 2, 'terpotong'); eq(c.join(''), s.replace(/\s/g, ''), 'tidak ada huruf yang hilang');
