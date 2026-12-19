@@ -13,7 +13,7 @@ const forms = f => { const a = [f]; if (/[()（）]/.test(f)) { a.push(f.replace
 for (const w of W) for (const f of [w.w, ...(w.v || [])].flatMap(forms)) if (!LV.has(f) || LV.get(f) > w.l) LV.set(f, w.l);
 const md = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(root, 'mdict.js'), 'utf8'), md);
 const SIMP = new Set(); { const s = md.window.XB_MD.s.split(/\s|=/)[0]; const a = [...s]; for (let i = 0; i + 1 < a.length; i += 2) if (a[i] !== a[i + 1]) SIMP.add(a[i]); }
-['台', '只', '面', '干', '于', '余', '么', '准', '周', '才', '志', '松', '升', '咸', '系', '里', '谷', '范', '朴', '冲'].forEach(c => SIMP.delete(c));
+['台', '只', '面', '干', '于', '余', '么', '准', '周', '才', '志', '松', '升', '咸', '系', '里', '谷', '范', '朴', '冲', '游'].forEach(c => SIMP.delete(c));
 const GK = new Set();
 for (const f of ['031-grammar.js', '095-data-gram2.js']) { const s = fs.readFileSync(path.join(root, 'src/app', f), 'utf8'); for (const m of s.matchAll(/k["']?\s*:\s*["']([a-z0-9_]+)["']/g)) GK.add(m[1]); }
 const ICONS = new Set(fs.readFileSync(path.join(root, 'src/app/008-icons-inline-svg-stroke-currentcolor.js'), 'utf8').match(/^\s*([a-z0-9]+)\s*:/gm).map(x => x.trim().replace(':', '')));

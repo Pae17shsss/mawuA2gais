@@ -89,28 +89,28 @@
     "targets": ["你還好嗎", "不會吧", "謊話", "別難過", "說真的", "善良", "我明白了", "前男友", "好友", "開玩笑的"],
     "grammar": [
       { "k": "b1x_fanwen", "form": "不是 + … + 嗎？", "id": "你們不是很好嗎？ = bukannya kalian baik-baik saja? 不是…嗎 adalah pertanyaan retoris untuk menunjukkan kaget karena kenyataannya berbeda dari yang kita kira.", "line": 2 },
-      { "k": "degree", "form": "太 + Vs + 了", "id": "你只是太善良了 = kamu cuma terlalu baik hati. 太…了 berarti 'terlalu / banget'; di sini nadanya menghibur, bukan mengkritik.", "line": 8 }
+      { "k": "degree", "form": "太 + Vs + 了", "id": "是你太善良了 = kamu itu terlalu baik hati. 太…了 berarti 'terlalu / banget'; di sini nadanya menghibur, bukan mengkritik.", "line": 8 }
     ],
     "lines": [
       { "sp": "A", "zh": "佳佳，你怎麼了？你還好嗎？", "py": "jiā jiā nǐ zěn me le nǐ hái hǎo ma", "id": "Jiajia, kamu kenapa? Kamu baik-baik saja?" },
       { "sp": "B", "zh": "不太好。我跟男朋友分手了。", "py": "bú tài hǎo wǒ gēn nán péng yǒu fēn shǒu le", "id": "Nggak terlalu. Aku putus sama pacarku." },
       { "sp": "A", "zh": "不會吧！你們不是很好嗎？", "py": "bú huì ba nǐ men bú shì hěn hǎo ma", "id": "Masa sih! Bukannya kalian baik-baik saja?" },
-      { "sp": "B", "zh": "他一直跟我說謊話。他說他在加班……", "py": "tā yì zhí gēn wǒ shuō huǎng huà tā shuō tā zài jiā bān", "id": "Dia terus-terusan bohong sama aku. Katanya dia lagi lembur..." },
+      { "sp": "B", "zh": "他一直跟我講謊話。他說他在加班……", "py": "tā yì zhí gēn wǒ jiǎng huǎng huà tā shuō tā zài jiā bān", "id": "Dia terus-terusan bohong sama aku. Katanya dia lagi lembur..." },
       { "sp": "A", "zh": "然後呢？", "py": "rán hòu ne", "id": "Terus?" },
       { "sp": "B", "zh": "其實他是跟別的女生去看電影。", "py": "qí shí tā shì gēn bié de nǚ shēng qù kàn diàn yǐng", "id": "Ternyata dia nonton film sama cewek lain." },
       { "sp": "A", "zh": "別難過，是他不好，不是你。", "py": "bié nán guò shì tā bù hǎo bú shì nǐ", "id": "Jangan sedih, dia yang salah, bukan kamu." },
       { "sp": "B", "zh": "說真的，我是不是很笨？", "py": "shuō zhēn de wǒ shì bú shì hěn bèn", "id": "Jujur deh, aku bodoh banget ya?" },
-      { "sp": "A", "zh": "你不笨，你只是太善良了。", "py": "nǐ bú bèn nǐ zhǐ shì tài shàn liáng le", "id": "Kamu nggak bodoh, kamu cuma terlalu baik hati." },
-      { "sp": "B", "zh": "我明白了。以後他就是我的前男友。", "py": "wǒ míng bái le yǐ hòu tā jiù shì wǒ de qián nán yǒu", "id": "Aku paham sekarang. Mulai sekarang dia cuma mantan pacarku." },
+      { "sp": "A", "zh": "你不笨，是你太善良了。", "py": "nǐ bú bèn shì nǐ tài shàn liáng le", "id": "Kamu nggak bodoh, kamu itu terlalu baik hati." },
+      { "sp": "B", "zh": "我明白了。從今天開始，他是我的前男友了！", "py": "wǒ míng bái le cóng jīn tiān kāi shǐ tā shì wǒ de qián nán yǒu le", "id": "Aku paham sekarang. Mulai hari ini, dia mantan pacarku!" },
       { "sp": "A", "zh": "對！走，我請你吃雞排！", "py": "duì zǒu wǒ qǐng nǐ chī jī pái", "id": "Betul! Yuk, aku traktir ayam goreng tepung!" },
-      { "sp": "B", "zh": "兩塊雞排，不然我不去。", "py": "liǎng kuài jī pái bù rán wǒ bú qù", "id": "Dua potong, kalau nggak aku nggak ikut." },
+      { "sp": "B", "zh": "兩塊雞排，我才去！", "py": "liǎng kuài jī pái wǒ cái qù", "id": "Dua potong ayam goreng, baru aku mau ikut!" },
       { "sp": "A", "zh": "兩塊？你真的吃得完嗎？", "py": "liǎng kuài nǐ zhēn de chī de wán ma", "id": "Dua? Kamu beneran bisa habisin?" },
       { "sp": "B", "zh": "開玩笑的啦！有你這個好友真好。", "py": "kāi wán xiào de la yǒu nǐ zhè ge hǎo yǒu zhēn hǎo", "id": "Bercanda kok! Senang punya sahabat kayak kamu." }
     ],
     "read": {
-      "zh": "佳佳跟男朋友分手了，心情很不好。小美問她：「你還好嗎？」原來她男朋友一直說謊話，跟別的女生去看電影。小美說「不會吧」，還叫她別難過。佳佳問：「說真的，我是不是很笨？」小美說她只是太善良了。佳佳說：「我明白了。」現在他只是她的前男友。晚上小美請好友吃雞排，佳佳說要兩塊，不過那是開玩笑的。",
-      "py": "jiā jiā gēn nán péng yǒu fēn shǒu le xīn qíng hěn bù hǎo xiǎo měi wèn tā nǐ hái hǎo ma yuán lái tā nán péng yǒu yì zhí shuō huǎng huà gēn bié de nǚ shēng qù kàn diàn yǐng xiǎo měi shuō bú huì ba hái jiào tā bié nán guò jiā jiā wèn shuō zhēn de wǒ shì bú shì hěn bèn xiǎo měi shuō tā zhǐ shì tài shàn liáng le jiā jiā shuō wǒ míng bái le xiàn zài tā zhǐ shì tā de qián nán yǒu wǎn shàng xiǎo měi qǐng hǎo yǒu chī jī pái jiā jiā shuō yào liǎng kuài bú guò nà shì kāi wán xiào de",
-      "id": "Jiajia putus dengan pacarnya dan suasana hatinya sedang buruk. Xiaomei bertanya, \"Kamu baik-baik saja?\" Ternyata pacarnya terus berbohong dan pergi nonton film dengan cewek lain. Xiaomei bilang \"masa sih\" dan menyuruhnya jangan sedih. Jiajia bertanya, \"Jujur deh, aku bodoh banget ya?\" Xiaomei bilang dia cuma terlalu baik hati. Jiajia berkata, \"Aku paham sekarang.\" Sekarang laki-laki itu cuma mantan pacarnya. Malamnya Xiaomei mentraktir sahabatnya ayam goreng tepung; Jiajia minta dua potong, tapi itu cuma bercanda."
+      "zh": "佳佳跟男朋友不在一起了，心情很不好。小美問她：「你還好嗎？」原來她男朋友說的都是謊話，他跟別的女生去看電影。小美說「不會吧」，還叫她別難過。佳佳問：「說真的，我是不是很笨？」小美說她不笨，是她太善良了。佳佳說：「我明白了。」從今天開始，那個男生是她的前男友了。晚上小美請好友吃雞排，佳佳說要兩塊，不過那是開玩笑的。",
+      "py": "jiā jiā gēn nán péng yǒu bú zài yì qǐ le xīn qíng hěn bù hǎo xiǎo měi wèn tā nǐ hái hǎo ma yuán lái tā nán péng yǒu shuō de dōu shì huǎng huà tā gēn bié de nǚ shēng qù kàn diàn yǐng xiǎo měi shuō bú huì ba hái jiào tā bié nán guò jiā jiā wèn shuō zhēn de wǒ shì bú shì hěn bèn xiǎo měi shuō tā bú bèn shì tā tài shàn liáng le jiā jiā shuō wǒ míng bái le cóng jīn tiān kāi shǐ nà ge nán shēng shì tā de qián nán yǒu le wǎn shàng xiǎo měi qǐng hǎo yǒu chī jī pái jiā jiā shuō yào liǎng kuài bú guò nà shì kāi wán xiào de",
+      "id": "Jiajia sudah tidak bersama pacarnya lagi, dan suasana hatinya sedang buruk. Xiaomei bertanya, \"Kamu baik-baik saja?\" Ternyata semua yang dikatakan pacarnya bohong; dia pergi nonton film dengan cewek lain. Xiaomei bilang \"masa sih\" dan menyuruhnya jangan sedih. Jiajia bertanya, \"Jujur deh, aku bodoh banget ya?\" Xiaomei bilang dia tidak bodoh, dia cuma terlalu baik hati. Jiajia berkata, \"Aku paham sekarang.\" Mulai hari ini, cowok itu adalah mantan pacarnya. Malamnya Xiaomei mentraktir sahabatnya ayam goreng tepung; Jiajia minta dua potong, tapi itu cuma bercanda."
     },
     "q": [
       { "q": "佳佳為什麼心情不好？", "id": "Kenapa suasana hati Jiajia buruk?", "opts": ["她跟男朋友分手了", "她考試考不好", "她的錢包丟了"], "a": 0 },
@@ -149,9 +149,9 @@
       { "sp": "B", "zh": "待會見！", "py": "dāi huì jiàn", "id": "Sampai nanti!" }
     ],
     "read": {
-      "zh": "今天是阿迪第一天上班。陳經理來晚了，跟他說「讓你久等了」。經理介紹林小姐給阿迪認識，阿迪說「請多指教」，林小姐說「幸會」。林小姐說阿迪的中文很好，阿迪說「哪裡哪裡」。林小姐問：「請問貴姓？」阿迪說他沒有姓。經理說林小姐脾氣好，阿迪很文靜。阿迪說以後要跟大家好好合作，也說「麻煩您了」。十點要開會，大家說「待會見」。",
-      "py": "jīn tiān shì ā dí dì yī tiān shàng bān chén jīng lǐ lái wǎn le gēn tā shuō ràng nǐ jiǔ děng le jīng lǐ jiè shào lín xiǎo jiě gěi ā dí rèn shì ā dí shuō qǐng duō zhǐ jiào lín xiǎo jiě shuō xìng huì lín xiǎo jiě shuō ā dí de zhōng wén hěn hǎo ā dí shuō nǎ lǐ nǎ lǐ lín xiǎo jiě wèn qǐng wèn guì xìng ā dí shuō tā méi yǒu xìng jīng lǐ shuō lín xiǎo jiě pí qì hǎo ā dí hěn wén jìng ā dí shuō yǐ hòu yào gēn dà jiā hǎo hǎo hé zuò yě shuō má fán nín le shí diǎn yào kāi huì dà jiā shuō dāi huì jiàn",
-      "id": "Hari ini hari pertama Adi bekerja. Manajer Chen datang terlambat dan berkata kepadanya, \"Maaf membuatmu menunggu lama.\" Manajer mengenalkan Bu Lin kepada Adi; Adi bilang \"mohon bimbingannya\", dan Bu Lin bilang \"senang bertemu\". Bu Lin memuji bahasa Mandarin Adi, dan Adi menjawab \"ah, belum seberapa\". Bu Lin bertanya nama keluarganya, dan Adi bilang dia tidak punya nama keluarga. Manajer bilang Bu Lin orangnya sabar dan Adi orangnya kalem. Adi bilang ke depannya ingin bekerja sama dengan baik dengan semua orang, dan juga mohon bantuan. Jam sepuluh ada rapat, jadi semua bilang \"sampai nanti\"."
+      "zh": "今天是阿迪第一天上班。陳經理來晚了，跟他說「讓你久等了」。經理介紹林小姐給阿迪認識，阿迪說「請多指教」，林小姐說「幸會」。林小姐說阿迪的中文很好，阿迪說「哪裡哪裡」。林小姐問：「請問貴姓？」阿迪說他沒有姓。經理說林小姐脾氣好，阿迪很文靜。林小姐說以後要跟阿迪好好合作，阿迪說「麻煩您了」。十點要開會，大家說「待會見」。",
+      "py": "jīn tiān shì ā dí dì yī tiān shàng bān chén jīng lǐ lái wǎn le gēn tā shuō ràng nǐ jiǔ děng le jīng lǐ jiè shào lín xiǎo jiě gěi ā dí rèn shì ā dí shuō qǐng duō zhǐ jiào lín xiǎo jiě shuō xìng huì lín xiǎo jiě shuō ā dí de zhōng wén hěn hǎo ā dí shuō nǎ lǐ nǎ lǐ lín xiǎo jiě wèn qǐng wèn guì xìng ā dí shuō tā méi yǒu xìng jīng lǐ shuō lín xiǎo jiě pí qì hǎo ā dí hěn wén jìng lín xiǎo jiě shuō yǐ hòu yào gēn ā dí hǎo hǎo hé zuò ā dí shuō má fán nín le shí diǎn yào kāi huì dà jiā shuō dāi huì jiàn",
+      "id": "Hari ini hari pertama Adi bekerja. Manajer Chen datang terlambat dan berkata kepadanya, \"Maaf membuatmu menunggu lama.\" Manajer mengenalkan Bu Lin kepada Adi; Adi bilang \"mohon bimbingannya\", dan Bu Lin bilang \"senang bertemu\". Bu Lin memuji bahasa Mandarin Adi, dan Adi menjawab \"ah, belum seberapa\". Bu Lin bertanya nama keluarganya, dan Adi bilang dia tidak punya nama keluarga. Manajer bilang Bu Lin orangnya sabar dan Adi orangnya kalem. Bu Lin bilang ke depannya ingin bekerja sama dengan baik dengan Adi, dan Adi menjawab \"mohon bantuannya\". Jam sepuluh ada rapat, jadi semua bilang \"sampai nanti\"."
     },
     "q": [
       { "q": "今天是阿迪第幾天上班？", "id": "Hari ini hari keberapa Adi bekerja?", "opts": ["第一天", "第二天", "第三天"], "a": 0 },
@@ -258,7 +258,7 @@
     "lines": [
       { "sp": "B", "zh": "歡迎！第一次來嗎？先寫一下你的暱稱。", "py": "huān yíng dì yī cì lái ma xiān xiě yí xià nǐ de nì chēng", "id": "Selamat datang! Pertama kali ke sini? Tulis dulu nama panggilanmu." },
       { "sp": "A", "zh": "好。我的暱稱是阿妮，我是印尼人。", "py": "hǎo wǒ de nì chēng shì ā nī wǒ shì yìn ní rén", "id": "Oke. Nama panggilanku Ani, aku orang Indonesia." },
-      { "sp": "B", "zh": "我叫小林，是本地人，在台北長大的。", "py": "wǒ jiào xiǎo lín shì běn dì rén zài tái běi zhǎng dà de", "id": "Aku Xiaolin, orang sini, besarnya di Taipei." },
+      { "sp": "B", "zh": "我叫小林，是本地人。我是在台北長大的。", "py": "wǒ jiào xiǎo lín shì běn dì rén wǒ shì zài tái běi zhǎng dà de", "id": "Aku Xiaolin, orang sini. Aku besarnya di Taipei." },
       { "sp": "A", "zh": "今天來的人好多，都是老外嗎？", "py": "jīn tiān lái de rén hǎo duō dōu shì lǎo wài ma", "id": "Yang datang hari ini banyak banget, semuanya orang asing?" },
       { "sp": "B", "zh": "對啊，有法國人、德國人，還有澳洲人。", "py": "duì a yǒu fǎ guó rén dé guó rén hái yǒu ào zhōu rén", "id": "Iya, ada orang Prancis, orang Jerman, juga orang Australia." },
       { "sp": "C", "zh": "你好，我是馬克，我是加拿大人。", "py": "nǐ hǎo wǒ shì mǎ kè wǒ shì jiā ná dà rén", "id": "Halo, aku Mark, aku orang Kanada." },

@@ -1,0 +1,1236 @@
+[
+  {
+    "id": "hrn-06",
+    "topic": "日常生活",
+    "lv": 3,
+    "title": {
+      "zh": "下雨天去洗衣店",
+      "id": "Ke binatu saat musim hujan"
+    },
+    "place": {
+      "zh": "自助洗衣店",
+      "id": "binatu swalayan"
+    },
+    "icon": "refresh",
+    "cast": {
+      "A": {
+        "name": "怡君",
+        "g": "F"
+      },
+      "B": {
+        "name": "小芳",
+        "g": "F"
+      }
+    },
+    "targets": [
+      "洗衣店",
+      "每星期",
+      "洗衣粉",
+      "洗衣精",
+      "米色",
+      "深藍色",
+      "放進去",
+      "手帕",
+      "天藍色",
+      "夾子"
+    ],
+    "grammar": [
+      {
+        "k": "b1_pc",
+        "form": "V + 不了",
+        "id": "乾不了 = tidak bisa kering. V + 不了 menyatakan sesuatu tidak mungkin terjadi atau tidak bisa selesai; bentuk positifnya V + 得了.",
+        "line": 0
+      },
+      {
+        "k": "ba",
+        "form": "把 + benda + 放進去",
+        "id": "我先把深藍色的褲子放進去 = Saya masukkan dulu celana biru tua itu. 把 menaruh benda di depan kata kerja untuk menekankan apa yang terjadi pada benda itu.",
+        "line": 6
+      }
+    ],
+    "lines": [
+      {
+        "sp": "A",
+        "zh": "下了一個星期的雨，衣服都乾不了。",
+        "py": "xià le yí ge xīng qí de yǔ yī fu dōu gān bù liǎo",
+        "id": "Sudah seminggu hujan, bajunya tidak bisa kering."
+      },
+      {
+        "sp": "B",
+        "zh": "去樓下的洗衣店吧，我每星期都去。",
+        "py": "qù lóu xià de xǐ yī diàn ba wǒ měi xīng qí dōu qù",
+        "id": "Ayo ke binatu di bawah, saya pergi ke sana tiap minggu."
+      },
+      {
+        "sp": "A",
+        "zh": "好啊。要帶洗衣粉嗎？",
+        "py": "hǎo a yào dài xǐ yī fěn ma",
+        "id": "Oke. Perlu bawa deterjen bubuk?"
+      },
+      {
+        "sp": "B",
+        "zh": "不用帶洗衣粉，店裡有賣洗衣精。",
+        "py": "bú yòng dài xǐ yī fěn diàn lǐ yǒu mài xǐ yī jīng",
+        "id": "Tidak usah bawa deterjen bubuk, di sana dijual deterjen cair."
+      },
+      {
+        "sp": "A",
+        "zh": "這件米色的外套可以一起洗嗎？",
+        "py": "zhè jiàn mǐ sè de wài tào kě yǐ yì qǐ xǐ ma",
+        "id": "Jaket krem ini boleh dicuci bareng?"
+      },
+      {
+        "sp": "B",
+        "zh": "米色的跟深藍色的分開洗比較好。",
+        "py": "mǐ sè de gēn shēn lán sè de fēn kāi xǐ bǐ jiào hǎo",
+        "id": "Yang krem lebih baik dicuci terpisah dari yang biru tua."
+      },
+      {
+        "sp": "A",
+        "zh": "好。那我先把深藍色的褲子放進去。",
+        "py": "hǎo nà wǒ xiān bǎ shēn lán sè de kù zi fàng jìn qù",
+        "id": "Oke. Kalau begitu saya masukkan dulu celana biru tuanya."
+      },
+      {
+        "sp": "B",
+        "zh": "洗衣精呢？也放進去了嗎？",
+        "py": "xǐ yī jīng ne yě fàng jìn qù le ma",
+        "id": "Deterjen cairnya? Sudah dimasukkan juga?"
+      },
+      {
+        "sp": "A",
+        "zh": "放進去了。啊，我的手帕還在口袋裡！",
+        "py": "fàng jìn qù le a wǒ de shǒu pà hái zài kǒu dài lǐ",
+        "id": "Sudah. Aduh, sapu tangan saya masih di saku!"
+      },
+      {
+        "sp": "B",
+        "zh": "沒關係，手帕一起洗就好了。",
+        "py": "méi guān xi shǒu pà yì qǐ xǐ jiù hǎo le",
+        "id": "Tidak apa-apa, sapu tangannya dicuci sekalian saja."
+      },
+      {
+        "sp": "A",
+        "zh": "你那件天藍色的襯衫好好看。",
+        "py": "nǐ nà jiàn tiān lán sè de chèn shān hǎo hǎo kàn",
+        "id": "Kemeja biru langitmu itu bagus sekali."
+      },
+      {
+        "sp": "B",
+        "zh": "謝謝！天藍色這件不能烘，要用夾子掛起來。",
+        "py": "xiè xie tiān lán sè zhè jiàn bù néng hōng yào yòng jiá zi guà qǐ lái",
+        "id": "Makasih! Yang biru langit ini tidak boleh dikeringkan mesin, harus digantung pakai penjepit."
+      },
+      {
+        "sp": "A",
+        "zh": "我房間有很多夾子，借你用。",
+        "py": "wǒ fáng jiān yǒu hěn duō jiá zi jiè nǐ yòng",
+        "id": "Di kamarku ada banyak penjepit, pakai punyaku saja."
+      }
+    ],
+    "read": {
+      "zh": "這個星期一直下雨，怡君的衣服都乾不了，所以她跟小芳去樓下的洗衣店。小芳每星期都去那裡。她們沒有帶洗衣粉，因為店裡有賣洗衣精。小芳說米色的外套要跟深藍色的衣服分開洗。怡君把褲子放進去以後，才發現手帕還在口袋裡。小芳那件天藍色的襯衫不能烘，回家要用夾子掛起來。",
+      "py": "zhè ge xīng qí yì zhí xià yǔ yí jūn de yī fu dōu gān bù liǎo suǒ yǐ tā gēn xiǎo fāng qù lóu xià de xǐ yī diàn xiǎo fāng měi xīng qí dōu qù nà lǐ tā men méi yǒu dài xǐ yī fěn yīn wèi diàn lǐ yǒu mài xǐ yī jīng xiǎo fāng shuō mǐ sè de wài tào yào gēn shēn lán sè de yī fu fēn kāi xǐ yí jūn bǎ kù zi fàng jìn qù yǐ hòu cái fā xiàn shǒu pà hái zài kǒu dài lǐ xiǎo fāng nà jiàn tiān lán sè de chèn shān bù néng hōng huí jiā yào yòng jiá zi guà qǐ lái",
+      "id": "Minggu ini hujan terus, baju Yijun tidak bisa kering, jadi dia dan Xiaofang pergi ke binatu di bawah. Xiaofang ke sana setiap minggu. Mereka tidak membawa deterjen bubuk karena di toko ada jual deterjen cair. Kata Xiaofang, jaket krem harus dicuci terpisah dari baju biru tua. Setelah memasukkan celana, Yijun baru sadar sapu tangannya masih di saku. Kemeja biru langit Xiaofang tidak boleh dikeringkan mesin, jadi di rumah harus digantung pakai penjepit."
+    },
+    "q": [
+      {
+        "q": "她們為什麼去洗衣店？",
+        "id": "Kenapa mereka pergi ke binatu?",
+        "opts": [
+          "衣服乾不了",
+          "洗衣機壞了",
+          "想買洗衣粉"
+        ],
+        "a": 0
+      },
+      {
+        "q": "小芳多久去一次洗衣店？",
+        "id": "Seberapa sering Xiaofang ke binatu?",
+        "opts": [
+          "每天",
+          "每星期",
+          "每個月"
+        ],
+        "a": 1
+      },
+      {
+        "q": "天藍色的襯衫要怎麼樣？",
+        "id": "Kemeja biru langit harus diapakan?",
+        "opts": [
+          "跟米色的外套一起洗",
+          "用夾子掛起來",
+          "再洗一次"
+        ],
+        "a": 1
+      }
+    ],
+    "note": {
+      "zh": "自助洗衣店",
+      "id": "Banyak penyewa kamar di Taiwan tidak punya mesin cuci atau tempat menjemur, jadi binatu swalayan 24 jam di lantai dasar gedung atau di pinggir jalan sangat ramai saat musim hujan."
+    }
+  },
+  {
+    "id": "hrn-07",
+    "topic": "日常生活",
+    "lv": 3,
+    "title": {
+      "zh": "買聖誕節禮物",
+      "id": "Membeli hadiah Natal"
+    },
+    "place": {
+      "zh": "百貨公司",
+      "id": "mal / department store"
+    },
+    "icon": "bag",
+    "cast": {
+      "A": {
+        "name": "小美",
+        "g": "F"
+      },
+      "B": {
+        "name": "阿哲",
+        "g": "M"
+      }
+    },
+    "targets": [
+      "十一月",
+      "聖誕節",
+      "地下道",
+      "大廈",
+      "手扶梯",
+      "手提包",
+      "幾千",
+      "三倍",
+      "一百萬",
+      "信紙"
+    ],
+    "grammar": [
+      {
+        "k": "b1_jiucai",
+        "form": "才 + waktu，就 + V + 了",
+        "id": "才十一月，百貨公司就… = Baru November, mal sudah… 才 menekankan waktunya masih awal, 就 menunjukkan sesuatu terjadi lebih cepat dari dugaan.",
+        "line": 0
+      },
+      {
+        "k": "",
+        "form": "等 + syarat + 再 + V",
+        "id": "等我有一百萬再買吧 = Nanti saja belinya kalau saya sudah punya sejuta. 等…再… berarti menunda tindakan sampai syaratnya terpenuhi.",
+        "line": 8
+      }
+    ],
+    "lines": [
+      {
+        "sp": "A",
+        "zh": "才十一月，百貨公司就開始準備聖誕節了！",
+        "py": "cái shí yī yuè bǎi huò gōng sī jiù kāi shǐ zhǔn bèi shèng dàn jié le",
+        "id": "Baru November, mal sudah mulai siap-siap Natal!"
+      },
+      {
+        "sp": "B",
+        "zh": "對啊。外面好冷，我們走地下道吧。",
+        "py": "duì a wài miàn hǎo lěng wǒ men zǒu dì xià dào ba",
+        "id": "Iya. Di luar dingin sekali, kita lewat jalan bawah tanah saja."
+      },
+      {
+        "sp": "A",
+        "zh": "地下道可以走到那棟大廈嗎？",
+        "py": "dì xià dào kě yǐ zǒu dào nà dòng dà shà ma",
+        "id": "Lewat jalan bawah tanah bisa sampai ke gedung itu?"
+      },
+      {
+        "sp": "B",
+        "zh": "可以。百貨公司在大廈的一到八樓。",
+        "py": "kě yǐ bǎi huò gōng sī zài dà shà de yī dào bā lóu",
+        "id": "Bisa. Malnya ada di lantai satu sampai delapan gedung itu."
+      },
+      {
+        "sp": "A",
+        "zh": "包包在三樓，我們坐手扶梯上去吧。",
+        "py": "bāo bāo zài sān lóu wǒ men zuò shǒu fú tī shàng qù ba",
+        "id": "Tas-tas ada di lantai tiga, kita naik eskalator ke atas yuk."
+      },
+      {
+        "sp": "B",
+        "zh": "你看，這個手提包很適合媽媽。",
+        "py": "nǐ kàn zhè ge shǒu tí bāo hěn shì hé mā ma",
+        "id": "Lihat, tas jinjing ini cocok sekali buat Mama."
+      },
+      {
+        "sp": "A",
+        "zh": "很好看，可是要幾千塊吧？",
+        "py": "hěn hǎo kàn kě shì yào jǐ qiān kuài ba",
+        "id": "Bagus, tapi harganya ribuan dolar, ya?"
+      },
+      {
+        "sp": "B",
+        "zh": "八千塊！是外面的三倍。",
+        "py": "bā qiān kuài shì wài miàn de sān bèi",
+        "id": "Delapan ribu! Tiga kali lipat harga di luar."
+      },
+      {
+        "sp": "A",
+        "zh": "太貴了！等我有一百萬再買吧。",
+        "py": "tài guì le děng wǒ yǒu yì bǎi wàn zài mǎi ba",
+        "id": "Mahal banget! Nanti saja belinya kalau saya punya sejuta."
+      },
+      {
+        "sp": "B",
+        "zh": "哈哈。那我們買信紙，寫信給她？",
+        "py": "hā hā nà wǒ men mǎi xìn zhǐ xiě xìn gěi tā",
+        "id": "Haha. Kalau begitu kita beli kertas surat, terus tulis surat buat Mama?"
+      },
+      {
+        "sp": "A",
+        "zh": "好主意！聖誕節那天給她。",
+        "py": "hǎo zhǔ yì shèng dàn jié nà tiān gěi tā",
+        "id": "Ide bagus! Kita kasih ke Mama pas hari Natal."
+      },
+      {
+        "sp": "B",
+        "zh": "信紙在五樓，再坐一次手扶梯吧。",
+        "py": "xìn zhǐ zài wǔ lóu zài zuò yí cì shǒu fú tī ba",
+        "id": "Kertas surat ada di lantai lima, naik eskalator sekali lagi yuk."
+      }
+    ],
+    "read": {
+      "zh": "才十一月，百貨公司就開始準備聖誕節了。小美和哥哥阿哲去買禮物給媽媽。外面很冷，所以他們走地下道到那棟大廈。他們坐手扶梯到三樓，看到一個很好看的手提包。小美問：「要幾千塊吧？」阿哲說手提包要八千塊，是外面的三倍。小美說等她有一百萬再買。最後他們決定買信紙寫信，聖誕節那天給媽媽。",
+      "py": "cái shí yī yuè bǎi huò gōng sī jiù kāi shǐ zhǔn bèi shèng dàn jié le xiǎo měi hé gē ge ā zhé qù mǎi lǐ wù gěi mā ma wài miàn hěn lěng suǒ yǐ tā men zǒu dì xià dào dào nà dòng dà shà tā men zuò shǒu fú tī dào sān lóu kàn dào yí ge hěn hǎo kàn de shǒu tí bāo xiǎo měi wèn yào jǐ qiān kuài ba ā zhé shuō shǒu tí bāo yào bā qiān kuài shì wài miàn de sān bèi xiǎo měi shuō děng tā yǒu yì bǎi wàn zài mǎi zuì hòu tā men jué dìng mǎi xìn zhǐ xiě xìn shèng dàn jié nà tiān gěi mā ma",
+      "id": "Baru November, mal sudah mulai bersiap menyambut Natal. Xiaomei dan kakaknya, Azhe, pergi membeli hadiah untuk ibu mereka. Di luar dingin, jadi mereka lewat jalan bawah tanah ke gedung itu. Mereka naik eskalator ke lantai tiga dan melihat sebuah tas jinjing yang bagus. Xiaomei bertanya, \"Harganya ribuan, ya?\" Kata Azhe, tas itu harganya delapan ribu, tiga kali lipat harga di luar. Xiaomei bilang dia akan membelinya kalau sudah punya sejuta. Akhirnya mereka memutuskan membeli kertas surat untuk menulis surat, lalu memberikannya kepada Mama pada hari Natal."
+    },
+    "q": [
+      {
+        "q": "他們要買禮物給誰？",
+        "id": "Mereka mau membeli hadiah untuk siapa?",
+        "opts": [
+          "媽媽",
+          "爸爸",
+          "朋友"
+        ],
+        "a": 0
+      },
+      {
+        "q": "手提包多少錢？",
+        "id": "Berapa harga tas jinjing itu?",
+        "opts": [
+          "八百塊",
+          "八千塊",
+          "一百萬"
+        ],
+        "a": 1
+      },
+      {
+        "q": "最後他們買了什麼？",
+        "id": "Akhirnya mereka membeli apa?",
+        "opts": [
+          "手提包",
+          "信紙",
+          "外套"
+        ],
+        "a": 1
+      }
+    ],
+    "note": {
+      "zh": "地下街",
+      "id": "Di Taipei banyak stasiun MRT tersambung ke mal dan gedung lewat jalan atau pusat belanja bawah tanah, jadi orang bisa jalan tanpa kena hujan atau dingin."
+    }
+  },
+  {
+    "id": "hrn-08",
+    "topic": "日常生活",
+    "lv": 3,
+    "title": {
+      "zh": "約會前一天晚上",
+      "id": "Malam sebelum kencan"
+    },
+    "place": {
+      "zh": "宿舍",
+      "id": "asrama"
+    },
+    "icon": "face",
+    "cast": {
+      "A": {
+        "name": "志豪",
+        "g": "M"
+      },
+      "B": {
+        "name": "阿哲",
+        "g": "M"
+      }
+    },
+    "targets": [
+      "泡澡",
+      "淋浴",
+      "刮鬍刀",
+      "剪指甲",
+      "指甲刀",
+      "口臭",
+      "漱口水",
+      "牙籤",
+      "體味",
+      "掏耳朵",
+      "梳頭髮"
+    ],
+    "grammar": [
+      {
+        "k": "",
+        "form": "V完 + O + 再 + V",
+        "id": "刷完牙再用漱口水 = Selesai sikat gigi, baru pakai obat kumur. 完 menandakan tindakan pertama sudah selesai, lalu 再 menunjukkan tindakan berikutnya.",
+        "line": 7
+      },
+      {
+        "k": "",
+        "form": "又 + 不/沒 + V",
+        "id": "她又不會看你的耳朵！ = Dia kan tidak akan melihat telingamu! 又 sebelum kata negatif memberi nada membantah: 'kan tidak…'.",
+        "line": 11
+      }
+    ],
+    "lines": [
+      {
+        "sp": "A",
+        "zh": "明天要跟小美去看電影，好緊張。",
+        "py": "míng tiān yào gēn xiǎo měi qù kàn diàn yǐng hǎo jǐn zhāng",
+        "id": "Besok mau nonton film sama Xiaomei, deg-degan banget."
+      },
+      {
+        "sp": "B",
+        "zh": "你今天先洗個澡吧。要泡澡嗎？",
+        "py": "nǐ jīn tiān xiān xǐ ge zǎo ba yào pào zǎo ma",
+        "id": "Hari ini mandi dulu saja. Mau berendam?"
+      },
+      {
+        "sp": "A",
+        "zh": "不用，淋浴就好。泡澡太久了。",
+        "py": "bú yòng lín yù jiù hǎo pào zǎo tài jiǔ le",
+        "id": "Tidak usah, mandi shower saja. Berendam terlalu lama."
+      },
+      {
+        "sp": "B",
+        "zh": "你的鬍子太長了，用我的刮鬍刀吧。",
+        "py": "nǐ de hú zi tài cháng le yòng wǒ de guā hú dāo ba",
+        "id": "Jenggotmu terlalu panjang, pakai pisau cukurku saja."
+      },
+      {
+        "sp": "A",
+        "zh": "謝謝。我也要剪指甲嗎？",
+        "py": "xiè xie wǒ yě yào jiǎn zhǐ jiǎ ma",
+        "id": "Makasih. Saya perlu potong kuku juga?"
+      },
+      {
+        "sp": "B",
+        "zh": "當然要剪指甲！指甲刀在桌上。",
+        "py": "dāng rán yào jiǎn zhǐ jiǎ zhǐ jiǎ dāo zài zhuō shàng",
+        "id": "Tentu harus potong kuku! Gunting kukunya di atas meja."
+      },
+      {
+        "sp": "A",
+        "zh": "晚餐吃了很多大蒜，我怕有口臭。",
+        "py": "wǎn cān chī le hěn duō dà suàn wǒ pà yǒu kǒu chòu",
+        "id": "Tadi makan malam banyak bawang putih, saya takut bau mulut."
+      },
+      {
+        "sp": "B",
+        "zh": "刷完牙再用漱口水，就沒有口臭了。",
+        "py": "shuā wán yá zài yòng shù kǒu shuǐ jiù méi yǒu kǒu chòu le",
+        "id": "Selesai sikat gigi pakai obat kumur, nanti tidak bau mulut lagi."
+      },
+      {
+        "sp": "A",
+        "zh": "牙齒上好像有菜，有沒有牙籤？",
+        "py": "yá chǐ shàng hǎo xiàng yǒu cài yǒu méi yǒu yá qiān",
+        "id": "Sepertinya ada sayur nyangkut di gigi, ada tusuk gigi?"
+      },
+      {
+        "sp": "B",
+        "zh": "牙籤在這裡。衣服也要換，才不會有體味。",
+        "py": "yá qiān zài zhè lǐ yī fu yě yào huàn cái bú huì yǒu tǐ wèi",
+        "id": "Tusuk giginya di sini. Baju juga harus ganti, biar tidak bau badan."
+      },
+      {
+        "sp": "A",
+        "zh": "好。我是不是也要掏耳朵？",
+        "py": "hǎo wǒ shì bú shì yě yào tāo ěr duo",
+        "id": "Oke. Apa saya juga perlu bersihkan telinga?"
+      },
+      {
+        "sp": "B",
+        "zh": "哈哈，她又不會看你的耳朵！",
+        "py": "hā hā tā yòu bú huì kàn nǐ de ěr duo",
+        "id": "Haha, dia kan tidak bakal lihat telingamu!"
+      },
+      {
+        "sp": "A",
+        "zh": "那明天早上再梳頭髮，對吧？",
+        "py": "nà míng tiān zǎo shàng zài shū tóu fǎ duì ba",
+        "id": "Kalau begitu besok pagi tinggal sisir rambut, kan?"
+      },
+      {
+        "sp": "B",
+        "zh": "對，出門前梳頭髮就好。加油！",
+        "py": "duì chū mén qián shū tóu fǎ jiù hǎo jiā yóu",
+        "id": "Iya, sisir rambut sebelum keluar saja. Semangat!"
+      }
+    ],
+    "read": {
+      "zh": "志豪明天要跟小美去看電影，所以今天晚上很忙。他不想泡澡，只想淋浴。室友阿哲讓他用自己的刮鬍刀，還叫他用指甲刀剪指甲。志豪晚餐吃了很多大蒜，怕有口臭，所以刷完牙又用了漱口水，還用了牙籤。他換了乾淨的衣服，才不會有體味。他還想掏耳朵，阿哲笑他想太多。明天早上出門前，他會再梳頭髮。",
+      "py": "zhì háo míng tiān yào gēn xiǎo měi qù kàn diàn yǐng suǒ yǐ jīn tiān wǎn shàng hěn máng tā bù xiǎng pào zǎo zhǐ xiǎng lín yù shì yǒu ā zhé ràng tā yòng zì jǐ de guā hú dāo hái jiào tā yòng zhǐ jiǎ dāo jiǎn zhǐ jiǎ zhì háo wǎn cān chī le hěn duō dà suàn pà yǒu kǒu chòu suǒ yǐ shuā wán yá yòu yòng le shù kǒu shuǐ hái yòng le yá qiān tā huàn le gān jìng de yī fu cái bú huì yǒu tǐ wèi tā hái xiǎng tāo ěr duo ā zhé xiào tā xiǎng tài duō míng tiān zǎo shàng chū mén qián tā huì zài shū tóu fǎ",
+      "id": "Besok Zhihao mau nonton film dengan Xiaomei, jadi malam ini dia sibuk. Dia tidak mau berendam, cuma mau mandi shower. Teman sekamarnya, Azhe, meminjamkan pisau cukurnya dan menyuruhnya memotong kuku dengan gunting kuku. Zhihao makan banyak bawang putih saat makan malam dan takut bau mulut, jadi setelah sikat gigi dia juga memakai obat kumur dan tusuk gigi. Dia mengganti baju yang bersih supaya tidak bau badan. Dia bahkan mau membersihkan telinga, dan Azhe menertawakannya karena terlalu banyak pikiran. Besok pagi sebelum keluar, dia akan menyisir rambut lagi."
+    },
+    "q": [
+      {
+        "q": "志豪明天要做什麼？",
+        "id": "Besok Zhihao mau melakukan apa?",
+        "opts": [
+          "去看電影",
+          "去上課",
+          "去旅行"
+        ],
+        "a": 0
+      },
+      {
+        "q": "志豪為什麼用漱口水？",
+        "id": "Kenapa Zhihao memakai obat kumur?",
+        "opts": [
+          "牙齒很痛",
+          "怕有口臭",
+          "他喜歡那個味道"
+        ],
+        "a": 1
+      },
+      {
+        "q": "阿哲為什麼笑志豪？",
+        "id": "Kenapa Azhe menertawakan Zhihao?",
+        "opts": [
+          "他不會剪指甲",
+          "他想掏耳朵",
+          "他沒有刮鬍刀"
+        ],
+        "a": 1
+      }
+    ],
+    "note": {
+      "zh": "牙籤",
+      "id": "Di banyak restoran Taiwan tusuk gigi disediakan di meja; saat memakainya, orang biasanya menutup mulut dengan satu tangan supaya sopan."
+    }
+  },
+  {
+    "id": "hrn-09",
+    "topic": "日常生活",
+    "lv": 3,
+    "title": {
+      "zh": "幫姊姊帶小孩",
+      "id": "Menjaga anak kakak"
+    },
+    "place": {
+      "zh": "姊姊家",
+      "id": "rumah kakak perempuan"
+    },
+    "icon": "heart",
+    "cast": {
+      "A": {
+        "name": "小美",
+        "g": "F"
+      },
+      "B": {
+        "name": "阿明",
+        "g": "M"
+      },
+      "C": {
+        "name": "安安",
+        "g": "M"
+      }
+    },
+    "targets": [
+      "午覺",
+      "面紙",
+      "擤鼻涕",
+      "擦手",
+      "濕巾",
+      "撿起來",
+      "放屁",
+      "尿布",
+      "打嗝",
+      "躺下"
+    ],
+    "grammar": [
+      {
+        "k": "ba",
+        "form": "把 + benda + V + 到 + tempat",
+        "id": "他把球丟到地上了 = Dia melempar bolanya ke lantai. Dengan 把, bendanya disebut dulu, lalu kata kerja dan tempat tujuannya.",
+        "line": 6
+      },
+      {
+        "k": "b1_dc",
+        "form": "V + 起來",
+        "id": "撿起來 = memungut (mengambil dari bawah ke atas). 起來 sesudah kata kerja menunjukkan arah gerakan naik.",
+        "line": 6
+      }
+    ],
+    "lines": [
+      {
+        "sp": "A",
+        "zh": "姊姊說安安十二點要睡午覺。",
+        "py": "jiě jie shuō ān ān shí èr diǎn yào shuì wǔ jiào",
+        "id": "Kata kakak, Anan harus tidur siang jam dua belas."
+      },
+      {
+        "sp": "C",
+        "zh": "阿姨，我還要玩球！",
+        "py": "ā yí wǒ hái yào wán qiú",
+        "id": "Tante, aku masih mau main bola!"
+      },
+      {
+        "sp": "A",
+        "zh": "啊，他流鼻水了。給我一張面紙。",
+        "py": "a tā liú bí shuǐ le gěi wǒ yì zhāng miàn zhǐ",
+        "id": "Aduh, dia pilek. Ambilkan saya selembar tisu."
+      },
+      {
+        "sp": "B",
+        "zh": "來，面紙。安安，擤鼻涕！",
+        "py": "lái miàn zhǐ ān ān xǐng bí tì",
+        "id": "Ini tisunya. Anan, buang ingus!"
+      },
+      {
+        "sp": "A",
+        "zh": "好棒！吃餅乾前要先擦手。",
+        "py": "hǎo bàng chī bǐng gān qián yào xiān cā shǒu",
+        "id": "Pintar! Sebelum makan biskuit, lap tangan dulu."
+      },
+      {
+        "sp": "B",
+        "zh": "用濕巾擦手吧，比較乾淨。",
+        "py": "yòng shī jīn cā shǒu ba bǐ jiào gān jìng",
+        "id": "Lap tangannya pakai tisu basah saja, lebih bersih."
+      },
+      {
+        "sp": "A",
+        "zh": "他把球丟到地上了，你幫我撿起來。",
+        "py": "tā bǎ qiú diū dào dì shàng le nǐ bāng wǒ jiǎn qǐ lái",
+        "id": "Dia lempar bolanya ke lantai, tolong pungutkan."
+      },
+      {
+        "sp": "B",
+        "zh": "撿起來了。他是不是放屁了？",
+        "py": "jiǎn qǐ lái le tā shì bú shì fàng pì le",
+        "id": "Sudah. Eh, dia kentut ya?"
+      },
+      {
+        "sp": "A",
+        "zh": "哈哈，可能要換尿布了。",
+        "py": "hā hā kě néng yào huàn niào bù le",
+        "id": "Haha, mungkin popoknya harus diganti."
+      },
+      {
+        "sp": "B",
+        "zh": "尿布在哪裡？在他的袋子裡嗎？",
+        "py": "niào bù zài nǎ lǐ zài tā de dài zi lǐ ma",
+        "id": "Popoknya di mana? Di tasnya?"
+      },
+      {
+        "sp": "A",
+        "zh": "對，濕巾也在裡面。",
+        "py": "duì shī jīn yě zài lǐ miàn",
+        "id": "Iya, tisu basahnya juga di situ."
+      },
+      {
+        "sp": "B",
+        "zh": "他喝完牛奶以後一直打嗝。",
+        "py": "tā hē wán niú nǎi yǐ hòu yì zhí dǎ gé",
+        "id": "Habis minum susu dia terus sendawa."
+      },
+      {
+        "sp": "A",
+        "zh": "拍拍他的背就不會打嗝了。",
+        "py": "pāi pāi tā de bèi jiù bú huì dǎ gé le",
+        "id": "Tepuk-tepuk punggungnya, nanti berhenti sendawa."
+      },
+      {
+        "sp": "B",
+        "zh": "他累了，讓他躺下睡午覺吧。",
+        "py": "tā lèi le ràng tā tǎng xià shuì wǔ jiào ba",
+        "id": "Dia capek, biarkan dia berbaring tidur siang."
+      }
+    ],
+    "read": {
+      "zh": "星期六，小美和弟弟阿明幫姊姊照顧兩歲的安安。安安流鼻水，小美給他面紙，讓他自己擤鼻涕。吃餅乾以前，阿明用濕巾幫他擦手。安安把球丟到地上，阿明把球撿起來。後來安安放屁了，他們就幫他換了尿布。他喝完牛奶以後一直打嗝。最後他累了，躺下睡了一個很長的午覺。",
+      "py": "xīng qí liù xiǎo měi hé dì di ā míng bāng jiě jie zhào gù liǎng suì de ān ān ān ān liú bí shuǐ xiǎo měi gěi tā miàn zhǐ ràng tā zì jǐ xǐng bí tì chī bǐng gān yǐ qián ā míng yòng shī jīn bāng tā cā shǒu ān ān bǎ qiú diū dào dì shàng ā míng bǎ qiú jiǎn qǐ lái hòu lái ān ān fàng pì le tā men jiù bāng tā huàn le niào bù tā hē wán niú nǎi yǐ hòu yì zhí dǎ gé zuì hòu tā lèi le tǎng xià shuì le yí ge hěn cháng de wǔ jiào",
+      "id": "Hari Sabtu, Xiaomei dan adik laki-lakinya, Aming, membantu kakaknya menjaga Anan yang berumur dua tahun. Anan pilek, Xiaomei memberinya tisu supaya dia membuang ingus sendiri. Sebelum makan biskuit, Aming mengelap tangannya dengan tisu basah. Anan melempar bola ke lantai, lalu Aming memungutnya. Kemudian Anan kentut, jadi mereka mengganti popoknya. Habis minum susu dia terus sendawa. Akhirnya dia capek, lalu berbaring dan tidur siang lama sekali."
+    },
+    "q": [
+      {
+        "q": "安安幾歲？",
+        "id": "Anan umur berapa?",
+        "opts": [
+          "兩歲",
+          "五歲",
+          "十二歲"
+        ],
+        "a": 0
+      },
+      {
+        "q": "阿明用什麼幫安安擦手？",
+        "id": "Aming mengelap tangan Anan dengan apa?",
+        "opts": [
+          "面紙",
+          "濕巾",
+          "衣服"
+        ],
+        "a": 1
+      },
+      {
+        "q": "安安喝完牛奶以後怎麼了？",
+        "id": "Anan kenapa setelah minum susu?",
+        "opts": [
+          "一直打嗝",
+          "一直哭",
+          "想出去玩"
+        ],
+        "a": 0
+      }
+    ],
+    "note": {
+      "zh": "疊字小名",
+      "id": "Orang Taiwan sering memberi anak kecil nama panggilan berulang seperti 安安, 寶寶, atau 妞妞; kedengarannya manis dan akrab."
+    }
+  },
+  {
+    "id": "hrn-10",
+    "topic": "日常生活",
+    "lv": 3,
+    "title": {
+      "zh": "看月曆找日子",
+      "id": "Mencari tanggal di kalender"
+    },
+    "place": {
+      "zh": "公司茶水間",
+      "id": "pantry kantor"
+    },
+    "icon": "calendar",
+    "cast": {
+      "A": {
+        "name": "怡君",
+        "g": "F"
+      },
+      "B": {
+        "name": "小美",
+        "g": "F"
+      }
+    },
+    "targets": [
+      "月曆",
+      "下下星期",
+      "週年",
+      "禮拜四",
+      "今早",
+      "週四",
+      "上上星期",
+      "大前天",
+      "第二次",
+      "農曆"
+    ],
+    "grammar": [
+      {
+        "k": "",
+        "form": "不是 + …嗎？",
+        "id": "上上星期你不是說想吃牛排嗎？ = Bukankah dua minggu lalu kamu bilang mau makan steak? 不是…嗎 adalah pertanyaan retoris untuk mengingatkan sesuatu yang sudah diketahui.",
+        "line": 4
+      },
+      {
+        "k": "b1_yijing",
+        "form": "已經 + V + 過 + 了",
+        "id": "我大前天已經跟他吃過牛排了 = Tiga hari lalu saya sudah makan steak dengannya. 已經…了 menekankan bahwa hal itu sudah terjadi.",
+        "line": 5
+      }
+    ],
+    "lines": [
+      {
+        "sp": "A",
+        "zh": "你一直看月曆，在找什麼？",
+        "py": "nǐ yì zhí kàn yuè lì zài zhǎo shén me",
+        "id": "Dari tadi lihat kalender, cari apa?"
+      },
+      {
+        "sp": "B",
+        "zh": "下下星期是我跟男朋友的一週年。",
+        "py": "xià xià xīng qí shì wǒ gēn nán péng yǒu de yì zhōu nián",
+        "id": "Dua minggu lagi satu tahun saya jadian sama pacar."
+      },
+      {
+        "sp": "A",
+        "zh": "哇，快一週年了！是哪一天？",
+        "py": "wā kuài yì zhōu nián le shì nǎ yì tiān",
+        "id": "Wah, sudah mau setahun! Hari apa?"
+      },
+      {
+        "sp": "B",
+        "zh": "禮拜四。可是他今早說週四要加班。",
+        "py": "lǐ bài sì kě shì tā jīn zǎo shuō zhōu sì yào jiā bān",
+        "id": "Kamis. Tapi tadi pagi dia bilang Kamis harus lembur."
+      },
+      {
+        "sp": "A",
+        "zh": "上上星期你不是說想吃牛排嗎？",
+        "py": "shàng shàng xīng qí nǐ bú shì shuō xiǎng chī niú pái ma",
+        "id": "Bukannya dua minggu lalu kamu bilang mau makan steak?"
+      },
+      {
+        "sp": "B",
+        "zh": "可是我大前天已經跟他吃過牛排了。",
+        "py": "kě shì wǒ dà qián tiān yǐ jīng gēn tā chī guò niú pái le",
+        "id": "Tapi tiga hari lalu saya sudah makan steak sama dia."
+      },
+      {
+        "sp": "A",
+        "zh": "哈哈。你們第一次出去吃什麼？",
+        "py": "hā hā nǐ men dì yī cì chū qù chī shén me",
+        "id": "Haha. Pertama kali kalian jalan, makan apa?"
+      },
+      {
+        "sp": "B",
+        "zh": "火鍋！第二次也是吃火鍋。",
+        "py": "huǒ guō dì èr cì yě shì chī huǒ guō",
+        "id": "Hotpot! Yang kedua kali juga makan hotpot."
+      },
+      {
+        "sp": "A",
+        "zh": "那就禮拜三去吃那家火鍋吧。",
+        "py": "nà jiù lǐ bài sān qù chī nà jiā huǒ guō ba",
+        "id": "Kalau begitu Rabu saja makan di tempat hotpot itu."
+      },
+      {
+        "sp": "B",
+        "zh": "好啊！對了，我爸媽的結婚週年也快到了。",
+        "py": "hǎo a duì le wǒ bà mā de jié hūn zhōu nián yě kuài dào le",
+        "id": "Oke! Oh iya, ulang tahun pernikahan orang tua saya juga sudah dekat."
+      },
+      {
+        "sp": "A",
+        "zh": "也在下下星期嗎？",
+        "py": "yě zài xià xià xīng qí ma",
+        "id": "Juga dua minggu lagi?"
+      },
+      {
+        "sp": "B",
+        "zh": "不知道，他們都看農曆。",
+        "py": "bù zhī dào tā men dōu kàn nóng lì",
+        "id": "Tidak tahu, mereka selalu pakai kalender lunar."
+      },
+      {
+        "sp": "A",
+        "zh": "月曆上也有農曆，你看下面小的字。",
+        "py": "yuè lì shàng yě yǒu nóng lì nǐ kàn xià miàn xiǎo de zì",
+        "id": "Di kalender juga ada tanggal lunar, lihat angka kecil di bawah."
+      },
+      {
+        "sp": "B",
+        "zh": "真的耶！是下個月十號。",
+        "py": "zhēn de ye shì xià ge yuè shí hào",
+        "id": "Iya benar! Bulan depan tanggal sepuluh."
+      }
+    ],
+    "read": {
+      "zh": "小美在公司看月曆，因為下下星期的禮拜四是她跟男朋友的一週年。可是男朋友今早說週四要加班。上上星期小美說想吃牛排，可是她大前天已經吃過了。他們第一次和第二次出去都吃火鍋，所以怡君叫她禮拜三去那家火鍋店。小美爸媽的結婚週年也快到了，他們都看農曆。月曆上也有農曆，是下面小小的字。小美看了月曆，原來是下個月十號。",
+      "py": "xiǎo měi zài gōng sī kàn yuè lì yīn wèi xià xià xīng qí de lǐ bài sì shì tā gēn nán péng yǒu de yì zhōu nián kě shì nán péng yǒu jīn zǎo shuō zhōu sì yào jiā bān shàng shàng xīng qí xiǎo měi shuō xiǎng chī niú pái kě shì tā dà qián tiān yǐ jīng chī guò le tā men dì yī cì hé dì èr cì chū qù dōu chī huǒ guō suǒ yǐ yí jūn jiào tā lǐ bài sān qù nà jiā huǒ guō diàn xiǎo měi bà mā de jié hūn zhōu nián yě kuài dào le tā men dōu kàn nóng lì yuè lì shàng yě yǒu nóng lì shì xià miàn xiǎo xiǎo de zì xiǎo měi kàn le yuè lì yuán lái shì xià ge yuè shí hào",
+      "id": "Xiaomei melihat kalender di kantor karena hari Kamis dua minggu lagi adalah setahun dia jadian dengan pacarnya. Tapi tadi pagi pacarnya bilang Kamis harus lembur. Dua minggu lalu Xiaomei bilang ingin makan steak, tapi tiga hari lalu dia sudah makan steak. Kencan pertama dan kedua mereka sama-sama makan hotpot, jadi Yijun menyarankan dia ke restoran hotpot itu hari Rabu. Ulang tahun pernikahan orang tua Xiaomei juga sudah dekat, dan mereka selalu memakai kalender lunar. Di kalender juga ada tanggal lunar, berupa angka kecil-kecil di bagian bawah. Xiaomei melihat kalender, ternyata jatuhnya tanggal sepuluh bulan depan."
+    },
+    "q": [
+      {
+        "q": "小美的一週年是星期幾？",
+        "id": "Setahun jadian Xiaomei jatuh hari apa?",
+        "opts": [
+          "星期二",
+          "星期四",
+          "星期六"
+        ],
+        "a": 1
+      },
+      {
+        "q": "小美大前天吃了什麼？",
+        "id": "Tiga hari lalu Xiaomei makan apa?",
+        "opts": [
+          "火鍋",
+          "牛排",
+          "便當"
+        ],
+        "a": 1
+      },
+      {
+        "q": "小美爸媽的結婚週年是哪一天？",
+        "id": "Ulang tahun pernikahan orang tua Xiaomei jatuh kapan?",
+        "opts": [
+          "下個月十號",
+          "下下星期四",
+          "這個禮拜三"
+        ],
+        "a": 0
+      }
+    ],
+    "note": {
+      "zh": "農曆",
+      "id": "Kalender di Taiwan biasanya mencetak tanggal lunar dengan angka kecil; banyak orang tua masih merayakan ulang tahun dan hari raya menurut kalender lunar."
+    }
+  },
+  {
+    "id": "hrn-11",
+    "topic": "日常生活",
+    "lv": 3,
+    "title": {
+      "zh": "寒流天去看球賽",
+      "id": "Nonton basket saat gelombang dingin"
+    },
+    "place": {
+      "zh": "體育館",
+      "id": "gedung olahraga"
+    },
+    "icon": "flame",
+    "cast": {
+      "A": {
+        "name": "阿明",
+        "g": "M"
+      },
+      "B": {
+        "name": "阿哲",
+        "g": "M"
+      },
+      "C": {
+        "name": "司機",
+        "g": "M"
+      }
+    },
+    "targets": [
+      "體育館",
+      "迴轉",
+      "四分之一",
+      "寒流",
+      "十幾",
+      "掛電話",
+      "熱炒店",
+      "借給",
+      "三分之一",
+      "手搖飲料店"
+    ],
+    "grammar": [
+      {
+        "k": "b1_xian",
+        "form": "先 + V",
+        "id": "我要先迴轉一下 = Saya putar balik dulu. 先 sebelum kata kerja berarti tindakan itu dilakukan lebih dulu sebelum yang lain.",
+        "line": 1
+      },
+      {
+        "k": "",
+        "form": "叫 + orang + V",
+        "id": "她叫我早點回家 = Dia menyuruh saya pulang lebih awal. 叫 di sini berarti 'menyuruh', diikuti orang yang disuruh lalu tindakannya.",
+        "line": 7
+      }
+    ],
+    "lines": [
+      {
+        "sp": "A",
+        "zh": "司機先生，我們要去體育館。",
+        "py": "sī jī xiān shēng wǒ men yào qù tǐ yù guǎn",
+        "id": "Pak sopir, kami mau ke gedung olahraga."
+      },
+      {
+        "sp": "C",
+        "zh": "體育館在對面，我要先迴轉一下。",
+        "py": "tǐ yù guǎn zài duì miàn wǒ yào xiān huí zhuǎn yí xià",
+        "id": "Gedung olahraganya di seberang, saya putar balik dulu ya."
+      },
+      {
+        "sp": "B",
+        "zh": "好。今天好冷，還好我們坐計程車。",
+        "py": "hǎo jīn tiān hǎo lěng hái hǎo wǒ men zuò jì chéng chē",
+        "id": "Oke. Hari ini dingin banget, untung kita naik taksi."
+      },
+      {
+        "sp": "A",
+        "zh": "到了。哇，人好少，大概四分之一的位子有人。",
+        "py": "dào le wā rén hǎo shǎo dà gài sì fēn zhī yī de wèi zi yǒu rén",
+        "id": "Sudah sampai. Wah, sepi banget, kira-kira cuma seperempat kursi yang terisi."
+      },
+      {
+        "sp": "B",
+        "zh": "因為寒流來了，外面才十幾度。",
+        "py": "yīn wèi hán liú lái le wài miàn cái shí jǐ dù",
+        "id": "Soalnya lagi gelombang dingin, di luar cuma belasan derajat."
+      },
+      {
+        "sp": "A",
+        "zh": "等一下，我媽打電話來。",
+        "py": "děng yí xià wǒ mā dǎ diàn huà lái",
+        "id": "Sebentar, ibu saya menelepon."
+      },
+      {
+        "sp": "B",
+        "zh": "掛電話了？阿姨說什麼？",
+        "py": "guà diàn huà le ā yí shuō shén me",
+        "id": "Sudah ditutup teleponnya? Tante bilang apa?"
+      },
+      {
+        "sp": "A",
+        "zh": "她說太冷了，叫我早點回家。",
+        "py": "tā shuō tài lěng le jiào wǒ zǎo diǎn huí jiā",
+        "id": "Katanya terlalu dingin, dia suruh saya pulang lebih awal."
+      },
+      {
+        "sp": "B",
+        "zh": "比賽完跟我朋友去熱炒店吧？",
+        "py": "bǐ sài wán gēn wǒ péng yǒu qù rè chǎo diàn ba",
+        "id": "Habis pertandingan ke restoran tumis sama temanku yuk?"
+      },
+      {
+        "sp": "A",
+        "zh": "好啊，可是我今天錢不夠。",
+        "py": "hǎo a kě shì wǒ jīn tiān qián bú gòu",
+        "id": "Boleh, tapi uang saya hari ini tidak cukup."
+      },
+      {
+        "sp": "B",
+        "zh": "沒關係，我先借給你。",
+        "py": "méi guān xi wǒ xiān jiè gěi nǐ",
+        "id": "Tidak apa-apa, saya pinjamkan dulu."
+      },
+      {
+        "sp": "A",
+        "zh": "謝謝。那熱炒店的錢，一人付三分之一。",
+        "py": "xiè xie nà rè chǎo diàn de qián yì rén fù sān fēn zhī yī",
+        "id": "Makasih. Kalau begitu biaya restoran tumisnya, masing-masing bayar sepertiga."
+      },
+      {
+        "sp": "B",
+        "zh": "好。吃完再去手搖飲料店。",
+        "py": "hǎo chī wán zài qù shǒu yáo yǐn liào diàn",
+        "id": "Oke. Habis makan kita ke kedai minuman."
+      },
+      {
+        "sp": "A",
+        "zh": "寒流來了，你還想喝冰的？",
+        "py": "hán liú lái le nǐ hái xiǎng hē bīng de",
+        "id": "Lagi gelombang dingin, kamu masih mau minum yang dingin?"
+      }
+    ],
+    "read": {
+      "zh": "寒流來了，外面才十幾度。阿明和阿哲坐計程車去體育館看籃球比賽，司機要先迴轉。體育館裡人很少，大概四分之一的位子有人。阿明的媽媽打電話來，掛電話以後，阿明說媽媽叫他早點回家。比賽完，他們要跟阿哲的朋友去熱炒店。阿明錢不夠，阿哲先借給他，他們一人付三分之一。吃完飯，阿哲還想去手搖飲料店，阿明笑他寒流來了還想喝冰的。",
+      "py": "hán liú lái le wài miàn cái shí jǐ dù ā míng hé ā zhé zuò jì chéng chē qù tǐ yù guǎn kàn lán qiú bǐ sài sī jī yào xiān huí zhuǎn tǐ yù guǎn lǐ rén hěn shǎo dà gài sì fēn zhī yī de wèi zi yǒu rén ā míng de mā ma dǎ diàn huà lái guà diàn huà yǐ hòu ā míng shuō mā ma jiào tā zǎo diǎn huí jiā bǐ sài wán tā men yào gēn ā zhé de péng yǒu qù rè chǎo diàn ā míng qián bú gòu ā zhé xiān jiè gěi tā tā men yì rén fù sān fēn zhī yī chī wán fàn ā zhé hái xiǎng qù shǒu yáo yǐn liào diàn ā míng xiào tā hán liú lái le hái xiǎng hē bīng de",
+      "id": "Gelombang dingin datang, di luar cuma belasan derajat. Aming dan Azhe naik taksi ke gedung olahraga untuk menonton pertandingan basket, dan sopirnya harus putar balik dulu. Di dalam gedung sepi, kira-kira cuma seperempat kursi yang terisi. Ibu Aming menelepon; setelah menutup telepon, Aming bilang ibunya menyuruhnya pulang lebih awal. Selesai pertandingan, mereka mau ke restoran tumis bersama teman Azhe. Uang Aming tidak cukup, jadi Azhe meminjaminya dulu, dan mereka masing-masing membayar sepertiga. Habis makan, Azhe masih mau ke kedai minuman, dan Aming meledeknya: lagi gelombang dingin kok masih mau minum yang dingin."
+    },
+    "q": [
+      {
+        "q": "體育館裡為什麼人很少？",
+        "id": "Kenapa gedung olahraganya sepi?",
+        "opts": [
+          "寒流來了",
+          "比賽很無聊",
+          "票太貴了"
+        ],
+        "a": 0
+      },
+      {
+        "q": "誰借錢給阿明？",
+        "id": "Siapa yang meminjamkan uang kepada Aming?",
+        "opts": [
+          "朋友",
+          "阿哲",
+          "司機"
+        ],
+        "a": 1
+      },
+      {
+        "q": "吃完飯，阿哲想去哪裡？",
+        "id": "Habis makan, Azhe mau ke mana?",
+        "opts": [
+          "體育館",
+          "手搖飲料店",
+          "回家"
+        ],
+        "a": 1
+      }
+    ],
+    "note": {
+      "zh": "熱炒店",
+      "id": "Restoran tumis (熱炒店) di Taiwan menjual banyak lauk murah per piring dan buka sampai malam, jadi tempat favorit untuk makan ramai-ramai bersama teman."
+    }
+  },
+  {
+    "id": "lain-04",
+    "topic": "其他",
+    "lv": 3,
+    "title": {
+      "zh": "去遊樂園看海豚",
+      "id": "Melihat lumba-lumba di taman hiburan"
+    },
+    "place": {
+      "zh": "海洋遊樂園",
+      "id": "taman hiburan laut"
+    },
+    "icon": "wave",
+    "cast": {
+      "A": {
+        "name": "媽媽",
+        "g": "F"
+      },
+      "B": {
+        "name": "小安",
+        "g": "M"
+      },
+      "C": {
+        "name": "工作人員",
+        "g": "F"
+      }
+    },
+    "targets": [
+      "遊樂園",
+      "海豚",
+      "戴上",
+      "嘻嘻",
+      "跑掉",
+      "再次",
+      "啊呀",
+      "水瓶",
+      "拿來",
+      "鯊魚"
+    ],
+    "grammar": [
+      {
+        "k": "degree",
+        "form": "V + 得 + 好/很 + Adj",
+        "id": "海豚跳得好高 = Lumba-lumbanya melompat tinggi sekali. 得 sesudah kata kerja diikuti penilaian tentang cara atau hasil tindakan itu.",
+        "line": 5
+      },
+      {
+        "k": "ba",
+        "form": "把 + benda + 拿來",
+        "id": "去把它拿來 = Pergi ambil itu ke sini. 拿來 berarti membawa sesuatu ke arah pembicara; dengan 把, bendanya (它) disebut sebelum kata kerja.",
+        "line": 8
+      }
+    ],
+    "lines": [
+      {
+        "sp": "B",
+        "zh": "媽媽，遊樂園好大！海豚在哪裡？",
+        "py": "mā ma yóu lè yuán hǎo dà hǎi tún zài nǎ lǐ",
+        "id": "Ma, taman hiburannya besar banget! Lumba-lumbanya di mana?"
+      },
+      {
+        "sp": "A",
+        "zh": "等一下。先戴上帽子，今天太陽很大。",
+        "py": "děng yí xià xiān dài shàng mào zi jīn tiān tài yáng hěn dà",
+        "id": "Sebentar. Pakai topi dulu, hari ini panas terik."
+      },
+      {
+        "sp": "B",
+        "zh": "戴上了。嘻嘻，我帥不帥？",
+        "py": "dài shàng le xī xī wǒ shuài bú shuài",
+        "id": "Sudah. Hihi, aku ganteng nggak?"
+      },
+      {
+        "sp": "A",
+        "zh": "很帥！人很多，不要自己跑掉。",
+        "py": "hěn shuài rén hěn duō bú yào zì jǐ pǎo diào",
+        "id": "Ganteng! Orangnya banyak, jangan lari sendiri."
+      },
+      {
+        "sp": "C",
+        "zh": "小朋友好！海豚來了！",
+        "py": "xiǎo péng yǒu hǎo hǎi tún lái le",
+        "id": "Halo adik-adik! Lumba-lumbanya datang!"
+      },
+      {
+        "sp": "B",
+        "zh": "哇，海豚跳得好高！",
+        "py": "wā hǎi tún tiào de hǎo gāo",
+        "id": "Wah, lumba-lumbanya lompat tinggi sekali!"
+      },
+      {
+        "sp": "C",
+        "zh": "謝謝大家！下午四點再次見面！",
+        "py": "xiè xie dà jiā xià wǔ sì diǎn zài cì jiàn miàn",
+        "id": "Terima kasih semuanya! Sampai jumpa lagi jam empat sore!"
+      },
+      {
+        "sp": "B",
+        "zh": "啊呀！我的水瓶呢？",
+        "py": "ā yā wǒ de shuǐ píng ne",
+        "id": "Astaga! Botol minumku mana?"
+      },
+      {
+        "sp": "A",
+        "zh": "在那邊的椅子上，去把它拿來吧。",
+        "py": "zài nà biān de yǐ zi shàng qù bǎ tā ná lái ba",
+        "id": "Di kursi sebelah sana, pergi ambil ke sini."
+      },
+      {
+        "sp": "B",
+        "zh": "拿來了！現在可以去看鯊魚嗎？",
+        "py": "ná lái le xiàn zài kě yǐ qù kàn shā yú ma",
+        "id": "Sudah kuambil! Sekarang boleh lihat hiu?"
+      },
+      {
+        "sp": "A",
+        "zh": "可以。鯊魚在樓下，走這邊。",
+        "py": "kě yǐ shā yú zài lóu xià zǒu zhè biān",
+        "id": "Boleh. Hiunya di lantai bawah, lewat sini."
+      },
+      {
+        "sp": "B",
+        "zh": "鯊魚好大！會不會吃人？",
+        "py": "shā yú hǎo dà huì bú huì chī rén",
+        "id": "Hiunya besar sekali! Makan orang nggak?"
+      },
+      {
+        "sp": "A",
+        "zh": "不會啦，鯊魚在水裡，你在外面。",
+        "py": "bú huì la shā yú zài shuǐ lǐ nǐ zài wài miàn",
+        "id": "Nggak lah, hiunya di dalam air, kamu di luar."
+      },
+      {
+        "sp": "B",
+        "zh": "嘻嘻，下午我還要再看一次海豚！",
+        "py": "xī xī xià wǔ wǒ hái yào zài kàn yí cì hǎi tún",
+        "id": "Hihi, nanti sore aku mau lihat lumba-lumba sekali lagi!"
+      }
+    ],
+    "read": {
+      "zh": "星期天，媽媽帶小安去遊樂園。今天太陽很大，所以小安戴上帽子，笑著說：「嘻嘻，我帥不帥？」媽媽叫他不要自己跑掉。他們先去看了海豚，海豚跳得很高。看完以後，小安說：「啊呀，我的水瓶呢？」原來水瓶在椅子上，他去把水瓶拿來。然後他們去看鯊魚。下午四點，他們會再次和海豚見面。",
+      "py": "xīng qí tiān mā ma dài xiǎo ān qù yóu lè yuán jīn tiān tài yáng hěn dà suǒ yǐ xiǎo ān dài shàng mào zi xiào zhe shuō xī xī wǒ shuài bú shuài mā ma jiào tā bú yào zì jǐ pǎo diào tā men xiān qù kàn le hǎi tún hǎi tún tiào de hěn gāo kàn wán yǐ hòu xiǎo ān shuō ā yā wǒ de shuǐ píng ne yuán lái shuǐ píng zài yǐ zi shàng tā qù bǎ shuǐ píng ná lái rán hòu tā men qù kàn shā yú xià wǔ sì diǎn tā men huì zài cì hé hǎi tún jiàn miàn",
+      "id": "Hari Minggu, Mama mengajak Xiao An ke taman hiburan. Hari itu panas terik, jadi Xiao An memakai topi dan berkata sambil tertawa, \"Hihi, aku ganteng nggak?\" Mama menyuruhnya jangan lari sendiri. Mereka melihat lumba-lumba dulu, dan lumba-lumbanya melompat tinggi. Setelah itu, Xiao An berkata, \"Astaga, botol minumku mana?\" Ternyata botolnya ada di kursi, dan dia pergi mengambilnya. Lalu mereka melihat hiu. Jam empat sore, mereka akan bertemu lumba-lumba sekali lagi."
+    },
+    "q": [
+      {
+        "q": "小安在遊樂園先看了什麼？",
+        "id": "Di taman hiburan, Xiao An lebih dulu melihat apa?",
+        "opts": [
+          "鯊魚",
+          "海豚",
+          "小狗"
+        ],
+        "a": 1
+      },
+      {
+        "q": "小安的水瓶在哪裡？",
+        "id": "Botol minum Xiao An ada di mana?",
+        "opts": [
+          "椅子上",
+          "包包裡",
+          "水裡"
+        ],
+        "a": 0
+      },
+      {
+        "q": "下午四點他們要做什麼？",
+        "id": "Jam empat sore mereka mau apa?",
+        "opts": [
+          "回家",
+          "再次看海豚",
+          "去吃飯"
+        ],
+        "a": 1
+      }
+    ],
+    "note": {
+      "zh": "海洋公園",
+      "id": "Di Taiwan ada taman hiburan bertema laut, misalnya di Hualien, yang terkenal dengan pertunjukan lumba-lumbanya; banyak keluarga ke sana saat liburan sekolah."
+    }
+  }
+]

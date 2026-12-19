@@ -10,7 +10,7 @@
     "targets": ["上廁所", "洗頭", "沐浴乳", "潤髮乳", "浴巾", "梳子", "刮鬍子", "牙線", "漱口", "洗面乳", "吹頭髮"],
     "grammar": [
       { "k": "b1_zhengzai", "form": "(正)在 + V", "id": "在 sebelum kata kerja menunjukkan aksi yang sedang berlangsung: 我在洗頭 = aku lagi keramas. Bisa juga 正在洗頭 supaya lebih tegas.", "line": 1 },
-      { "k": "b1_xian", "form": "先 + V1，然後 + V2，最後 + V3", "id": "Untuk menyebut urutan kegiatan: 先 (dulu), 然後 (lalu), 最後 (terakhir). Aming memakai benang gigi dulu, lalu berkumur, dan terakhir mencuci muka.", "line": 10 }
+      { "k": "b1_xian", "form": "先 + V1，然後 + V2", "id": "Untuk menyebut urutan kegiatan: 先 (dulu), lalu 然後 (kemudian): 先用牙線，然後漱口 = pakai benang gigi dulu, lalu berkumur. Langkah terakhir memakai 最後 (terakhir), seperti di kalimat Aming berikutnya: 最後再用洗面乳洗臉.", "line": 10 }
     ],
     "lines": [
       { "sp": "A", "zh": "你好了沒？我要上廁所！", "py": "nǐ hǎo le méi wǒ yào shàng cè suǒ", "id": "Sudah belum? Aku mau ke toilet!" },
@@ -58,9 +58,9 @@
       { "sp": "A", "zh": "不是，我想染頭髮。", "py": "bú shì wǒ xiǎng rǎn tóu fǎ", "id": "Bukan, saya mau mewarnai rambut." },
       { "sp": "B", "zh": "好啊。你想染什麼顏色？", "py": "hǎo a nǐ xiǎng rǎn shén me yán sè", "id": "Boleh. Mau warna apa?" },
       { "sp": "A", "zh": "我想試試看橘色，會不會很奇怪？", "py": "wǒ xiǎng shì shì kàn jú sè huì bú huì hěn qí guài", "id": "Saya mau coba warna oranye, aneh tidak ya?" },
-      { "sp": "B", "zh": "不會！可是你的頭髮是深色的，要染兩次。", "py": "bú huì kě shì nǐ de tóu fǎ shì shēn sè de yào rǎn liǎng cì", "id": "Tidak kok! Tapi rambutmu berwarna gelap, jadi harus diwarnai dua kali." },
+      { "sp": "B", "zh": "不會！可是你的頭髮是深色的，淺色的橘色要染兩次。", "py": "bú huì kě shì nǐ de tóu fǎ shì shēn sè de qiǎn sè de jú sè yào rǎn liǎng cì", "id": "Tidak kok! Tapi rambutmu berwarna gelap, jadi oranye muda harus diwarnai dua kali." },
       { "sp": "A", "zh": "這陣子我很容易掉頭髮，沒關係嗎？", "py": "zhè zhèn zi wǒ hěn róng yì diào tóu fǎ méi guān xi ma", "id": "Akhir-akhir ini rambut saya gampang rontok, tidak apa-apa?" },
-      { "sp": "B", "zh": "那就選淺色的橘色，染一次就好。", "py": "nà jiù xuǎn qiǎn sè de jú sè rǎn yí cì jiù hǎo", "id": "Kalau begitu pilih oranye yang muda saja, cukup diwarnai sekali." },
+      { "sp": "B", "zh": "那就選深一點的橘色，染一次就好。", "py": "nà jiù xuǎn shēn yì diǎn de jú sè rǎn yí cì jiù hǎo", "id": "Kalau begitu pilih oranye yang lebih tua saja, cukup diwarnai sekali." },
       { "sp": "A", "zh": "好。上次燙頭髮以後，我的頭髮變得很乾。", "py": "hǎo shàng cì tàng tóu fǎ yǐ hòu wǒ de tóu fǎ biàn de hěn gān", "id": "Oke. Terakhir kali habis dikeriting, rambut saya jadi kering sekali." },
       { "sp": "B", "zh": "所以染完以後，一陣子不要燙頭髮喔。", "py": "suǒ yǐ rǎn wán yǐ hòu yí zhèn zi bú yào tàng tóu fǎ o", "id": "Jadi setelah diwarnai, untuk sementara jangan dikeriting dulu, ya." },
       { "sp": "A", "zh": "知道了。染頭髮要多久？", "py": "zhī dào le rǎn tóu fǎ yào duō jiǔ", "id": "Baik. Mewarnai rambut butuh berapa lama?" },
@@ -70,9 +70,9 @@
       { "sp": "A", "zh": "太好了！那星期六我再來美髮院找你。", "py": "tài hǎo le nà xīng qí liù wǒ zài lái měi fǎ yuàn zhǎo nǐ", "id": "Bagus! Kalau begitu hari Sabtu saya datang lagi ke salon menemuimu." }
     ],
     "read": {
-      "zh": "小美去美髮院，她想染頭髮，想試試看橘色。她的頭髮是深色的，要染兩次。可是這陣子她很容易掉頭髮，所以設計師說選淺色的橘色，染一次就好。設計師也說染完以後，一陣子不要燙頭髮。小美平日要上班，所以她星期六早上再來美髮院。",
-      "py": "xiǎo měi qù měi fǎ yuàn tā xiǎng rǎn tóu fǎ xiǎng shì shì kàn jú sè tā de tóu fǎ shì shēn sè de yào rǎn liǎng cì kě shì zhè zhèn zi tā hěn róng yì diào tóu fǎ suǒ yǐ shè jì shī shuō xuǎn qiǎn sè de jú sè rǎn yí cì jiù hǎo shè jì shī yě shuō rǎn wán yǐ hòu yí zhèn zi bú yào tàng tóu fǎ xiǎo měi píng rì yào shàng bān suǒ yǐ tā xīng qí liù zǎo shàng zài lái měi fǎ yuàn",
-      "id": "Xiaomei pergi ke salon. Dia mau mewarnai rambut dan ingin mencoba warna oranye. Rambutnya berwarna gelap, jadi harus diwarnai dua kali. Tapi akhir-akhir ini rambutnya gampang rontok, jadi penata rambut menyarankan oranye yang muda, cukup sekali warnai. Penata rambut juga bilang, setelah diwarnai jangan dikeriting dulu untuk sementara. Di hari kerja Xiaomei harus bekerja, jadi dia akan datang lagi ke salon hari Sabtu pagi."
+      "zh": "小美去美髮院，她想染頭髮，想試試看橘色。她的頭髮是深色的，淺色的橘色要染兩次。可是這陣子她很容易掉頭髮，所以設計師說選深一點的橘色，染一次就好。設計師也說染完以後，一陣子不要燙頭髮。小美平日要上班，所以她星期六早上再來美髮院。",
+      "py": "xiǎo měi qù měi fǎ yuàn tā xiǎng rǎn tóu fǎ xiǎng shì shì kàn jú sè tā de tóu fǎ shì shēn sè de qiǎn sè de jú sè yào rǎn liǎng cì kě shì zhè zhèn zi tā hěn róng yì diào tóu fǎ suǒ yǐ shè jì shī shuō xuǎn shēn yì diǎn de jú sè rǎn yí cì jiù hǎo shè jì shī yě shuō rǎn wán yǐ hòu yí zhèn zi bú yào tàng tóu fǎ xiǎo měi píng rì yào shàng bān suǒ yǐ tā xīng qí liù zǎo shàng zài lái měi fǎ yuàn",
+      "id": "Xiaomei pergi ke salon. Dia mau mewarnai rambut dan ingin mencoba warna oranye. Rambutnya berwarna gelap, jadi oranye muda harus diwarnai dua kali. Tapi akhir-akhir ini rambutnya gampang rontok, jadi penata rambut menyarankan oranye yang lebih tua, cukup sekali warnai. Penata rambut juga bilang, setelah diwarnai jangan dikeriting dulu untuk sementara. Di hari kerja Xiaomei harus bekerja, jadi dia akan datang lagi ke salon hari Sabtu pagi."
     },
     "q": [
       { "q": "小美想染什麼顏色？", "id": "Xiaomei ingin mewarnai rambut dengan warna apa?", "opts": ["紫色", "橘色", "金色"], "a": 1 },
@@ -96,7 +96,7 @@
     ],
     "lines": [
       { "sp": "A", "zh": "你看新聞了嗎？颱風要來了。", "py": "nǐ kàn xīn wén le ma tái fēng yào lái le", "id": "Sudah lihat berita? Topan mau datang." },
-      { "sp": "B", "zh": "真的嗎？今天這麼晴朗，一點都不像。", "py": "zhēn de ma jīn tiān zhè me qíng lǎng yì diǎn dōu bú xiàng", "id": "Masa? Hari ini cerah begini, sama sekali tidak kelihatan." },
+      { "sp": "B", "zh": "真的嗎？今天這麼晴朗，一點都不像。", "py": "zhēn de ma jīn tiān zhè me qíng lǎng yì diǎn dōu bú xiàng", "id": "Masa? Hari ini cerah begini, sama sekali tidak kelihatan mau ada topan." },
       { "sp": "A", "zh": "天氣預報說，明早開始會下大雨。", "py": "tiān qì yù bào shuō míng zǎo kāi shǐ huì xià dà yǔ", "id": "Prakiraan cuaca bilang, mulai besok pagi akan hujan deras." },
       { "sp": "B", "zh": "那明天會不會放颱風假？", "py": "nà míng tiān huì bú huì fàng tái fēng jià", "id": "Jadi besok bakal ada libur topan tidak?" },
       { "sp": "A", "zh": "還不知道，要等到晚上才知道。", "py": "hái bù zhī dào yào děng dào wǎn shàng cái zhī dào", "id": "Belum tahu, harus tunggu sampai malam baru tahu." },

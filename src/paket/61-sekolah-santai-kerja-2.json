@@ -1,0 +1,248 @@
+[
+  {
+    "id": "skl-04",
+    "topic": "教育",
+    "lv": 3,
+    "title": { "zh": "語言交換", "id": "Tukar belajar bahasa" },
+    "place": { "zh": "學校咖啡廳", "id": "kafe kampus" },
+    "icon": "globe",
+    "cast": { "A": { "name": "阿迪", "g": "M" }, "B": { "name": "佳穎", "g": "F" } },
+    "targets": ["日語", "韓語", "韓文", "西班牙文", "廣東話", "粵語", "方言", "閩南語", "客家話"],
+    "grammar": [
+      { "k": "b1x_chule", "form": "除了 A，還 + V + B", "id": "你除了中文，還會說什麼？ = Selain bahasa Mandarin, kamu bisa bahasa apa lagi? 除了 A，還… berarti 'selain A, masih ada B juga' (A ikut dihitung).", "line": 1 },
+      { "k": "b1_pc", "form": "V + 得 / 不 + 懂", "id": "聽得懂 = bisa mengerti saat mendengar; kebalikannya 聽不懂 = tidak bisa mengerti. 我只聽得懂一點點 = aku cuma bisa menangkap sedikit sekali.", "line": 12 }
+    ],
+    "lines": [
+      { "sp": "B", "zh": "阿迪，你的中文說得真好！", "py": "ā dí nǐ de zhōng wén shuō de zhēn hǎo", "id": "Adi, bahasa Mandarinmu bagus banget!" },
+      { "sp": "A", "zh": "謝謝！你除了中文，還會說什麼？", "py": "xiè xie nǐ chú le zhōng wén hái huì shuō shén me", "id": "Makasih! Selain bahasa Mandarin, kamu bisa bahasa apa lagi?" },
+      { "sp": "B", "zh": "我會說一點日語，現在在學韓語。", "py": "wǒ huì shuō yì diǎn rì yǔ xiàn zài zài xué hán yǔ", "id": "Aku bisa sedikit bahasa Jepang, sekarang lagi belajar bahasa Korea." },
+      { "sp": "A", "zh": "韓文難不難寫？", "py": "hán wén nán bù nán xiě", "id": "Tulisan Korea susah ditulis nggak?" },
+      { "sp": "B", "zh": "不難，韓文比中文字簡單多了！", "py": "bù nán hán wén bǐ zhōng wén zì jiǎn dān duō le", "id": "Nggak, tulisan Korea jauh lebih gampang daripada huruf Mandarin!" },
+      { "sp": "A", "zh": "我室友在學西班牙文，每天都在背單字。", "py": "wǒ shì yǒu zài xué xī bān yá wén měi tiān dōu zài bèi dān zì", "id": "Teman sekamarku belajar bahasa Spanyol, tiap hari menghafal kosakata." },
+      { "sp": "B", "zh": "我有一個香港同學，他說廣東話。", "py": "wǒ yǒu yí ge xiāng gǎng tóng xué tā shuō guǎng dōng huà", "id": "Aku punya teman sekelas dari Hong Kong, dia bicara bahasa Kanton." },
+      { "sp": "A", "zh": "廣東話跟粵語一樣嗎？", "py": "guǎng dōng huà gēn yuè yǔ yí yàng ma", "id": "\"Guangdonghua\" sama dengan \"Yueyu\"?" },
+      { "sp": "B", "zh": "一樣，粵語就是廣東話，是一種方言。", "py": "yí yàng yuè yǔ jiù shì guǎng dōng huà shì yì zhǒng fāng yán", "id": "Sama. Yueyu itu ya bahasa Kanton, salah satu dialek." },
+      { "sp": "A", "zh": "印尼也有很多方言，我會說兩種。", "py": "yìn ní yě yǒu hěn duō fāng yán wǒ huì shuō liǎng zhǒng", "id": "Indonesia juga punya banyak bahasa daerah, aku bisa dua." },
+      { "sp": "B", "zh": "在台灣，很多人會說閩南語，就是台語。", "py": "zài tái wān hěn duō rén huì shuō mǐn nán yǔ jiù shì tái yǔ", "id": "Di Taiwan, banyak orang bisa bahasa Hokkien, alias bahasa Taiwan." },
+      { "sp": "A", "zh": "對！夜市老闆常常跟我說閩南語。", "py": "duì yè shì lǎo bǎn cháng cháng gēn wǒ shuō mǐn nán yǔ", "id": "Iya! Penjual di pasar malam sering ngomong bahasa Hokkien ke aku." },
+      { "sp": "B", "zh": "我阿嬤說客家話，我只聽得懂一點點。", "py": "wǒ ā mā shuō kè jiā huà wǒ zhǐ tīng de dǒng yì diǎn diǎn", "id": "Nenekku bicara bahasa Hakka, aku cuma ngerti sedikit sekali." },
+      { "sp": "A", "zh": "那你教我日語，我教你印尼語，好不好？", "py": "nà nǐ jiāo wǒ rì yǔ wǒ jiāo nǐ yìn ní yǔ hǎo bù hǎo", "id": "Kalau gitu kamu ajari aku bahasa Jepang, aku ajari kamu bahasa Indonesia, gimana?" }
+    ],
+    "read": {
+      "zh": "阿迪和佳穎在學校的咖啡廳聊天。佳穎除了中文，還會說一點日語，現在在學韓語。她覺得韓文比中文字簡單多了。佳穎說粵語就是廣東話，是一種方言。在台灣，很多人會說閩南語，佳穎的阿嬤說客家話。阿迪的室友在學西班牙文。最後，佳穎要教阿迪日語，阿迪要教她印尼語。",
+      "py": "ā dí hé jiā yǐng zài xué xiào de kā fēi tīng liáo tiān jiā yǐng chú le zhōng wén hái huì shuō yì diǎn rì yǔ xiàn zài zài xué hán yǔ tā jué de hán wén bǐ zhōng wén zì jiǎn dān duō le jiā yǐng shuō yuè yǔ jiù shì guǎng dōng huà shì yì zhǒng fāng yán zài tái wān hěn duō rén huì shuō mǐn nán yǔ jiā yǐng de ā mā shuō kè jiā huà ā dí de shì yǒu zài xué xī bān yá wén zuì hòu jiā yǐng yào jiāo ā dí rì yǔ ā dí yào jiāo tā yìn ní yǔ",
+      "id": "Adi dan Jiaying mengobrol di kafe kampus. Selain bahasa Mandarin, Jiaying juga bisa sedikit bahasa Jepang, dan sekarang sedang belajar bahasa Korea. Menurutnya tulisan Korea jauh lebih gampang daripada huruf Mandarin. Jiaying bilang Yueyu itu bahasa Kanton, salah satu dialek. Di Taiwan banyak orang bisa bahasa Hokkien, dan nenek Jiaying berbicara bahasa Hakka. Teman sekamar Adi sedang belajar bahasa Spanyol. Akhirnya, Jiaying akan mengajari Adi bahasa Jepang, dan Adi akan mengajarinya bahasa Indonesia."
+    },
+    "q": [
+      { "q": "佳穎現在在學什麼？", "id": "Jiaying sekarang sedang belajar apa?", "opts": ["韓語", "西班牙文", "客家話"], "a": 0 },
+      { "q": "粵語就是什麼？", "id": "Yueyu itu bahasa apa?", "opts": ["閩南語", "廣東話", "日語"], "a": 1 },
+      { "q": "佳穎的阿嬤說什麼話？", "id": "Nenek Jiaying berbicara bahasa apa?", "opts": ["廣東話", "印尼語", "客家話"], "a": 2 }
+    ],
+    "note": { "zh": "捷運廣播", "id": "Pengumuman di MRT Taipei dibacakan dalam bahasa Mandarin, Hokkien (台語), Hakka (客家話), dan Inggris, jadi kamu bisa mendengar keempatnya setiap hari." }
+  },
+  {
+    "id": "skl-05",
+    "topic": "教育",
+    "lv": 3,
+    "title": { "zh": "回高中看老師", "id": "Mengunjungi guru SMA" },
+    "place": { "zh": "高中教室", "id": "ruang kelas SMA" },
+    "icon": "write",
+    "cast": { "A": { "name": "阿哲", "g": "M" }, "B": { "name": "老師", "g": "F" }, "C": { "name": "欣怡", "g": "F" } },
+    "targets": ["研究生", "畢業生", "背書", "班級", "網咖", "作業簿", "學妹", "學弟", "墨水"],
+    "grammar": [
+      { "k": "de", "form": "V + 的 + N", "id": "我現在帶的班級 = kelas yang sekarang saya pegang. Kata kerja (帶) + 的 diletakkan di depan kata benda untuk menjelaskannya, mirip 'yang …' dalam bahasa Indonesia.", "line": 6 },
+      { "k": "b1_yijing", "form": "還沒 + V", "id": "墨水還沒乾 = tintanya belum kering. 還沒 + kata kerja berarti sesuatu belum terjadi, tapi diharapkan akan terjadi.", "line": 13 }
+    ],
+    "lines": [
+      { "sp": "B", "zh": "阿哲！好久不見，你怎麼回來了？", "py": "ā zhé hǎo jiǔ bú jiàn nǐ zěn me huí lái le", "id": "Azhe! Lama nggak ketemu, kok kamu datang ke sini?" },
+      { "sp": "A", "zh": "老師好！我今天沒課，回來看看您。", "py": "lǎo shī hǎo wǒ jīn tiān méi kè huí lái kàn kan nín", "id": "Halo, Bu! Hari ini saya nggak ada kuliah, jadi mampir menengok Ibu." },
+      { "sp": "B", "zh": "你畢業五年了吧？現在在做什麼？", "py": "nǐ bì yè wǔ nián le ba xiàn zài zài zuò shén me", "id": "Kamu sudah lulus lima tahun, ya? Sekarang sibuk apa?" },
+      { "sp": "A", "zh": "我大學畢業了，現在是研究生。", "py": "wǒ dà xué bì yè le xiàn zài shì yán jiù shēng", "id": "Saya sudah lulus S1, sekarang mahasiswa S2." },
+      { "sp": "B", "zh": "真棒！我教過的畢業生裡，你最用功。", "py": "zhēn bàng wǒ jiāo guò de bì yè shēng lǐ nǐ zuì yòng gōng", "id": "Hebat! Di antara lulusan yang pernah saya ajar, kamu yang paling rajin." },
+      { "sp": "A", "zh": "哪裡！那時候我每天都在背書。", "py": "nǎ lǐ nà shí hòu wǒ měi tiān dōu zài bèi shū", "id": "Ah, nggak juga! Waktu itu saya tiap hari cuma menghafal pelajaran." },
+      { "sp": "B", "zh": "我現在帶的班級不愛背書，放學就去網咖。", "py": "wǒ xiàn zài dài de bān jí bú ài bèi shū fàng xué jiù qù wǎng kā", "id": "Kelas yang saya pegang sekarang malas menghafal, pulang sekolah langsung ke warnet." },
+      { "sp": "C", "zh": "老師，我才沒有！我的作業簿都寫完了。", "py": "lǎo shī wǒ cái méi yǒu wǒ de zuò yè bù dōu xiě wán le", "id": "Bu, saya nggak gitu kok! Buku PR saya sudah selesai semua." },
+      { "sp": "B", "zh": "阿哲，這是你的學妹欣怡，她很認真。", "py": "ā zhé zhè shì nǐ de xué mèi xīn yí tā hěn rèn zhēn", "id": "Azhe, ini adik kelasmu, Xinyi. Dia rajin sekali." },
+      { "sp": "A", "zh": "學妹好！你們班的學弟也去網咖嗎？", "py": "xué mèi hǎo nǐ men bān de xué dì yě qù wǎng kā ma", "id": "Halo, Dik! Adik-adik cowok di kelasmu juga suka ke warnet?" },
+      { "sp": "C", "zh": "有幾個學弟會去，可是我不喜歡。", "py": "yǒu jǐ ge xué dì huì qù kě shì wǒ bù xǐ huān", "id": "Ada beberapa yang pergi, tapi aku nggak suka." },
+      { "sp": "B", "zh": "你看，這是欣怡寫的書法作業。", "py": "nǐ kàn zhè shì xīn yí xiě de shū fǎ zuò yè", "id": "Lihat, ini tugas kaligrafi yang ditulis Xinyi." },
+      { "sp": "A", "zh": "哇，寫得真漂亮！我可以拿起來看嗎？", "py": "wā xiě de zhēn piào liàng wǒ kě yǐ ná qǐ lái kàn ma", "id": "Wah, tulisannya bagus banget! Boleh saya angkat untuk dilihat?" },
+      { "sp": "C", "zh": "小心，墨水還沒乾喔！", "py": "xiǎo xīn mò shuǐ hái méi gān o", "id": "Hati-hati, tintanya belum kering, lho!" }
+    ],
+    "read": {
+      "zh": "阿哲是這個高中的畢業生，現在是研究生。今天他回學校看以前的班導。老師說，在她教過的畢業生裡，阿哲最用功，那時候他每天都在背書。老師現在帶的班級不愛背書，有幾個學弟放學就去網咖。學妹欣怡很認真，作業簿都寫完了。她寫的書法很漂亮，可是墨水還沒乾。",
+      "py": "ā zhé shì zhè ge gāo zhōng de bì yè shēng xiàn zài shì yán jiù shēng jīn tiān tā huí xué xiào kàn yǐ qián de bān dǎo lǎo shī shuō zài tā jiāo guò de bì yè shēng lǐ ā zhé zuì yòng gōng nà shí hòu tā měi tiān dōu zài bèi shū lǎo shī xiàn zài dài de bān jí bú ài bèi shū yǒu jǐ ge xué dì fàng xué jiù qù wǎng kā xué mèi xīn yí hěn rèn zhēn zuò yè bù dōu xiě wán le tā xiě de shū fǎ hěn piào liàng kě shì mò shuǐ hái méi gān",
+      "id": "Azhe adalah lulusan SMA ini, dan sekarang mahasiswa S2. Hari ini dia kembali ke sekolah menjenguk wali kelasnya dulu. Kata gurunya, di antara lulusan yang pernah ia ajar, Azhe paling rajin; waktu itu dia tiap hari menghafal pelajaran. Kelas yang dipegang guru itu sekarang malas menghafal, dan beberapa adik kelas cowok langsung ke warnet sepulang sekolah. Adik kelas Xinyi rajin, buku PR-nya sudah selesai semua. Kaligrafinya bagus sekali, tapi tintanya belum kering."
+    },
+    "q": [
+      { "q": "阿哲現在是什麼？", "id": "Azhe sekarang statusnya apa?", "opts": ["高中生", "研究生", "老師"], "a": 1 },
+      { "q": "誰放學就去網咖？", "id": "Siapa yang langsung ke warnet sepulang sekolah?", "opts": ["幾個學弟", "欣怡", "阿哲"], "a": 0 },
+      { "q": "為什麼阿哲要小心？", "id": "Kenapa Azhe harus hati-hati?", "opts": ["作業簿太舊", "老師不高興", "墨水還沒乾"], "a": 2 }
+    ],
+    "note": { "zh": "班導", "id": "Di Taiwan, wali kelas disebut 班導; banyak alumni kembali menjenguk 班導 mereka, terutama sekitar Hari Guru tanggal 28 September." }
+  },
+  {
+    "id": "snt-04",
+    "topic": "閒暇時間、娛樂",
+    "lv": 3,
+    "title": { "zh": "教阿嬤用新手機", "id": "Mengajari nenek pakai HP baru" },
+    "place": { "zh": "阿嬤家客廳", "id": "ruang tamu rumah nenek" },
+    "icon": "phone",
+    "cast": { "A": { "name": "阿嬤", "g": "F" }, "B": { "name": "冠宇", "g": "M" } },
+    "targets": ["智慧型手機", "鈴聲", "來電", "麻將", "象棋", "網頁", "點擊", "登出", "刪除", "直播", "貼上"],
+    "grammar": [
+      { "k": "b1_pc", "form": "V + 不 + 到", "id": "聽不到 = tidak bisa mendengar (suaranya tidak sampai). V + 不 + 到 menyatakan tidak berhasil melakukan sesuatu; bentuk positifnya 聽得到.", "line": 1 },
+      { "k": "ba", "form": "把 + benda + V + 上", "id": "我把直播的網址貼上了 = aku sudah menempelkan alamat siaran langsungnya. 把 menaruh benda (網址) di depan kata kerja untuk menekankan apa yang dilakukan pada benda itu.", "line": 12 }
+    ],
+    "lines": [
+      { "sp": "B", "zh": "哇，阿嬤買智慧型手機了！", "py": "wā ā mā mǎi zhì huì xíng shǒu jī le", "id": "Wah, Nenek beli smartphone!" },
+      { "sp": "A", "zh": "對啊，可是鈴聲太小，我常常聽不到。", "py": "duì a kě shì líng shēng tài xiǎo wǒ cháng cháng tīng bú dào", "id": "Iya, tapi nada deringnya terlalu pelan, Nenek sering nggak dengar." },
+      { "sp": "B", "zh": "我幫你換一個大聲一點的鈴聲。", "py": "wǒ bāng nǐ huàn yí ge dà shēng yì diǎn de líng shēng", "id": "Aku gantikan nada dering yang lebih keras, ya." },
+      { "sp": "A", "zh": "有來電的時候，我要點哪裡？", "py": "yǒu lái diàn de shí hòu wǒ yào diǎn nǎ lǐ", "id": "Kalau ada telepon masuk, Nenek pencet yang mana?" },
+      { "sp": "B", "zh": "點一下綠色的就好。", "py": "diǎn yí xià lǜ sè de jiù hǎo", "id": "Cukup sentuh yang hijau." },
+      { "sp": "A", "zh": "我還想在手機上打麻將、下象棋。", "py": "wǒ hái xiǎng zài shǒu jī shàng dǎ má jiàng xià xiàng qí", "id": "Nenek juga mau main mahjong dan catur Tionghoa di HP." },
+      { "sp": "B", "zh": "這個網頁可以玩，你看，「請點擊這裡」。", "py": "zhè ge wǎng yè kě yǐ wán nǐ kàn qǐng diǎn jī zhè lǐ", "id": "Di halaman web ini bisa. Lihat, \"silakan klik di sini\"." },
+      { "sp": "A", "zh": "點擊這裡就可以玩麻將了嗎？", "py": "diǎn jī zhè lǐ jiù kě yǐ wán má jiàng le ma", "id": "Klik di sini terus langsung bisa main mahjong?" },
+      { "sp": "B", "zh": "對。玩完不用登出，下次就不用打密碼。", "py": "duì wán wán bú yòng dēng chū xià cì jiù bú yòng dǎ mì mǎ", "id": "Iya. Habis main nggak usah logout, jadi lain kali nggak perlu ketik kata sandi." },
+      { "sp": "A", "zh": "手機裡有好多照片，可以刪除嗎？", "py": "shǒu jī lǐ yǒu hǎo duō zhào piàn kě yǐ shān chú ma", "id": "Di HP banyak sekali foto, boleh dihapus?" },
+      { "sp": "B", "zh": "這些看不清楚的，可以刪除。", "py": "zhè xiē kàn bù qīng chǔ de kě yǐ shān chú", "id": "Yang buram ini boleh dihapus." },
+      { "sp": "A", "zh": "你表姊晚上要直播唱歌，我要怎麼看？", "py": "nǐ biǎo jiě wǎn shàng yào zhí bò chàng gē wǒ yào zěn me kàn", "id": "Sepupumu nanti malam mau siaran langsung nyanyi, Nenek nontonnya bagaimana?" },
+      { "sp": "B", "zh": "我把直播的網址貼上了，你點這裡就好。", "py": "wǒ bǎ zhí bò de wǎng zhǐ tiē shàng le nǐ diǎn zhè lǐ jiù hǎo", "id": "Aku sudah tempelkan alamat siarannya, Nenek tinggal sentuh di sini." },
+      { "sp": "A", "zh": "太好了！冠宇真棒。", "py": "tài hǎo le guàn yǔ zhēn bàng", "id": "Bagus! Guanyu memang hebat." }
+    ],
+    "read": {
+      "zh": "阿嬤買了一支智慧型手機，可是她不太會用。孫子冠宇幫她換了大聲一點的鈴聲，有來電的時候，點綠色的就好。阿嬤想打麻將、下象棋，冠宇找到一個網頁，點擊就可以玩，玩完也不用登出。冠宇還幫她刪除看不清楚的照片。晚上表姊要直播唱歌，冠宇已經把網址貼上了。",
+      "py": "ā mā mǎi le yì zhī zhì huì xíng shǒu jī kě shì tā bú tài huì yòng sūn zi guàn yǔ bāng tā huàn le dà shēng yì diǎn de líng shēng yǒu lái diàn de shí hòu diǎn lǜ sè de jiù hǎo ā mā xiǎng dǎ má jiàng xià xiàng qí guàn yǔ zhǎo dào yí ge wǎng yè diǎn jī jiù kě yǐ wán wán wán yě bú yòng dēng chū guàn yǔ hái bāng tā shān chú kàn bù qīng chǔ de zhào piàn wǎn shàng biǎo jiě yào zhí bò chàng gē guàn yǔ yǐ jīng bǎ wǎng zhǐ tiē shàng le",
+      "id": "Nenek membeli sebuah smartphone, tapi dia belum begitu bisa memakainya. Cucunya, Guanyu, menggantikan nada deringnya dengan yang lebih keras; kalau ada telepon masuk, cukup sentuh yang hijau. Nenek ingin main mahjong dan catur Tionghoa, dan Guanyu menemukan sebuah halaman web yang bisa langsung dimainkan setelah diklik, tanpa perlu logout sesudahnya. Guanyu juga membantu menghapus foto-foto yang buram. Malam nanti sepupunya akan siaran langsung bernyanyi, dan Guanyu sudah menempelkan alamatnya."
+    },
+    "q": [
+      { "q": "阿嬤的手機有什麼問題？", "id": "Apa masalah HP Nenek?", "opts": ["太貴了", "鈴聲太小", "不能打電話"], "a": 1 },
+      { "q": "阿嬤想在手機上玩什麼？", "id": "Nenek mau main apa di HP?", "opts": ["麻將和象棋", "羽毛球", "撲克牌"], "a": 0 },
+      { "q": "晚上誰要直播？", "id": "Siapa yang akan siaran langsung malam ini?", "opts": ["阿公", "冠宇", "表姊"], "a": 2 }
+    ],
+    "note": { "zh": "長輩圖", "id": "Banyak lansia di Taiwan aktif di LINE dan suka mengirim '長輩圖', gambar ucapan selamat pagi bergambar bunga dengan tulisan besar berwarna-warni." }
+  },
+  {
+    "id": "snt-05",
+    "topic": "閒暇時間、娛樂",
+    "lv": 3,
+    "title": { "zh": "週末去宜蘭玩", "id": "Rencana akhir pekan ke Yilan" },
+    "place": { "zh": "學校運動場", "id": "lapangan olahraga sekolah" },
+    "icon": "wave",
+    "cast": { "A": { "name": "阿明", "g": "M" }, "B": { "name": "小玉", "g": "F" }, "C": { "name": "家豪", "g": "M" } },
+    "targets": ["運動場", "隊友", "衝浪", "運動員", "小提琴", "逛夜市", "顏料", "放煙火", "高爾夫球", "圍棋"],
+    "grammar": [
+      { "k": "b1_jiucai", "form": "時間 + 才 + V", "id": "我們下午才出發 = kita baru berangkat sore. 才 menunjukkan sesuatu terjadi lebih lambat dari biasanya; di sini karena Aming harus les biola dulu pagi harinya.", "line": 5 },
+      { "k": "", "form": "你不是要…嗎？", "id": "你週日不是要打高爾夫球嗎？ = Bukannya hari Minggu kamu mau main golf? Pola 不是…嗎？ dipakai untuk memastikan sesuatu yang kita kira sudah benar.", "line": 9 }
+    ],
+    "lines": [
+      { "sp": "A", "zh": "今天在運動場跑了好久，好累喔！", "py": "jīn tiān zài yùn dòng chǎng pǎo le hǎo jiǔ hǎo lèi o", "id": "Hari ini lari lama banget di lapangan, capek deh!" },
+      { "sp": "B", "zh": "週末我們幾個隊友一起去宜蘭衝浪吧！", "py": "zhōu mò wǒ men jǐ ge duì yǒu yì qǐ qù yí lán chōng làng ba", "id": "Akhir pekan ini kita yang satu tim ke Yilan selancar bareng, yuk!" },
+      { "sp": "C", "zh": "我不會衝浪耶，我怕水。", "py": "wǒ bú huì chōng làng ye wǒ pà shuǐ", "id": "Aku nggak bisa selancar, aku takut air." },
+      { "sp": "B", "zh": "沒關係，我表哥是衝浪運動員，他會教你。", "py": "méi guān xi wǒ biǎo gē shì chōng làng yùn dòng yuán tā huì jiāo nǐ", "id": "Nggak apa-apa, sepupuku atlet selancar, dia bisa ngajarin kamu." },
+      { "sp": "A", "zh": "好啊！可是星期六早上我要上小提琴課。", "py": "hǎo a kě shì xīng qí liù zǎo shàng wǒ yào shàng xiǎo tí qín kè", "id": "Boleh! Tapi Sabtu pagi aku ada les biola." },
+      { "sp": "C", "zh": "那我們下午才出發，晚上去逛夜市。", "py": "nà wǒ men xià wǔ cái chū fā wǎn shàng qù guàng yè shì", "id": "Kalau gitu kita baru berangkat sore, malamnya jalan-jalan ke pasar malam." },
+      { "sp": "B", "zh": "好！我要帶顏料去海邊畫畫。", "py": "hǎo wǒ yào dài yán liào qù hǎi biān huà huà", "id": "Oke! Aku mau bawa cat buat melukis di pantai." },
+      { "sp": "A", "zh": "晚上我們還可以在海邊放煙火！", "py": "wǎn shàng wǒ men hái kě yǐ zài hǎi biān fàng yān huǒ", "id": "Malamnya kita juga bisa main kembang api di pantai!" },
+      { "sp": "C", "zh": "放煙火要小心，也不要太吵。", "py": "fàng yān huǒ yào xiǎo xīn yě bú yào tài chǎo", "id": "Main kembang api harus hati-hati, dan jangan terlalu berisik." },
+      { "sp": "B", "zh": "家豪，你週日不是要打高爾夫球嗎？", "py": "jiā háo nǐ zhōu rì bú shì yào dǎ gāo ěr fū qiú ma", "id": "Jiahao, bukannya hari Minggu kamu mau main golf?" },
+      { "sp": "C", "zh": "不是高爾夫球，是陪阿公下圍棋。", "py": "bú shì gāo ěr fū qiú shì péi ā gōng xià wéi qí", "id": "Bukan golf, tapi menemani kakek main go." },
+      { "sp": "A", "zh": "圍棋好難，我完全不會下。", "py": "wéi qí hǎo nán wǒ wán quán bú huì xià", "id": "Go itu susah banget, aku sama sekali nggak bisa main." },
+      { "sp": "C", "zh": "所以我星期天早上就要回台北了。", "py": "suǒ yǐ wǒ xīng qí tiān zǎo shàng jiù yào huí tái běi le", "id": "Makanya Minggu pagi aku sudah harus balik ke Taipei." },
+      { "sp": "B", "zh": "好，那下星期一運動場見！", "py": "hǎo nà xià xīng qí yī yùn dòng chǎng jiàn", "id": "Oke, sampai ketemu di lapangan Senin depan!" }
+    ],
+    "read": {
+      "zh": "阿明、小玉和家豪是隊友。他們在運動場跑完步，一起聊週末要做什麼。小玉想去宜蘭衝浪，她的表哥是衝浪運動員。阿明星期六早上要上小提琴課，所以他們下午才出發，晚上去逛夜市。小玉要帶顏料去海邊畫畫，阿明想在海邊放煙火。家豪不是去打高爾夫球，他要陪阿公下圍棋，所以星期天早上就回台北。",
+      "py": "ā míng xiǎo yù hé jiā háo shì duì yǒu tā men zài yùn dòng chǎng pǎo wán bù yì qǐ liáo zhōu mò yào zuò shén me xiǎo yù xiǎng qù yí lán chōng làng tā de biǎo gē shì chōng làng yùn dòng yuán ā míng xīng qí liù zǎo shàng yào shàng xiǎo tí qín kè suǒ yǐ tā men xià wǔ cái chū fā wǎn shàng qù guàng yè shì xiǎo yù yào dài yán liào qù hǎi biān huà huà ā míng xiǎng zài hǎi biān fàng yān huǒ jiā háo bú shì qù dǎ gāo ěr fū qiú tā yào péi ā gōng xià wéi qí suǒ yǐ xīng qí tiān zǎo shàng jiù huí tái běi",
+      "id": "Aming, Xiaoyu, dan Jiahao satu tim. Selesai lari di lapangan, mereka mengobrol soal rencana akhir pekan. Xiaoyu ingin ke Yilan untuk berselancar; sepupunya seorang atlet selancar. Aming ada les biola Sabtu pagi, jadi mereka baru berangkat sore dan malamnya ke pasar malam. Xiaoyu mau membawa cat untuk melukis di pantai, sedangkan Aming ingin main kembang api di pantai. Jiahao bukan mau main golf, melainkan menemani kakeknya main go, jadi Minggu pagi dia sudah pulang ke Taipei."
+    },
+    "q": [
+      { "q": "小玉想去宜蘭做什麼？", "id": "Xiaoyu mau ke Yilan untuk apa?", "opts": ["下圍棋", "衝浪", "打高爾夫球"], "a": 1 },
+      { "q": "阿明星期六早上要做什麼？", "id": "Aming mau apa Sabtu pagi?", "opts": ["上小提琴課", "逛夜市", "畫畫"], "a": 0 },
+      { "q": "家豪星期天要陪誰？", "id": "Hari Minggu Jiahao menemani siapa?", "opts": ["爸爸", "表哥", "阿公"], "a": 2 }
+    ],
+    "note": { "zh": "宜蘭衝浪", "id": "Pantai di Yilan, misalnya Wai'ao (外澳), terkenal untuk belajar selancar; banyak toko menyewakan papan dan memberi les singkat untuk pemula." }
+  },
+  {
+    "id": "krj-03",
+    "topic": "工作",
+    "lv": 3,
+    "title": { "zh": "高中同學會", "id": "Reuni teman SMA" },
+    "place": { "zh": "餐廳包廂", "id": "ruang privat restoran" },
+    "icon": "chat",
+    "cast": { "A": { "name": "雅婷", "g": "F" }, "B": { "name": "俊傑", "g": "M" }, "C": { "name": "佩珊", "g": "F" } },
+    "targets": ["程式設計師", "會計師", "上班族", "美髮師", "空服員", "大廚", "攝影師", "主持人", "音樂家", "藝術家"],
+    "grammar": [
+      { "k": "", "form": "聽說 + kalimat", "id": "聽說你妹妹現在是空服員？ = Katanya adikmu sekarang pramugari? 聽說 di awal kalimat berarti 'katanya / kudengar', untuk kabar yang kita dengar dari orang lain.", "line": 4 },
+      { "k": "b1_shide", "form": "是 + orang + V + 的", "id": "今天的菜是我先生做的 = masakan hari ini suamiku yang buat. Pola 是…的 menekankan siapa pelakunya untuk hal yang sudah terjadi.", "line": 6 }
+    ],
+    "lines": [
+      { "sp": "A", "zh": "俊傑，好久不見！你現在做什麼工作？", "py": "jùn jié hǎo jiǔ bú jiàn nǐ xiàn zài zuò shén me gōng zuò", "id": "Junjie, lama nggak ketemu! Sekarang kerja apa?" },
+      { "sp": "B", "zh": "我是程式設計師，每天都在用電腦。", "py": "wǒ shì chéng shì shè jì shī měi tiān dōu zài yòng diàn nǎo", "id": "Aku programmer, tiap hari di depan komputer." },
+      { "sp": "A", "zh": "我是會計師，也是每天打卡的上班族。", "py": "wǒ shì kuài jì shī yě shì měi tiān dǎ kǎ de shàng bān zú", "id": "Aku akuntan, juga pekerja kantoran yang tiap hari absen." },
+      { "sp": "C", "zh": "我還是美髮師，想剪頭髮可以來找我！", "py": "wǒ hái shì měi fǎ shī xiǎng jiǎn tóu fǎ kě yǐ lái zhǎo wǒ", "id": "Aku masih penata rambut, kalau mau potong rambut datang saja ke aku!" },
+      { "sp": "B", "zh": "好啊！雅婷，聽說你妹妹現在是空服員？", "py": "hǎo a yǎ tíng tīng shuō nǐ mèi mei xiàn zài shì kōng fú yuán", "id": "Boleh! Yating, katanya adikmu sekarang pramugari?" },
+      { "sp": "A", "zh": "對，她常常飛日本，很忙。", "py": "duì tā cháng cháng fēi rì běn hěn máng", "id": "Iya, dia sering terbang ke Jepang, sibuk sekali." },
+      { "sp": "C", "zh": "今天的菜是我先生做的，他是這家餐廳的大廚！", "py": "jīn tiān de cài shì wǒ xiān shēng zuò de tā shì zhè jiā cān tīng de dà chú", "id": "Masakan hari ini suamiku yang buat, dia kepala koki di restoran ini!" },
+      { "sp": "B", "zh": "真的很好吃！拍照的那位是誰？", "py": "zhēn de hěn hǎo chī pāi zhào de nà wèi shì shéi", "id": "Enak banget! Yang lagi motret itu siapa?" },
+      { "sp": "C", "zh": "你忘了嗎？他是我們班的同學，現在是攝影師。", "py": "nǐ wàng le ma tā shì wǒ men bān de tóng xué xiàn zài shì shè yǐng shī", "id": "Kamu lupa? Dia teman sekelas kita, sekarang jadi fotografer." },
+      { "sp": "A", "zh": "那今天的主持人呢？他好會說話！", "py": "nà jīn tiān de zhǔ chí rén ne tā hǎo huì shuō huà", "id": "Terus pembawa acara hari ini? Pintar banget dia ngomong!" },
+      { "sp": "C", "zh": "他是電視主持人，當然很會說話啊！", "py": "tā shì diàn shì zhǔ chí rén dāng rán hěn huì shuō huà a", "id": "Dia kan pembawa acara TV, jelas pintar ngomong!" },
+      { "sp": "B", "zh": "聽說我們班有一個同學在美國當音樂家？", "py": "tīng shuō wǒ men bān yǒu yí ge tóng xué zài měi guó dāng yīn yuè jiā", "id": "Katanya ada teman sekelas kita yang jadi musisi di Amerika?" },
+      { "sp": "C", "zh": "對，他太太是藝術家，他們都很忙。", "py": "duì tā tài tai shì yì shù jiā tā men dōu hěn máng", "id": "Iya, istrinya seniman, dua-duanya sibuk sekali." },
+      { "sp": "A", "zh": "大家都好棒！我們一起拍照吧！", "py": "dà jiā dōu hǎo bàng wǒ men yì qǐ pāi zhào ba", "id": "Semuanya hebat! Yuk kita foto bareng!" }
+    ],
+    "read": {
+      "zh": "雅婷去參加高中同學會。俊傑現在是程式設計師，雅婷是會計師，也是上班族。佩珊還是美髮師，她先生是這家餐廳的大廚，今天的菜是他做的。雅婷的妹妹是空服員，常常飛日本。一個同學現在是攝影師，他幫大家拍照。今天的主持人是電視主持人，很會說話。我們班也有一個同學在美國當音樂家，他太太是藝術家。",
+      "py": "yǎ tíng qù cān jiā gāo zhōng tóng xué huì jùn jié xiàn zài shì chéng shì shè jì shī yǎ tíng shì kuài jì shī yě shì shàng bān zú pèi shān hái shì měi fǎ shī tā xiān shēng shì zhè jiā cān tīng de dà chú jīn tiān de cài shì tā zuò de yǎ tíng de mèi mei shì kōng fú yuán cháng cháng fēi rì běn yí ge tóng xué xiàn zài shì shè yǐng shī tā bāng dà jiā pāi zhào jīn tiān de zhǔ chí rén shì diàn shì zhǔ chí rén hěn huì shuō huà wǒ men bān yě yǒu yí ge tóng xué zài měi guó dāng yīn yuè jiā tā tài tai shì yì shù jiā",
+      "id": "Yating datang ke reuni teman SMA. Junjie sekarang programmer, sedangkan Yating akuntan sekaligus pekerja kantoran. Peishan masih penata rambut; suaminya kepala koki di restoran ini, dan masakan hari ini dia yang buat. Adik Yating seorang pramugari yang sering terbang ke Jepang. Seorang teman sekelas sekarang jadi fotografer, dan dia memotret semua orang. Pembawa acara hari ini adalah pembawa acara TV, jadi pintar bicara. Ada juga teman sekelas yang menjadi musisi di Amerika, dan istrinya seorang seniman."
+    },
+    "q": [
+      { "q": "俊傑做什麼工作？", "id": "Junjie bekerja sebagai apa?", "opts": ["會計師", "程式設計師", "攝影師"], "a": 1 },
+      { "q": "雅婷的妹妹做什麼工作？", "id": "Adik Yating bekerja sebagai apa?", "opts": ["美髮師", "空服員", "大廚"], "a": 1 },
+      { "q": "今天的菜是誰做的？", "id": "Siapa yang memasak hari ini?", "opts": ["俊傑", "攝影師", "佩珊的先生"], "a": 2 }
+    ],
+    "note": { "zh": "同學會", "id": "Di Taiwan, reuni kelas (同學會) biasanya diadakan di restoran, dan biayanya sering dibagi rata yang disebut AA制." }
+  },
+  {
+    "id": "krj-04",
+    "topic": "工作",
+    "lv": 3,
+    "title": { "zh": "星期天當志工", "id": "Jadi relawan hari Minggu" },
+    "place": { "zh": "社區活動中心", "id": "balai warga" },
+    "icon": "heart",
+    "cast": { "A": { "name": "林阿姨", "g": "F" }, "B": { "name": "阿妮", "g": "F" } },
+    "targets": ["志工", "移工", "理髮師", "義工", "梯子", "工具箱", "螺絲起子", "鎚子", "清潔工"],
+    "grammar": [
+      { "k": "b1_dur", "form": "V + 了 + 時間 + 的 + O", "id": "他當了十年的義工 = dia sudah jadi relawan selama sepuluh tahun. Lama waktu (十年) diletakkan setelah 了 dan sebelum objek.", "line": 4 },
+      { "k": "", "form": "N + 就好", "id": "螺絲起子就好 = obeng saja sudah cukup. 就好 di akhir berarti 'itu saja sudah cukup', jadi tidak perlu yang lain.", "line": 9 }
+    ],
+    "lines": [
+      { "sp": "A", "zh": "阿妮，謝謝你星期天還來當志工！", "py": "ā nī xiè xie nǐ xīng qí tiān hái lái dāng zhì gōng", "id": "Ani, makasih ya hari Minggu masih datang jadi relawan!" },
+      { "sp": "B", "zh": "不客氣！我是移工，星期天放假。", "py": "bú kè qì wǒ shì yí gōng xīng qí tiān fàng jià", "id": "Sama-sama! Saya pekerja migran, hari Minggu libur." },
+      { "sp": "A", "zh": "今天理髮師會來，幫阿公阿嬤剪頭髮。", "py": "jīn tiān lǐ fǎ shī huì lái bāng ā gōng ā mā jiǎn tóu fǎ", "id": "Hari ini tukang cukur akan datang untuk memotong rambut para kakek-nenek." },
+      { "sp": "B", "zh": "理髮師也是志工嗎？", "py": "lǐ fǎ shī yě shì zhì gōng ma", "id": "Tukang cukurnya juga relawan?" },
+      { "sp": "A", "zh": "對，他當了十年的義工。義工跟志工一樣。", "py": "duì tā dāng le shí nián de yì gōng yì gōng gēn zhì gōng yí yàng", "id": "Iya, dia sudah sepuluh tahun jadi relawan. 義工 itu sama dengan 志工." },
+      { "sp": "B", "zh": "林阿姨，我可以幫什麼忙？", "py": "lín ā yí wǒ kě yǐ bāng shén me máng", "id": "Bu Lin, saya bisa bantu apa?" },
+      { "sp": "A", "zh": "那個燈壞了，你可以拿梯子來嗎？", "py": "nà ge dēng huài le nǐ kě yǐ ná tī zi lái ma", "id": "Lampu itu rusak, bisa tolong ambilkan tangga?" },
+      { "sp": "B", "zh": "好。工具箱在哪裡？", "py": "hǎo gōng jù xiāng zài nǎ lǐ", "id": "Baik. Kotak perkakasnya di mana?" },
+      { "sp": "A", "zh": "在門口，裡面有螺絲起子和鎚子。", "py": "zài mén kǒu lǐ miàn yǒu luó sī qǐ zi hé chuí zi", "id": "Di dekat pintu, di dalamnya ada obeng dan palu." },
+      { "sp": "B", "zh": "螺絲起子就好，不用鎚子。", "py": "luó sī qǐ zi jiù hǎo bú yòng chuí zi", "id": "Obeng saja cukup, nggak perlu palu." },
+      { "sp": "A", "zh": "小心！我在下面幫你抓著梯子。", "py": "xiǎo xīn wǒ zài xià miàn bāng nǐ zhuā zhe tī zi", "id": "Hati-hati! Saya pegangi tangganya dari bawah." },
+      { "sp": "B", "zh": "可以了，燈修好了！地上都是頭髮，我來掃地吧？", "py": "kě yǐ le dēng xiū hǎo le dì shàng dōu shì tóu fǎ wǒ lái sǎo dì ba", "id": "Sudah, lampunya beres! Lantainya penuh rambut, saya sapu ya?" },
+      { "sp": "A", "zh": "不用，清潔工等一下會來。辛苦了！", "py": "bú yòng qīng jié gōng děng yí xià huì lái xīn kǔ le", "id": "Nggak usah, petugas kebersihan sebentar lagi datang. Terima kasih atas kerja kerasmu!" },
+      { "sp": "B", "zh": "不辛苦！下個星期天我還會來。", "py": "bù xīn kǔ xià ge xīng qí tiān wǒ hái huì lái", "id": "Nggak capek kok! Minggu depan saya datang lagi." }
+    ],
+    "read": {
+      "zh": "星期天，阿妮在活動中心當志工。她是從印尼來的移工，星期天放假。今天理髮師來幫阿公阿嬤剪頭髮，他當了十年的義工。有一個燈壞了，阿妮拿梯子和工具箱來，把燈修好了。她只用了螺絲起子，沒用鎚子。林阿姨在下面幫她抓著梯子。地上都是頭髮，可是清潔工等一下會來掃地。",
+      "py": "xīng qí tiān ā nī zài huó dòng zhōng xīn dāng zhì gōng tā shì cóng yìn ní lái de yí gōng xīng qí tiān fàng jià jīn tiān lǐ fǎ shī lái bāng ā gōng ā mā jiǎn tóu fǎ tā dāng le shí nián de yì gōng yǒu yí ge dēng huài le ā nī ná tī zi hé gōng jù xiāng lái bǎ dēng xiū hǎo le tā zhǐ yòng le luó sī qǐ zi méi yòng chuí zi lín ā yí zài xià miàn bāng tā zhuā zhe tī zi dì shàng dōu shì tóu fǎ kě shì qīng jié gōng děng yí xià huì lái sǎo dì",
+      "id": "Hari Minggu, Ani menjadi relawan di balai warga. Dia pekerja migran dari Indonesia, dan hari Minggu dia libur. Hari ini tukang cukur datang memotong rambut para kakek-nenek; dia sudah sepuluh tahun menjadi relawan. Ada lampu yang rusak, jadi Ani membawa tangga dan kotak perkakas, lalu memperbaiki lampunya. Dia hanya memakai obeng, tidak memakai palu. Bu Lin memegangi tangga dari bawah. Lantainya penuh rambut, tapi petugas kebersihan sebentar lagi akan datang menyapu."
+    },
+    "q": [
+      { "q": "阿妮為什麼星期天可以來？", "id": "Kenapa Ani bisa datang hari Minggu?", "opts": ["她是理髮師", "她星期天放假", "她住在這裡"], "a": 1 },
+      { "q": "理髮師當義工多久了？", "id": "Sudah berapa lama tukang cukur itu jadi relawan?", "opts": ["一年", "五年", "十年"], "a": 2 },
+      { "q": "阿妮修燈的時候，沒用什麼？", "id": "Waktu memperbaiki lampu, apa yang tidak dipakai Ani?", "opts": ["梯子", "螺絲起子", "鎚子"], "a": 2 }
+    ],
+    "note": { "zh": "移工", "id": "Ada ratusan ribu pekerja migran Indonesia di Taiwan; pada hari Minggu banyak yang berkumpul di sekitar Stasiun Utama Taipei, dan sebagian ikut menjadi relawan." }
+  }
+]

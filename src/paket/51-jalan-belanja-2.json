@@ -1,0 +1,207 @@
+[
+  {
+    "id": "jln-05",
+    "topic": "旅行",
+    "lv": 3,
+    "title": { "zh": "坐遊覽車去南投", "id": "Naik bus wisata ke Nantou" },
+    "place": { "zh": "遊覽車上", "id": "di dalam bus wisata" },
+    "icon": "flag",
+    "cast": { "A": { "name": "導遊", "g": "F" }, "B": { "name": "小美", "g": "F" }, "C": { "name": "阿明", "g": "M" } },
+    "targets": ["遊覽車", "搭乘", "苗栗", "南投", "纜車", "安全帶", "警車", "消防車", "貨車", "彰化"],
+    "grammar": [
+      { "k": "ba", "form": "把 + O + V + 好", "id": "把 menaruh benda yang dikenai tindakan sebelum kata kerja: 請大家把安全帶繫好 = Tolong semuanya pasang sabuk pengamannya. 好 sesudah kata kerja berarti tindakannya selesai dengan beres. (繫 dibaca jì.)", "line": 4 },
+      { "k": "b1_haoxiang", "form": "好像 + kalimat", "id": "好像 = sepertinya / kelihatannya. Pemandu belum yakin apa yang terjadi, jadi ia bilang 好像有一台貨車撞到路邊的樹了.", "line": 7 }
+    ],
+    "lines": [
+      { "sp": "A", "zh": "大家早！歡迎搭乘我們的遊覽車。", "py": "dà jiā zǎo huān yíng dā chéng wǒ men de yóu lǎn chē", "id": "Selamat pagi semuanya! Selamat datang di bus wisata kami." },
+      { "sp": "B", "zh": "導遊好！我們今天先去哪裡？", "py": "dǎo yóu hǎo wǒ men jīn tiān xiān qù nǎ lǐ", "id": "Halo, Kak Pemandu! Hari ini kita ke mana dulu?" },
+      { "sp": "A", "zh": "我們會經過苗栗，下午到南投的日月潭。", "py": "wǒ men huì jīng guò miáo lì xià wǔ dào nán tóu de rì yuè tán", "id": "Kita akan melewati Miaoli, sore harinya sampai di Sun Moon Lake di Nantou." },
+      { "sp": "C", "zh": "日月潭有纜車嗎？我想坐！", "py": "rì yuè tán yǒu lǎn chē ma wǒ xiǎng zuò", "id": "Di Sun Moon Lake ada kereta gantung? Aku mau naik!" },
+      { "sp": "A", "zh": "有。車子要開了，請大家把安全帶繫好。", "py": "yǒu chē zi yào kāi le qǐng dà jiā bǎ ān quán dài jì hǎo", "id": "Ada. Busnya mau berangkat, semuanya tolong pasang sabuk pengaman." },
+      { "sp": "B", "zh": "咦，前面怎麼塞車了？", "py": "yí qián miàn zěn me sāi chē le", "id": "Lho, kenapa di depan macet?" },
+      { "sp": "C", "zh": "你看，有警車和消防車！", "py": "nǐ kàn yǒu jǐng chē hé xiāo fáng chē", "id": "Lihat, ada mobil polisi dan mobil pemadam kebakaran!" },
+      { "sp": "A", "zh": "好像有一台貨車撞到路邊的樹了。", "py": "hǎo xiàng yǒu yì tái huò chē zhuàng dào lù biān de shù le", "id": "Sepertinya ada truk yang menabrak pohon di pinggir jalan." },
+      { "sp": "B", "zh": "好可怕！我們也要小心一點。", "py": "hǎo kě pà wǒ men yě yào xiǎo xīn yì diǎn", "id": "Seram sekali! Kita juga harus lebih hati-hati." },
+      { "sp": "A", "zh": "別擔心，我們的司機開車很小心。", "py": "bié dān xīn wǒ men de sī jī kāi chē hěn xiǎo xīn", "id": "Jangan khawatir, sopir kita menyetir dengan hati-hati." },
+      { "sp": "C", "zh": "那我們會晚一點到南投嗎？", "py": "nà wǒ men huì wǎn yì diǎn dào nán tóu ma", "id": "Kalau begitu, kita bakal sampai di Nantou agak telat?" },
+      { "sp": "A", "zh": "會晚半個小時，可是還來得及坐纜車。", "py": "huì wǎn bàn ge xiǎo shí kě shì hái lái de jí zuò lǎn chē", "id": "Telat setengah jam, tapi masih sempat naik kereta gantung." },
+      { "sp": "B", "zh": "明天回台北的時候，會經過彰化嗎？", "py": "míng tiān huí tái běi de shí hòu huì jīng guò zhāng huà ma", "id": "Besok waktu pulang ke Taipei, kita lewat Changhua?" },
+      { "sp": "A", "zh": "會！中午我們在彰化吃肉圓。", "py": "huì zhōng wǔ wǒ men zài zhāng huà chī ròu yuán", "id": "Ya! Siangnya kita makan ròuyuán (bakso kenyal isi daging khas Changhua) di Changhua." }
+    ],
+    "read": {
+      "zh": "小美和阿明的公司去南投旅行。早上大家搭乘遊覽車出發，導遊請大家繫好安全帶。遊覽車經過苗栗的時候，前面塞車了。原來有一台貨車撞到路邊的樹，警車和消防車都來了。所以他們晚了半個小時才到南投。下午他們在日月潭坐了纜車。明天回台北的時候，他們要在彰化吃肉圓。",
+      "py": "xiǎo měi hé ā míng de gōng sī qù nán tóu lǚ xíng zǎo shàng dà jiā dā chéng yóu lǎn chē chū fā dǎo yóu qǐng dà jiā jì hǎo ān quán dài yóu lǎn chē jīng guò miáo lì de shí hòu qián miàn sāi chē le yuán lái yǒu yì tái huò chē zhuàng dào lù biān de shù jǐng chē hé xiāo fáng chē dōu lái le suǒ yǐ tā men wǎn le bàn ge xiǎo shí cái dào nán tóu xià wǔ tā men zài rì yuè tán zuò le lǎn chē míng tiān huí tái běi de shí hòu tā men yào zài zhāng huà chī ròu yuán",
+      "id": "Kantor Xiaomei dan A-Ming mengadakan wisata ke Nantou. Pagi-pagi semua orang berangkat naik bus wisata, dan pemandu meminta semua orang memasang sabuk pengaman. Saat bus melewati Miaoli, jalan di depan macet. Ternyata ada truk yang menabrak pohon di pinggir jalan, mobil polisi dan mobil pemadam kebakaran pun datang. Karena itu mereka baru sampai di Nantou setengah jam lebih lambat. Sore harinya mereka naik kereta gantung di Sun Moon Lake. Besok saat pulang ke Taipei, mereka akan makan ròuyuán di Changhua."
+    },
+    "q": [
+      { "q": "他們今天下午要去哪裡？", "id": "Ke mana mereka sore ini?", "opts": ["南投的日月潭", "苗栗的老街", "彰化的夜市"], "a": 0 },
+      { "q": "前面為什麼塞車？", "id": "Kenapa di depan macet?", "opts": ["下大雨了", "有一台貨車撞到路邊的樹", "遊覽車壞了"], "a": 1 },
+      { "q": "他們明天中午在哪裡吃飯？", "id": "Besok siang mereka makan di mana?", "opts": ["台北", "苗栗", "彰化"], "a": 2 }
+    ],
+    "note": { "zh": "員工旅遊", "id": "Banyak perusahaan di Taiwan mengadakan 員工旅遊 (wisata karyawan) dengan menyewa bus wisata; di dalam busnya sering ada karaoke dan pemandu yang bercerita sepanjang jalan." }
+  },
+  {
+    "id": "jln-06",
+    "topic": "旅行",
+    "lv": 3,
+    "title": { "zh": "連假要去哪裡玩？", "id": "Libur panjang mau ke mana?" },
+    "place": { "zh": "公司", "id": "kantor" },
+    "icon": "globe",
+    "cast": { "A": { "name": "小美", "g": "F" }, "B": { "name": "阿明", "g": "M" }, "C": { "name": "莉莉", "g": "F" } },
+    "targets": ["首爾", "曼谷", "峇里島", "河內", "雲林", "嘉義", "金門", "澳門", "上海", "紐西蘭"],
+    "grammar": [
+      { "k": "guo", "form": "V + 過", "id": "過 sesudah kata kerja menyatakan pengalaman: 曼谷我去過 = Aku pernah ke Bangkok. Bentuk negatifnya 還沒 + V + 過, seperti 我還沒去過金門 = Aku belum pernah ke Kinmen.", "line": 2 },
+      { "k": "b1_xian", "form": "先 + V1，再 + V2", "id": "先…再… menyatakan urutan: pertama…, setelah itu…. 我要先回雲林看爸媽，再去嘉義玩 = Aku pulang ke Yunlin dulu menengok orang tua, baru jalan-jalan ke Chiayi.", "line": 7 }
+    ],
+    "lines": [
+      { "sp": "B", "zh": "下個月有四天連假，你們要去哪裡玩？", "py": "xià ge yuè yǒu sì tiān lián jià nǐ men yào qù nǎ lǐ wán", "id": "Bulan depan ada libur panjang empat hari, kalian mau jalan-jalan ke mana?" },
+      { "sp": "A", "zh": "我想出國！首爾和曼谷的機票最便宜。", "py": "wǒ xiǎng chū guó shǒu ěr hé màn gǔ de jī piào zuì pián yí", "id": "Aku mau ke luar negeri! Tiket pesawat ke Seoul dan Bangkok paling murah." },
+      { "sp": "B", "zh": "曼谷我去過，四月太熱了。", "py": "màn gǔ wǒ qù guò sì yuè tài rè le", "id": "Aku pernah ke Bangkok, bulan April terlalu panas." },
+      { "sp": "C", "zh": "那你們來峇里島吧！我家就在那裡。", "py": "nà nǐ men lái bā lǐ dǎo ba wǒ jiā jiù zài nà lǐ", "id": "Kalau begitu, datang saja ke Bali! Rumahku di sana." },
+      { "sp": "A", "zh": "好啊！從台北飛峇里島要多久？", "py": "hǎo a cóng tái běi fēi bā lǐ dǎo yào duō jiǔ", "id": "Boleh! Dari Taipei terbang ke Bali berapa lama?" },
+      { "sp": "C", "zh": "大概五個小時。河內比較近，三個多小時。", "py": "dà gài wǔ ge xiǎo shí hé nèi bǐ jiào jìn sān ge duō xiǎo shí", "id": "Sekitar lima jam. Hanoi lebih dekat, tiga jam lebih." },
+      { "sp": "A", "zh": "阿明，你也要出國嗎？", "py": "ā míng nǐ yě yào chū guó ma", "id": "A-Ming, kamu juga mau ke luar negeri?" },
+      { "sp": "B", "zh": "不出國。我要先回雲林看爸媽，再去嘉義玩。", "py": "bù chū guó wǒ yào xiān huí yún lín kàn bà mā zài qù jiā yì wán", "id": "Nggak. Aku mau pulang dulu ke Yunlin menengok orang tua, lalu jalan-jalan ke Chiayi." },
+      { "sp": "C", "zh": "我還沒去過金門，聽說坐飛機只要一個小時。", "py": "wǒ hái méi qù guò jīn mén tīng shuō zuò fēi jī zhǐ yào yí ge xiǎo shí", "id": "Aku belum pernah ke Kinmen, katanya naik pesawat cuma sejam." },
+      { "sp": "A", "zh": "我也想去澳門和上海，可是四天太短了。", "py": "wǒ yě xiǎng qù ào mén hé shàng hǎi kě shì sì tiān tài duǎn le", "id": "Aku juga mau ke Makau dan Shanghai, tapi empat hari terlalu singkat." },
+      { "sp": "B", "zh": "我哥哥現在在紐西蘭打工度假，可以住一整年。", "py": "wǒ gē ge xiàn zài zài niǔ xī lán dǎ gōng dù jià kě yǐ zhù yì zhěng nián", "id": "Kakakku sekarang ikut working holiday di Selandia Baru, bisa tinggal di sana setahun penuh." },
+      { "sp": "C", "zh": "好羨慕喔！", "py": "hǎo xiàn mù o", "id": "Iri banget!" },
+      { "sp": "A", "zh": "好，我決定了，先買去首爾的機票！", "py": "hǎo wǒ jué dìng le xiān mǎi qù shǒu ěr de jī piào", "id": "Oke, aku sudah putuskan, beli tiket ke Seoul dulu!" },
+      { "sp": "C", "zh": "下次放假，一定要來峇里島喔！", "py": "xià cì fàng jià yí dìng yào lái bā lǐ dǎo o", "id": "Liburan berikutnya, kalian harus datang ke Bali, ya!" }
+    ],
+    "read": {
+      "zh": "下個月有四天連假，同事們都在聊旅行。小美想出國，因為首爾和曼谷的機票最便宜。阿明去過曼谷，他覺得四月太熱。莉莉的家在峇里島，她請大家去玩；她說去河內比較近。阿明不出國，他要先回雲林，再去嘉義；莉莉想去金門，小美也想去澳門和上海。阿明的哥哥在紐西蘭打工度假，可以住一整年。最後小美決定先去首爾。",
+      "py": "xià ge yuè yǒu sì tiān lián jià tóng shì men dōu zài liáo lǚ xíng xiǎo měi xiǎng chū guó yīn wèi shǒu ěr hé màn gǔ de jī piào zuì pián yí ā míng qù guò màn gǔ tā jué de sì yuè tài rè lì li de jiā zài bā lǐ dǎo tā qǐng dà jiā qù wán tā shuō qù hé nèi bǐ jiào jìn ā míng bù chū guó tā yào xiān huí yún lín zài qù jiā yì lì li xiǎng qù jīn mén xiǎo měi yě xiǎng qù ào mén hé shàng hǎi ā míng de gē ge zài niǔ xī lán dǎ gōng dù jià kě yǐ zhù yì zhěng nián zuì hòu xiǎo měi jué dìng xiān qù shǒu ěr",
+      "id": "Bulan depan ada libur panjang empat hari, dan para rekan kerja sedang mengobrol soal liburan. Xiaomei ingin ke luar negeri karena tiket ke Seoul dan Bangkok paling murah. A-Ming pernah ke Bangkok, menurutnya bulan April terlalu panas. Rumah Lili ada di Bali, dia mengajak semua orang berkunjung; katanya ke Hanoi lebih dekat. A-Ming tidak ke luar negeri, dia mau pulang ke Yunlin dulu lalu ke Chiayi; Lili ingin ke Kinmen, dan Xiaomei juga ingin ke Makau dan Shanghai. Kakak A-Ming ikut working holiday di Selandia Baru dan bisa tinggal di sana setahun penuh. Akhirnya Xiaomei memutuskan pergi ke Seoul dulu."
+    },
+    "q": [
+      { "q": "小美為什麼想去首爾或曼谷？", "id": "Kenapa Xiaomei ingin ke Seoul atau Bangkok?", "opts": ["機票最便宜", "她家在那裡", "那裡不熱"], "a": 0 },
+      { "q": "莉莉的家在哪裡？", "id": "Rumah Lili di mana?", "opts": ["河內", "峇里島", "金門"], "a": 1 },
+      { "q": "阿明連假要做什麼？", "id": "A-Ming mau melakukan apa saat libur panjang?", "opts": ["去紐西蘭打工", "去澳門和上海", "回雲林看爸媽"], "a": 2 }
+    ],
+    "note": { "zh": "連假", "id": "Kalau hari libur nasional di Taiwan jatuh dekat akhir pekan, jadilah 連假 (libur panjang); tiket pesawat dan kereta cepat habis, jadi orang biasanya memesan jauh-jauh hari." }
+  },
+  {
+    "id": "jln-07",
+    "topic": "旅行",
+    "lv": 3,
+    "title": { "zh": "騎公共腳踏車聊旅行", "id": "Bersepeda umum sambil ngobrol soal traveling" },
+    "place": { "zh": "新北的河邊", "id": "tepi sungai di New Taipei" },
+    "icon": "sun",
+    "cast": { "A": { "name": "佳玲", "g": "F" }, "B": { "name": "大偉", "g": "M" } },
+    "targets": ["公共腳踏車", "新北", "巴黎", "倫敦", "西班牙", "瑞士", "埃及", "紐約", "巴西", "俄羅斯"],
+    "grammar": [
+      { "k": "suiran", "form": "雖然…，可是…", "id": "雖然…可是… = walaupun…, tetapi…. 瑞士雖然很美，可是東西太貴了: bagian pertama mengakui hal baiknya, bagian kedua menyebut kekurangannya.", "line": 6 },
+      { "k": "b1x_ruguo", "form": "如果…，(還/就)…", "id": "如果 = kalau/jika, untuk syarat atau pengandaian. 如果我有錢，還想去巴西和俄羅斯 = Kalau aku punya uang, aku juga mau ke Brasil dan Rusia.", "line": 9 }
+    ],
+    "lines": [
+      { "sp": "A", "zh": "我們在這裡借公共腳踏車吧！", "py": "wǒ men zài zhè lǐ jiè gōng gòng jiǎo tà chē ba", "id": "Kita pinjam sepeda umum di sini, yuk!" },
+      { "sp": "B", "zh": "好，用悠遊卡刷一下就可以借。", "py": "hǎo yòng yōu yóu kǎ shuā yí xià jiù kě yǐ jiè", "id": "Oke, tinggal tempel EasyCard sudah bisa pinjam." },
+      { "sp": "A", "zh": "從這裡騎到淡水要多久？", "py": "cóng zhè lǐ qí dào dàn shuǐ yào duō jiǔ", "id": "Dari sini naik sepeda ke Tamsui berapa lama?" },
+      { "sp": "B", "zh": "大概一個小時。新北的河邊很漂亮喔。", "py": "dà gài yí ge xiǎo shí xīn běi de hé biān hěn piào liàng o", "id": "Sekitar satu jam. Tepi sungai di New Taipei indah, lho." },
+      { "sp": "A", "zh": "騎腳踏車讓我想到巴黎。我好想去巴黎！", "py": "qí jiǎo tà chē ràng wǒ xiǎng dào bā lí wǒ hǎo xiǎng qù bā lí", "id": "Naik sepeda bikin aku teringat Paris. Aku pengin banget ke Paris!" },
+      { "sp": "B", "zh": "我比較想去倫敦和西班牙。", "py": "wǒ bǐ jiào xiǎng qù lún dūn hé xī bān yá", "id": "Aku lebih pengin ke London dan Spanyol." },
+      { "sp": "A", "zh": "瑞士雖然很美，可是東西太貴了。", "py": "ruì shì suī rán hěn měi kě shì dōng xi tài guì le", "id": "Swiss memang indah, tapi barang-barangnya terlalu mahal." },
+      { "sp": "B", "zh": "我最想去埃及，看看那裡的沙漠。", "py": "wǒ zuì xiǎng qù āi jí kàn kan nà lǐ de shā mò", "id": "Yang paling ingin kudatangi itu Mesir, mau lihat gurunnya." },
+      { "sp": "A", "zh": "我姊姊在紐約工作，她叫我去紐約找她。", "py": "wǒ jiě jie zài niǔ yuē gōng zuò tā jiào wǒ qù niǔ yuē zhǎo tā", "id": "Kakak perempuanku kerja di New York, dia menyuruhku datang ke New York menemuinya." },
+      { "sp": "B", "zh": "如果我有錢，還想去巴西和俄羅斯。", "py": "rú guǒ wǒ yǒu qián hái xiǎng qù bā xī hé è luó sī", "id": "Kalau aku punya uang, aku juga mau ke Brasil dan Rusia." },
+      { "sp": "A", "zh": "哈哈，那你要先存錢！", "py": "hā hā nà nǐ yào xiān cún qián", "id": "Haha, kalau begitu kamu harus nabung dulu!" },
+      { "sp": "B", "zh": "對啊。今天先騎到淡水就好。", "py": "duì a jīn tiān xiān qí dào dàn shuǐ jiù hǎo", "id": "Iya. Hari ini cukup sampai Tamsui saja." },
+      { "sp": "A", "zh": "好，到了淡水再把公共腳踏車還回去。", "py": "hǎo dào le dàn shuǐ zài bǎ gōng gòng jiǎo tà chē huán huí qù", "id": "Oke, sampai di Tamsui baru kita kembalikan sepedanya." },
+      { "sp": "B", "zh": "不同的站也可以還，很方便。", "py": "bù tóng de zhàn yě kě yǐ huán hěn fāng biàn", "id": "Boleh dikembalikan di stasiun yang berbeda, praktis sekali." }
+    ],
+    "read": {
+      "zh": "週末佳玲和大偉在新北騎公共腳踏車。他們用悠遊卡借車，一起騎到淡水。佳玲想去巴黎，大偉比較想去倫敦和西班牙。佳玲覺得瑞士雖然很美，可是東西太貴了。大偉最想去埃及，佳玲的姊姊在紐約工作。如果大偉有錢，他還想去巴西和俄羅斯。",
+      "py": "zhōu mò jiā líng hé dà wěi zài xīn běi qí gōng gòng jiǎo tà chē tā men yòng yōu yóu kǎ jiè chē yì qǐ qí dào dàn shuǐ jiā líng xiǎng qù bā lí dà wěi bǐ jiào xiǎng qù lún dūn hé xī bān yá jiā líng jué de ruì shì suī rán hěn měi kě shì dōng xi tài guì le dà wěi zuì xiǎng qù āi jí jiā líng de jiě jie zài niǔ yuē gōng zuò rú guǒ dà wěi yǒu qián tā hái xiǎng qù bā xī hé è luó sī",
+      "id": "Akhir pekan, Jialing dan Dawei naik sepeda umum di New Taipei. Mereka meminjam sepeda dengan EasyCard, lalu bersepeda bersama ke Tamsui. Jialing ingin ke Paris, sedangkan Dawei lebih ingin ke London dan Spanyol. Menurut Jialing, Swiss memang indah, tapi barang-barangnya terlalu mahal. Dawei paling ingin ke Mesir, dan kakak perempuan Jialing bekerja di New York. Kalau Dawei punya uang, dia juga ingin ke Brasil dan Rusia."
+    },
+    "q": [
+      { "q": "他們怎麼借公共腳踏車？", "id": "Bagaimana mereka meminjam sepeda umum?", "opts": ["用悠遊卡", "用現金", "打電話"], "a": 0 },
+      { "q": "佳玲的姊姊在哪裡工作？", "id": "Kakak perempuan Jialing bekerja di mana?", "opts": ["巴黎", "紐約", "倫敦"], "a": 1 },
+      { "q": "大偉最想去哪裡？", "id": "Dawei paling ingin pergi ke mana?", "opts": ["瑞士", "西班牙", "埃及"], "a": 2 }
+    ],
+    "note": { "zh": "YouBike 微笑單車", "id": "Sepeda umum di Taiwan bernama YouBike (微笑單車); cukup tempel 悠遊卡 untuk meminjam, dan sepedanya boleh dikembalikan di stasiun YouBike lain, tidak harus di tempat meminjam." }
+  },
+  {
+    "id": "blj-05",
+    "topic": "購物",
+    "lv": 3,
+    "title": { "zh": "週年慶買睡衣", "id": "Beli piyama saat diskon ulang tahun mal" },
+    "place": { "zh": "百貨公司", "id": "department store" },
+    "icon": "bag",
+    "cast": { "A": { "name": "小美", "g": "F" }, "B": { "name": "店員", "g": "F" } },
+    "targets": ["睡衣", "棉布", "羊毛", "領子", "布料", "定價", "泳衣", "有貨", "運動服", "內褲", "絲襪", "圍裙"],
+    "grammar": [
+      { "k": "b1_yidian", "form": "有一點 + Adj", "id": "有一點 + kata sifat = agak… (biasanya untuk hal yang kurang disukai). 這件的領子有一點小 = Kerah yang ini agak kecil.", "line": 3 },
+      { "k": "b1_jiucai", "form": "waktu + 才 + V", "id": "才 sesudah keterangan waktu berarti 'baru' — lebih lambat dari yang diharapkan. 下星期一才有貨 = Baru ada stok Senin depan.", "line": 8 }
+    ],
+    "lines": [
+      { "sp": "B", "zh": "歡迎光臨！週年慶全部打八折喔。", "py": "huān yíng guāng lín zhōu nián qìng quán bù dǎ bā zhé o", "id": "Selamat datang! Lagi ada diskon ulang tahun mal, semuanya diskon 20% lho." },
+      { "sp": "A", "zh": "我想買睡衣，有沒有棉布的？", "py": "wǒ xiǎng mǎi shuì yī yǒu méi yǒu mián bù de", "id": "Saya mau beli piyama, ada yang dari katun?" },
+      { "sp": "B", "zh": "有，這件是棉布的。那件是羊毛的。", "py": "yǒu zhè jiàn shì mián bù de nà jiàn shì yáng máo de", "id": "Ada, yang ini katun. Yang itu wol." },
+      { "sp": "A", "zh": "羊毛的太熱了。這件的領子有一點小。", "py": "yáng máo de tài rè le zhè jiàn de lǐng zi yǒu yì diǎn xiǎo", "id": "Yang wol terlalu panas. Kerah yang ini agak kecil." },
+      { "sp": "B", "zh": "試試看這件，布料很軟，領子也比較大。", "py": "shì shi kàn zhè jiàn bù liào hěn ruǎn lǐng zi yě bǐ jiào dà", "id": "Coba yang ini, kainnya lembut, kerahnya juga lebih besar." },
+      { "sp": "A", "zh": "真的很舒服！定價是多少？", "py": "zhēn de hěn shū fú dìng jià shì duō shǎo", "id": "Nyaman banget! Harga aslinya berapa?" },
+      { "sp": "B", "zh": "定價一千二，打八折是九百六。", "py": "dìng jià yì qiān èr dǎ bā zhé shì jiǔ bǎi liù", "id": "Harga aslinya 1.200, setelah diskon 20% jadi 960." },
+      { "sp": "A", "zh": "好，我要這件。我還要一件泳衣。", "py": "hǎo wǒ yào zhè jiàn wǒ hái yào yí jiàn yǒng yī", "id": "Oke, saya ambil yang ini. Saya juga mau satu baju renang." },
+      { "sp": "B", "zh": "不好意思，你的尺寸下星期一才有貨。", "py": "bù hǎo yì si nǐ de chǐ cùn xià xīng qí yī cái yǒu huò", "id": "Maaf, ukuran Anda baru ada stok Senin depan." },
+      { "sp": "A", "zh": "那我先買運動服好了。在哪裡？", "py": "nà wǒ xiān mǎi yùn dòng fú hǎo le zài nǎ lǐ", "id": "Kalau begitu saya beli baju olahraga dulu deh. Di mana, ya?" },
+      { "sp": "B", "zh": "運動服在那邊。旁邊的內褲和絲襪買三送一。", "py": "yùn dòng fú zài nà biān páng biān de nèi kù hé sī wà mǎi sān sòng yī", "id": "Baju olahraga di sebelah sana. Celana dalam dan stoking di sebelahnya beli tiga gratis satu." },
+      { "sp": "A", "zh": "我媽媽喜歡做菜，你們有賣圍裙嗎？", "py": "wǒ mā ma xǐ huān zuò cài nǐ men yǒu mài wéi qún ma", "id": "Ibu saya suka masak, di sini jual celemek?" },
+      { "sp": "B", "zh": "有，在三樓。圍裙也都是棉布做的。", "py": "yǒu zài sān lóu wéi qún yě dōu shì mián bù zuò de", "id": "Ada, di lantai tiga. Celemeknya juga semua dari katun." },
+      { "sp": "A", "zh": "太好了，等一下我上去看看。", "py": "tài hǎo le děng yí xià wǒ shàng qù kàn kan", "id": "Bagus, nanti saya naik ke atas untuk lihat-lihat." }
+    ],
+    "read": {
+      "zh": "百貨公司週年慶的時候，小美去買睡衣。她想要棉布的，因為羊毛的太熱了。第一件睡衣的領子有一點小，第二件的布料很軟，領子也比較大。這件睡衣定價一千二，打八折以後是九百六。小美要的泳衣下星期一才有貨，所以她先買了運動服。店員說內褲和絲襪買三送一。最後，小美想去三樓給媽媽買一件圍裙。",
+      "py": "bǎi huò gōng sī zhōu nián qìng de shí hòu xiǎo měi qù mǎi shuì yī tā xiǎng yào mián bù de yīn wèi yáng máo de tài rè le dì yī jiàn shuì yī de lǐng zi yǒu yì diǎn xiǎo dì èr jiàn de bù liào hěn ruǎn lǐng zi yě bǐ jiào dà zhè jiàn shuì yī dìng jià yì qiān èr dǎ bā zhé yǐ hòu shì jiǔ bǎi liù xiǎo měi yào de yǒng yī xià xīng qí yī cái yǒu huò suǒ yǐ tā xiān mǎi le yùn dòng fú diàn yuán shuō nèi kù hé sī wà mǎi sān sòng yī zuì hòu xiǎo měi xiǎng qù sān lóu gěi mā ma mǎi yí jiàn wéi qún",
+      "id": "Saat diskon ulang tahun department store, Xiaomei pergi membeli piyama. Dia ingin yang dari katun karena yang dari wol terlalu panas. Kerah piyama pertama agak kecil; kain piyama kedua lembut dan kerahnya juga lebih besar. Harga asli piyama itu 1.200, setelah diskon 20% jadi 960. Baju renang yang diinginkan Xiaomei baru ada stok Senin depan, jadi dia membeli baju olahraga dulu. Pelayan toko bilang celana dalam dan stoking beli tiga gratis satu. Terakhir, Xiaomei ingin ke lantai tiga untuk membelikan ibunya celemek."
+    },
+    "q": [
+      { "q": "小美為什麼不要羊毛的睡衣？", "id": "Kenapa Xiaomei tidak mau piyama wol?", "opts": ["太熱了", "太貴了", "領子太小"], "a": 0 },
+      { "q": "這件睡衣打折以後多少錢？", "id": "Berapa harga piyama ini setelah diskon?", "opts": ["一千二", "九百六", "八百"], "a": 1 },
+      { "q": "泳衣什麼時候有貨？", "id": "Kapan baju renangnya ada stok?", "opts": ["今天", "明天", "下星期一"], "a": 2 }
+    ],
+    "note": { "zh": "週年慶", "id": "Setiap musim gugur, department store di Taiwan mengadakan 週年慶 (perayaan ulang tahun toko) dengan diskon besar dan bonus voucher, sehingga mal sangat ramai." }
+  },
+  {
+    "id": "blj-06",
+    "topic": "購物",
+    "lv": 3,
+    "title": { "zh": "去銀行換錢", "id": "Menukar uang di bank" },
+    "place": { "zh": "銀行", "id": "bank" },
+    "icon": "coin",
+    "cast": { "A": { "name": "小美", "g": "F" }, "B": { "name": "阿明", "g": "M" }, "C": { "name": "行員", "g": "F" } },
+    "targets": ["營業時間", "新臺幣", "日圓", "賣出", "歐元", "人民幣", "黃金", "加值", "儲值", "欠錢", "購物袋"],
+    "grammar": [
+      { "k": "ba", "form": "把 + A + 換成 + B", "id": "把…換成… = menukar A menjadi B. 我要把新臺幣換成日圓 = Saya mau menukar dolar Taiwan menjadi yen. Pola 把 menaruh benda yang dikenai tindakan sebelum kata kerja.", "line": 1 },
+      { "k": "", "form": "連 + N + 都 + V", "id": "連…都… = bahkan… pun…, untuk menekankan sesuatu yang ekstrem. 今天我連購物袋都不買了 = Hari ini tas belanja pun tidak kubeli (saking hematnya).", "line": 13 }
+    ],
+    "lines": [
+      { "sp": "A", "zh": "快一點！銀行的營業時間只到三點半。", "py": "kuài yì diǎn yín háng de yíng yè shí jiān zhǐ dào sān diǎn bàn", "id": "Cepat! Jam buka bank cuma sampai setengah empat." },
+      { "sp": "A", "zh": "你好，我要把新臺幣換成日圓。", "py": "nǐ hǎo wǒ yào bǎ xīn tái bì huàn chéng rì yuán", "id": "Halo, saya mau menukar dolar Taiwan ke yen Jepang." },
+      { "sp": "C", "zh": "好的。今天日圓比上個月便宜。", "py": "hǎo de jīn tiān rì yuán bǐ shàng ge yuè pián yí", "id": "Baik. Hari ini yen lebih murah daripada bulan lalu, lho." },
+      { "sp": "B", "zh": "請問，上面寫的「賣出」是什麼意思？", "py": "qǐng wèn shàng miàn xiě de mài chū shì shén me yì si", "id": "Permisi, tulisan 「賣出」 di atas itu artinya apa?" },
+      { "sp": "C", "zh": "賣出是銀行賣給客人的價錢。", "py": "mài chū shì yín háng mài gěi kè rén de jià qián", "id": "賣出 itu harga saat bank menjual (mata uang) ke nasabah." },
+      { "sp": "A", "zh": "那我也換一點歐元，暑假要去德國。", "py": "nà wǒ yě huàn yì diǎn ōu yuán shǔ jià yào qù dé guó", "id": "Kalau begitu saya tukar sedikit euro juga, liburan musim panas mau ke Jerman." },
+      { "sp": "B", "zh": "我有一些人民幣，可以換回新臺幣嗎？", "py": "wǒ yǒu yì xiē rén mín bì kě yǐ huàn huí xīn tái bì ma", "id": "Saya punya sedikit renminbi, bisa ditukar balik ke dolar Taiwan?" },
+      { "sp": "C", "zh": "可以。我們也有賣黃金，要不要看看？", "py": "kě yǐ wǒ men yě yǒu mài huáng jīn yào bú yào kàn kan", "id": "Bisa. Kami juga jual emas, mau lihat?" },
+      { "sp": "B", "zh": "黃金太貴了，我還是學生。", "py": "huáng jīn tài guì le wǒ hái shì xué shēng", "id": "Emas terlalu mahal, saya masih mahasiswa." },
+      { "sp": "A", "zh": "換完了！等一下我要去幫悠遊卡加值。", "py": "huàn wán le děng yí xià wǒ yào qù bāng yōu yóu kǎ jiā zhí", "id": "Sudah beres! Habis ini aku mau isi saldo EasyCard." },
+      { "sp": "B", "zh": "我也要去便利商店，幫手機遊戲儲值。", "py": "wǒ yě yào qù biàn lì shāng diàn bāng shǒu jī yóu xì chǔ zhí", "id": "Aku juga mau ke minimarket, isi saldo game di HP." },
+      { "sp": "A", "zh": "啊，錢都換成日圓了。可以借我兩百嗎？", "py": "à qián dōu huàn chéng rì yuán le kě yǐ jiè wǒ liǎng bǎi ma", "id": "Gawat, uangku sudah kutukar semua ke yen. Boleh pinjam dua ratus?" },
+      { "sp": "B", "zh": "好啦，可是欠錢要還！", "py": "hǎo la kě shì qiàn qián yào huán", "id": "Iya deh. Tapi utang harus dibayar, ya!" },
+      { "sp": "A", "zh": "一定還！今天我連購物袋都不買了。", "py": "yí dìng huán jīn tiān wǒ lián gòu wù dài dōu bù mǎi le", "id": "Pasti kubayar! Hari ini tas belanja pun nggak kubeli." }
+    ],
+    "read": {
+      "zh": "小美和阿明下午去銀行換錢。銀行的營業時間只到三點半，所以小美很急。小美把新臺幣換成日圓，也換了一點歐元；阿明把人民幣換回新臺幣。行員說，賣出是銀行賣給客人的價錢，她還問他們要不要買黃金。換完錢以後，小美要幫悠遊卡加值，阿明要幫手機遊戲儲值。小美的錢不夠，跟阿明借了兩百塊。阿明說欠錢要還，小美說一定會還，今天她連購物袋都不買了。",
+      "py": "xiǎo měi hé ā míng xià wǔ qù yín háng huàn qián yín háng de yíng yè shí jiān zhǐ dào sān diǎn bàn suǒ yǐ xiǎo měi hěn jí xiǎo měi bǎ xīn tái bì huàn chéng rì yuán yě huàn le yì diǎn ōu yuán ā míng bǎ rén mín bì huàn huí xīn tái bì háng yuán shuō mài chū shì yín háng mài gěi kè rén de jià qián tā hái wèn tā men yào bú yào mǎi huáng jīn huàn wán qián yǐ hòu xiǎo měi yào bāng yōu yóu kǎ jiā zhí ā míng yào bāng shǒu jī yóu xì chǔ zhí xiǎo měi de qián bú gòu gēn ā míng jiè le liǎng bǎi kuài ā míng shuō qiàn qián yào huán xiǎo měi shuō yí dìng huì huán jīn tiān tā lián gòu wù dài dōu bù mǎi le",
+      "id": "Sore hari Xiaomei dan A-Ming pergi ke bank untuk menukar uang. Jam buka bank hanya sampai pukul setengah empat, jadi Xiaomei terburu-buru. Xiaomei menukar dolar Taiwan ke yen, juga menukar sedikit euro; A-Ming menukar renminbi kembali ke dolar Taiwan. Petugas bank menjelaskan bahwa 賣出 adalah harga ketika bank menjual kepada nasabah, lalu menawari mereka membeli emas. Setelah selesai, Xiaomei mau mengisi saldo EasyCard, dan A-Ming mau mengisi saldo game di HP. Uang Xiaomei tidak cukup, jadi dia meminjam dua ratus dolar dari A-Ming. A-Ming bilang utang harus dibayar; Xiaomei berjanji pasti membayarnya, dan hari ini dia bahkan tidak membeli tas belanja."
+    },
+    "q": [
+      { "q": "小美要把什麼換成日圓？", "id": "Apa yang ingin Xiaomei tukar menjadi yen?", "opts": ["人民幣", "新臺幣", "歐元"], "a": 1 },
+      { "q": "「賣出」是什麼意思？", "id": "Apa arti 「賣出」?", "opts": ["銀行賣給客人的價錢", "客人賣給銀行的價錢", "黃金的價錢"], "a": 0 },
+      { "q": "小美跟阿明借了多少錢？", "id": "Berapa uang yang Xiaomei pinjam dari A-Ming?", "opts": ["一百塊", "兩百塊", "五百塊"], "a": 1 }
+    ],
+    "note": { "zh": "銀行營業時間", "id": "Bank di Taiwan umumnya hanya buka Senin–Jumat pukul 09.00–15.30, jadi kalau perlu menukar uang di luar jam itu, orang biasanya ke bank di bandara." }
+  }
+]

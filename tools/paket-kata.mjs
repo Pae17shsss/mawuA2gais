@@ -17,12 +17,14 @@ for (const f of ['ctx.js', 'sd.js']) corpus += fs.readFileSync(path.join(root, f
 const pk = path.join(root, 'src/paket');
 if (fs.existsSync(pk)) for (const f of fs.readdirSync(pk)) if (f.endsWith('.json')) corpus += fs.readFileSync(path.join(pk, f), 'utf8');
 const han = corpus.match(/[\u3400-\u9fff]+/g).join('|');
+// "筷(子)" → ["筷子","筷"]: bentuk lengkap dulu; bentuk pendek hanya dihitung kalau ≥2 huruf (hindari huruf tunggal yang ada di mana-mana)
+const forms = w => { const full = w.replace(/[()（）]/g, ''); const short = w.replace(/[(（][^)）]*[)）]/g, ''); return full === short || [...short].length < 2 ? [full] : [full, short]; };
 const count = w => { let n = 0, k = -1; while ((k = han.indexOf(w, k + 1)) >= 0 && n < 50) n++; return n; };
 const out = {};
 for (const w of W) {
   if (w.l > 3 || w.dom === 'ee' || w.dom === 'semi') continue;
   const c = w.c || '其他';
-  (out[c] = out[c] || []).push({ hz: w.w, py: w.p, id: w.m[0], lv: w.l, pos: w.o, n: count(w.w) });
+  (out[c] = out[c] || []).push({ hz: w.w, py: w.p, id: w.m[0], lv: w.l, pos: w.o, n: Math.max(...forms(w.w).map(count)) });
 }
 const sum = {};
 for (const c in out) { out[c].sort((a, b) => a.n - b.n || a.lv - b.lv); sum[c] = { all: out[c].length, yatim: out[c].filter(x => x.n === 0).length, jarang: out[c].filter(x => x.n > 0 && x.n < 3).length }; }

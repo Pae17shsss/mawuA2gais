@@ -1,0 +1,1423 @@
+[
+  {
+    "id": "mkn-09",
+    "topic": "飲食",
+    "lv": 3,
+    "title": {
+      "zh": "跟媽媽去菜市場",
+      "id": "Ke pasar tradisional bersama Ibu"
+    },
+    "place": {
+      "zh": "菜市場",
+      "id": "pasar tradisional"
+    },
+    "icon": "cart",
+    "cast": {
+      "A": {
+        "name": "小雯",
+        "g": "F"
+      },
+      "B": {
+        "name": "媽媽",
+        "g": "F"
+      },
+      "C": {
+        "name": "老闆",
+        "g": "M"
+      }
+    },
+    "targets": [
+      "白蘿蔔",
+      "青江菜",
+      "花椰菜",
+      "青花菜",
+      "豆芽菜",
+      "絲瓜",
+      "冬瓜",
+      "九層塔",
+      "絞肉"
+    ],
+    "grammar": [
+      {
+        "k": "mw",
+        "form": "數字 + 量詞 + 名詞",
+        "id": "一把青江菜 = seikat pakcoy. Sayur memakai kata penggolong yang berbeda: 一條白蘿蔔 (yang panjang), 一把青江菜 (seikat), 一顆青花菜 (yang bulat), 一塊冬瓜 (sepotong).",
+        "line": 3
+      },
+      {
+        "k": "b1x_yiyang",
+        "form": "A + 和/跟 + B + 有什麼不一樣？",
+        "id": "花椰菜和青花菜有什麼不一樣？ = Apa bedanya kembang kol dan brokoli? Pola ini dipakai untuk menanyakan perbedaan dua hal; jawabannya bisa 一樣 (sama) atau 不一樣 (berbeda).",
+        "line": 4
+      }
+    ],
+    "lines": [
+      {
+        "sp": "C",
+        "zh": "來看看！今天的菜都很新鮮！",
+        "py": "lái kàn kan jīn tiān de cài dōu hěn xīn xiān",
+        "id": "Ayo lihat-lihat! Sayur hari ini segar semua!"
+      },
+      {
+        "sp": "B",
+        "zh": "老闆，白蘿蔔一條多少錢？",
+        "py": "lǎo bǎn bái luó bo yì tiáo duō shǎo qián",
+        "id": "Pak, lobak putih satu batang berapa?"
+      },
+      {
+        "sp": "C",
+        "zh": "一條四十。冬天的白蘿蔔最甜。",
+        "py": "yì tiáo sì shí dōng tiān de bái luó bo zuì tián",
+        "id": "Empat puluh dolar sebatang. Lobak putih musim dingin paling manis."
+      },
+      {
+        "sp": "B",
+        "zh": "好，給我一條，再來一把青江菜。",
+        "py": "hǎo gěi wǒ yì tiáo zài lái yì bǎ qīng jiāng cài",
+        "id": "Oke, saya ambil satu, tambah seikat pakcoy."
+      },
+      {
+        "sp": "A",
+        "zh": "媽，花椰菜和青花菜有什麼不一樣？",
+        "py": "mā huā yé cài hé qīng huā cài yǒu shén me bù yí yàng",
+        "id": "Ma, kembang kol sama brokoli bedanya apa?"
+      },
+      {
+        "sp": "C",
+        "zh": "花椰菜是白色的，青花菜是綠色的。",
+        "py": "huā yé cài shì bái sè de qīng huā cài shì lǜ sè de",
+        "id": "Kembang kol warnanya putih, brokoli warnanya hijau."
+      },
+      {
+        "sp": "A",
+        "zh": "我喜歡綠色的，買一顆青花菜吧。",
+        "py": "wǒ xǐ huān lǜ sè de mǎi yì kē qīng huā cài ba",
+        "id": "Aku suka yang hijau, beli satu brokoli saja."
+      },
+      {
+        "sp": "B",
+        "zh": "好。絲瓜來兩條，豆芽菜一包。",
+        "py": "hǎo sī guā lái liǎng tiáo dòu yá cài yì bāo",
+        "id": "Oke. Oyong dua batang, tauge satu bungkus."
+      },
+      {
+        "sp": "C",
+        "zh": "冬瓜要不要？煮湯很好喝。",
+        "py": "dōng guā yào bú yào zhǔ tāng hěn hǎo hē",
+        "id": "Mau kundur? Enak sekali dibuat sup."
+      },
+      {
+        "sp": "B",
+        "zh": "冬瓜太大了，我只要一塊，可以嗎？",
+        "py": "dōng guā tài dà le wǒ zhǐ yào yí kuài kě yǐ ma",
+        "id": "Kundurnya terlalu besar, saya mau sepotong saja, boleh?"
+      },
+      {
+        "sp": "C",
+        "zh": "沒問題。九層塔送你，炒蛋很香！",
+        "py": "méi wèn tí jiǔ céng tǎ sòng nǐ chǎo dàn hěn xiāng",
+        "id": "Tidak masalah. Kemanginya gratis buat Ibu, enak ditumis dengan telur!"
+      },
+      {
+        "sp": "A",
+        "zh": "謝謝老闆！媽，再來買什麼？",
+        "py": "xiè xie lǎo bǎn mā zài lái mǎi shén me",
+        "id": "Terima kasih, Pak! Ma, habis ini beli apa?"
+      },
+      {
+        "sp": "B",
+        "zh": "再買一點絞肉，晚上包餃子。",
+        "py": "zài mǎi yì diǎn jiǎo ròu wǎn shàng bāo jiǎo zi",
+        "id": "Beli sedikit daging cincang, nanti malam kita bikin pangsit."
+      }
+    ],
+    "read": {
+      "zh": "小雯跟媽媽去菜市場買菜。媽媽買了一條白蘿蔔和一把青江菜。小雯不知道花椰菜和青花菜有什麼不一樣，老闆說青花菜是綠色的。她們也買了絲瓜和豆芽菜。冬瓜太大了，所以老闆只賣她們一塊，還送她們九層塔。最後媽媽還買了一點絞肉，晚上要包餃子。",
+      "py": "xiǎo wén gēn mā ma qù cài shì chǎng mǎi cài mā ma mǎi le yì tiáo bái luó bo hé yì bǎ qīng jiāng cài xiǎo wén bù zhī dào huā yé cài hé qīng huā cài yǒu shén me bù yí yàng lǎo bǎn shuō qīng huā cài shì lǜ sè de tā men yě mǎi le sī guā hé dòu yá cài dōng guā tài dà le suǒ yǐ lǎo bǎn zhǐ mài tā men yí kuài hái sòng tā men jiǔ céng tǎ zuì hòu mā ma hái mǎi le yì diǎn jiǎo ròu wǎn shàng yào bāo jiǎo zi",
+      "id": "Xiaowen pergi belanja sayur ke pasar tradisional bersama ibunya. Ibu membeli sebatang lobak putih dan seikat pakcoy. Xiaowen tidak tahu bedanya kembang kol dan brokoli; penjualnya bilang brokoli itu yang hijau. Mereka juga membeli oyong dan tauge. Kundurnya terlalu besar, jadi penjual menjual sepotong saja kepada mereka, dan memberi kemangi gratis. Terakhir, Ibu membeli sedikit daging cincang untuk membuat pangsit nanti malam."
+    },
+    "q": [
+      {
+        "q": "媽媽買了幾條白蘿蔔？",
+        "id": "Ibu membeli berapa batang lobak putih?",
+        "opts": [
+          "一條",
+          "兩條",
+          "三條"
+        ],
+        "a": 0
+      },
+      {
+        "q": "青花菜是什麼顏色的？",
+        "id": "Brokoli warnanya apa?",
+        "opts": [
+          "白的",
+          "綠的",
+          "紅的"
+        ],
+        "a": 1
+      },
+      {
+        "q": "老闆送她們什麼？",
+        "id": "Penjual memberi mereka apa secara gratis?",
+        "opts": [
+          "冬瓜",
+          "絞肉",
+          "九層塔"
+        ],
+        "a": 2
+      }
+    ],
+    "note": {
+      "zh": "送蔥",
+      "id": "Di pasar tradisional Taiwan, penjual sayur sering memberi bonus daun bawang atau kemangi kepada pembeli, apalagi pelanggan tetap."
+    }
+  },
+  {
+    "id": "mkn-10",
+    "topic": "飲食",
+    "lv": 3,
+    "title": {
+      "zh": "吃日本料理",
+      "id": "Makan masakan Jepang"
+    },
+    "place": {
+      "zh": "日本料理店",
+      "id": "restoran Jepang"
+    },
+    "icon": "globe",
+    "cast": {
+      "A": {
+        "name": "阿明",
+        "g": "M"
+      },
+      "B": {
+        "name": "怡君",
+        "g": "F"
+      },
+      "C": {
+        "name": "店員",
+        "g": "F"
+      }
+    },
+    "targets": [
+      "日本料理",
+      "壽司",
+      "鮭魚",
+      "鮪魚",
+      "魚肉",
+      "炸豬排",
+      "咖哩飯",
+      "微辣",
+      "脆",
+      "茶杯"
+    ],
+    "grammar": [
+      {
+        "k": "b1_dur",
+        "form": "時間 + 沒 + V + 了",
+        "id": "我很久沒吃日本料理了 = Sudah lama saya tidak makan masakan Jepang. 很久 + 沒 + V + 了 menyatakan sesuatu sudah lama tidak dilakukan sampai sekarang.",
+        "line": 1
+      },
+      {
+        "k": "guo",
+        "form": "V + 過",
+        "id": "你吃過嗎？ = Kamu pernah makan? 過 sesudah kata kerja menunjukkan pengalaman. Jawaban negatifnya 沒吃過 = belum pernah makan.",
+        "line": 2
+      }
+    ],
+    "lines": [
+      {
+        "sp": "C",
+        "zh": "歡迎光臨！兩位嗎？這是菜單。",
+        "py": "huān yíng guāng lín liǎng wèi ma zhè shì cài dān",
+        "id": "Selamat datang! Berdua? Ini menunya."
+      },
+      {
+        "sp": "A",
+        "zh": "我很久沒吃日本料理了！",
+        "py": "wǒ hěn jiǔ méi chī rì běn liào lǐ le",
+        "id": "Sudah lama aku tidak makan masakan Jepang!"
+      },
+      {
+        "sp": "B",
+        "zh": "這家的壽司很有名，你吃過嗎？",
+        "py": "zhè jiā de shòu sī hěn yǒu míng nǐ chī guò ma",
+        "id": "Sushi di sini terkenal, kamu pernah coba?"
+      },
+      {
+        "sp": "A",
+        "zh": "沒吃過。鮭魚和鮪魚哪個比較好吃？",
+        "py": "méi chī guò guī yú hé wěi yú nǎ ge bǐ jiào hǎo chī",
+        "id": "Belum pernah. Salmon atau tuna, mana yang lebih enak?"
+      },
+      {
+        "sp": "B",
+        "zh": "都好吃！這裡的魚肉很新鮮。",
+        "py": "dōu hǎo chī zhè lǐ de yú ròu hěn xīn xiān",
+        "id": "Dua-duanya enak! Daging ikan di sini segar sekali."
+      },
+      {
+        "sp": "A",
+        "zh": "那我們點一盤鮭魚壽司吧。",
+        "py": "nà wǒ men diǎn yì pán guī yú shòu sī ba",
+        "id": "Kalau begitu kita pesan sepiring sushi salmon, ya."
+      },
+      {
+        "sp": "B",
+        "zh": "我還想吃炸豬排，外面很脆。",
+        "py": "wǒ hái xiǎng chī zhà zhū pái wài miàn hěn cuì",
+        "id": "Aku juga mau katsu babi, luarnya renyah."
+      },
+      {
+        "sp": "A",
+        "zh": "我要咖哩飯。請問咖哩會辣嗎？",
+        "py": "wǒ yào gā lí fàn qǐng wèn gā lí huì là ma",
+        "id": "Aku mau nasi kari. Permisi, karinya pedas tidak?"
+      },
+      {
+        "sp": "C",
+        "zh": "有一點，是微辣的。",
+        "py": "yǒu yì diǎn shì wéi là de",
+        "id": "Sedikit, pedasnya ringan."
+      },
+      {
+        "sp": "A",
+        "zh": "微辣沒問題，我很會吃辣。",
+        "py": "wéi là méi wèn tí wǒ hěn huì chī là",
+        "id": "Sedikit pedas tidak masalah, aku kuat makan pedas."
+      },
+      {
+        "sp": "C",
+        "zh": "好的。熱茶在這裡，茶杯在桌上。",
+        "py": "hǎo de rè chá zài zhè lǐ chá bēi zài zhuō shàng",
+        "id": "Baik. Teh panasnya di sini, cangkir tehnya di atas meja."
+      },
+      {
+        "sp": "B",
+        "zh": "謝謝。阿明，幫我倒一杯好嗎？",
+        "py": "xiè xie ā míng bāng wǒ dào yì bēi hǎo ma",
+        "id": "Terima kasih. Aming, tolong tuangkan secangkir untukku, ya?"
+      },
+      {
+        "sp": "A",
+        "zh": "好，小心燙喔！",
+        "py": "hǎo xiǎo xīn tàng o",
+        "id": "Oke, hati-hati panas, ya!"
+      }
+    ],
+    "read": {
+      "zh": "阿明和怡君去吃日本料理。阿明很久沒吃了，也沒吃過這家的壽司，所以他們點了一盤鮭魚壽司。怡君說這裡的魚肉很新鮮，鮪魚也很好吃。怡君點了炸豬排，外面很脆。阿明點了咖哩飯，是微辣的。最後阿明拿了茶杯，幫怡君倒了一杯熱茶。",
+      "py": "ā míng hé yí jūn qù chī rì běn liào lǐ ā míng hěn jiǔ méi chī le yě méi chī guò zhè jiā de shòu sī suǒ yǐ tā men diǎn le yì pán guī yú shòu sī yí jūn shuō zhè lǐ de yú ròu hěn xīn xiān wěi yú yě hěn hǎo chī yí jūn diǎn le zhà zhū pái wài miàn hěn cuì ā míng diǎn le gā lí fàn shì wéi là de zuì hòu ā míng ná le chá bēi bāng yí jūn dào le yì bēi rè chá",
+      "id": "Aming dan Yijun pergi makan masakan Jepang. Aming sudah lama tidak makan masakan Jepang dan belum pernah mencoba sushi di tempat ini, jadi mereka memesan sepiring sushi salmon. Yijun bilang daging ikan di sini segar, tunanya juga enak. Yijun memesan katsu babi yang luarnya renyah. Aming memesan nasi kari yang sedikit pedas. Terakhir, Aming mengambil cangkir teh dan menuangkan secangkir teh panas untuk Yijun."
+    },
+    "q": [
+      {
+        "q": "怡君點了什麼？",
+        "id": "Yijun memesan apa?",
+        "opts": [
+          "炸豬排",
+          "咖哩飯",
+          "鮪魚壽司"
+        ],
+        "a": 0
+      },
+      {
+        "q": "咖哩飯辣不辣？",
+        "id": "Nasi karinya pedas atau tidak?",
+        "opts": [
+          "非常辣",
+          "微辣",
+          "不辣"
+        ],
+        "a": 1
+      },
+      {
+        "q": "阿明以前吃過這家的壽司嗎？",
+        "id": "Apakah Aming pernah makan sushi di tempat ini sebelumnya?",
+        "opts": [
+          "吃過很多次",
+          "沒吃過",
+          "每天吃"
+        ],
+        "a": 1
+      }
+    ],
+    "note": {
+      "zh": "日式料理",
+      "id": "Masakan Jepang sangat populer di Taiwan; di banyak restoran Jepang, teh hijau panas disediakan gratis dan boleh dituang sendiri."
+    }
+  },
+  {
+    "id": "mkn-11",
+    "topic": "飲食",
+    "lv": 3,
+    "title": {
+      "zh": "下班去熱炒店",
+      "id": "Ke restoran tumisan sepulang kerja"
+    },
+    "place": {
+      "zh": "熱炒店",
+      "id": "restoran tumisan"
+    },
+    "icon": "bolt",
+    "cast": {
+      "A": {
+        "name": "志明",
+        "g": "M"
+      },
+      "B": {
+        "name": "雅芳",
+        "g": "F"
+      },
+      "C": {
+        "name": "老闆",
+        "g": "M"
+      }
+    },
+    "targets": [
+      "螃蟹",
+      "牡蠣",
+      "鯖魚",
+      "魷魚",
+      "炒青菜",
+      "小菜",
+      "辣椒醬",
+      "玻璃杯",
+      "飯碗",
+      "白米"
+    ],
+    "grammar": [
+      {
+        "k": "b1_shide",
+        "form": "主語 + 是 + 時間 + V + 的",
+        "id": "螃蟹和牡蠣都是早上剛到的 = Kepiting dan tiramnya baru datang tadi pagi. Pola 是…的 dipakai untuk menekankan kapan (atau di mana, bagaimana) sesuatu terjadi; di sini yang ditekankan adalah 早上.",
+        "line": 3
+      },
+      {
+        "k": "ma",
+        "form": "V + 不 + V？",
+        "id": "要不要一盤炒青菜？ = Mau sepiring tumis sayur atau tidak? Bentuk V不V adalah cara bertanya ya/tidak tanpa 嗎. Perhatikan 不 di sini berubah nada menjadi bú: yào bú yào.",
+        "line": 6
+      }
+    ],
+    "lines": [
+      {
+        "sp": "C",
+        "zh": "歡迎！幾位？",
+        "py": "huān yíng jǐ wèi",
+        "id": "Selamat datang! Berapa orang?"
+      },
+      {
+        "sp": "A",
+        "zh": "四位。先給我們四個玻璃杯。",
+        "py": "sì wèi xiān gěi wǒ men sì ge bō li bēi",
+        "id": "Empat orang. Tolong kasih kami empat gelas kaca dulu."
+      },
+      {
+        "sp": "B",
+        "zh": "老闆，今天有什麼新鮮的海鮮？",
+        "py": "lǎo bǎn jīn tiān yǒu shén me xīn xiān de hǎi xiān",
+        "id": "Pak, hari ini ada seafood segar apa?"
+      },
+      {
+        "sp": "C",
+        "zh": "螃蟹和牡蠣都是早上剛到的。",
+        "py": "páng xiè hé mǔ lì dōu shì zǎo shàng gāng dào de",
+        "id": "Kepiting dan tiramnya baru datang tadi pagi."
+      },
+      {
+        "sp": "A",
+        "zh": "那螃蟹來一隻，牡蠣煮湯。",
+        "py": "nà páng xiè lái yì zhī mǔ lì zhǔ tāng",
+        "id": "Kalau begitu kepitingnya satu ekor, tiramnya dibuat sup."
+      },
+      {
+        "sp": "B",
+        "zh": "我還想吃烤鯖魚和三杯魷魚。",
+        "py": "wǒ hái xiǎng chī kǎo qīng yú hé sān bēi yóu yú",
+        "id": "Aku juga mau ikan makerel bakar dan cumi sanbei."
+      },
+      {
+        "sp": "C",
+        "zh": "好。要不要一盤炒青菜？",
+        "py": "hǎo yào bú yào yì pán chǎo qīng cài",
+        "id": "Baik. Mau sepiring tumis sayur?"
+      },
+      {
+        "sp": "A",
+        "zh": "要。小菜可以自己拿嗎？",
+        "py": "yào xiǎo cài kě yǐ zì jǐ ná ma",
+        "id": "Mau. Lauk kecilnya boleh ambil sendiri?"
+      },
+      {
+        "sp": "C",
+        "zh": "可以，小菜在冰箱裡，一盤三十。",
+        "py": "kě yǐ xiǎo cài zài bīng xiāng lǐ yì pán sān shí",
+        "id": "Boleh, lauk kecil ada di kulkas, tiga puluh dolar sepiring."
+      },
+      {
+        "sp": "B",
+        "zh": "白飯怎麼算？",
+        "py": "bái fàn zěn me suàn",
+        "id": "Nasi putihnya dihitung bagaimana?"
+      },
+      {
+        "sp": "C",
+        "zh": "白飯免費，飯碗在電鍋旁邊。",
+        "py": "bái fàn miǎn fèi fàn wǎn zài diàn guō páng biān",
+        "id": "Nasi putih gratis, mangkuk nasinya di sebelah rice cooker."
+      },
+      {
+        "sp": "A",
+        "zh": "哇，這個白飯好香！",
+        "py": "wā zhè ge bái fàn hǎo xiāng",
+        "id": "Wah, nasi putihnya wangi sekali!"
+      },
+      {
+        "sp": "C",
+        "zh": "因為我們用台東的白米。",
+        "py": "yīn wèi wǒ men yòng tái dōng de bái mǐ",
+        "id": "Karena kami pakai beras putih dari Taitung."
+      },
+      {
+        "sp": "B",
+        "zh": "魷魚來了！我要加一點辣椒醬。",
+        "py": "yóu yú lái le wǒ yào jiā yì diǎn là jiāo jiàng",
+        "id": "Cuminya datang! Aku mau tambah sedikit saus cabai."
+      }
+    ],
+    "read": {
+      "zh": "下班以後，志明和雅芳跟同事去熱炒店吃飯。他們先拿了四個玻璃杯。老闆說螃蟹和牡蠣都很新鮮，所以他們點了螃蟹和牡蠣湯。雅芳點了烤鯖魚和三杯魷魚，還有一盤炒青菜。小菜和白飯可以自己拿，飯碗在電鍋旁邊。老闆用台東的白米，所以飯很香。雅芳吃魷魚的時候加了一點辣椒醬。",
+      "py": "xià bān yǐ hòu zhì míng hé yǎ fāng gēn tóng shì qù rè chǎo diàn chī fàn tā men xiān ná le sì ge bō li bēi lǎo bǎn shuō páng xiè hé mǔ lì dōu hěn xīn xiān suǒ yǐ tā men diǎn le páng xiè hé mǔ lì tāng yǎ fāng diǎn le kǎo qīng yú hé sān bēi yóu yú hái yǒu yì pán chǎo qīng cài xiǎo cài hé bái fàn kě yǐ zì jǐ ná fàn wǎn zài diàn guō páng biān lǎo bǎn yòng tái dōng de bái mǐ suǒ yǐ fàn hěn xiāng yǎ fāng chī yóu yú de shí hòu jiā le yì diǎn là jiāo jiàng",
+      "id": "Sepulang kerja, Zhiming dan Yafang pergi makan ke restoran tumisan bersama rekan kerja. Mereka mengambil empat gelas kaca dulu. Pemilik restoran bilang kepiting dan tiramnya sangat segar, jadi mereka memesan kepiting dan sup tiram. Yafang memesan ikan makerel bakar dan cumi sanbei, juga sepiring tumis sayur. Lauk kecil dan nasi putih boleh diambil sendiri; mangkuk nasinya ada di sebelah rice cooker. Pemiliknya memakai beras putih dari Taitung, jadi nasinya wangi. Waktu makan cumi, Yafang menambahkan sedikit saus cabai."
+    },
+    "q": [
+      {
+        "q": "什麼是早上剛到的？",
+        "id": "Apa yang baru datang tadi pagi?",
+        "opts": [
+          "螃蟹和牡蠣",
+          "鯖魚和魷魚",
+          "小菜和白飯"
+        ],
+        "a": 0
+      },
+      {
+        "q": "小菜一盤多少錢？",
+        "id": "Lauk kecil sepiring berapa harganya?",
+        "opts": [
+          "二十塊",
+          "三十塊",
+          "五十塊"
+        ],
+        "a": 1
+      },
+      {
+        "q": "白飯為什麼很香？",
+        "id": "Kenapa nasi putihnya wangi?",
+        "opts": [
+          "用台東的白米",
+          "加了辣椒醬",
+          "飯很貴"
+        ],
+        "a": 0
+      }
+    ],
+    "note": {
+      "zh": "熱炒店",
+      "id": "熱炒店 adalah restoran tumisan khas Taiwan yang ramai sepulang kerja; banyak menunya berharga sama per piring, dan nasi putih sering gratis serta diambil sendiri."
+    }
+  },
+  {
+    "id": "mkn-12",
+    "topic": "飲食",
+    "lv": 3,
+    "title": {
+      "zh": "麵攤的午餐",
+      "id": "Makan siang di warung mi"
+    },
+    "place": {
+      "zh": "麵攤",
+      "id": "warung mi"
+    },
+    "icon": "clock",
+    "cast": {
+      "A": {
+        "name": "家豪",
+        "g": "M"
+      },
+      "B": {
+        "name": "老闆娘",
+        "g": "F"
+      }
+    },
+    "targets": [
+      "乾麵",
+      "餛飩",
+      "燙青菜",
+      "肉丸",
+      "辣醬",
+      "雞肉飯",
+      "鴨肉",
+      "便當盒",
+      "白開水",
+      "擦桌子"
+    ],
+    "grammar": [
+      {
+        "k": "b1_rc",
+        "form": "V + 完 + 了",
+        "id": "雞肉飯賣完了 = Nasi ayamnya sudah habis terjual. 完 sesudah kata kerja menunjukkan hasil: tindakannya sudah selesai sampai habis. 賣完 = habis terjual, 吃完 = habis dimakan.",
+        "line": 8
+      },
+      {
+        "k": "degree",
+        "form": "有一點 / 有點 + Vs",
+        "id": "這張桌子有點髒 = Meja ini agak kotor. 有點 dipakai sebelum kata sifat, biasanya untuk hal yang kurang menyenangkan; lebih halus daripada 很髒.",
+        "line": 11
+      }
+    ],
+    "lines": [
+      {
+        "sp": "B",
+        "zh": "帥哥，要吃什麼？",
+        "py": "shuài gē yào chī shén me",
+        "id": "Mas ganteng, mau makan apa?"
+      },
+      {
+        "sp": "A",
+        "zh": "一碗乾麵，一碗餛飩湯。",
+        "py": "yì wǎn gān miàn yì wǎn hún dun tāng",
+        "id": "Satu mangkuk mi kering, satu mangkuk sup wonton."
+      },
+      {
+        "sp": "B",
+        "zh": "乾麵要辣醬嗎？",
+        "py": "gān miàn yào là jiàng ma",
+        "id": "Mi keringnya mau pakai sambal?"
+      },
+      {
+        "sp": "A",
+        "zh": "一點點就好。再來一盤燙青菜。",
+        "py": "yì diǎn diǎn jiù hǎo zài lái yì pán tàng qīng cài",
+        "id": "Sedikit saja. Tambah sepiring sayur rebus juga."
+      },
+      {
+        "sp": "B",
+        "zh": "今天的肉丸很大顆，要試試看嗎？",
+        "py": "jīn tiān de ròu wán hěn dà kē yào shì shi kàn ma",
+        "id": "Bakso daging hari ini besar-besar, mau coba?"
+      },
+      {
+        "sp": "A",
+        "zh": "好，湯裡加兩顆肉丸。",
+        "py": "hǎo tāng lǐ jiā liǎng kē ròu wán",
+        "id": "Boleh, di supnya tambah dua butir bakso."
+      },
+      {
+        "sp": "B",
+        "zh": "還需要別的嗎？",
+        "py": "hái xū yào bié de ma",
+        "id": "Perlu yang lain lagi?"
+      },
+      {
+        "sp": "A",
+        "zh": "我要外帶一份雞肉飯給同事。",
+        "py": "wǒ yào wài dài yí fèn jī ròu fàn gěi tóng shì",
+        "id": "Saya mau bungkus satu porsi nasi ayam untuk rekan kerja."
+      },
+      {
+        "sp": "B",
+        "zh": "雞肉飯賣完了，鴨肉飯可以嗎？",
+        "py": "jī ròu fàn mài wán le yā ròu fàn kě yǐ ma",
+        "id": "Nasi ayamnya sudah habis, nasi bebek boleh?"
+      },
+      {
+        "sp": "A",
+        "zh": "可以。我有帶便當盒，裝在這裡就好。",
+        "py": "kě yǐ wǒ yǒu dài biàn dāng hé zhuāng zài zhè lǐ jiù hǎo",
+        "id": "Boleh. Saya bawa kotak bekal, masukkan ke sini saja."
+      },
+      {
+        "sp": "B",
+        "zh": "好。白開水在那邊，自己倒喔。",
+        "py": "hǎo bái kāi shuǐ zài nà biān zì jǐ dào o",
+        "id": "Oke. Air putihnya di sebelah sana, tuang sendiri, ya."
+      },
+      {
+        "sp": "A",
+        "zh": "謝謝。這張桌子有點髒……",
+        "py": "xiè xie zhè zhāng zhuō zi yǒu diǎn zāng",
+        "id": "Terima kasih. Meja ini agak kotor..."
+      },
+      {
+        "sp": "B",
+        "zh": "不好意思，我馬上來擦桌子！",
+        "py": "bù hǎo yì si wǒ mǎ shàng lái cā zhuō zi",
+        "id": "Maaf, saya langsung lap mejanya!"
+      }
+    ],
+    "read": {
+      "zh": "中午家豪去麵攤吃午餐。他點了一碗乾麵、一碗餛飩湯和一盤燙青菜。乾麵只加了一點點辣醬，湯裡加了兩顆肉丸。他想外帶雞肉飯給同事，可是雞肉飯賣完了，所以他買了鴨肉飯，用自己的便當盒裝。家豪去倒了一杯白開水。桌子有點髒，老闆娘馬上來擦桌子。",
+      "py": "zhōng wǔ jiā háo qù miàn tān chī wǔ cān tā diǎn le yì wǎn gān miàn yì wǎn hún dun tāng hé yì pán tàng qīng cài gān miàn zhǐ jiā le yì diǎn diǎn là jiàng tāng lǐ jiā le liǎng kē ròu wán tā xiǎng wài dài jī ròu fàn gěi tóng shì kě shì jī ròu fàn mài wán le suǒ yǐ tā mǎi le yā ròu fàn yòng zì jǐ de biàn dāng hé zhuāng jiā háo qù dào le yì bēi bái kāi shuǐ zhuō zi yǒu diǎn zāng lǎo bǎn niáng mǎ shàng lái cā zhuō zi",
+      "id": "Siang hari Jiahao makan siang di warung mi. Dia memesan semangkuk mi kering, semangkuk sup wonton, dan sepiring sayur rebus. Mi keringnya hanya diberi sedikit sambal, dan supnya ditambah dua butir bakso. Dia ingin membungkus nasi ayam untuk rekan kerjanya, tetapi nasi ayamnya sudah habis, jadi dia membeli nasi bebek dan memasukkannya ke kotak bekalnya sendiri. Jiahao menuang segelas air putih. Mejanya agak kotor, jadi ibu pemilik warung langsung datang mengelap meja."
+    },
+    "q": [
+      {
+        "q": "家豪的乾麵加了什麼？",
+        "id": "Mi kering Jiahao ditambah apa?",
+        "opts": [
+          "辣醬",
+          "鴨肉",
+          "肉丸"
+        ],
+        "a": 0
+      },
+      {
+        "q": "家豪為什麼買鴨肉飯？",
+        "id": "Kenapa Jiahao membeli nasi bebek?",
+        "opts": [
+          "雞肉飯賣完了",
+          "鴨肉飯比較便宜",
+          "他不喜歡雞肉"
+        ],
+        "a": 0
+      },
+      {
+        "q": "家豪用什麼裝鴨肉飯？",
+        "id": "Jiahao memakai apa untuk membawa nasi bebek?",
+        "opts": [
+          "紙盒",
+          "自己的便當盒",
+          "盤子"
+        ],
+        "a": 1
+      }
+    ],
+    "note": {
+      "zh": "自備便當盒",
+      "id": "Banyak warung mi di Taiwan menyediakan air putih gratis yang diambil sendiri, dan makin banyak orang membawa kotak bekal sendiri saat membungkus makanan untuk mengurangi sampah."
+    }
+  },
+  {
+    "id": "mkn-13",
+    "topic": "飲食",
+    "lv": 3,
+    "title": {
+      "zh": "中秋節烤肉",
+      "id": "Barbeku Festival Kue Bulan"
+    },
+    "place": {
+      "zh": "家門口",
+      "id": "depan rumah"
+    },
+    "icon": "flame",
+    "cast": {
+      "A": {
+        "name": "佳穎",
+        "g": "F"
+      },
+      "B": {
+        "name": "爸爸",
+        "g": "M"
+      },
+      "C": {
+        "name": "阿姨",
+        "g": "F"
+      }
+    },
+    "targets": [
+      "燒烤",
+      "雞翅",
+      "五花肉",
+      "青椒",
+      "烤麵包",
+      "烤鴨",
+      "蘋果汁",
+      "柚子",
+      "水梨",
+      "柳丁"
+    ],
+    "grammar": [
+      {
+        "k": "b1_zhengzai",
+        "form": "正在 + V",
+        "id": "五花肉正在烤 = Daging perut babinya sedang dipanggang. 正在 sebelum kata kerja menunjukkan tindakan yang sedang berlangsung saat itu juga.",
+        "line": 4
+      },
+      {
+        "k": "b1_le12",
+        "form": "V + 了 + 數量 + O",
+        "id": "我還買了一隻烤鴨 = Papa juga sudah membeli seekor bebek panggang. 了 sesudah kata kerja (sebelum jumlah + benda) menunjukkan tindakan itu sudah selesai dilakukan.",
+        "line": 8
+      }
+    ],
+    "lines": [
+      {
+        "sp": "A",
+        "zh": "爸，中秋節為什麼大家都在燒烤？",
+        "py": "bà zhōng qiū jié wèi shén me dà jiā dōu zài shāo kǎo",
+        "id": "Pa, kenapa waktu Festival Kue Bulan semua orang barbeku?"
+      },
+      {
+        "sp": "B",
+        "zh": "我也不知道，可是燒烤很好玩啊！",
+        "py": "wǒ yě bù zhī dào kě shì shāo kǎo hěn hǎo wán a",
+        "id": "Papa juga tidak tahu, tapi barbeku itu seru!"
+      },
+      {
+        "sp": "C",
+        "zh": "雞翅可以吃了，誰要？",
+        "py": "jī chì kě yǐ chī le shéi yào",
+        "id": "Sayap ayamnya sudah bisa dimakan, siapa mau?"
+      },
+      {
+        "sp": "A",
+        "zh": "我要！阿姨，五花肉也可以吃了嗎？",
+        "py": "wǒ yào ā yí wǔ huā ròu yě kě yǐ chī le ma",
+        "id": "Aku mau! Tante, daging perut babinya juga sudah bisa dimakan?"
+      },
+      {
+        "sp": "C",
+        "zh": "還沒，五花肉正在烤，再等五分鐘。",
+        "py": "hái méi wǔ huā ròu zhèng zài kǎo zài děng wǔ fēn zhōng",
+        "id": "Belum, daging perut babinya sedang dipanggang, tunggu lima menit lagi."
+      },
+      {
+        "sp": "B",
+        "zh": "青椒呢？青椒也要烤一下。",
+        "py": "qīng jiāo ne qīng jiāo yě yào kǎo yí xià",
+        "id": "Paprika hijaunya mana? Paprika juga perlu dipanggang sebentar."
+      },
+      {
+        "sp": "A",
+        "zh": "我不吃青椒……我來烤麵包吧。",
+        "py": "wǒ bù chī qīng jiāo wǒ lái kǎo miàn bāo ba",
+        "id": "Aku tidak makan paprika... Aku yang panggang roti saja, ya."
+      },
+      {
+        "sp": "C",
+        "zh": "好啊，麵包加肉很好吃。",
+        "py": "hǎo a miàn bāo jiā ròu hěn hǎo chī",
+        "id": "Boleh, roti ditambah daging enak sekali."
+      },
+      {
+        "sp": "B",
+        "zh": "我還買了一隻烤鴨，在桌上。",
+        "py": "wǒ hái mǎi le yì zhī kǎo yā zài zhuō shàng",
+        "id": "Papa juga beli seekor bebek panggang, ada di meja."
+      },
+      {
+        "sp": "A",
+        "zh": "好多肉！有沒有喝的？",
+        "py": "hǎo duō ròu yǒu méi yǒu hē de",
+        "id": "Banyak sekali dagingnya! Ada minuman tidak?"
+      },
+      {
+        "sp": "C",
+        "zh": "冰箱裡有蘋果汁，桌上還有柚子。",
+        "py": "bīng xiāng lǐ yǒu píng guǒ zhī zhuō shàng hái yǒu yòu zi",
+        "id": "Di kulkas ada jus apel, di meja juga ada jeruk bali."
+      },
+      {
+        "sp": "A",
+        "zh": "中秋節一定要吃柚子！",
+        "py": "zhōng qiū jié yí dìng yào chī yòu zi",
+        "id": "Festival Kue Bulan wajib makan jeruk bali!"
+      },
+      {
+        "sp": "B",
+        "zh": "水梨和柳丁也有，吃完肉再吃水果。",
+        "py": "shuǐ lí hé liǔ dīng yě yǒu chī wán ròu zài chī shuǐ guǒ",
+        "id": "Pir dan jeruk juga ada, habis makan daging baru makan buah."
+      },
+      {
+        "sp": "A",
+        "zh": "太好了！今天的月亮也很圓！",
+        "py": "tài hǎo le jīn tiān de yuè liàng yě hěn yuán",
+        "id": "Asyik! Bulan malam ini juga bulat sekali!"
+      }
+    ],
+    "read": {
+      "zh": "中秋節晚上，佳穎一家人在家門口燒烤。阿姨先烤了雞翅，五花肉也正在烤。佳穎不吃青椒，所以她去烤麵包，麵包加肉一起吃。爸爸還買了一隻烤鴨。冰箱裡有蘋果汁，桌上也有柚子。吃完肉以後，大家還吃了水梨和柳丁。",
+      "py": "zhōng qiū jié wǎn shàng jiā yǐng yì jiā rén zài jiā mén kǒu shāo kǎo ā yí xiān kǎo le jī chì wǔ huā ròu yě zhèng zài kǎo jiā yǐng bù chī qīng jiāo suǒ yǐ tā qù kǎo miàn bāo miàn bāo jiā ròu yì qǐ chī bà ba hái mǎi le yì zhī kǎo yā bīng xiāng lǐ yǒu píng guǒ zhī zhuō shàng yě yǒu yòu zi chī wán ròu yǐ hòu dà jiā hái chī le shuǐ lí hé liǔ dīng",
+      "id": "Pada malam Festival Kue Bulan, keluarga Jiaying barbeku di depan rumah. Tante lebih dulu memanggang sayap ayam, dan daging perut babinya juga sedang dipanggang. Jiaying tidak makan paprika hijau, jadi dia memanggang roti lalu memakannya bersama daging. Papa juga membeli seekor bebek panggang. Di kulkas ada jus apel, dan di meja ada jeruk bali. Sesudah makan daging, semua orang masih makan pir dan jeruk."
+    },
+    "q": [
+      {
+        "q": "佳穎不吃什麼？",
+        "id": "Jiaying tidak makan apa?",
+        "opts": [
+          "雞翅",
+          "青椒",
+          "五花肉"
+        ],
+        "a": 1
+      },
+      {
+        "q": "爸爸買了什麼？",
+        "id": "Papa membeli apa?",
+        "opts": [
+          "一隻烤鴨",
+          "柚子",
+          "蘋果汁"
+        ],
+        "a": 0
+      },
+      {
+        "q": "五花肉還要等多久？",
+        "id": "Daging perut babi masih harus ditunggu berapa lama?",
+        "opts": [
+          "五分鐘",
+          "十分鐘",
+          "半個小時"
+        ],
+        "a": 0
+      }
+    ],
+    "note": {
+      "zh": "中秋烤肉",
+      "id": "Saat Festival Kue Bulan, banyak keluarga Taiwan berkumpul untuk barbeku di depan rumah sambil makan kue bulan dan jeruk bali (柚子)."
+    }
+  },
+  {
+    "id": "mkn-14",
+    "topic": "飲食",
+    "lv": 2,
+    "title": {
+      "zh": "帶弟弟逛夜市",
+      "id": "Mengajak adik ke pasar malam"
+    },
+    "place": {
+      "zh": "夜市",
+      "id": "pasar malam"
+    },
+    "icon": "sparkle",
+    "cast": {
+      "A": {
+        "name": "小琪",
+        "g": "F"
+      },
+      "B": {
+        "name": "小寶",
+        "g": "M"
+      },
+      "C": {
+        "name": "老闆",
+        "g": "M"
+      }
+    },
+    "targets": [
+      "棒棒糖",
+      "口香糖",
+      "雞蛋糕",
+      "豆花",
+      "芋頭",
+      "糯米",
+      "椰子",
+      "西瓜汁",
+      "春捲",
+      "果凍"
+    ],
+    "grammar": [
+      {
+        "k": "b1_shide",
+        "form": "N + 是 + (用) + 材料/方式 + V + 的",
+        "id": "湯圓是糯米做的 = Tangyuan dibuat dari beras ketan. Pola 是…的 di sini menekankan bahan atau cara sesuatu dibuat; bisa juga ditambah 用: 湯圓是用糯米做的.",
+        "line": 7
+      },
+      {
+        "k": "b1_zaiyou",
+        "form": "還 + 想/要 + V",
+        "id": "你還想吃什麼？ = Kamu masih mau makan apa lagi? 還 sebelum 想/要 berarti 'masih ingin lagi', menambah dari yang sudah ada.",
+        "line": 5
+      }
+    ],
+    "lines": [
+      {
+        "sp": "B",
+        "zh": "姊姊，我想吃棒棒糖！",
+        "py": "jiě jie wǒ xiǎng chī bàng bàng táng",
+        "id": "Kak, aku mau permen lolipop!"
+      },
+      {
+        "sp": "A",
+        "zh": "不行，吃太多糖不好。",
+        "py": "bù xíng chī tài duō táng bù hǎo",
+        "id": "Tidak boleh, makan terlalu banyak permen itu tidak baik."
+      },
+      {
+        "sp": "B",
+        "zh": "那口香糖呢？",
+        "py": "nà kǒu xiāng táng ne",
+        "id": "Kalau permen karet?"
+      },
+      {
+        "sp": "A",
+        "zh": "也不行。我們去買雞蛋糕吧！",
+        "py": "yě bù xíng wǒ men qù mǎi jī dàn gāo ba",
+        "id": "Juga tidak boleh. Ayo kita beli kue telur!"
+      },
+      {
+        "sp": "C",
+        "zh": "雞蛋糕一包五十，剛做好的！",
+        "py": "jī dàn gāo yì bāo wǔ shí gāng zuò hǎo de",
+        "id": "Kue telur sebungkus lima puluh, baru matang!"
+      },
+      {
+        "sp": "A",
+        "zh": "我要一包。小寶，你還想吃什麼？",
+        "py": "wǒ yào yì bāo xiǎo bǎo nǐ hái xiǎng chī shén me",
+        "id": "Saya mau satu bungkus. Xiaobao, kamu masih mau makan apa lagi?"
+      },
+      {
+        "sp": "B",
+        "zh": "我要吃豆花，加芋頭！",
+        "py": "wǒ yào chī dòu huā jiā yù tou",
+        "id": "Aku mau kembang tahu, pakai talas!"
+      },
+      {
+        "sp": "A",
+        "zh": "我的加湯圓，湯圓是糯米做的。",
+        "py": "wǒ de jiā tāng yuán tāng yuán shì nuò mǐ zuò de",
+        "id": "Punyaku pakai tangyuan. Tangyuan itu dibuat dari beras ketan."
+      },
+      {
+        "sp": "B",
+        "zh": "姊姊，那個是什麼？",
+        "py": "jiě jie nà ge shì shén me",
+        "id": "Kak, itu apa?"
+      },
+      {
+        "sp": "A",
+        "zh": "那是椰子，裡面有椰子水。",
+        "py": "nà shì yé zi lǐ miàn yǒu yé zi shuǐ",
+        "id": "Itu kelapa, di dalamnya ada air kelapa."
+      },
+      {
+        "sp": "B",
+        "zh": "我不要椰子，我要喝西瓜汁。",
+        "py": "wǒ bú yào yé zi wǒ yào hē xī guā zhī",
+        "id": "Aku tidak mau kelapa, aku mau minum jus semangka."
+      },
+      {
+        "sp": "A",
+        "zh": "好。我們再買春捲帶回家給媽媽。",
+        "py": "hǎo wǒ men zài mǎi chūn juǎn dài huí jiā gěi mā ma",
+        "id": "Oke. Kita beli lumpia juga untuk dibawa pulang buat Mama."
+      },
+      {
+        "sp": "B",
+        "zh": "也買果凍！媽媽最喜歡果凍了。",
+        "py": "yě mǎi guǒ dòng mā ma zuì xǐ huān guǒ dòng le",
+        "id": "Beli jeli juga! Mama paling suka jeli."
+      },
+      {
+        "sp": "A",
+        "zh": "你真好！買一盒果凍吧。",
+        "py": "nǐ zhēn hǎo mǎi yì hé guǒ dòng ba",
+        "id": "Kamu baik sekali! Ayo beli sekotak jeli."
+      }
+    ],
+    "read": {
+      "zh": "晚上小琪帶弟弟小寶去逛夜市。小寶想吃棒棒糖和口香糖，可是姊姊說不行。他們買了一包雞蛋糕。小寶的豆花加了芋頭，小琪的豆花加了湯圓，湯圓是糯米做的。小寶不要椰子，他喝了西瓜汁。最後他們買了春捲和果凍，帶回家給媽媽。",
+      "py": "wǎn shàng xiǎo qí dài dì di xiǎo bǎo qù guàng yè shì xiǎo bǎo xiǎng chī bàng bàng táng hé kǒu xiāng táng kě shì jiě jie shuō bù xíng tā men mǎi le yì bāo jī dàn gāo xiǎo bǎo de dòu huā jiā le yù tou xiǎo qí de dòu huā jiā le tāng yuán tāng yuán shì nuò mǐ zuò de xiǎo bǎo bú yào yé zi tā hē le xī guā zhī zuì hòu tā men mǎi le chūn juǎn hé guǒ dòng dài huí jiā gěi mā ma",
+      "id": "Malam hari Xiaoqi mengajak adiknya, Xiaobao, jalan-jalan ke pasar malam. Xiaobao ingin permen lolipop dan permen karet, tetapi kakaknya bilang tidak boleh. Mereka membeli sebungkus kue telur. Kembang tahu Xiaobao pakai talas, sedangkan kembang tahu Xiaoqi pakai tangyuan yang dibuat dari beras ketan. Xiaobao tidak mau kelapa; dia minum jus semangka. Terakhir mereka membeli lumpia dan jeli untuk dibawa pulang buat Mama."
+    },
+    "q": [
+      {
+        "q": "小琪說小寶不可以吃什麼？",
+        "id": "Xiaoqi bilang Xiaobao tidak boleh makan apa?",
+        "opts": [
+          "棒棒糖",
+          "雞蛋糕",
+          "豆花"
+        ],
+        "a": 0
+      },
+      {
+        "q": "湯圓是用什麼做的？",
+        "id": "Tangyuan dibuat dari apa?",
+        "opts": [
+          "芋頭",
+          "糯米",
+          "椰子"
+        ],
+        "a": 1
+      },
+      {
+        "q": "他們買什麼給媽媽？",
+        "id": "Mereka membeli apa untuk Mama?",
+        "opts": [
+          "西瓜汁和椰子",
+          "春捲和果凍",
+          "口香糖"
+        ],
+        "a": 1
+      }
+    ],
+    "note": {
+      "zh": "豆花",
+      "id": "豆花 adalah kembang tahu lembut yang di Taiwan dimakan dengan kuah gula dan topping seperti talas, kacang, atau bola ketan; bisa dipesan panas atau dingin."
+    }
+  },
+  {
+    "id": "mkn-15",
+    "topic": "飲食",
+    "lv": 2,
+    "title": {
+      "zh": "在義大利餐廳過生日",
+      "id": "Merayakan ulang tahun di restoran Italia"
+    },
+    "place": {
+      "zh": "義大利餐廳",
+      "id": "restoran Italia"
+    },
+    "icon": "heart",
+    "cast": {
+      "A": {
+        "name": "俊傑",
+        "g": "M"
+      },
+      "B": {
+        "name": "佩如",
+        "g": "F"
+      },
+      "C": {
+        "name": "服務生",
+        "g": "M"
+      }
+    },
+    "targets": [
+      "主菜",
+      "飲品",
+      "南瓜",
+      "義大利麵",
+      "烤雞",
+      "紅酒",
+      "酒杯",
+      "餐點",
+      "藍莓"
+    ],
+    "grammar": [
+      {
+        "k": "b1x_bi_degree",
+        "form": "A + 比 + B + Vs + 多了",
+        "id": "這裡的餐點比上次那家好吃多了 = Makanan di sini jauh lebih enak daripada restoran yang terakhir kali. 多了 sesudah kata sifat dalam kalimat 比 berarti 'jauh lebih'.",
+        "line": 10
+      },
+      {
+        "k": "b1_dc",
+        "form": "拿 + O + 來",
+        "id": "我馬上拿兩個酒杯來 = Saya segera bawakan dua gelas anggur. 來 di akhir menunjukkan arah mendekati pembicara: benda itu dibawa ke sini.",
+        "line": 8
+      }
+    ],
+    "lines": [
+      {
+        "sp": "C",
+        "zh": "您好，我們的套餐有湯、主菜和飲品。",
+        "py": "nín hǎo wǒ men de tào cān yǒu tāng zhǔ cài hé yǐn pǐn",
+        "id": "Selamat malam, paket kami berisi sup, hidangan utama, dan minuman."
+      },
+      {
+        "sp": "B",
+        "zh": "今天是什麼湯？",
+        "py": "jīn tiān shì shén me tāng",
+        "id": "Hari ini supnya apa?"
+      },
+      {
+        "sp": "C",
+        "zh": "今天是南瓜湯，很香很濃。",
+        "py": "jīn tiān shì nán guā tāng hěn xiāng hěn nóng",
+        "id": "Hari ini sup labu, harum dan kental."
+      },
+      {
+        "sp": "A",
+        "zh": "佩如，主菜你想吃什麼？",
+        "py": "pèi rú zhǔ cài nǐ xiǎng chī shén me",
+        "id": "Peiru, hidangan utamanya kamu mau apa?"
+      },
+      {
+        "sp": "B",
+        "zh": "我想吃海鮮義大利麵。你呢？",
+        "py": "wǒ xiǎng chī hǎi xiān yì dà lì miàn nǐ ne",
+        "id": "Aku mau spageti seafood. Kamu?"
+      },
+      {
+        "sp": "A",
+        "zh": "我點烤雞，聽說這裡的烤雞很有名。",
+        "py": "wǒ diǎn kǎo jī tīng shuō zhè lǐ de kǎo jī hěn yǒu míng",
+        "id": "Aku pesan ayam panggang, katanya ayam panggang di sini terkenal."
+      },
+      {
+        "sp": "C",
+        "zh": "好的。飲品要喝什麼？",
+        "py": "hǎo de yǐn pǐn yào hē shén me",
+        "id": "Baik. Minumannya mau apa?"
+      },
+      {
+        "sp": "A",
+        "zh": "今天是她的生日，我們要一瓶紅酒。",
+        "py": "jīn tiān shì tā de shēng rì wǒ men yào yì píng hóng jiǔ",
+        "id": "Hari ini dia ulang tahun, kami mau sebotol anggur merah."
+      },
+      {
+        "sp": "C",
+        "zh": "生日快樂！我馬上拿兩個酒杯來。",
+        "py": "shēng rì kuài lè wǒ mǎ shàng ná liǎng ge jiǔ bēi lái",
+        "id": "Selamat ulang tahun! Saya segera bawakan dua gelas anggur."
+      },
+      {
+        "sp": "A",
+        "zh": "你的義大利麵好吃嗎？",
+        "py": "nǐ de yì dà lì miàn hǎo chī ma",
+        "id": "Spagetimu enak?"
+      },
+      {
+        "sp": "B",
+        "zh": "很好吃！這裡的餐點比上次那家好吃多了。",
+        "py": "hěn hǎo chī zhè lǐ de cān diǎn bǐ shàng cì nà jiā hǎo chī duō le",
+        "id": "Enak sekali! Makanan di sini jauh lebih enak daripada restoran yang terakhir kali kita datangi."
+      },
+      {
+        "sp": "C",
+        "zh": "謝謝！我們送您一塊藍莓蛋糕。",
+        "py": "xiè xie wǒ men sòng nín yí kuài lán méi dàn gāo",
+        "id": "Terima kasih! Kami beri Anda sepotong kue bluberi gratis."
+      },
+      {
+        "sp": "B",
+        "zh": "哇，我最喜歡藍莓了！",
+        "py": "wā wǒ zuì xǐ huān lán méi le",
+        "id": "Wah, aku paling suka bluberi!"
+      },
+      {
+        "sp": "A",
+        "zh": "佩如，生日快樂！",
+        "py": "pèi rú shēng rì kuài lè",
+        "id": "Peiru, selamat ulang tahun!"
+      }
+    ],
+    "read": {
+      "zh": "今天是佩如的生日，俊傑帶她去一家義大利餐廳。套餐有南瓜湯、主菜和飲品。佩如的主菜是海鮮義大利麵，俊傑點了烤雞。他們還點了一瓶紅酒，服務生拿了兩個酒杯來。佩如覺得這裡的餐點很好吃。最後服務生送她一塊藍莓蛋糕。",
+      "py": "jīn tiān shì pèi rú de shēng rì jùn jié dài tā qù yì jiā yì dà lì cān tīng tào cān yǒu nán guā tāng zhǔ cài hé yǐn pǐn pèi rú de zhǔ cài shì hǎi xiān yì dà lì miàn jùn jié diǎn le kǎo jī tā men hái diǎn le yì píng hóng jiǔ fú wù shēng ná le liǎng ge jiǔ bēi lái pèi rú jué de zhè lǐ de cān diǎn hěn hǎo chī zuì hòu fú wù shēng sòng tā yí kuài lán méi dàn gāo",
+      "id": "Hari ini Peiru berulang tahun, dan Junjie mengajaknya ke sebuah restoran Italia. Paketnya berisi sup labu, hidangan utama, dan minuman. Hidangan utama Peiru adalah spageti seafood, sedangkan Junjie memesan ayam panggang. Mereka juga memesan sebotol anggur merah, dan pelayan membawakan dua gelas anggur. Menurut Peiru makanan di sini enak. Terakhir, pelayan memberinya sepotong kue bluberi gratis."
+    },
+    "q": [
+      {
+        "q": "今天的湯是什麼湯？",
+        "id": "Sup hari ini sup apa?",
+        "opts": [
+          "牛肉湯",
+          "南瓜湯",
+          "青菜湯"
+        ],
+        "a": 1
+      },
+      {
+        "q": "俊傑的主菜是什麼？",
+        "id": "Hidangan utama Junjie apa?",
+        "opts": [
+          "義大利麵",
+          "烤雞",
+          "牛排"
+        ],
+        "a": 1
+      },
+      {
+        "q": "服務生送佩如什麼？",
+        "id": "Pelayan memberi Peiru apa?",
+        "opts": [
+          "一瓶紅酒",
+          "一塊藍莓蛋糕",
+          "兩個酒杯"
+        ],
+        "a": 1
+      }
+    ],
+    "note": {
+      "zh": "套餐",
+      "id": "Restoran Barat di Taiwan biasanya menawarkan 套餐 (paket) dengan satu harga: sup, hidangan utama, minuman, dan kadang makanan penutup."
+    }
+  },
+  {
+    "id": "mkn-16",
+    "topic": "飲食",
+    "lv": 3,
+    "title": {
+      "zh": "公司茶水間的早上",
+      "id": "Pagi hari di pantry kantor"
+    },
+    "place": {
+      "zh": "茶水間",
+      "id": "pantry kantor"
+    },
+    "icon": "cup",
+    "cast": {
+      "A": {
+        "name": "美玲",
+        "g": "F"
+      },
+      "B": {
+        "name": "志偉",
+        "g": "M"
+      }
+    },
+    "targets": [
+      "燒餅",
+      "水煎包",
+      "稀飯",
+      "蒸餃",
+      "雞胸肉",
+      "煎蛋",
+      "微波爐",
+      "燒水",
+      "茶壺",
+      "水杯",
+      "倒水"
+    ],
+    "grammar": [
+      {
+        "k": "b1_gang",
+        "form": "主語 + 剛 + V",
+        "id": "我剛吃了稀飯 = Saya baru saja makan bubur. 剛 sebelum kata kerja berarti tindakan itu terjadi belum lama tadi.",
+        "line": 1
+      },
+      {
+        "k": "b1_jiucai",
+        "form": "時間 + 就 + V",
+        "id": "十一點就會修好 = Jam sebelas sudah akan selesai diperbaiki. 就 sesudah keterangan waktu menunjukkan bahwa hal itu terjadi lebih cepat dari yang dikira.",
+        "line": 8
+      }
+    ],
+    "lines": [
+      {
+        "sp": "A",
+        "zh": "早！我買了燒餅和水煎包，一起吃吧！",
+        "py": "zǎo wǒ mǎi le shāo bǐng hé shuǐ jiān bāo yì qǐ chī ba",
+        "id": "Pagi! Aku beli roti shaobing dan bakpao goreng, ayo makan bareng!"
+      },
+      {
+        "sp": "B",
+        "zh": "謝謝！可是我剛吃了稀飯。",
+        "py": "xiè xie kě shì wǒ gāng chī le xī fàn",
+        "id": "Makasih! Tapi aku baru saja makan bubur."
+      },
+      {
+        "sp": "A",
+        "zh": "那蒸餃呢？還很熱喔。",
+        "py": "nà zhēng jiǎo ne hái hěn rè o",
+        "id": "Kalau pangsit kukus? Masih panas, lho."
+      },
+      {
+        "sp": "B",
+        "zh": "好，吃一個就好。我最近吃得很健康。",
+        "py": "hǎo chī yí ge jiù hǎo wǒ zuì jìn chī de hěn jiàn kāng",
+        "id": "Oke, satu saja. Belakangan ini aku makan sehat."
+      },
+      {
+        "sp": "A",
+        "zh": "所以你的便當每天都是雞胸肉？",
+        "py": "suǒ yǐ nǐ de biàn dāng měi tiān dōu shì jī xiōng ròu",
+        "id": "Jadi bekalmu tiap hari isinya dada ayam?"
+      },
+      {
+        "sp": "B",
+        "zh": "對，還有一個煎蛋。中午用微波爐熱一下。",
+        "py": "duì hái yǒu yí ge jiān dàn zhōng wǔ yòng wéi bō lú rè yí xià",
+        "id": "Iya, ditambah satu telur goreng. Siang nanti dipanaskan sebentar di microwave."
+      },
+      {
+        "sp": "A",
+        "zh": "微波爐壞了，你不知道嗎？",
+        "py": "wéi bō lú huài le nǐ bù zhī dào ma",
+        "id": "Microwave-nya rusak, kamu tidak tahu?"
+      },
+      {
+        "sp": "B",
+        "zh": "真的嗎？那我中午只能吃冷的了。",
+        "py": "zhēn de ma nà wǒ zhōng wǔ zhǐ néng chī lěng de le",
+        "id": "Serius? Kalau begitu siang nanti aku cuma bisa makan yang dingin."
+      },
+      {
+        "sp": "A",
+        "zh": "別擔心，老闆說十一點就會修好。",
+        "py": "bié dān xīn lǎo bǎn shuō shí yī diǎn jiù huì xiū hǎo",
+        "id": "Jangan khawatir, bos bilang jam sebelas sudah beres diperbaiki."
+      },
+      {
+        "sp": "B",
+        "zh": "太好了。我先去燒水泡茶。",
+        "py": "tài hǎo le wǒ xiān qù shāo shuǐ pào chá",
+        "id": "Syukurlah. Aku masak air dulu untuk seduh teh."
+      },
+      {
+        "sp": "A",
+        "zh": "茶壺在水杯旁邊。",
+        "py": "chá hú zài shuǐ bēi páng biān",
+        "id": "Tekonya di sebelah gelas-gelas air."
+      },
+      {
+        "sp": "B",
+        "zh": "找到了！你的水杯呢？我幫你倒水。",
+        "py": "zhǎo dào le nǐ de shuǐ bēi ne wǒ bāng nǐ dào shuǐ",
+        "id": "Ketemu! Gelasmu mana? Aku tuangkan airnya."
+      },
+      {
+        "sp": "A",
+        "zh": "謝謝！我的是藍色的那個。",
+        "py": "xiè xie wǒ de shì lán sè de nà ge",
+        "id": "Makasih! Punyaku yang warna biru itu."
+      },
+      {
+        "sp": "B",
+        "zh": "好，小心，水很燙。",
+        "py": "hǎo xiǎo xīn shuǐ hěn tàng",
+        "id": "Oke, hati-hati, airnya panas sekali."
+      }
+    ],
+    "read": {
+      "zh": "早上美玲買了燒餅和水煎包帶到公司，想跟志偉一起吃。志偉剛吃了稀飯，所以只吃了一個蒸餃。他最近吃得很健康，便當裡有雞胸肉和煎蛋。可是公司的微波爐壞了，十一點就會修好。志偉去燒水泡茶，茶壺就在水杯旁邊。他還幫美玲倒水，美玲的水杯是藍色的。",
+      "py": "zǎo shàng měi líng mǎi le shāo bǐng hé shuǐ jiān bāo dài dào gōng sī xiǎng gēn zhì wěi yì qǐ chī zhì wěi gāng chī le xī fàn suǒ yǐ zhǐ chī le yí ge zhēng jiǎo tā zuì jìn chī de hěn jiàn kāng biàn dāng lǐ yǒu jī xiōng ròu hé jiān dàn kě shì gōng sī de wéi bō lú huài le shí yī diǎn jiù huì xiū hǎo zhì wěi qù shāo shuǐ pào chá chá hú jiù zài shuǐ bēi páng biān tā hái bāng měi líng dào shuǐ měi líng de shuǐ bēi shì lán sè de",
+      "id": "Pagi itu Meiling membawa roti shaobing dan bakpao goreng ke kantor, ingin makan bersama Zhiwei. Zhiwei baru saja makan bubur, jadi dia hanya makan satu pangsit kukus. Belakangan ini dia makan sehat; bekalnya berisi dada ayam dan telur goreng. Sayangnya microwave kantor rusak, tetapi jam sebelas sudah akan selesai diperbaiki. Zhiwei pergi memasak air untuk menyeduh teh; tekonya ada di sebelah gelas-gelas air. Dia juga menuangkan air untuk Meiling, yang gelasnya berwarna biru."
+    },
+    "q": [
+      {
+        "q": "志偉為什麼只吃一個蒸餃？",
+        "id": "Kenapa Zhiwei hanya makan satu pangsit kukus?",
+        "opts": [
+          "他剛吃了稀飯",
+          "他不喜歡蒸餃",
+          "蒸餃冷了"
+        ],
+        "a": 0
+      },
+      {
+        "q": "微波爐怎麼了？",
+        "id": "Microwave-nya kenapa?",
+        "opts": [
+          "壞了",
+          "太小了",
+          "在美玲家"
+        ],
+        "a": 0
+      },
+      {
+        "q": "美玲的水杯是什麼顏色的？",
+        "id": "Gelas air Meiling warnanya apa?",
+        "opts": [
+          "紅色",
+          "藍色",
+          "白色"
+        ],
+        "a": 1
+      }
+    ],
+    "note": {
+      "zh": "茶水間",
+      "id": "Kantor di Taiwan biasanya punya 茶水間 (pantry) dengan dispenser air panas dan microwave; banyak karyawan membawa bekal dari rumah lalu memanaskannya saat makan siang."
+    }
+  }
+]
