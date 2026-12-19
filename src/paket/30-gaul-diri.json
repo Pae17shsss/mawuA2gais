@@ -1,0 +1,326 @@
+[
+  {
+    "id": "gaul-01",
+    "topic": "與他人的關係",
+    "lv": 3,
+    "title": { "zh": "除夕回阿嬤家", "id": "Malam Imlek di rumah nenek" },
+    "place": { "zh": "阿嬤家", "id": "rumah nenek" },
+    "icon": "home",
+    "cast": { "A": { "name": "小美", "g": "F" }, "B": { "name": "阿傑", "g": "M" }, "C": { "name": "嬸嬸", "g": "F" } },
+    "targets": ["除夕", "嬸嬸", "恭喜發財", "最近好嗎", "老爸", "老媽", "堂哥", "表妹", "姪子", "話多"],
+    "grammar": [
+      { "k": "b1x_yiyang", "form": "A + 跟 + B + 一樣 + Vs", "id": "跟…一樣 dipakai untuk bilang dua orang punya sifat yang sama. 他跟我老爸一樣話多 = dia sama cerewetnya dengan bapakku. Sifatnya (話多) diletakkan sesudah 一樣.", "line": 7 },
+      { "k": "", "form": "Vs + 得 + 不得了", "id": "得不得了 sesudah sifat berarti 'bukan main / banget'. 話多得不得了 = cerewet bukan main. Bisa juga dipakai dengan sifat lain, misalnya 高興得不得了 = senang sekali.", "line": 6 }
+    ],
+    "lines": [
+      { "sp": "A", "zh": "嬸嬸，新年快樂！恭喜發財！", "py": "shěn shen xīn nián kuài lè gōng xǐ fā cái", "id": "Bibi, selamat tahun baru! Gong xi fa cai!" },
+      { "sp": "C", "zh": "恭喜發財！小美，最近好嗎？", "py": "gōng xǐ fā cái xiǎo měi zuì jìn hǎo ma", "id": "Gong xi fa cai! Xiaomei, apa kabar belakangan ini?" },
+      { "sp": "A", "zh": "很好啊！我老爸跟老媽還在樓下停車。", "py": "hěn hǎo a wǒ lǎo bà gēn lǎo mā hái zài lóu xià tíng chē", "id": "Baik kok! Bapak sama ibuku masih parkir di bawah." },
+      { "sp": "C", "zh": "好。你堂哥跟表妹都在客廳。", "py": "hǎo nǐ táng gē gēn biǎo mèi dōu zài kè tīng", "id": "Oke. Sepupu cowok dan sepupu cewekmu ada di ruang tamu." },
+      { "sp": "B", "zh": "小美！好久不見！你姪子一直在找你。", "py": "xiǎo měi hǎo jiǔ bú jiàn nǐ zhí zi yì zhí zài zhǎo nǐ", "id": "Xiaomei! Lama nggak ketemu! Keponakanmu dari tadi nyariin kamu." },
+      { "sp": "A", "zh": "真的嗎？他人呢？", "py": "zhēn de ma tā rén ne", "id": "Oh ya? Orangnya mana?" },
+      { "sp": "B", "zh": "在那邊跟表妹玩。他今天話多得不得了！", "py": "zài nà biān gēn biǎo mèi wán tā jīn tiān huà duō de bù dé liǎo", "id": "Lagi main sama sepupu cewekmu di sana. Hari ini dia cerewet bukan main!" },
+      { "sp": "A", "zh": "哈哈，他跟我老爸一樣話多。", "py": "hā hā tā gēn wǒ lǎo bà yí yàng huà duō", "id": "Haha, dia sama cerewetnya kayak bapakku." },
+      { "sp": "C", "zh": "對啊！除夕大家都回來，好熱鬧。", "py": "duì a chú xì dà jiā dōu huí lái hǎo rè nào", "id": "Iya! Malam tahun baru semua orang pulang, ramai sekali." },
+      { "sp": "B", "zh": "小美，阿嬤說七點吃年夜飯喔。", "py": "xiǎo měi ā mā shuō qī diǎn chī nián yè fàn o", "id": "Xiaomei, kata nenek makan malam tahun baru jam tujuh, ya." },
+      { "sp": "A", "zh": "好！那我先去找我姪子跟表妹。", "py": "hǎo nà wǒ xiān qù zhǎo wǒ zhí zi gēn biǎo mèi", "id": "Oke! Kalau gitu aku cari keponakan dan sepupuku dulu." },
+      { "sp": "C", "zh": "去吧。你老爸老媽一到，我們就開飯。", "py": "qù ba nǐ lǎo bà lǎo mā yí dào wǒ men jiù kāi fàn", "id": "Pergilah. Begitu bapak ibumu sampai, kita langsung mulai makan." }
+    ],
+    "read": {
+      "zh": "除夕晚上，小美跟老爸、老媽回阿嬤家。她一進門就跟嬸嬸說「恭喜發財」，嬸嬸問她最近好嗎。堂哥說小美的姪子一直在找她。姪子在客廳跟表妹玩，他今天話多得不得了。小美覺得姪子跟她老爸一樣話多。七點大家一起吃年夜飯。",
+      "py": "chú xì wǎn shàng xiǎo měi gēn lǎo bà lǎo mā huí ā mā jiā tā yí jìn mén jiù gēn shěn shen shuō gōng xǐ fā cái shěn shen wèn tā zuì jìn hǎo ma táng gē shuō xiǎo měi de zhí zi yì zhí zài zhǎo tā zhí zi zài kè tīng gēn biǎo mèi wán tā jīn tiān huà duō de bù dé liǎo xiǎo měi jué de zhí zi gēn tā lǎo bà yí yàng huà duō qī diǎn dà jiā yì qǐ chī nián yè fàn",
+      "id": "Malam tahun baru Imlek, Xiaomei pulang ke rumah nenek bersama bapak dan ibunya. Begitu masuk, dia mengucapkan \"gong xi fa cai\" kepada bibinya, dan bibi menanyakan kabarnya. Sepupu laki-lakinya bilang keponakan Xiaomei dari tadi mencarinya. Keponakannya sedang main dengan sepupu perempuan Xiaomei di ruang tamu; hari ini dia cerewet bukan main. Xiaomei merasa keponakannya sama cerewetnya dengan bapaknya. Jam tujuh semua makan malam tahun baru bersama."
+    },
+    "q": [
+      { "q": "小美的老爸跟老媽在做什麼？", "id": "Bapak dan ibu Xiaomei sedang apa?", "opts": ["在樓下停車", "在客廳玩", "在找姪子"], "a": 0 },
+      { "q": "姪子跟誰一起玩？", "id": "Keponakannya main dengan siapa?", "opts": ["堂哥", "表妹", "嬸嬸"], "a": 1 },
+      { "q": "他們幾點吃年夜飯？", "id": "Jam berapa mereka makan malam tahun baru?", "opts": ["六點", "七點", "八點"], "a": 1 }
+    ],
+    "note": { "zh": "年夜飯", "id": "Pada malam 除夕 orang Taiwan pulang ke rumah keluarga besar untuk makan 年夜飯 bersama, dan anak-anak biasanya menerima angpao (紅包)." }
+  },
+  {
+    "id": "gaul-02",
+    "topic": "與他人的關係",
+    "lv": 3,
+    "title": { "zh": "幫老奶奶找路", "id": "Membantu nenek mencari jalan" },
+    "place": { "zh": "捷運站", "id": "stasiun MRT" },
+    "icon": "path",
+    "cast": { "A": { "name": "老奶奶", "g": "F" }, "B": { "name": "小玲", "g": "F" }, "C": { "name": "先生", "g": "M" } },
+    "targets": ["請問一下", "小妹", "老奶奶", "借過", "讓一下", "好心", "謝謝您", "不用客氣", "慢走", "路人"],
+    "grammar": [
+      { "k": "", "form": "V + 一下", "id": "一下 sesudah kata kerja membuat permintaan terdengar lebih halus. 借過一下 dipakai untuk minta jalan di tempat ramai, sedangkan 讓一下 artinya 'minggir sebentar'.", "line": 4 },
+      { "k": "congdao", "form": "從 + tempat + V", "id": "從 menunjukkan dari/lewat mana orang bergerak. 從二號出口出去 = keluar lewat pintu keluar nomor 2.", "line": 1 }
+    ],
+    "lines": [
+      { "sp": "A", "zh": "小妹，請問一下，台大醫院怎麼走？", "py": "xiǎo mèi qǐng wèn yí xià tái dà yī yuàn zěn me zǒu", "id": "Dik, numpang tanya, ke RS Universitas Nasional Taiwan lewat mana?" },
+      { "sp": "B", "zh": "奶奶，您要從二號出口出去。", "py": "nǎi nai nín yào cóng èr hào chū kǒu chū qù", "id": "Nek, Nenek keluar lewat pintu keluar nomor 2." },
+      { "sp": "A", "zh": "二號出口？在哪裡？我看不清楚。", "py": "èr hào chū kǒu zài nǎ lǐ wǒ kàn bù qīng chǔ", "id": "Pintu keluar nomor 2? Di mana? Saya nggak bisa lihat jelas." },
+      { "sp": "B", "zh": "沒關係，我帶您去。這邊人很多，小心喔。", "py": "méi guān xì wǒ dài nín qù zhè biān rén hěn duō xiǎo xīn o", "id": "Nggak apa-apa, saya antar. Di sini ramai, hati-hati ya." },
+      { "sp": "C", "zh": "不好意思，借過一下。", "py": "bù hǎo yì si jiè guò yí xià", "id": "Maaf, permisi, numpang lewat." },
+      { "sp": "B", "zh": "喔，奶奶，我們讓一下。", "py": "o nǎi nai wǒ men ràng yí xià", "id": "Oh, Nek, kita minggir sebentar." },
+      { "sp": "C", "zh": "你們要去二號出口嗎？電梯在那邊。", "py": "nǐ men yào qù èr hào chū kǒu ma diàn tī zài nà biān", "id": "Kalian mau ke pintu keluar nomor 2? Liftnya di sebelah sana." },
+      { "sp": "B", "zh": "太好了，謝謝您！", "py": "tài hǎo le xiè xie nín", "id": "Wah, bagus, terima kasih, Pak!" },
+      { "sp": "C", "zh": "不用客氣。老奶奶，慢慢走喔。", "py": "bú yòng kè qì lǎo nǎi nai màn màn zǒu o", "id": "Sama-sama. Nek, jalannya pelan-pelan ya." },
+      { "sp": "A", "zh": "小妹，你真好心，謝謝你啊。", "py": "xiǎo mèi nǐ zhēn hǎo xīn xiè xie nǐ a", "id": "Dik, kamu baik hati sekali, terima kasih ya." },
+      { "sp": "B", "zh": "不用客氣。到了，醫院就在對面。", "py": "bú yòng kè qì dào le yī yuàn jiù zài duì miàn", "id": "Sama-sama. Sudah sampai, rumah sakitnya ada di seberang." },
+      { "sp": "A", "zh": "剛剛那個路人也好好心喔。", "py": "gāng gāng nà ge lù rén yě hǎo hǎo xīn o", "id": "Orang yang lewat tadi juga baik banget ya." },
+      { "sp": "B", "zh": "對啊。奶奶，您慢走！", "py": "duì a nǎi nai nín màn zǒu", "id": "Iya. Nek, hati-hati di jalan!" }
+    ],
+    "read": {
+      "zh": "小玲在捷運站遇到一位老奶奶。老奶奶說：「小妹，請問一下，醫院怎麼走？」小玲很好心，帶老奶奶去二號出口。站裡人很多，一個路人說「借過」，小玲就讓一下。那個路人告訴她們電梯在哪裡，小玲跟他說「謝謝您」，他說「不用客氣」。到了出口，小玲跟老奶奶說「慢走」。",
+      "py": "xiǎo líng zài jié yùn zhàn yù dào yí wèi lǎo nǎi nai lǎo nǎi nai shuō xiǎo mèi qǐng wèn yí xià yī yuàn zěn me zǒu xiǎo líng hěn hǎo xīn dài lǎo nǎi nai qù èr hào chū kǒu zhàn lǐ rén hěn duō yí ge lù rén shuō jiè guò xiǎo líng jiù ràng yí xià nà ge lù rén gào sù tā men diàn tī zài nǎ lǐ xiǎo líng gēn tā shuō xiè xie nín tā shuō bú yòng kè qì dào le chū kǒu xiǎo líng gēn lǎo nǎi nai shuō màn zǒu",
+      "id": "Xiaoling bertemu seorang nenek di stasiun MRT. Nenek itu bertanya, \"Dik, numpang tanya, ke rumah sakit lewat mana?\" Xiaoling yang baik hati mengantar nenek ke pintu keluar nomor 2. Stasiun sangat ramai; seorang yang lewat bilang \"permisi\", jadi Xiaoling minggir sebentar. Orang itu memberi tahu mereka letak lift, Xiaoling mengucapkan terima kasih dengan sopan, dan dia menjawab \"sama-sama\". Sampai di pintu keluar, Xiaoling berpesan kepada nenek, \"Hati-hati di jalan.\""
+    },
+    "q": [
+      { "q": "老奶奶要去哪裡？", "id": "Nenek mau ke mana?", "opts": ["醫院", "銀行", "郵局"], "a": 0 },
+      { "q": "她們要從幾號出口出去？", "id": "Mereka keluar lewat pintu keluar nomor berapa?", "opts": ["一號", "二號", "三號"], "a": 1 },
+      { "q": "誰告訴她們電梯在哪裡？", "id": "Siapa yang memberi tahu mereka letak lift?", "opts": ["一個路人", "老奶奶", "醫院的人"], "a": 0 }
+    ],
+    "note": { "zh": "借過", "id": "Di MRT atau jalan yang ramai, orang Taiwan cukup bilang 借過 atau 不好意思，借過一下 untuk minta jalan, bukan langsung menerobos." }
+  },
+  {
+    "id": "gaul-03",
+    "topic": "與他人的關係",
+    "lv": 3,
+    "title": { "zh": "室友心情不好", "id": "Teman sekamar sedang sedih" },
+    "place": { "zh": "宿舍", "id": "asrama" },
+    "icon": "heart",
+    "cast": { "A": { "name": "小美", "g": "F" }, "B": { "name": "佳佳", "g": "F" } },
+    "targets": ["你還好嗎", "不會吧", "謊話", "別難過", "說真的", "善良", "我明白了", "前男友", "好友", "開玩笑的"],
+    "grammar": [
+      { "k": "b1x_fanwen", "form": "不是 + … + 嗎？", "id": "你們不是很好嗎？ = bukannya kalian baik-baik saja? 不是…嗎 adalah pertanyaan retoris untuk menunjukkan kaget karena kenyataannya berbeda dari yang kita kira.", "line": 2 },
+      { "k": "degree", "form": "太 + Vs + 了", "id": "你只是太善良了 = kamu cuma terlalu baik hati. 太…了 berarti 'terlalu / banget'; di sini nadanya menghibur, bukan mengkritik.", "line": 8 }
+    ],
+    "lines": [
+      { "sp": "A", "zh": "佳佳，你怎麼了？你還好嗎？", "py": "jiā jiā nǐ zěn me le nǐ hái hǎo ma", "id": "Jiajia, kamu kenapa? Kamu baik-baik saja?" },
+      { "sp": "B", "zh": "不太好。我跟男朋友分手了。", "py": "bú tài hǎo wǒ gēn nán péng yǒu fēn shǒu le", "id": "Nggak terlalu. Aku putus sama pacarku." },
+      { "sp": "A", "zh": "不會吧！你們不是很好嗎？", "py": "bú huì ba nǐ men bú shì hěn hǎo ma", "id": "Masa sih! Bukannya kalian baik-baik saja?" },
+      { "sp": "B", "zh": "他一直跟我說謊話。他說他在加班……", "py": "tā yì zhí gēn wǒ shuō huǎng huà tā shuō tā zài jiā bān", "id": "Dia terus-terusan bohong sama aku. Katanya dia lagi lembur..." },
+      { "sp": "A", "zh": "然後呢？", "py": "rán hòu ne", "id": "Terus?" },
+      { "sp": "B", "zh": "其實他是跟別的女生去看電影。", "py": "qí shí tā shì gēn bié de nǚ shēng qù kàn diàn yǐng", "id": "Ternyata dia nonton film sama cewek lain." },
+      { "sp": "A", "zh": "別難過，是他不好，不是你。", "py": "bié nán guò shì tā bù hǎo bú shì nǐ", "id": "Jangan sedih, dia yang salah, bukan kamu." },
+      { "sp": "B", "zh": "說真的，我是不是很笨？", "py": "shuō zhēn de wǒ shì bú shì hěn bèn", "id": "Jujur deh, aku bodoh banget ya?" },
+      { "sp": "A", "zh": "你不笨，你只是太善良了。", "py": "nǐ bú bèn nǐ zhǐ shì tài shàn liáng le", "id": "Kamu nggak bodoh, kamu cuma terlalu baik hati." },
+      { "sp": "B", "zh": "我明白了。以後他就是我的前男友。", "py": "wǒ míng bái le yǐ hòu tā jiù shì wǒ de qián nán yǒu", "id": "Aku paham sekarang. Mulai sekarang dia cuma mantan pacarku." },
+      { "sp": "A", "zh": "對！走，我請你吃雞排！", "py": "duì zǒu wǒ qǐng nǐ chī jī pái", "id": "Betul! Yuk, aku traktir ayam goreng tepung!" },
+      { "sp": "B", "zh": "兩塊雞排，不然我不去。", "py": "liǎng kuài jī pái bù rán wǒ bú qù", "id": "Dua potong, kalau nggak aku nggak ikut." },
+      { "sp": "A", "zh": "兩塊？你真的吃得完嗎？", "py": "liǎng kuài nǐ zhēn de chī de wán ma", "id": "Dua? Kamu beneran bisa habisin?" },
+      { "sp": "B", "zh": "開玩笑的啦！有你這個好友真好。", "py": "kāi wán xiào de la yǒu nǐ zhè ge hǎo yǒu zhēn hǎo", "id": "Bercanda kok! Senang punya sahabat kayak kamu." }
+    ],
+    "read": {
+      "zh": "佳佳跟男朋友分手了，心情很不好。小美問她：「你還好嗎？」原來她男朋友一直說謊話，跟別的女生去看電影。小美說「不會吧」，還叫她別難過。佳佳問：「說真的，我是不是很笨？」小美說她只是太善良了。佳佳說：「我明白了。」現在他只是她的前男友。晚上小美請好友吃雞排，佳佳說要兩塊，不過那是開玩笑的。",
+      "py": "jiā jiā gēn nán péng yǒu fēn shǒu le xīn qíng hěn bù hǎo xiǎo měi wèn tā nǐ hái hǎo ma yuán lái tā nán péng yǒu yì zhí shuō huǎng huà gēn bié de nǚ shēng qù kàn diàn yǐng xiǎo měi shuō bú huì ba hái jiào tā bié nán guò jiā jiā wèn shuō zhēn de wǒ shì bú shì hěn bèn xiǎo měi shuō tā zhǐ shì tài shàn liáng le jiā jiā shuō wǒ míng bái le xiàn zài tā zhǐ shì tā de qián nán yǒu wǎn shàng xiǎo měi qǐng hǎo yǒu chī jī pái jiā jiā shuō yào liǎng kuài bú guò nà shì kāi wán xiào de",
+      "id": "Jiajia putus dengan pacarnya dan suasana hatinya sedang buruk. Xiaomei bertanya, \"Kamu baik-baik saja?\" Ternyata pacarnya terus berbohong dan pergi nonton film dengan cewek lain. Xiaomei bilang \"masa sih\" dan menyuruhnya jangan sedih. Jiajia bertanya, \"Jujur deh, aku bodoh banget ya?\" Xiaomei bilang dia cuma terlalu baik hati. Jiajia berkata, \"Aku paham sekarang.\" Sekarang laki-laki itu cuma mantan pacarnya. Malamnya Xiaomei mentraktir sahabatnya ayam goreng tepung; Jiajia minta dua potong, tapi itu cuma bercanda."
+    },
+    "q": [
+      { "q": "佳佳為什麼心情不好？", "id": "Kenapa suasana hati Jiajia buruk?", "opts": ["她跟男朋友分手了", "她考試考不好", "她的錢包丟了"], "a": 0 },
+      { "q": "佳佳的男朋友說他在做什麼？", "id": "Pacar Jiajia bilang dia sedang apa?", "opts": ["在加班", "在看電影", "在睡覺"], "a": 0 },
+      { "q": "小美要請佳佳吃什麼？", "id": "Xiaomei mau mentraktir Jiajia makan apa?", "opts": ["牛肉麵", "雞排", "蛋餅"], "a": 1 }
+    ],
+    "note": { "zh": "雞排", "id": "Di Taiwan, makan 雞排 (ayam goreng tepung ukuran besar) atau minum bubble tea bareng sahabat adalah cara populer untuk menghibur teman yang sedang sedih." }
+  },
+  {
+    "id": "gaul-04",
+    "topic": "與他人的關係",
+    "lv": 3,
+    "title": { "zh": "新同事第一天", "id": "Hari pertama rekan kerja baru" },
+    "place": { "zh": "辦公室", "id": "kantor" },
+    "icon": "user",
+    "cast": { "A": { "name": "陳經理", "g": "M" }, "B": { "name": "阿迪", "g": "M" }, "C": { "name": "林小姐", "g": "F" } },
+    "targets": ["讓你久等了", "請多指教", "幸會", "哪裡哪裡", "請問貴姓", "脾氣好", "合作", "麻煩您", "文靜", "待會見"],
+    "grammar": [
+      { "k": "b1x_causative", "form": "讓 + orang + V", "id": "讓你久等了 secara harfiah 'membuat kamu menunggu lama'. 讓 + orang + kata kerja berarti membuat/membiarkan seseorang melakukan sesuatu. Kalimat ini dipakai untuk minta maaf karena datang terlambat.", "line": 0 },
+      { "k": "b1_deobj", "form": "(O) + V + 得 + Vs", "id": "你的中文說得很好 = bahasa Mandarinmu bagus. 得 menghubungkan kata kerja (說) dengan penilaian hasilnya (很好). Jawaban rendah hati orang Taiwan biasanya 哪裡哪裡.", "line": 4 }
+    ],
+    "lines": [
+      { "sp": "A", "zh": "阿迪，不好意思，讓你久等了。", "py": "ā dí bù hǎo yì si ràng nǐ jiǔ děng le", "id": "Adi, maaf ya, sudah membuatmu menunggu lama." },
+      { "sp": "B", "zh": "沒關係，我也剛到。", "py": "méi guān xì wǒ yě gāng dào", "id": "Tidak apa-apa, saya juga baru sampai." },
+      { "sp": "A", "zh": "來，我介紹一下。這位是林小姐。", "py": "lái wǒ jiè shào yí xià zhè wèi shì lín xiǎo jiě", "id": "Mari, saya kenalkan. Ini Bu Lin." },
+      { "sp": "B", "zh": "林小姐好，我叫阿迪，請多指教。", "py": "lín xiǎo jiě hǎo wǒ jiào ā dí qǐng duō zhǐ jiào", "id": "Halo, Bu Lin, saya Adi, mohon bimbingannya." },
+      { "sp": "C", "zh": "幸會幸會！你的中文說得很好耶。", "py": "xìng huì xìng huì nǐ de zhōng wén shuō de hěn hǎo ye", "id": "Senang bertemu! Bahasa Mandarinmu bagus sekali lho." },
+      { "sp": "B", "zh": "哪裡哪裡，我還在學。", "py": "nǎ lǐ nǎ lǐ wǒ hái zài xué", "id": "Ah, belum seberapa, saya masih belajar." },
+      { "sp": "C", "zh": "請問貴姓？", "py": "qǐng wèn guì xìng", "id": "Boleh tahu nama keluarga Anda?" },
+      { "sp": "B", "zh": "我沒有姓，叫我阿迪就好。", "py": "wǒ méi yǒu xìng jiào wǒ ā dí jiù hǎo", "id": "Saya tidak punya nama keluarga, panggil Adi saja." },
+      { "sp": "A", "zh": "林小姐脾氣好，你有問題可以問她。", "py": "lín xiǎo jiě pí qì hǎo nǐ yǒu wèn tí kě yǐ wèn tā", "id": "Bu Lin orangnya sabar, kalau ada pertanyaan kamu bisa tanya dia." },
+      { "sp": "C", "zh": "經理太客氣了。阿迪，以後我們好好合作喔。", "py": "jīng lǐ tài kè qì le ā dí yǐ hòu wǒ men hǎo hǎo hé zuò o", "id": "Pak manajer terlalu memuji. Adi, ke depannya kita kerja sama yang baik ya." },
+      { "sp": "B", "zh": "好的，以後就麻煩您了。", "py": "hǎo de yǐ hòu jiù má fán nín le", "id": "Baik, ke depannya saya mohon bantuannya." },
+      { "sp": "A", "zh": "阿迪很文靜，可是做事很認真。", "py": "ā dí hěn wén jìng kě shì zuò shì hěn rèn zhēn", "id": "Adi orangnya kalem, tapi kerjanya sangat tekun." },
+      { "sp": "C", "zh": "好，十點開會，待會見！", "py": "hǎo shí diǎn kāi huì dāi huì jiàn", "id": "Oke, rapat jam sepuluh, sampai nanti!" },
+      { "sp": "B", "zh": "待會見！", "py": "dāi huì jiàn", "id": "Sampai nanti!" }
+    ],
+    "read": {
+      "zh": "今天是阿迪第一天上班。陳經理來晚了，跟他說「讓你久等了」。經理介紹林小姐給阿迪認識，阿迪說「請多指教」，林小姐說「幸會」。林小姐說阿迪的中文很好，阿迪說「哪裡哪裡」。林小姐問：「請問貴姓？」阿迪說他沒有姓。經理說林小姐脾氣好，阿迪很文靜。阿迪說以後要跟大家好好合作，也說「麻煩您了」。十點要開會，大家說「待會見」。",
+      "py": "jīn tiān shì ā dí dì yī tiān shàng bān chén jīng lǐ lái wǎn le gēn tā shuō ràng nǐ jiǔ děng le jīng lǐ jiè shào lín xiǎo jiě gěi ā dí rèn shì ā dí shuō qǐng duō zhǐ jiào lín xiǎo jiě shuō xìng huì lín xiǎo jiě shuō ā dí de zhōng wén hěn hǎo ā dí shuō nǎ lǐ nǎ lǐ lín xiǎo jiě wèn qǐng wèn guì xìng ā dí shuō tā méi yǒu xìng jīng lǐ shuō lín xiǎo jiě pí qì hǎo ā dí hěn wén jìng ā dí shuō yǐ hòu yào gēn dà jiā hǎo hǎo hé zuò yě shuō má fán nín le shí diǎn yào kāi huì dà jiā shuō dāi huì jiàn",
+      "id": "Hari ini hari pertama Adi bekerja. Manajer Chen datang terlambat dan berkata kepadanya, \"Maaf membuatmu menunggu lama.\" Manajer mengenalkan Bu Lin kepada Adi; Adi bilang \"mohon bimbingannya\", dan Bu Lin bilang \"senang bertemu\". Bu Lin memuji bahasa Mandarin Adi, dan Adi menjawab \"ah, belum seberapa\". Bu Lin bertanya nama keluarganya, dan Adi bilang dia tidak punya nama keluarga. Manajer bilang Bu Lin orangnya sabar dan Adi orangnya kalem. Adi bilang ke depannya ingin bekerja sama dengan baik dengan semua orang, dan juga mohon bantuan. Jam sepuluh ada rapat, jadi semua bilang \"sampai nanti\"."
+    },
+    "q": [
+      { "q": "今天是阿迪第幾天上班？", "id": "Hari ini hari keberapa Adi bekerja?", "opts": ["第一天", "第二天", "第三天"], "a": 0 },
+      { "q": "經理說林小姐怎麼樣？", "id": "Menurut manajer, Bu Lin orangnya bagaimana?", "opts": ["脾氣好", "話很多", "不耐煩"], "a": 0 },
+      { "q": "他們幾點開會？", "id": "Jam berapa mereka rapat?", "opts": ["九點", "十點", "十一點"], "a": 1 }
+    ],
+    "note": { "zh": "請問貴姓", "id": "請問貴姓 adalah cara sopan menanyakan nama keluarga; jawabannya cukup 我姓… (jangan menjawab 我貴姓…)." }
+  },
+  {
+    "id": "gaul-05",
+    "topic": "與他人的關係",
+    "lv": 3,
+    "title": { "zh": "幫姨媽照顧表弟", "id": "Menjaga sepupu kecil" },
+    "place": { "zh": "姨媽家", "id": "rumah tante" },
+    "icon": "face",
+    "cast": { "A": { "name": "小安", "g": "F" }, "B": { "name": "小寶", "g": "M" }, "C": { "name": "姨媽", "g": "F" } },
+    "targets": ["姨媽", "表弟", "表姊", "聽話", "搗蛋", "貪吃", "媽咪", "愛哭", "膽小鬼", "加油喔"],
+    "grammar": [
+      { "k": "", "form": "有時候 A，有時候 B", "id": "有時候…有時候… = kadang…, kadang…. Dipakai untuk dua keadaan yang bergantian: 有時候很聽話，有時候很搗蛋.", "line": 2 },
+      { "k": "", "form": "又 + 不是 / 沒 + …", "id": "又 sebelum 不是 atau 沒 menegaskan penyangkalan, kira-kira 'kan bukan…'. 你又不是愛哭的小孩 = kamu kan bukan anak cengeng.", "line": 8 }
+    ],
+    "lines": [
+      { "sp": "C", "zh": "小安，謝謝你今天來幫我照顧表弟。", "py": "xiǎo ān xiè xie nǐ jīn tiān lái bāng wǒ zhào gù biǎo dì", "id": "Xiao'an, makasih ya hari ini datang bantu jagain sepupumu." },
+      { "sp": "A", "zh": "不客氣，姨媽。小寶聽話嗎？", "py": "bú kè qì yí mā xiǎo bǎo tīng huà ma", "id": "Sama-sama, Tante. Xiaobao penurut nggak?" },
+      { "sp": "C", "zh": "有時候很聽話，有時候很搗蛋。", "py": "yǒu shí hòu hěn tīng huà yǒu shí hòu hěn dǎo dàn", "id": "Kadang penurut, kadang suka bikin ulah." },
+      { "sp": "A", "zh": "那我要注意什麼？", "py": "nà wǒ yào zhù yì shén me", "id": "Terus aku harus memperhatikan apa?" },
+      { "sp": "C", "zh": "他很貪吃，不要給他太多餅乾。", "py": "tā hěn tān chī bú yào gěi tā tài duō bǐng gān", "id": "Dia rakus, jangan kasih dia terlalu banyak biskuit." },
+      { "sp": "B", "zh": "媽咪，你要去哪裡？我也要去！", "py": "mā mī nǐ yào qù nǎ lǐ wǒ yě yào qù", "id": "Mami, Mami mau ke mana? Aku juga mau ikut!" },
+      { "sp": "C", "zh": "媽咪去上班，你跟表姊在家。", "py": "mā mī qù shàng bān nǐ gēn biǎo jiě zài jiā", "id": "Mami mau kerja, kamu di rumah sama Kakak." },
+      { "sp": "B", "zh": "不要！我要媽咪！", "py": "bú yào wǒ yào mā mī", "id": "Nggak mau! Aku mau Mami!" },
+      { "sp": "A", "zh": "小寶不要哭，你又不是愛哭的小孩。", "py": "xiǎo bǎo bú yào kū nǐ yòu bú shì ài kū de xiǎo hái", "id": "Xiaobao jangan nangis, kamu kan bukan anak cengeng." },
+      { "sp": "B", "zh": "我才不是膽小鬼！", "py": "wǒ cái bú shì dǎn xiǎo guǐ", "id": "Aku bukan penakut, tahu!" },
+      { "sp": "A", "zh": "對，表姊知道。我們一起畫畫好不好？", "py": "duì biǎo jiě zhī dào wǒ men yì qǐ huà huà hǎo bù hǎo", "id": "Betul, Kakak tahu. Kita menggambar bareng, yuk?" },
+      { "sp": "C", "zh": "小寶好棒！媽咪晚上就回來。", "py": "xiǎo bǎo hǎo bàng mā mī wǎn shàng jiù huí lái", "id": "Xiaobao hebat! Mami nanti malam sudah pulang." },
+      { "sp": "A", "zh": "姨媽，上班加油喔！", "py": "yí mā shàng bān jiā yóu o", "id": "Tante, semangat kerjanya ya!" },
+      { "sp": "B", "zh": "媽咪掰掰！", "py": "mā mī bāi bāi", "id": "Dadah, Mami!" }
+    ],
+    "read": {
+      "zh": "姨媽今天要上班，所以表姊小安來幫她照顧表弟小寶。姨媽說小寶有時候很聽話，有時候很搗蛋，而且很貪吃。小寶看到媽咪要出門，就說他也要去。小安跟他說，他又不是愛哭的小孩。小寶說他才不是膽小鬼，就不哭了。最後小安跟姨媽說「加油喔」，小寶也跟媽咪說掰掰。",
+      "py": "yí mā jīn tiān yào shàng bān suǒ yǐ biǎo jiě xiǎo ān lái bāng tā zhào gù biǎo dì xiǎo bǎo yí mā shuō xiǎo bǎo yǒu shí hòu hěn tīng huà yǒu shí hòu hěn dǎo dàn ér qiě hěn tān chī xiǎo bǎo kàn dào mā mī yào chū mén jiù shuō tā yě yào qù xiǎo ān gēn tā shuō tā yòu bú shì ài kū de xiǎo hái xiǎo bǎo shuō tā cái bú shì dǎn xiǎo guǐ jiù bù kū le zuì hòu xiǎo ān gēn yí mā shuō jiā yóu o xiǎo bǎo yě gēn mā mī shuō bāi bāi",
+      "id": "Hari ini tante harus bekerja, jadi Xiao'an, kakak sepupunya, datang membantu menjaga sepupu kecilnya, Xiaobao. Kata tante, Xiaobao kadang penurut, kadang suka bikin ulah, dan juga rakus. Melihat maminya mau keluar rumah, Xiaobao bilang dia juga mau ikut. Xiao'an bilang padanya bahwa dia kan bukan anak cengeng. Xiaobao bilang dia bukan penakut, lalu berhenti menangis. Akhirnya Xiao'an bilang \"semangat ya\" kepada tante, dan Xiaobao melambaikan dadah kepada maminya."
+    },
+    "q": [
+      { "q": "小安今天為什麼來姨媽家？", "id": "Kenapa hari ini Xiao'an datang ke rumah tantenya?", "opts": ["幫姨媽照顧表弟", "跟表弟去公園", "來吃晚餐"], "a": 0 },
+      { "q": "姨媽說不要給小寶太多什麼？", "id": "Tante bilang jangan kasih Xiaobao terlalu banyak apa?", "opts": ["餅乾", "水", "書"], "a": 0 },
+      { "q": "媽咪什麼時候回來？", "id": "Kapan maminya pulang?", "opts": ["中午", "晚上", "明天"], "a": 1 }
+    ],
+    "note": { "zh": "表和堂", "id": "Anak dari saudara ibu (atau saudari ayah) disebut 表 (表姊, 表弟), sedangkan anak dari saudara laki-laki ayah disebut 堂 (堂哥, 堂妹)." }
+  },
+  {
+    "id": "diri-01",
+    "topic": "個人資料",
+    "lv": 3,
+    "title": { "zh": "辦手機門號", "id": "Daftar nomor HP baru" },
+    "place": { "zh": "手機門市", "id": "gerai operator seluler" },
+    "icon": "phone",
+    "cast": { "A": { "name": "莉娜", "g": "F" }, "B": { "name": "店員", "g": "M" } },
+    "targets": ["居留證", "填寫", "必填", "全名", "出生日期", "西元", "出生地", "住址", "郵遞區號", "個人資料"],
+    "grammar": [
+      { "k": "", "form": "A + 還是 + B？", "id": "還是 dipakai dalam pertanyaan pilihan 'A atau B?': 要寫英文還是中文？ Dalam kalimat pernyataan, 'atau' memakai 或是, bukan 還是.", "line": 5 },
+      { "k": "b1_rc", "form": "V + 好 + 了", "id": "寫好了 = sudah selesai ditulis. 好 sesudah kata kerja menunjukkan pekerjaan sudah tuntas dan siap.", "line": 13 }
+    ],
+    "lines": [
+      { "sp": "B", "zh": "你好，要辦新的門號嗎？", "py": "nǐ hǎo yào bàn xīn de mén hào ma", "id": "Halo, mau daftar nomor baru?" },
+      { "sp": "A", "zh": "對。我是印尼人，可以辦嗎？", "py": "duì wǒ shì yìn ní rén kě yǐ bàn ma", "id": "Iya. Saya orang Indonesia, bisa daftar?" },
+      { "sp": "B", "zh": "可以。請給我你的居留證和護照。", "py": "kě yǐ qǐng gěi wǒ nǐ de jū liú zhèng hé hù zhào", "id": "Bisa. Tolong berikan ARC dan paspor Anda." },
+      { "sp": "A", "zh": "好，在這裡。", "py": "hǎo zài zhè lǐ", "id": "Baik, ini." },
+      { "sp": "B", "zh": "請填寫這張表，有星號的是必填。", "py": "qǐng tián xiě zhè zhāng biǎo yǒu xīng hào de shì bì tián", "id": "Silakan isi formulir ini, yang bertanda bintang wajib diisi." },
+      { "sp": "A", "zh": "全名要寫英文還是中文？", "py": "quán míng yào xiě yīng wén hái shì zhōng wén", "id": "Nama lengkapnya ditulis pakai huruf Latin atau Mandarin?" },
+      { "sp": "B", "zh": "寫居留證上的英文全名。", "py": "xiě jū liú zhèng shàng de yīng wén quán míng", "id": "Tulis nama lengkap dalam huruf Latin seperti di ARC." },
+      { "sp": "A", "zh": "出生日期要寫民國年嗎？", "py": "chū shēng rì qí yào xiě mín guó nián ma", "id": "Tanggal lahirnya harus pakai tahun Minguo?" },
+      { "sp": "B", "zh": "不用，寫西元就可以了。", "py": "bú yòng xiě xī yuán jiù kě yǐ le", "id": "Tidak usah, pakai tahun Masehi saja." },
+      { "sp": "A", "zh": "出生地寫印尼就好嗎？", "py": "chū shēng dì xiě yìn ní jiù hǎo ma", "id": "Tempat lahir cukup ditulis Indonesia?" },
+      { "sp": "B", "zh": "對。住址寫你現在在台灣住的地方。", "py": "duì zhù zhǐ xiě nǐ xiàn zài zài tái wān zhù de dì fāng", "id": "Betul. Alamatnya tulis tempat tinggal Anda sekarang di Taiwan." },
+      { "sp": "A", "zh": "郵遞區號我不知道，怎麼辦？", "py": "yóu dì qū hào wǒ bù zhī dào zěn me bàn", "id": "Kode posnya saya nggak tahu, gimana dong?" },
+      { "sp": "B", "zh": "沒關係，我幫你上網查。", "py": "méi guān xì wǒ bāng nǐ shàng wǎng chá", "id": "Tidak apa-apa, saya bantu cari di internet." },
+      { "sp": "A", "zh": "謝謝！我的個人資料都寫好了。", "py": "xiè xie wǒ de gè rén zī liào dōu xiě hǎo le", "id": "Terima kasih! Data pribadi saya sudah selesai diisi semua." }
+    ],
+    "read": {
+      "zh": "莉娜是印尼人，她去手機店辦新門號。店員請她給居留證，然後填寫一張表，有些地方是必填。全名要寫居留證上的英文全名。出生日期寫西元就可以，出生地寫印尼。住址要寫她在台灣住的地方。她不知道郵遞區號，店員幫她上網查。最後，她的個人資料都填寫好了。",
+      "py": "lì nà shì yìn ní rén tā qù shǒu jī diàn bàn xīn mén hào diàn yuán qǐng tā gěi jū liú zhèng rán hòu tián xiě yì zhāng biǎo yǒu xiē dì fāng shì bì tián quán míng yào xiě jū liú zhèng shàng de yīng wén quán míng chū shēng rì qí xiě xī yuán jiù kě yǐ chū shēng dì xiě yìn ní zhù zhǐ yào xiě tā zài tái wān zhù de dì fāng tā bù zhī dào yóu dì qū hào diàn yuán bāng tā shàng wǎng chá zuì hòu tā de gè rén zī liào dōu tián xiě hǎo le",
+      "id": "Lina orang Indonesia; dia pergi ke toko HP untuk daftar nomor baru. Petugas memintanya menyerahkan ARC, lalu mengisi sebuah formulir yang sebagian kolomnya wajib diisi. Nama lengkap ditulis dalam huruf Latin seperti di ARC. Tanggal lahir cukup memakai tahun Masehi, dan tempat lahir ditulis Indonesia. Alamat ditulis tempat tinggalnya di Taiwan. Dia tidak tahu kode posnya, jadi petugas membantu mencarinya di internet. Akhirnya, semua data pribadinya selesai diisi."
+    },
+    "q": [
+      { "q": "莉娜要辦什麼？", "id": "Lina mau mengurus apa?", "opts": ["手機門號", "銀行帳戶", "居留證"], "a": 0 },
+      { "q": "出生日期要怎麼寫？", "id": "Tanggal lahir ditulis bagaimana?", "opts": ["寫西元", "寫民國", "寫星期"], "a": 0 },
+      { "q": "誰幫莉娜查郵遞區號？", "id": "Siapa yang membantu Lina mencari kode pos?", "opts": ["她的朋友", "店員", "她自己"], "a": 1 }
+    ],
+    "note": { "zh": "民國年", "id": "Banyak formulir di Taiwan memakai tahun 民國 (tahun Masehi dikurangi 1911), misalnya 2025 = 民國114年; kalau ragu, tanyakan apakah boleh menulis tahun 西元." }
+  },
+  {
+    "id": "diri-02",
+    "topic": "個人資料",
+    "lv": 3,
+    "title": { "zh": "語言交換聚會", "id": "Pertemuan tukar bahasa" },
+    "place": { "zh": "咖啡廳", "id": "kafe" },
+    "icon": "globe",
+    "cast": { "A": { "name": "阿妮", "g": "F" }, "B": { "name": "小林", "g": "M" }, "C": { "name": "馬克", "g": "M" } },
+    "targets": ["暱稱", "本地人", "老外", "法國人", "德國人", "澳洲人", "加拿大人", "母語", "新加坡人", "外向", "內向"],
+    "grammar": [
+      { "k": "b1_shide", "form": "(是) + tempat + V + 的", "id": "是在台北長大的 menekankan tempatnya: aku besarnya di Taipei. Pola 是…的 dipakai untuk menonjolkan di mana, kapan, atau bagaimana sesuatu yang sudah terjadi.", "line": 2 },
+      { "k": "", "form": "比較 + Vs", "id": "比較 tanpa pembanding berarti 'lebih / cenderung'. 我比較內向 = aku lebih ke introvert. Ini cara halus untuk menggambarkan diri sendiri.", "line": 10 }
+    ],
+    "lines": [
+      { "sp": "B", "zh": "歡迎！第一次來嗎？先寫一下你的暱稱。", "py": "huān yíng dì yī cì lái ma xiān xiě yí xià nǐ de nì chēng", "id": "Selamat datang! Pertama kali ke sini? Tulis dulu nama panggilanmu." },
+      { "sp": "A", "zh": "好。我的暱稱是阿妮，我是印尼人。", "py": "hǎo wǒ de nì chēng shì ā nī wǒ shì yìn ní rén", "id": "Oke. Nama panggilanku Ani, aku orang Indonesia." },
+      { "sp": "B", "zh": "我叫小林，是本地人，在台北長大的。", "py": "wǒ jiào xiǎo lín shì běn dì rén zài tái běi zhǎng dà de", "id": "Aku Xiaolin, orang sini, besarnya di Taipei." },
+      { "sp": "A", "zh": "今天來的人好多，都是老外嗎？", "py": "jīn tiān lái de rén hǎo duō dōu shì lǎo wài ma", "id": "Yang datang hari ini banyak banget, semuanya orang asing?" },
+      { "sp": "B", "zh": "對啊，有法國人、德國人，還有澳洲人。", "py": "duì a yǒu fǎ guó rén dé guó rén hái yǒu ào zhōu rén", "id": "Iya, ada orang Prancis, orang Jerman, juga orang Australia." },
+      { "sp": "C", "zh": "你好，我是馬克，我是加拿大人。", "py": "nǐ hǎo wǒ shì mǎ kè wǒ shì jiā ná dà rén", "id": "Halo, aku Mark, aku orang Kanada." },
+      { "sp": "A", "zh": "你好！你的母語是英文嗎？", "py": "nǐ hǎo nǐ de mǔ yǔ shì yīng wén ma", "id": "Halo! Bahasa ibumu bahasa Inggris?" },
+      { "sp": "C", "zh": "英文跟法文都是我的母語。", "py": "yīng wén gēn fǎ wén dōu shì wǒ de mǔ yǔ", "id": "Bahasa Inggris dan Prancis dua-duanya bahasa ibuku." },
+      { "sp": "A", "zh": "好厲害！我的母語是印尼文。", "py": "hǎo lì hài wǒ de mǔ yǔ shì yìn ní wén", "id": "Keren! Bahasa ibuku bahasa Indonesia." },
+      { "sp": "B", "zh": "那邊那個新加坡人中文也很好。", "py": "nà biān nà ge xīn jiā pō rén zhōng wén yě hěn hǎo", "id": "Orang Singapura di sebelah sana bahasa Mandarinnya juga bagus." },
+      { "sp": "C", "zh": "他很外向，我比較內向。", "py": "tā hěn wài xiàng wǒ bǐ jiào nèi xiàng", "id": "Dia ekstrovert, aku lebih ke introvert." },
+      { "sp": "A", "zh": "我也是內向的人，有一點緊張。", "py": "wǒ yě shì nèi xiàng de rén yǒu yì diǎn jǐn zhāng", "id": "Aku juga orang introvert, agak gugup nih." },
+      { "sp": "B", "zh": "別擔心，大家都很友善。一起聊天吧！", "py": "bié dān xīn dà jiā dōu hěn yǒu shàn yì qǐ liáo tiān ba", "id": "Jangan khawatir, semuanya ramah kok. Yuk ngobrol bareng!" }
+    ],
+    "read": {
+      "zh": "阿妮第一次去語言交換，她的暱稱是「阿妮」。小林是本地人，他在台北長大。那天有很多老外，有法國人、德國人、澳洲人，還有一個新加坡人。阿妮認識了加拿大人馬克，英文跟法文都是他的母語。阿妮的母語是印尼文。馬克說那個新加坡人很外向，他自己比較內向。阿妮也很內向，可是大家都很友善，所以她很開心。",
+      "py": "ā nī dì yī cì qù yǔ yán jiāo huàn tā de nì chēng shì ā nī xiǎo lín shì běn dì rén tā zài tái běi zhǎng dà nà tiān yǒu hěn duō lǎo wài yǒu fǎ guó rén dé guó rén ào zhōu rén hái yǒu yí ge xīn jiā pō rén ā nī rèn shì le jiā ná dà rén mǎ kè yīng wén gēn fǎ wén dōu shì tā de mǔ yǔ ā nī de mǔ yǔ shì yìn ní wén mǎ kè shuō nà ge xīn jiā pō rén hěn wài xiàng tā zì jǐ bǐ jiào nèi xiàng ā nī yě hěn nèi xiàng kě shì dà jiā dōu hěn yǒu shàn suǒ yǐ tā hěn kāi xīn",
+      "id": "Ani pertama kali ikut acara tukar bahasa; nama panggilannya \"Ani\". Xiaolin orang setempat, dia besar di Taipei. Hari itu banyak orang asing: ada orang Prancis, Jerman, Australia, dan juga seorang Singapura. Ani berkenalan dengan Mark, orang Kanada yang bahasa ibunya bahasa Inggris dan Prancis. Bahasa ibu Ani bahasa Indonesia. Mark bilang orang Singapura itu ekstrovert, sedangkan dia sendiri lebih introvert. Ani juga introvert, tapi semua orang ramah, jadi dia senang sekali."
+    },
+    "q": [
+      { "q": "小林是哪裡人？", "id": "Xiaolin orang mana?", "opts": ["本地人", "新加坡人", "加拿大人"], "a": 0 },
+      { "q": "馬克的母語是什麼？", "id": "Apa bahasa ibu Mark?", "opts": ["英文跟法文", "德文", "中文"], "a": 0 },
+      { "q": "誰很外向？", "id": "Siapa yang ekstrovert?", "opts": ["阿妮", "馬克", "那個新加坡人"], "a": 2 }
+    ],
+    "note": { "zh": "暱稱", "id": "Teman di Taiwan sering saling memanggil dengan 暱稱 (nama panggilan), misalnya menambahkan 阿 atau 小 di depan nama: 阿妮, 小林." }
+  },
+  {
+    "id": "diri-03",
+    "topic": "個人資料",
+    "lv": 3,
+    "title": { "zh": "室友在發呆", "id": "Teman sekamar yang melamun" },
+    "place": { "zh": "租屋處", "id": "kos" },
+    "icon": "chat",
+    "cast": { "A": { "name": "佳琪", "g": "F" }, "B": { "name": "怡君", "g": "F" } },
+    "targets": ["發呆", "心煩", "嘆氣", "吃醋", "火大", "不耐煩", "獅子座", "雙魚座", "大笑", "心情好"],
+    "grammar": [
+      { "k": "b1_dongliang", "form": "V + O + V + 了 + 數字 + 次", "id": "你嘆氣嘆了十次了 = kamu sudah menghela napas sepuluh kali. Kalau kata kerjanya punya objek (嘆氣 = 嘆 + 氣), kata kerjanya diulang dulu baru diikuti jumlah kali.", "line": 2 },
+      { "k": "b1_haoxiang", "form": "好像 + kalimat", "id": "他好像很不耐煩 = sepertinya dia tidak sabaran. 好像 dipakai untuk dugaan dari apa yang kita lihat atau rasakan.", "line": 7 }
+    ],
+    "lines": [
+      { "sp": "A", "zh": "怡君，你一直在發呆，怎麼了？", "py": "yí jūn nǐ yì zhí zài fā dāi zěn me le", "id": "Yijun, dari tadi kamu melamun terus, kenapa?" },
+      { "sp": "B", "zh": "沒什麼，只是有點心煩。", "py": "méi shén me zhǐ shì yǒu diǎn xīn fán", "id": "Nggak apa-apa, cuma agak gelisah." },
+      { "sp": "A", "zh": "你今天嘆氣嘆了十次了喔。", "py": "nǐ jīn tiān tàn qì tàn le shí cì le o", "id": "Hari ini kamu sudah menghela napas sepuluh kali lho." },
+      { "sp": "B", "zh": "我男朋友一直跟別的女生聊天。", "py": "wǒ nán péng yǒu yì zhí gēn bié de nǚ shēng liáo tiān", "id": "Pacarku terus-terusan chat sama cewek lain." },
+      { "sp": "A", "zh": "哈哈，你吃醋了吧？", "py": "hā hā nǐ chī cù le ba", "id": "Haha, kamu cemburu ya?" },
+      { "sp": "B", "zh": "才沒有！我只是很火大。", "py": "cái méi yǒu wǒ zhǐ shì hěn huǒ dà", "id": "Nggak, ya! Aku cuma kesal banget." },
+      { "sp": "A", "zh": "你有問他嗎？", "py": "nǐ yǒu wèn tā ma", "id": "Kamu sudah tanya dia?" },
+      { "sp": "B", "zh": "有啊，他好像很不耐煩。", "py": "yǒu a tā hǎo xiàng hěn bú nài fán", "id": "Sudah, sepertinya dia malah nggak sabaran." },
+      { "sp": "A", "zh": "你是獅子座，他是雙魚座吧？", "py": "nǐ shì shī zi zuò tā shì shuāng yú zuò ba", "id": "Kamu Leo, dia Pisces, kan?" },
+      { "sp": "B", "zh": "對，你怎麼知道？", "py": "duì nǐ zěn me zhī dào", "id": "Iya, kok kamu tahu?" },
+      { "sp": "A", "zh": "獅子座比較急，雙魚座比較慢。", "py": "shī zi zuò bǐ jiào jí shuāng yú zuò bǐ jiào màn", "id": "Leo cenderung nggak sabaran, Pisces cenderung santai." },
+      { "sp": "B", "zh": "哈哈哈，你好好笑喔！", "py": "hā hā hā nǐ hǎo hǎo xiào o", "id": "Hahaha, kamu lucu banget!" },
+      { "sp": "A", "zh": "你看，你大笑了！心情好一點了吧？", "py": "nǐ kàn nǐ dà xiào le xīn qíng hǎo yì diǎn le ba", "id": "Tuh kan, kamu ketawa lepas! Perasaanmu sudah agak baikan, kan?" },
+      { "sp": "B", "zh": "對，心情好多了，謝謝你！", "py": "duì xīn qíng hǎo duō le xiè xie nǐ", "id": "Iya, perasaanku jauh lebih baik, makasih ya!" }
+    ],
+    "read": {
+      "zh": "怡君今天一直發呆，也一直嘆氣，因為她很心煩。她男朋友一直跟別的女生聊天，她很火大。佳琪說她吃醋了，可是怡君說才沒有。怡君問了男朋友，他好像很不耐煩。佳琪知道怡君是獅子座，她男朋友是雙魚座，就跟她開了一個玩笑。怡君聽了大笑，心情好多了。",
+      "py": "yí jūn jīn tiān yì zhí fā dāi yě yì zhí tàn qì yīn wèi tā hěn xīn fán tā nán péng yǒu yì zhí gēn bié de nǚ shēng liáo tiān tā hěn huǒ dà jiā qí shuō tā chī cù le kě shì yí jūn shuō cái méi yǒu yí jūn wèn le nán péng yǒu tā hǎo xiàng hěn bú nài fán jiā qí zhī dào yí jūn shì shī zi zuò tā nán péng yǒu shì shuāng yú zuò jiù gēn tā kāi le yí ge wán xiào yí jūn tīng le dà xiào xīn qíng hǎo duō le",
+      "id": "Hari ini Yijun terus melamun dan menghela napas karena hatinya gelisah. Pacarnya terus chat dengan cewek lain, dan dia kesal sekali. Jiaqi bilang dia cemburu, tapi Yijun bilang tidak. Yijun sudah bertanya kepada pacarnya, tapi sepertinya dia malah tidak sabaran. Jiaqi tahu Yijun berzodiak Leo dan pacarnya Pisces, lalu dia bercanda soal itu. Mendengarnya, Yijun tertawa lepas dan perasaannya jauh lebih baik."
+    },
+    "q": [
+      { "q": "怡君為什麼心煩？", "id": "Kenapa Yijun gelisah?", "opts": ["男朋友一直跟別的女生聊天", "她找不到工作", "她的手機壞了"], "a": 0 },
+      { "q": "怡君是什麼星座？", "id": "Apa zodiak Yijun?", "opts": ["雙魚座", "獅子座", "處女座"], "a": 1 },
+      { "q": "最後怡君怎麼了？", "id": "Pada akhirnya Yijun bagaimana?", "opts": ["她哭了", "她大笑了", "她睡覺了"], "a": 1 }
+    ],
+    "note": { "zh": "星座", "id": "Anak muda Taiwan suka membahas 星座 (zodiak) waktu berkenalan atau curhat, misalnya 你是什麼星座？ — topik obrolan yang ringan dan akrab." }
+  }
+]

@@ -7,7 +7,9 @@
     "build": "node build.mjs build",
     "cek": "node build.mjs cek",
     "rilis": "node build.mjs rilis",
-    "uji": "node uji.mjs"
+    "uji": "node uji.mjs",
+    "paket": "node tools/paket-cek.mjs",
+    "suara": "node tools/tts-render.mjs && node build.mjs build"
   },
   "devDependencies": {
     "jsqr": "^1.4.0",

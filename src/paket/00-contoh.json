@@ -1,0 +1,41 @@
+[
+  {
+    "id": "mkn-00",
+    "topic": "飲食",
+    "lv": 2,
+    "title": { "zh": "夜市晚餐", "id": "Makan malam di pasar malam" },
+    "place": { "zh": "夜市", "id": "pasar malam" },
+    "icon": "cart",
+    "cast": { "A": { "name": "小美", "g": "F" }, "B": { "name": "老闆", "g": "M" } },
+    "targets": ["蚵仔煎", "鍋貼", "香菜", "大蒜", "湯麵", "筷子", "塑膠袋", "芭樂", "排骨"],
+    "grammar": [
+      { "k": "aux", "form": "要 / 不要 + V", "id": "要 dipakai untuk memesan atau menyatakan keinginan: 我要一份… = Saya mau satu porsi… Bentuk negatifnya 不要 (jangan / tidak mau), misalnya 不要香菜 = tanpa daun ketumbar.", "line": 1 },
+      { "k": "", "form": "V + 一下", "id": "一下 sesudah kata kerja melunakkan permintaan: 等一下 = tunggu sebentar. Kedengarannya lebih sopan daripada kata kerja saja.", "line": 4 }
+    ],
+    "lines": [
+      { "sp": "B", "zh": "你好！要吃什麼？", "py": "nǐ hǎo yào chī shén me", "id": "Halo! Mau makan apa?" },
+      { "sp": "A", "zh": "我要一份蚵仔煎，不要香菜。", "py": "wǒ yào yí fèn ó á jiān bú yào xiāng cài", "id": "Saya mau satu porsi omelet tiram, tanpa daun ketumbar." },
+      { "sp": "B", "zh": "好。要不要加大蒜？", "py": "hǎo yào bú yào jiā dà suàn", "id": "Baik. Mau ditambah bawang putih?" },
+      { "sp": "A", "zh": "要，謝謝。我還想吃十個鍋貼。", "py": "yào xiè xie wǒ hái xiǎng chī shí ge guō tiē", "id": "Mau, terima kasih. Saya juga mau sepuluh potsticker." },
+      { "sp": "B", "zh": "鍋貼要等一下，大概十分鐘。", "py": "guō tiē yào děng yí xià dà gài shí fēn zhōng", "id": "Potstickernya harus tunggu sebentar, kira-kira sepuluh menit." },
+      { "sp": "A", "zh": "沒關係。那我先吃一碗排骨湯麵。", "py": "méi guān xi nà wǒ xiān chī yì wǎn pái gǔ tāng miàn", "id": "Tidak apa-apa. Kalau begitu saya makan semangkuk mi kuah iga dulu." },
+      { "sp": "B", "zh": "好的。你要在這裡吃還是帶走？", "py": "hǎo de nǐ yào zài zhè lǐ chī hái shì dài zǒu", "id": "Baik. Mau makan di sini atau dibawa pulang?" },
+      { "sp": "A", "zh": "在這裡吃。請給我一雙筷子。", "py": "zài zhè lǐ chī qǐng gěi wǒ yì shuāng kuài zi", "id": "Makan di sini. Tolong beri saya sepasang sumpit." },
+      { "sp": "B", "zh": "筷子在桌子上。芭樂要不要？很甜喔！", "py": "kuài zi zài zhuō zi shàng bā lè yào bú yào hěn tián o", "id": "Sumpitnya di atas meja. Mau jambu biji? Manis sekali lho!" },
+      { "sp": "A", "zh": "好，我買一個芭樂帶回家。", "py": "hǎo wǒ mǎi yí ge bā lè dài huí jiā", "id": "Oke, saya beli satu jambu biji untuk dibawa pulang." },
+      { "sp": "B", "zh": "需要塑膠袋嗎？一個一塊錢。", "py": "xū yào sù jiāo dài ma yí ge yí kuài qián", "id": "Perlu kantong plastik? Satu kantong satu dolar." },
+      { "sp": "A", "zh": "不用，我有帶自己的袋子。", "py": "bú yòng wǒ yǒu dài zì jǐ de dài zi", "id": "Tidak usah, saya bawa tas sendiri." }
+    ],
+    "read": {
+      "zh": "小美晚上去夜市吃晚餐。她點了蚵仔煎，可是她不喜歡香菜，所以請老闆不要加香菜。她很喜歡大蒜，也點了鍋貼和排骨湯麵。她用筷子吃飯。最後她買了一個芭樂，沒有拿塑膠袋。",
+      "py": "xiǎo měi wǎn shàng qù yè shì chī wǎn cān tā diǎn le ó á jiān kě shì tā bù xǐ huān xiāng cài suǒ yǐ qǐng lǎo bǎn bú yào jiā xiāng cài tā hěn xǐ huān dà suàn yě diǎn le guō tiē hé pái gǔ tāng miàn tā yòng kuài zi chī fàn zuì hòu tā mǎi le yí ge bā lè méi yǒu ná sù jiāo dài",
+      "id": "Malam hari Xiaomei pergi makan malam ke pasar malam. Dia memesan omelet tiram, tapi dia tidak suka daun ketumbar, jadi dia minta penjual tidak menambahkan daun ketumbar. Dia suka sekali bawang putih, dan juga memesan potsticker serta mi kuah iga. Dia makan dengan sumpit. Terakhir dia membeli satu jambu biji, tanpa mengambil kantong plastik."
+    },
+    "q": [
+      { "q": "小美不喜歡什麼？", "id": "Apa yang tidak disukai Xiaomei?", "opts": ["香菜", "大蒜", "鍋貼"], "a": 0 },
+      { "q": "鍋貼要等多久？", "id": "Berapa lama potstickernya harus ditunggu?", "opts": ["一分鐘", "十分鐘", "一個小時"], "a": 1 },
+      { "q": "小美為什麼不要塑膠袋？", "id": "Kenapa Xiaomei tidak mau kantong plastik?", "opts": ["太貴了", "她有自己的袋子", "芭樂不甜"], "a": 1 }
+    ],
+    "note": { "zh": "自備袋子", "id": "Di Taiwan, kantong plastik di toko dan banyak lapak berbayar, jadi orang terbiasa membawa tas sendiri." }
+  }
+]

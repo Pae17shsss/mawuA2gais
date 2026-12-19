@@ -3,6 +3,7 @@
 //   npm run build     merakit app.js dari src/app/*.js + cek sintaks
 //   npm run cek       hanya memeriksa: app.js sama dengan src/app? sintaks sah?
 //   npm run rilis     build + folder siap-unggah di rilis/, dengan versi cache dari isi file
+//   paket.js          dirakit dari src/paket/*.json (Paket Harian) + daftar MP3 neural di audio/pk/ (bila ada)
 //
 // Versi cache: di sumber tertulis penanda tetap (k170). Saat rilis, penanda itu diganti
 // "k" + 8 huruf hash dari isi semua file yang diunggah. Isi berubah → versi berubah sendiri,
@@ -16,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.dirname(fileURLToPath(import.meta.url));
 const mode = process.argv[2] || 'build';
 const MARK = 'k170';
-const DEPLOY = ['index.html', 'app.js', 'app.css', 'peak.js', 'peak.css', 'plus.js', 'plus.css', 'kompak.css', 'pasang-iphone.html', 'guru.html', 'guru.js', 'guru.css', 'guru.webmanifest', 'qr.js', 'data.js', 'sd.js', 'ctx.js', 'tocfl.js', 'hw.js', 'mdict.js', 'sw.js',
+const DEPLOY = ['index.html', 'app.js', 'app.css', 'peak.js', 'peak.css', 'plus.js', 'plus.css', 'kompak.css', 'pasang-iphone.html', 'guru.html', 'guru.js', 'guru.css', 'guru.webmanifest', 'qr.js', 'data.js', 'sd.js', 'ctx.js', 'tocfl.js', 'hw.js', 'mdict.js', 'paket.js', 'paket.css', 'sw.js',
   'manifest.webmanifest', 'netlify.toml', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'LICENSES-kamus.txt'];
 const TEXT_STAMP = ['index.html', 'sw.js', 'app.js', 'peak.js', 'plus.js', 'guru.html', 'guru.js', 'pasang-iphone.html'];          // file yang memuat penanda versi
 
@@ -39,21 +40,41 @@ function iosSafe(files) {
   const bad = files.filter(f => /\(\?<[=!]/.test(fs.readFileSync(path.join(root, f), 'utf8')));
   if (bad.length) throw new Error('Regex lookbehind (?<= / (?<!) tidak didukung iPhone lama — ganti di: ' + bad.join(', '));
 }
-const SHIP_JS = ['app.js', 'peak.js', 'plus.js', 'guru.js', 'sw.js', 'qr.js', 'data.js', 'sd.js', 'ctx.js', 'tocfl.js', 'hw.js', 'mdict.js'];
+const SHIP_JS = ['app.js', 'peak.js', 'plus.js', 'guru.js', 'sw.js', 'qr.js', 'data.js', 'sd.js', 'ctx.js', 'tocfl.js', 'hw.js', 'mdict.js', 'paket.js'];
+
+/* Paket Harian: gabungkan src/paket/*.json (file berawalan _ dilewati) + daftar audio neural pra-render */
+function assemblePaket() {
+  const dir = path.join(root, 'src', 'paket'); const packs = [];
+  if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json') && !f.startsWith('_')).sort()) {
+    let a; try { a = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch (e) { throw new Error('JSON rusak di src/paket/' + f + ': ' + e.message); }
+    if (!Array.isArray(a)) throw new Error('src/paket/' + f + ' harus berisi array');
+    packs.push(...a);
+  }
+  const au = {}; const ad = path.join(root, 'audio', 'pk');
+  if (fs.existsSync(ad)) for (const f of fs.readdirSync(ad)) if (/^[0-9a-f]{8}\.mp3$/.test(f)) au[f.slice(0, 8)] = 1;
+  return { text: '/* dibuat otomatis oleh build.mjs dari src/paket/*.json — jangan diedit langsung */\nwindow.XB_PAKET=' + JSON.stringify(packs) + ';\nwindow.XB_PAKET_AU=' + JSON.stringify(au) + ';\n', n: packs.length, au: Object.keys(au).length };
+}
 
 const { text, n } = assemble();
+const PK = assemblePaket();
+const pkTarget = path.join(root, 'paket.js');
+const pkCurrent = fs.existsSync(pkTarget) ? fs.readFileSync(pkTarget, 'utf8') : '';
 const target = path.join(root, 'app.js');
 const current = fs.existsSync(target) ? fs.readFileSync(target, 'utf8') : '';
 
 if (mode === 'cek') {
   if (current !== text) { console.error('BEDA: app.js tidak sama dengan src/app — jalankan: npm run build'); process.exit(1); }
-  syntax(['app.js', 'peak.js', 'plus.js', 'guru.js', 'sw.js', 'tes.js']); iosSafe(SHIP_JS);
+  if (pkCurrent !== PK.text) { console.error('BEDA: paket.js tidak sama dengan src/paket — jalankan: npm run build'); process.exit(1); }
+  syntax(['app.js', 'peak.js', 'plus.js', 'guru.js', 'sw.js', 'tes.js', 'paket.js']); iosSafe(SHIP_JS);
+  console.log(`OK: paket.js = ${PK.n} paket; `);
   console.log(`OK: app.js = gabungan ${n} file; sintaks app.js, peak.js, sw.js, tes.js sah`);
   process.exit(0);
 }
 
 if (current !== text) fs.writeFileSync(target, text);
-syntax(['app.js', 'peak.js', 'plus.js', 'guru.js', 'sw.js', 'tes.js']); iosSafe(SHIP_JS);
+if (pkCurrent !== PK.text) fs.writeFileSync(pkTarget, PK.text);
+syntax(['app.js', 'peak.js', 'plus.js', 'guru.js', 'sw.js', 'tes.js', 'paket.js']); iosSafe(SHIP_JS);
+console.log(`paket.js: ${PK.n} paket, ${PK.au} file suara neural`);
 console.log(`app.js dirakit dari ${n} file (${text.length.toLocaleString('id-ID')} karakter)${current === text ? ' — tidak berubah' : ''}; sintaks sah`);
 
 if (mode === 'rilis') {
@@ -71,6 +92,8 @@ if (mode === 'rilis') {
     if (TEXT_STAMP.includes(f)) { const s = fs.readFileSync(src, 'utf8'); hits += s.split(MARK).length - 1; fs.writeFileSync(out, s.split(MARK).join(stamp)); }
     else fs.copyFileSync(src, out);
   }
+  const ad = path.join(root, 'audio', 'pk');                                   // suara neural pra-render (opsional)
+  if (fs.existsSync(ad)) { const od = path.join(dest, 'audio', 'pk'); fs.mkdirSync(od, { recursive: true }); for (const f of fs.readdirSync(ad)) if (f.endsWith('.mp3')) fs.copyFileSync(path.join(ad, f), path.join(od, f)); }
   if (hits < 10) throw new Error(`penanda ${MARK} hanya ditemukan ${hits}× — periksa index.html, sw.js, app.js`);
   syntax([path.relative(root, path.join(dest, 'app.js')), path.relative(root, path.join(dest, 'sw.js'))]);
   const size = DEPLOY.reduce((a, f) => a + fs.statSync(path.join(dest, f)).size, 0);

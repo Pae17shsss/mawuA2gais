@@ -27,6 +27,19 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+      # Suara neural Paket Harian (opsional): isi secret AZURE_SPEECH_KEY (+ AZURE_SPEECH_REGION) di
+      # Settings → Secrets and variables → Actions. Tanpa secret, langkah ini dilewati dan app memakai suara perangkat.
+      # MP3 disimpan di cache Actions supaya hanya kalimat baru yang dirender ulang.
+      - uses: actions/cache@v4
+        with:
+          path: audio/pk
+          key: suara-pk-${{ hashFiles('src/paket/*.json') }}
+          restore-keys: suara-pk-
+      - name: Render suara neural (kalau secret ada)
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        run: node tools/tts-render.mjs || echo "Render suara gagal sebagian — rilis tetap jalan dengan suara yang ada"
       - id: rilis
         run: node build.mjs rilis
       - uses: actions/configure-pages@v5

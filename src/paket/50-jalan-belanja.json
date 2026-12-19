@@ -1,0 +1,330 @@
+[
+  {
+    "id": "jln-01",
+    "topic": "旅行",
+    "lv": 3,
+    "title": { "zh": "坐台鐵去宜蘭", "id": "Naik kereta TRA ke Yilan" },
+    "place": { "zh": "台北車站", "id": "Stasiun Taipei" },
+    "icon": "clock",
+    "cast": { "A": { "name": "小美", "g": "F" }, "B": { "name": "站務員", "g": "M" } },
+    "targets": ["台鐵", "宜蘭", "來回票", "票價", "時刻表", "趕車", "換車", "泡湯", "博愛座", "一路順風"],
+    "grammar": [
+      { "k": "", "form": "A 還是 B？", "id": "還是 dipakai dalam pertanyaan pilihan: 單程還是來回票？ = Sekali jalan atau pulang-pergi? Jawabannya cukup pilih salah satu, tanpa 嗎.", "line": 1 },
+      { "k": "b1_kuaiyao", "form": "要 + V + 了", "id": "要…了 menunjukkan sesuatu akan segera terjadi. 我要趕車了 = Saya sudah harus mengejar kereta (sebentar lagi berangkat).", "line": 6 }
+    ],
+    "lines": [
+      { "sp": "A", "zh": "你好，我想買台鐵到宜蘭的票。", "py": "nǐ hǎo wǒ xiǎng mǎi tái tiě dào yí lán de piào", "id": "Halo, saya mau beli tiket kereta TRA ke Yilan." },
+      { "sp": "B", "zh": "好。你要單程還是來回票？", "py": "hǎo nǐ yào dān chéng hái shì lái huí piào", "id": "Baik. Mau sekali jalan atau tiket pulang-pergi?" },
+      { "sp": "A", "zh": "來回票。票價是多少？", "py": "lái huí piào piào jià shì duō shǎo", "id": "Pulang-pergi. Harga tiketnya berapa?" },
+      { "sp": "B", "zh": "來回票一共四百多塊。", "py": "lái huí piào yí gòng sì bǎi duō kuài", "id": "Tiket pulang-pergi totalnya empat ratus dolar lebih." },
+      { "sp": "A", "zh": "下一班車幾點開？", "py": "xià yì bān chē jǐ diǎn kāi", "id": "Kereta berikutnya berangkat jam berapa?" },
+      { "sp": "B", "zh": "你看時刻表，十點二十分，還有五分鐘。", "py": "nǐ kàn shí kè biǎo shí diǎn èr shí fēn hái yǒu wǔ fēn zhōng", "id": "Lihat jadwalnya, jam sepuluh lewat dua puluh, tinggal lima menit lagi." },
+      { "sp": "A", "zh": "這麼快！我要趕車了。要換車嗎？", "py": "zhè me kuài wǒ yào gǎn chē le yào huàn chē ma", "id": "Secepat itu! Saya harus mengejar kereta. Perlu ganti kereta?" },
+      { "sp": "B", "zh": "不用換車，直接到宜蘭。", "py": "bú yòng huàn chē zhí jiē dào yí lán", "id": "Tidak perlu ganti kereta, langsung sampai Yilan." },
+      { "sp": "A", "zh": "太好了！我要去宜蘭泡湯。", "py": "tài hǎo le wǒ yào qù yí lán pào tāng", "id": "Bagus! Saya mau berendam air panas di Yilan." },
+      { "sp": "B", "zh": "冬天泡湯最舒服了！", "py": "dōng tiān pào tāng zuì shū fú le", "id": "Berendam air panas paling enak waktu musim dingin!" },
+      { "sp": "A", "zh": "車上有位子嗎？", "py": "chē shàng yǒu wèi zi ma", "id": "Di kereta ada tempat duduk?" },
+      { "sp": "B", "zh": "人很多，可能要站。博愛座要讓給老人喔。", "py": "rén hěn duō kě néng yào zhàn bó ài zuò yào ràng gěi lǎo rén o", "id": "Ramai sekali, mungkin harus berdiri. Kursi prioritas harus diberikan ke lansia, ya." },
+      { "sp": "A", "zh": "好，我知道。謝謝你！", "py": "hǎo wǒ zhī dào xiè xie nǐ", "id": "Oke, saya tahu. Terima kasih!" },
+      { "sp": "B", "zh": "不客氣，一路順風！", "py": "bú kè qì yí lù shùn fēng", "id": "Sama-sama, selamat jalan!" }
+    ],
+    "read": {
+      "zh": "小美在台北車站買台鐵的來回票，她要去宜蘭泡湯。來回票的票價是四百多塊。她看了時刻表，下一班車五分鐘以後就要開了，所以她得趕車。去宜蘭不用換車。車上人很多，她沒有坐博愛座。站務員跟她說：「一路順風！」",
+      "py": "xiǎo měi zài tái běi chē zhàn mǎi tái tiě de lái huí piào tā yào qù yí lán pào tāng lái huí piào de piào jià shì sì bǎi duō kuài tā kàn le shí kè biǎo xià yì bān chē wǔ fēn zhōng yǐ hòu jiù yào kāi le suǒ yǐ tā děi gǎn chē qù yí lán bú yòng huàn chē chē shàng rén hěn duō tā méi yǒu zuò bó ài zuò zhàn wù yuán gēn tā shuō yí lù shùn fēng",
+      "id": "Xiaomei membeli tiket pulang-pergi kereta TRA di Stasiun Taipei; dia mau berendam air panas di Yilan. Harga tiket pulang-perginya empat ratus dolar lebih. Dia melihat jadwal: kereta berikutnya berangkat lima menit lagi, jadi dia harus buru-buru. Ke Yilan tidak perlu ganti kereta. Keretanya penuh, tapi dia tidak duduk di kursi prioritas. Petugas stasiun berkata kepadanya, \"Selamat jalan!\""
+    },
+    "q": [
+      { "q": "小美要去哪裡？", "id": "Xiaomei mau pergi ke mana?", "opts": ["宜蘭", "台南", "花蓮"], "a": 0 },
+      { "q": "下一班車還有幾分鐘開？", "id": "Berapa menit lagi kereta berikutnya berangkat?", "opts": ["兩分鐘", "五分鐘", "二十分鐘"], "a": 1 },
+      { "q": "去宜蘭要換車嗎？", "id": "Apakah ke Yilan perlu ganti kereta?", "opts": ["要換兩次", "要換一次", "不用換車"], "a": 2 }
+    ],
+    "note": { "zh": "博愛座", "id": "Kursi prioritas (博愛座) di kereta, MRT, dan bus Taiwan untuk lansia, ibu hamil, dan penyandang disabilitas; banyak orang Taiwan memilih tidak mendudukinya walaupun kosong." }
+  },
+  {
+    "id": "jln-02",
+    "topic": "旅行",
+    "lv": 3,
+    "title": { "zh": "在澎湖租機車", "id": "Sewa motor di Penghu" },
+    "place": { "zh": "澎湖的機車行", "id": "tempat sewa motor di Penghu" },
+    "icon": "bolt",
+    "cast": { "A": { "name": "阿明", "g": "M" }, "B": { "name": "老闆", "g": "M" }, "C": { "name": "小美", "g": "F" } },
+    "targets": ["澎湖", "租車", "電動機車", "駕照", "導航", "車牌", "騎車", "黃燈", "罰單", "日落", "特產"],
+    "grammar": [
+      { "k": "", "form": "比較 + 形容詞", "id": "比較 sebelum kata sifat berarti \"lebih …\" tanpa menyebut pembandingnya secara lengkap: 比較便宜 = lebih murah (dibanding mobil).", "line": 2 },
+      { "k": "bei", "form": "被 + (pelaku) + V", "id": "被 menandai kalimat pasif: 會被開罰單 = bisa kena tilang. Pelakunya (polisi) boleh tidak disebut karena sudah jelas.", "line": 10 }
+    ],
+    "lines": [
+      { "sp": "A", "zh": "老闆，我們想租車，一天多少錢？", "py": "lǎo bǎn wǒ men xiǎng zū chē yì tiān duō shǎo qián", "id": "Pak, kami mau sewa kendaraan, sehari berapa?" },
+      { "sp": "B", "zh": "汽車一天兩千，電動機車一天五百。", "py": "qì chē yì tiān liǎng qiān diàn dòng jī chē yì tiān wǔ bǎi", "id": "Mobil dua ribu sehari, motor listrik lima ratus sehari." },
+      { "sp": "C", "zh": "電動機車比較便宜，也比較安靜。", "py": "diàn dòng jī chē bǐ jiào pián yí yě bǐ jiào ān jìng", "id": "Motor listrik lebih murah, juga lebih tenang." },
+      { "sp": "B", "zh": "好。請給我看一下你的駕照。", "py": "hǎo qǐng gěi wǒ kàn yí xià nǐ de jià zhào", "id": "Baik. Tolong tunjukkan SIM-mu sebentar." },
+      { "sp": "A", "zh": "這是我的駕照。我們不太認識路。", "py": "zhè shì wǒ de jià zhào wǒ men bú tài rèn shi lù", "id": "Ini SIM saya. Kami kurang tahu jalan." },
+      { "sp": "B", "zh": "用手機導航就好。記得拍一下車牌。", "py": "yòng shǒu jī dǎo háng jiù hǎo jì de pāi yí xià chē pái", "id": "Pakai navigasi di HP saja. Jangan lupa foto plat nomornya." },
+      { "sp": "C", "zh": "為什麼要拍車牌？", "py": "wèi shén me yào pāi chē pái", "id": "Kenapa harus memotret plat nomor?" },
+      { "sp": "B", "zh": "租的機車都長得一樣，很容易找錯。", "py": "zū de jī chē dōu zhǎng de yí yàng hěn róng yì zhǎo cuò", "id": "Motor sewaan semuanya mirip, gampang salah ambil." },
+      { "sp": "A", "zh": "騎車要注意什麼？", "py": "qí chē yào zhù yì shén me", "id": "Naik motor harus memperhatikan apa?" },
+      { "sp": "B", "zh": "看到黃燈要慢下來，不要騎太快。", "py": "kàn dào huáng dēng yào màn xià lái bú yào qí tài kuài", "id": "Kalau lihat lampu kuning, pelankan; jangan terlalu ngebut." },
+      { "sp": "C", "zh": "騎太快會被開罰單嗎？", "py": "qí tài kuài huì bèi kāi fá dān ma", "id": "Kalau ngebut bisa kena tilang?" },
+      { "sp": "B", "zh": "會啊。對了，西邊的海邊可以看日落。", "py": "huì a duì le xī biān de hǎi biān kě yǐ kàn rì luò", "id": "Bisa dong. Oh iya, di pantai sebelah barat bisa lihat matahari terbenam." },
+      { "sp": "A", "zh": "好！回來的時候再買一些特產。", "py": "hǎo huí lái de shí hou zài mǎi yì xiē tè chǎn", "id": "Oke! Nanti waktu pulang kami beli produk khas." },
+      { "sp": "B", "zh": "澎湖的特產是黑糖糕，很好吃喔！", "py": "péng hú de tè chǎn shì hēi táng gāo hěn hǎo chī o", "id": "Produk khas Penghu itu kue gula merah, enak sekali lho!" }
+    ],
+    "read": {
+      "zh": "阿明和小美去澎湖玩。他們想租車，最後租了一台電動機車，因為比較便宜。老闆看了阿明的駕照，還請他們拍車牌。他們用手機導航。阿明騎車騎得很慢，看到黃燈就慢下來，所以沒有被開罰單。他們在海邊看了日落，回來的時候買了特產黑糖糕。",
+      "py": "ā míng hé xiǎo měi qù péng hú wán tā men xiǎng zū chē zuì hòu zū le yì tái diàn dòng jī chē yīn wèi bǐ jiào pián yí lǎo bǎn kàn le ā míng de jià zhào hái qǐng tā men pāi chē pái tā men yòng shǒu jī dǎo háng ā míng qí chē qí de hěn màn kàn dào huáng dēng jiù màn xià lái suǒ yǐ méi yǒu bèi kāi fá dān tā men zài hǎi biān kàn le rì luò huí lái de shí hou mǎi le tè chǎn hēi táng gāo",
+      "id": "Aming dan Xiaomei berlibur ke Penghu. Mereka mau menyewa kendaraan, dan akhirnya menyewa sebuah motor listrik karena lebih murah. Pemilik toko memeriksa SIM Aming dan meminta mereka memotret plat nomornya. Mereka memakai navigasi di HP. Aming mengendarai motor pelan-pelan dan melambat setiap melihat lampu kuning, jadi dia tidak kena tilang. Mereka menonton matahari terbenam di pantai, dan waktu pulang membeli produk khas, yaitu kue gula merah."
+    },
+    "q": [
+      { "q": "他們租了什麼？", "id": "Mereka menyewa apa?", "opts": ["汽車", "電動機車", "腳踏車"], "a": 1 },
+      { "q": "老闆為什麼請他們拍車牌？", "id": "Kenapa pemilik toko meminta mereka memotret plat nomor?", "opts": ["租的機車都長得一樣", "要給警察看", "車牌很漂亮"], "a": 0 },
+      { "q": "澎湖的特產是什麼？", "id": "Apa produk khas Penghu?", "opts": ["黑糖糕", "鳳梨酥", "珍珠奶茶"], "a": 0 }
+    ],
+    "note": { "zh": "騎機車", "id": "Untuk menyewa motor di Taiwan kamu harus punya SIM motor yang diakui di Taiwan, dan helm wajib dipakai." }
+  },
+  {
+    "id": "jln-03",
+    "topic": "旅行",
+    "lv": 3,
+    "title": { "zh": "在九份問路", "id": "Bertanya jalan di Jiufen" },
+    "place": { "zh": "九份", "id": "Jiufen" },
+    "icon": "path",
+    "cast": { "A": { "name": "小美", "g": "F" }, "B": { "name": "阿伯", "g": "M" } },
+    "targets": ["九份", "老街", "前面", "右邊", "左邊", "步道", "後面", "上面", "搭車", "客運", "旁邊", "外面"],
+    "grammar": [
+      { "k": "", "form": "往 + arah + V", "id": "往 berarti \"ke arah\": 往前面走 = jalan terus ke depan. Kata arah (前面、左邊、右邊) diletakkan sesudah 往, lalu kata kerjanya.", "line": 1 },
+      { "k": "zai", "form": "N + 在 + tempat + 後面/旁邊", "id": "Untuk menyebut letak sesuatu: benda + 在 + patokan + kata posisi. 步道在廟的後面 = Jalur jalan kakinya di belakang kuil.", "line": 5 }
+    ],
+    "lines": [
+      { "sp": "A", "zh": "阿伯，請問老街怎麼走？", "py": "ā bó qǐng wèn lǎo jiē zěn me zǒu", "id": "Pak, permisi, ke jalan tua lewat mana?" },
+      { "sp": "B", "zh": "一直往前面走，老街就在便利商店右邊。", "py": "yì zhí wǎng qián miàn zǒu lǎo jiē jiù zài biàn lì shāng diàn yòu biān", "id": "Jalan lurus terus ke depan, jalan tuanya ada di sebelah kanan minimarket." },
+      { "sp": "A", "zh": "老街裡有什麼好吃的？", "py": "lǎo jiē lǐ yǒu shén me hǎo chī de", "id": "Di jalan tua ada makanan enak apa?" },
+      { "sp": "B", "zh": "芋圓最有名！左邊那家店的人最多。", "py": "yù yuán zuì yǒu míng zuǒ biān nà jiā diàn de rén zuì duō", "id": "Bola talas paling terkenal! Toko yang di sebelah kiri itu paling ramai." },
+      { "sp": "A", "zh": "吃完以後，我想去走步道。", "py": "chī wán yǐ hòu wǒ xiǎng qù zǒu bù dào", "id": "Sesudah makan, saya mau jalan-jalan di jalur pendakian." },
+      { "sp": "B", "zh": "步道在廟的後面，走上去大概半小時。", "py": "bù dào zài miào de hòu miàn zǒu shàng qù dà gài bàn xiǎo shí", "id": "Jalurnya di belakang kuil, naik ke atas kira-kira setengah jam." },
+      { "sp": "A", "zh": "上面的風景漂亮嗎？", "py": "shàng miàn de fēng jǐng piào liàng ma", "id": "Pemandangan di atas bagus?" },
+      { "sp": "B", "zh": "很漂亮！上面可以看到海。", "py": "hěn piào liàng shàng miàn kě yǐ kàn dào hǎi", "id": "Bagus sekali! Dari atas bisa lihat laut." },
+      { "sp": "A", "zh": "晚上我要從九份搭車回台北。", "py": "wǎn shàng wǒ yào cóng jiǔ fèn dā chē huí tái běi", "id": "Malam nanti saya mau naik kendaraan dari Jiufen pulang ke Taipei." },
+      { "sp": "B", "zh": "搭客運最方便，站牌就在廟旁邊。", "py": "dā kè yùn zuì fāng biàn zhàn pái jiù zài miào páng biān", "id": "Naik bus antarkota paling praktis, haltenya di samping kuil." },
+      { "sp": "A", "zh": "客運要坐多久？", "py": "kè yùn yào zuò duō jiǔ", "id": "Naik busnya berapa lama?" },
+      { "sp": "B", "zh": "差不多一個半小時。週末要早點排隊。", "py": "chà bù duō yí ge bàn xiǎo shí zhōu mò yào zǎo diǎn pái duì", "id": "Sekitar satu setengah jam. Akhir pekan harus antre lebih awal." },
+      { "sp": "A", "zh": "好，謝謝阿伯！", "py": "hǎo xiè xie ā bó", "id": "Oke, terima kasih, Pak!" },
+      { "sp": "B", "zh": "不客氣。外面很冷，多穿一點喔！", "py": "bú kè qì wài miàn hěn lěng duō chuān yì diǎn o", "id": "Sama-sama. Di luar dingin, pakai baju yang tebal, ya!" }
+    ],
+    "read": {
+      "zh": "小美去九份玩。她問阿伯老街怎麼走，阿伯說一直往前面走，老街在便利商店右邊。老街裡，左邊那家芋圓店的人最多。步道在廟的後面，上面的風景很漂亮。晚上小美要搭車回台北，客運的站牌在廟旁邊。外面很冷，阿伯請她多穿一點。",
+      "py": "xiǎo měi qù jiǔ fèn wán tā wèn ā bó lǎo jiē zěn me zǒu ā bó shuō yì zhí wǎng qián miàn zǒu lǎo jiē zài biàn lì shāng diàn yòu biān lǎo jiē lǐ zuǒ biān nà jiā yù yuán diàn de rén zuì duō bù dào zài miào de hòu miàn shàng miàn de fēng jǐng hěn piào liàng wǎn shàng xiǎo měi yào dā chē huí tái běi kè yùn de zhàn pái zài miào páng biān wài miàn hěn lěng ā bó qǐng tā duō chuān yì diǎn",
+      "id": "Xiaomei jalan-jalan ke Jiufen. Dia bertanya kepada seorang bapak bagaimana ke jalan tua; bapak itu bilang jalan lurus ke depan, jalan tuanya di sebelah kanan minimarket. Di jalan tua, toko bola talas yang di sebelah kiri paling ramai. Jalur jalan kakinya ada di belakang kuil, dan pemandangan dari atas sangat indah. Malamnya Xiaomei mau pulang ke Taipei; halte bus antarkotanya di samping kuil. Di luar dingin, jadi bapak itu menyuruhnya memakai baju lebih tebal."
+    },
+    "q": [
+      { "q": "老街在哪裡？", "id": "Jalan tua ada di mana?", "opts": ["便利商店右邊", "廟的後面", "站牌旁邊"], "a": 0 },
+      { "q": "走步道上去要多久？", "id": "Naik lewat jalur jalan kaki butuh berapa lama?", "opts": ["十分鐘", "大概半小時", "一個半小時"], "a": 1 },
+      { "q": "小美晚上怎麼回台北？", "id": "Bagaimana Xiaomei pulang ke Taipei malam itu?", "opts": ["坐高鐵", "搭客運", "騎機車"], "a": 1 }
+    ],
+    "note": { "zh": "九份", "id": "Jiufen adalah bekas kota tambang emas di pegunungan New Taipei, terkenal dengan lentera merah, kedai teh, dan bola talas; akhir pekan sangat ramai, jadi datanglah pagi-pagi." }
+  },
+  {
+    "id": "jln-04",
+    "topic": "旅行",
+    "lv": 3,
+    "title": { "zh": "在機場出發去大阪", "id": "Berangkat ke Osaka dari bandara" },
+    "place": { "zh": "桃園機場", "id": "Bandara Taoyuan" },
+    "icon": "globe",
+    "cast": { "A": { "name": "小美", "g": "F" }, "B": { "name": "地勤", "g": "M" }, "C": { "name": "媽媽", "g": "F" } },
+    "targets": ["大阪", "京都", "航班", "行李箱", "登機證", "降落", "時差", "匯率", "紀念品", "一路平安"],
+    "grammar": [
+      { "k": "b1_dc", "form": "V + 上來 / 上去", "id": "上來 / 上去 sesudah kata kerja menunjukkan arah gerakan ke atas: 放上來 = taruh ke atas (ke arah pembicara). Petugas minta koper dinaikkan ke timbangan.", "line": 2 },
+      { "k": "le", "form": "V + 了 + 嗎？", "id": "V + 了嗎？ menanyakan apakah suatu tindakan sudah dilakukan: 你換錢了嗎？ = Kamu sudah tukar uang? Jawaban singkatnya cukup 換了.", "line": 9 }
+    ],
+    "lines": [
+      { "sp": "B", "zh": "您好，請問您要去哪裡？", "py": "nín hǎo qǐng wèn nín yào qù nǎ lǐ", "id": "Selamat siang, Anda mau terbang ke mana?" },
+      { "sp": "A", "zh": "我要去大阪。這是我的護照。", "py": "wǒ yào qù dà bǎn zhè shì wǒ de hù zhào", "id": "Saya mau ke Osaka. Ini paspor saya." },
+      { "sp": "B", "zh": "好的。行李箱請放上來。", "py": "hǎo de xíng lǐ xiāng qǐng fàng shàng lái", "id": "Baik. Silakan taruh kopernya di sini." },
+      { "sp": "A", "zh": "請問航班會準時起飛嗎？", "py": "qǐng wèn háng bān huì zhǔn shí qǐ fēi ma", "id": "Apakah penerbangannya berangkat tepat waktu?" },
+      { "sp": "B", "zh": "會的。這是您的登機證，兩點開始登機。", "py": "huì de zhè shì nín de dēng jī zhèng liǎng diǎn kāi shǐ dēng jī", "id": "Ya. Ini boarding pass Anda, naik pesawat mulai jam dua." },
+      { "sp": "A", "zh": "謝謝！飛機幾點降落？", "py": "xiè xie fēi jī jǐ diǎn jiàng luò", "id": "Terima kasih! Pesawatnya mendarat jam berapa?" },
+      { "sp": "B", "zh": "日本時間六點，時差是一個小時。", "py": "rì běn shí jiān liù diǎn shí chā shì yí ge xiǎo shí", "id": "Jam enam waktu Jepang, perbedaan waktunya satu jam." },
+      { "sp": "C", "zh": "小美，到了大阪要打電話給我喔！", "py": "xiǎo měi dào le dà bǎn yào dǎ diàn huà gěi wǒ o", "id": "Xiaomei, sampai di Osaka telepon Mama, ya!" },
+      { "sp": "A", "zh": "好啦。第二天我還要去京都。", "py": "hǎo la dì èr tiān wǒ hái yào qù jīng dū", "id": "Iya. Hari kedua aku juga mau ke Kyoto." },
+      { "sp": "C", "zh": "京都很漂亮！你換錢了嗎？", "py": "jīng dū hěn piào liàng nǐ huàn qián le ma", "id": "Kyoto indah sekali! Kamu sudah tukar uang?" },
+      { "sp": "A", "zh": "換了，最近的匯率不錯。", "py": "huàn le zuì jìn de huì lǜ bú cuò", "id": "Sudah, kursnya lagi bagus." },
+      { "sp": "C", "zh": "記得買紀念品給妹妹喔！", "py": "jì de mǎi jì niàn pǐn gěi mèi mei o", "id": "Jangan lupa belikan suvenir untuk adikmu, ya!" },
+      { "sp": "A", "zh": "知道了。媽，我要進去了。", "py": "zhī dào le mā wǒ yào jìn qù le", "id": "Iya, Ma. Aku masuk dulu, ya." },
+      { "sp": "C", "zh": "一路平安！", "py": "yí lù píng ān", "id": "Hati-hati di jalan, semoga selamat sampai tujuan!" }
+    ],
+    "read": {
+      "zh": "小美今天要出國，她要去大阪。在機場，她把行李箱放上去，拿到了登機證。她的航班會準時起飛，日本時間六點在大阪降落，台灣和日本的時差是一個小時。她第二天還要去京都。最近的匯率不錯，她已經換了錢。媽媽請她買紀念品給妹妹，還跟她說：「一路平安！」",
+      "py": "xiǎo měi jīn tiān yào chū guó tā yào qù dà bǎn zài jī chǎng tā bǎ xíng lǐ xiāng fàng shàng qù ná dào le dēng jī zhèng tā de háng bān huì zhǔn shí qǐ fēi rì běn shí jiān liù diǎn zài dà bǎn jiàng luò tái wān hé rì běn de shí chā shì yí ge xiǎo shí tā dì èr tiān hái yào qù jīng dū zuì jìn de huì lǜ bú cuò tā yǐ jīng huàn le qián mā ma qǐng tā mǎi jì niàn pǐn gěi mèi mei hái gēn tā shuō yí lù píng ān",
+      "id": "Hari ini Xiaomei pergi ke luar negeri, ke Osaka. Di bandara dia menaruh kopernya ke atas timbangan dan menerima boarding pass. Penerbangannya berangkat tepat waktu dan mendarat di Osaka jam enam waktu Jepang; perbedaan waktu Taiwan dan Jepang satu jam. Hari kedua dia juga akan ke Kyoto. Kurs sedang bagus, dan dia sudah menukar uang. Mamanya memintanya membelikan suvenir untuk adiknya, lalu berkata, \"Semoga selamat sampai tujuan!\""
+    },
+    "q": [
+      { "q": "小美的飛機會在哪裡降落？", "id": "Pesawat Xiaomei akan mendarat di mana?", "opts": ["京都", "大阪", "東京"], "a": 1 },
+      { "q": "台灣和日本的時差是多久？", "id": "Berapa perbedaan waktu Taiwan dan Jepang?", "opts": ["一個小時", "兩個小時", "沒有時差"], "a": 0 },
+      { "q": "媽媽請小美買什麼？", "id": "Mama meminta Xiaomei membeli apa?", "opts": ["行李箱", "紀念品給妹妹", "日本的機票"], "a": 1 }
+    ],
+    "note": { "zh": "伴手禮", "id": "Orang Taiwan biasanya membawa oleh-oleh (伴手禮) dari perjalanan untuk keluarga dan rekan kerja; makanan khas daerah adalah pilihan paling umum." }
+  },
+  {
+    "id": "blj-01",
+    "topic": "購物",
+    "lv": 3,
+    "title": { "zh": "買衣服打八折", "id": "Belanja baju diskon 20%" },
+    "place": { "zh": "服飾店", "id": "toko pakaian" },
+    "icon": "bag",
+    "cast": { "A": { "name": "小美", "g": "F" }, "B": { "name": "店員", "g": "F" } },
+    "targets": ["八折", "連身裙", "袖子", "裙子", "夾克", "試衣間", "釦子", "原價", "褲子", "新款"],
+    "grammar": [
+      { "k": "", "form": "V + V (試試)", "id": "Kata kerja yang diulang (試試) membuat ajakan terdengar santai dan sopan: 你試試這條裙子 = Coba deh rok ini.", "line": 4 },
+      { "k": "", "form": "打 + angka + 折", "id": "打八折 artinya bayar 80% dari harga, jadi diskonnya 20%. 原價兩千，打八折是一千六 = harga asli 2.000, setelah diskon jadi 1.600.", "line": 10 }
+    ],
+    "lines": [
+      { "sp": "B", "zh": "歡迎光臨！今天全店打八折喔。", "py": "huān yíng guāng lín jīn tiān quán diàn dǎ bā zhé o", "id": "Selamat datang! Hari ini semua barang diskon 20%, lho." },
+      { "sp": "A", "zh": "我想找一件連身裙。", "py": "wǒ xiǎng zhǎo yí jiàn lián shēn qún", "id": "Saya mau cari gaun terusan." },
+      { "sp": "B", "zh": "這件藍色的連身裙很適合你。", "py": "zhè jiàn lán sè de lián shēn qún hěn shì hé nǐ", "id": "Terusan biru ini cocok sekali untukmu." },
+      { "sp": "A", "zh": "好看！可是袖子有一點長。", "py": "hǎo kàn kě shì xiù zi yǒu yì diǎn cháng", "id": "Bagus! Tapi lengannya agak panjang." },
+      { "sp": "B", "zh": "那你試試這條裙子，再搭這件夾克。", "py": "nà nǐ shì shi zhè tiáo qún zi zài dā zhè jiàn jiá kè", "id": "Kalau begitu coba rok ini, dipadukan dengan jaket ini." },
+      { "sp": "A", "zh": "試衣間在哪裡？", "py": "shì yī jiān zài nǎ lǐ", "id": "Ruang gantinya di mana?" },
+      { "sp": "B", "zh": "在後面，左邊那間。", "py": "zài hòu miàn zuǒ biān nà jiān", "id": "Di belakang, yang sebelah kiri." },
+      { "sp": "A", "zh": "這件夾克的釦子掉了一個。", "py": "zhè jiàn jiá kè de kòu zi diào le yí ge", "id": "Jaket ini kancingnya copot satu." },
+      { "sp": "B", "zh": "真的，對不起！我幫你換一件。", "py": "zhēn de duì bù qǐ wǒ bāng nǐ huàn yí jiàn", "id": "Iya benar, maaf! Saya ambilkan yang lain." },
+      { "sp": "A", "zh": "這件夾克原價多少？", "py": "zhè jiàn jiá kè yuán jià duō shǎo", "id": "Harga asli jaket ini berapa?" },
+      { "sp": "B", "zh": "原價兩千，打八折是一千六。", "py": "yuán jià liǎng qiān dǎ bā zhé shì yì qiān liù", "id": "Harga aslinya dua ribu, diskon 20% jadi seribu enam ratus." },
+      { "sp": "A", "zh": "這條褲子也打八折嗎？", "py": "zhè tiáo kù zi yě dǎ bā zhé ma", "id": "Celana ini juga diskon 20%?" },
+      { "sp": "B", "zh": "不好意思，褲子是新款，不打折。", "py": "bù hǎo yì si kù zi shì xīn kuǎn bù dǎ zhé", "id": "Maaf, celananya model baru, tidak didiskon." },
+      { "sp": "A", "zh": "好，那我買裙子和夾克。", "py": "hǎo nà wǒ mǎi qún zi hé jiá kè", "id": "Oke, kalau begitu saya beli rok dan jaketnya." }
+    ],
+    "read": {
+      "zh": "小美去服飾店買衣服，今天全店打八折。她先試了一件藍色的連身裙，可是袖子有一點長。店員請她試一條裙子和一件夾克。在試衣間，她發現夾克的釦子掉了。夾克原價兩千，打八折是一千六。褲子是新款，所以不打折。最後小美買了裙子和夾克。",
+      "py": "xiǎo měi qù fú shì diàn mǎi yī fú jīn tiān quán diàn dǎ bā zhé tā xiān shì le yí jiàn lán sè de lián shēn qún kě shì xiù zi yǒu yì diǎn cháng diàn yuán qǐng tā shì yì tiáo qún zi hé yí jiàn jiá kè zài shì yī jiān tā fā xiàn jiá kè de kòu zi diào le jiá kè yuán jià liǎng qiān dǎ bā zhé shì yì qiān liù kù zi shì xīn kuǎn suǒ yǐ bù dǎ zhé zuì hòu xiǎo měi mǎi le qún zi hé jiá kè",
+      "id": "Xiaomei pergi ke toko pakaian; hari ini semua barang diskon 20%. Dia mencoba gaun terusan biru dulu, tapi lengannya agak panjang. Pegawai toko memintanya mencoba sebuah rok dan sebuah jaket. Di ruang ganti, dia melihat kancing jaketnya copot. Harga asli jaket dua ribu, setelah diskon 20% jadi seribu enam ratus. Celananya model baru, jadi tidak didiskon. Akhirnya Xiaomei membeli rok dan jaket."
+    },
+    "q": [
+      { "q": "連身裙有什麼問題？", "id": "Apa masalah gaun terusannya?", "opts": ["顏色不好看", "袖子有一點長", "太貴了"], "a": 1 },
+      { "q": "夾克打八折是多少錢？", "id": "Berapa harga jaket setelah diskon 20%?", "opts": ["一千六", "兩千", "八百"], "a": 0 },
+      { "q": "褲子為什麼不打折？", "id": "Kenapa celananya tidak didiskon?", "opts": ["褲子是新款", "褲子壞了", "褲子太便宜"], "a": 0 }
+    ],
+    "note": { "zh": "打八折", "id": "Di Taiwan, 打八折 berarti membayar 80% harga (diskon 20%), bukan diskon 80%; 打五折 = setengah harga." }
+  },
+  {
+    "id": "blj-02",
+    "topic": "購物",
+    "lv": 3,
+    "title": { "zh": "週末逛大賣場", "id": "Belanja akhir pekan di hipermarket" },
+    "place": { "zh": "大賣場", "id": "hipermarket" },
+    "icon": "cart",
+    "cast": { "A": { "name": "小美", "g": "F" }, "B": { "name": "阿明", "g": "M" }, "C": { "name": "店員", "g": "F" } },
+    "targets": ["大賣場", "購物清單", "推車", "硬幣", "大特價", "缺貨", "會員卡", "點數", "紙袋", "環保袋"],
+    "grammar": [
+      { "k": "b1_xian", "form": "先 + V", "id": "先 berarti \"dulu / lebih dulu\" sebelum melakukan hal lain: 我們先去拿推車 = Kita ambil troli dulu.", "line": 2 },
+      { "k": "b1_rc", "form": "klausa + 的 + (那種) + N", "id": "Klausa di depan 的 menerangkan kata benda: 我喜歡的那種牛奶 = susu jenis yang saya suka. Urutannya terbalik dari bahasa Indonesia.", "line": 6 }
+    ],
+    "lines": [
+      { "sp": "A", "zh": "週末我們去大賣場吧！", "py": "zhōu mò wǒ men qù dà mài chǎng ba", "id": "Akhir pekan kita ke hipermarket, yuk!" },
+      { "sp": "B", "zh": "好啊。你寫購物清單了嗎？", "py": "hǎo a nǐ xiě gòu wù qīng dān le ma", "id": "Boleh. Kamu sudah tulis daftar belanja?" },
+      { "sp": "A", "zh": "寫好了。我們先去拿推車。", "py": "xiě hǎo le wǒ men xiān qù ná tuī chē", "id": "Sudah. Kita ambil troli dulu." },
+      { "sp": "B", "zh": "推車要放一個十塊的硬幣。", "py": "tuī chē yào fàng yí ge shí kuài de yìng bì", "id": "Trolinya harus dimasukkan satu koin sepuluh dolar." },
+      { "sp": "A", "zh": "我有硬幣。你看，衛生紙大特價！", "py": "wǒ yǒu yìng bì nǐ kàn wèi shēng zhǐ dà tè jià", "id": "Aku punya koin. Lihat, tisu toilet lagi obral besar!" },
+      { "sp": "B", "zh": "太好了，買兩包。牛奶呢？", "py": "tài hǎo le mǎi liǎng bāo niú nǎi ne", "id": "Bagus, beli dua bungkus. Susunya?" },
+      { "sp": "A", "zh": "我喜歡的那種牛奶缺貨了。", "py": "wǒ xǐ huān de nà zhǒng niú nǎi quē huò le", "id": "Susu yang biasa aku suka stoknya habis." },
+      { "sp": "B", "zh": "那買別的吧，這個也不錯。", "py": "nà mǎi bié de ba zhè ge yě bú cuò", "id": "Ya sudah, beli yang lain. Yang ini juga lumayan." },
+      { "sp": "C", "zh": "你好，有會員卡嗎？", "py": "nǐ hǎo yǒu huì yuán kǎ ma", "id": "Halo, punya kartu anggota?" },
+      { "sp": "A", "zh": "有。我的點數可以用嗎？", "py": "yǒu wǒ de diǎn shù kě yǐ yòng ma", "id": "Ada. Poin saya bisa dipakai?" },
+      { "sp": "C", "zh": "可以，三百點可以少付三十塊。", "py": "kě yǐ sān bǎi diǎn kě yǐ shǎo fù sān shí kuài", "id": "Bisa, tiga ratus poin bisa potong tiga puluh dolar." },
+      { "sp": "A", "zh": "太好了，謝謝！", "py": "tài hǎo le xiè xie", "id": "Asyik, terima kasih!" },
+      { "sp": "C", "zh": "需要紙袋嗎？一個兩塊錢。", "py": "xū yào zhǐ dài ma yí ge liǎng kuài qián", "id": "Perlu kantong kertas? Satu dua dolar." },
+      { "sp": "B", "zh": "不用，我們有帶環保袋。", "py": "bú yòng wǒ men yǒu dài huán bǎo dài", "id": "Tidak usah, kami bawa tas belanja sendiri." }
+    ],
+    "read": {
+      "zh": "週末小美和室友阿明去大賣場買東西。小美寫好了購物清單。他們先拿了一台推車，推車要放一個十塊的硬幣。衛生紙大特價，他們買了兩包。小美喜歡的牛奶缺貨了，所以買了別的。付錢的時候，小美用會員卡的點數少付了三十塊。他們沒有買紙袋，因為他們帶了環保袋。",
+      "py": "zhōu mò xiǎo měi hé shì yǒu ā míng qù dà mài chǎng mǎi dōng xi xiǎo měi xiě hǎo le gòu wù qīng dān tā men xiān ná le yì tái tuī chē tuī chē yào fàng yí ge shí kuài de yìng bì wèi shēng zhǐ dà tè jià tā men mǎi le liǎng bāo xiǎo měi xǐ huān de niú nǎi quē huò le suǒ yǐ mǎi le bié de fù qián de shí hou xiǎo měi yòng huì yuán kǎ de diǎn shù shǎo fù le sān shí kuài tā men méi yǒu mǎi zhǐ dài yīn wèi tā men dài le huán bǎo dài",
+      "id": "Akhir pekan Xiaomei dan teman sekamarnya, Aming, berbelanja ke hipermarket. Xiaomei sudah menulis daftar belanja. Mereka mengambil troli dulu; troli itu harus dimasukkan koin sepuluh dolar. Tisu toilet sedang obral besar, jadi mereka membeli dua bungkus. Susu kesukaan Xiaomei stoknya habis, jadi mereka membeli yang lain. Waktu membayar, Xiaomei memakai poin kartu anggotanya dan hemat tiga puluh dolar. Mereka tidak membeli kantong kertas karena membawa tas belanja sendiri."
+    },
+    "q": [
+      { "q": "推車要放什麼？", "id": "Troli harus dimasukkan apa?", "opts": ["十塊的硬幣", "會員卡", "購物清單"], "a": 0 },
+      { "q": "什麼東西大特價？", "id": "Barang apa yang sedang obral besar?", "opts": ["牛奶", "衛生紙", "紙袋"], "a": 1 },
+      { "q": "小美用點數少付了多少錢？", "id": "Berapa yang dihemat Xiaomei dengan poin?", "opts": ["三塊", "三十塊", "三百塊"], "a": 1 }
+    ],
+    "note": { "zh": "會員點數", "id": "Hampir semua supermarket dan minimarket di Taiwan punya kartu anggota atau aplikasi poin, jadi kasir hampir selalu bertanya apakah kamu anggota." }
+  },
+  {
+    "id": "blj-03",
+    "topic": "購物",
+    "lv": 3,
+    "title": { "zh": "網購的手機殼", "id": "Casing HP belanja online" },
+    "place": { "zh": "宿舍", "id": "asrama" },
+    "icon": "phone",
+    "cast": { "A": { "name": "阿明", "g": "M" }, "B": { "name": "室友", "g": "F" } },
+    "targets": ["宅配", "網購", "手機殼", "退貨", "運費", "退錢", "優惠券", "買不起", "存錢", "二手"],
+    "grammar": [
+      { "k": "b1_pc", "form": "V + 得起 / 不起", "id": "買不起 artinya tidak mampu membeli karena uangnya tidak cukup; bentuk positifnya 買得起. 不起 dipakai sesudah kata kerja yang butuh biaya.", "line": 10 },
+      { "k": "b1_zhengzai", "form": "在 + V", "id": "在 sebelum kata kerja menunjukkan kegiatan yang sedang berlangsung: 我在存錢 = Saya sedang menabung (untuk sementara waktu ini).", "line": 11 }
+    ],
+    "lines": [
+      { "sp": "B", "zh": "阿明，你的宅配到了！", "py": "ā míng nǐ de zhái pèi dào le", "id": "Aming, paketmu sudah datang!" },
+      { "sp": "A", "zh": "是我網購的手機殼。", "py": "shì wǒ wǎng gòu de shǒu jī ké", "id": "Itu casing HP yang aku beli online." },
+      { "sp": "B", "zh": "打開看看吧。", "py": "dǎ kāi kàn kan ba", "id": "Buka, coba lihat." },
+      { "sp": "A", "zh": "糟糕，顏色不對！我買的是黑色的。", "py": "zāo gāo yán sè bú duì wǒ mǎi de shì hēi sè de", "id": "Aduh, warnanya salah! Yang aku beli warna hitam." },
+      { "sp": "B", "zh": "那你可以退貨啊。", "py": "nà nǐ kě yǐ tuì huò a", "id": "Ya sudah, kamu bisa mengembalikannya." },
+      { "sp": "A", "zh": "退貨要自己付運費嗎？", "py": "tuì huò yào zì jǐ fù yùn fèi ma", "id": "Kalau mengembalikan barang, ongkos kirimnya bayar sendiri?" },
+      { "sp": "B", "zh": "是店家寄錯，不用付運費，還會退錢。", "py": "shì diàn jiā jì cuò bú yòng fù yùn fèi hái huì tuì qián", "id": "Mereka yang salah kirim, jadi tidak perlu bayar ongkir, uangnya juga dikembalikan." },
+      { "sp": "A", "zh": "那就好。店家還送我一張優惠券。", "py": "nà jiù hǎo diàn jiā hái sòng wǒ yì zhāng yōu huì quàn", "id": "Syukurlah. Mereka juga memberiku satu kupon." },
+      { "sp": "B", "zh": "你最近好像常常網購。", "py": "nǐ zuì jìn hǎo xiàng cháng cháng wǎng gòu", "id": "Akhir-akhir ini kamu kayaknya sering belanja online." },
+      { "sp": "A", "zh": "對啊，我還想買新的手機。", "py": "duì a wǒ hái xiǎng mǎi xīn de shǒu jī", "id": "Iya, aku juga mau beli HP baru." },
+      { "sp": "B", "zh": "新手機那麼貴，你買不起吧？", "py": "xīn shǒu jī nà me guì nǐ mǎi bù qǐ ba", "id": "HP baru semahal itu, kamu nggak sanggup beli, kan?" },
+      { "sp": "A", "zh": "現在買不起，所以我在存錢。", "py": "xiàn zài mǎi bù qǐ suǒ yǐ wǒ zài cún qián", "id": "Sekarang belum sanggup, makanya aku lagi menabung." },
+      { "sp": "B", "zh": "你可以買二手的，比較便宜。", "py": "nǐ kě yǐ mǎi èr shǒu de bǐ jiào pián yí", "id": "Kamu bisa beli yang bekas, lebih murah." },
+      { "sp": "A", "zh": "好主意！二手的也不錯。", "py": "hǎo zhǔ yì èr shǒu de yě bú cuò", "id": "Ide bagus! Yang bekas juga lumayan." }
+    ],
+    "read": {
+      "zh": "阿明的宅配到了，是他網購的手機殼。可是顏色不對，他買的是黑色的。室友說他可以退貨。因為是店家寄錯，所以阿明不用付運費，店家還會退錢給他，也送他一張優惠券。阿明想買新手機，可是現在買不起，所以他在存錢。室友說可以買二手的。",
+      "py": "ā míng de zhái pèi dào le shì tā wǎng gòu de shǒu jī ké kě shì yán sè bú duì tā mǎi de shì hēi sè de shì yǒu shuō tā kě yǐ tuì huò yīn wèi shì diàn jiā jì cuò suǒ yǐ ā míng bú yòng fù yùn fèi diàn jiā hái huì tuì qián gěi tā yě sòng tā yì zhāng yōu huì quàn ā míng xiǎng mǎi xīn shǒu jī kě shì xiàn zài mǎi bù qǐ suǒ yǐ tā zài cún qián shì yǒu shuō kě yǐ mǎi èr shǒu de",
+      "id": "Paket Aming sudah datang; isinya casing HP yang dia beli online. Tapi warnanya salah, yang dia beli warna hitam. Teman sekamarnya bilang dia bisa mengembalikan barangnya. Karena tokonya yang salah kirim, Aming tidak perlu membayar ongkos kirim; uangnya akan dikembalikan, dan dia juga diberi satu kupon. Aming ingin membeli HP baru, tapi sekarang belum mampu, jadi dia sedang menabung. Teman sekamarnya bilang dia bisa membeli yang bekas."
+    },
+    "q": [
+      { "q": "阿明網購了什麼？", "id": "Aming membeli apa secara online?", "opts": ["手機殼", "新手機", "優惠券"], "a": 0 },
+      { "q": "退貨的運費誰付？", "id": "Siapa yang membayar ongkos kirim pengembalian?", "opts": ["阿明付", "室友付", "阿明不用付"], "a": 2 },
+      { "q": "室友說阿明可以買什麼？", "id": "Menurut teman sekamarnya, Aming bisa membeli apa?", "opts": ["二手的手機", "很貴的手機", "黑色的手機殼"], "a": 0 }
+    ],
+    "note": { "zh": "超商取貨", "id": "Banyak orang Taiwan belanja online lalu mengambil atau mengembalikan paket di minimarket (超商取貨), karena praktis dan buka 24 jam." }
+  },
+  {
+    "id": "blj-04",
+    "topic": "購物",
+    "lv": 3,
+    "title": { "zh": "在鞋店借錢", "id": "Pinjam uang di toko sepatu" },
+    "place": { "zh": "鞋店", "id": "toko sepatu" },
+    "icon": "coin",
+    "cast": { "A": { "name": "阿明", "g": "M" }, "B": { "name": "小美", "g": "F" }, "C": { "name": "老闆娘", "g": "F" } },
+    "targets": ["鞋子", "布鞋", "鞋帶", "雨鞋", "人字拖", "棒球帽", "襪子", "紙鈔", "沒錢", "還錢"],
+    "grammar": [
+      { "k": "mw", "form": "angka + 雙 / 頂 / 張 + N", "id": "Setiap benda punya kata bantu bilangan sendiri: 一雙襪子 (sepasang kaus kaki), 一頂帽子 (sebuah topi), 一張紙鈔 (selembar uang kertas).", "line": 8 },
+      { "k": "", "form": "又 + V/Adj + 了", "id": "又…了 dipakai untuk hal yang terulang lagi dan sudah terjadi, sering bernada mengeluh: 你又沒錢了？ = Kamu bokek lagi?", "line": 10 }
+    ],
+    "lines": [
+      { "sp": "C", "zh": "歡迎光臨！要買鞋子嗎？", "py": "huān yíng guāng lín yào mǎi xié zi ma", "id": "Selamat datang! Mau beli sepatu?" },
+      { "sp": "A", "zh": "我想買一雙布鞋，上學穿。", "py": "wǒ xiǎng mǎi yì shuāng bù xié shàng xué chuān", "id": "Saya mau beli sepasang sepatu kain untuk sekolah." },
+      { "sp": "C", "zh": "這雙白色的布鞋很好穿。", "py": "zhè shuāng bái sè de bù xié hěn hǎo chuān", "id": "Sepatu kain putih ini nyaman dipakai." },
+      { "sp": "A", "zh": "鞋帶可以換成黑色的嗎？", "py": "xié dài kě yǐ huàn chéng hēi sè de ma", "id": "Tali sepatunya bisa diganti warna hitam?" },
+      { "sp": "C", "zh": "可以，鞋帶送你。", "py": "kě yǐ xié dài sòng nǐ", "id": "Bisa, tali sepatunya gratis." },
+      { "sp": "B", "zh": "最近常下雨，我想買一雙雨鞋。", "py": "zuì jìn cháng xià yǔ wǒ xiǎng mǎi yì shuāng yǔ xié", "id": "Akhir-akhir ini sering hujan, aku mau beli sepasang sepatu hujan." },
+      { "sp": "C", "zh": "雨鞋在那邊。人字拖也在打折喔。", "py": "yǔ xié zài nà biān rén zì tuō yě zài dǎ zhé o", "id": "Sepatu hujan ada di sebelah sana. Sandal jepit juga lagi diskon, lho." },
+      { "sp": "A", "zh": "這頂棒球帽也很好看。", "py": "zhè dǐng bàng qiú mào yě hěn hǎo kàn", "id": "Topi bisbol ini juga bagus." },
+      { "sp": "C", "zh": "買鞋子送一雙襪子，帽子打九折。", "py": "mǎi xié zi sòng yì shuāng wà zi mào zi dǎ jiǔ zhé", "id": "Beli sepatu gratis sepasang kaus kaki, topinya diskon 10%." },
+      { "sp": "A", "zh": "糟糕，我只有一張一千塊的紙鈔。", "py": "zāo gāo wǒ zhǐ yǒu yì zhāng yì qiān kuài de zhǐ chāo", "id": "Waduh, aku cuma punya selembar uang kertas seribu." },
+      { "sp": "B", "zh": "你又沒錢了？我先借你三百吧。", "py": "nǐ yòu méi qián le wǒ xiān jiè nǐ sān bǎi ba", "id": "Kamu bokek lagi? Ya sudah, aku pinjami tiga ratus dulu." },
+      { "sp": "A", "zh": "謝謝！我下個星期一定還錢。", "py": "xiè xie wǒ xià ge xīng qí yí dìng huán qián", "id": "Makasih! Minggu depan pasti aku kembalikan." },
+      { "sp": "B", "zh": "好，不要忘了還錢喔！", "py": "hǎo bú yào wàng le huán qián o", "id": "Oke, jangan lupa bayar utangnya, ya!" },
+      { "sp": "C", "zh": "布鞋和帽子，一共一千三。", "py": "bù xié hé mào zi yí gòng yì qiān sān", "id": "Sepatu kain dan topi, totalnya seribu tiga ratus." }
+    ],
+    "read": {
+      "zh": "阿明和小美去鞋店買鞋子。阿明買了一雙白色的布鞋，老闆娘送他黑色的鞋帶，還送他一雙襪子。小美想買雨鞋，因為最近常下雨。店裡的人字拖也在打折。阿明也想買一頂棒球帽，可是他只有一張一千塊的紙鈔。他沒錢了，所以跟小美借了三百塊，說下個星期會還錢。",
+      "py": "ā míng hé xiǎo měi qù xié diàn mǎi xié zi ā míng mǎi le yì shuāng bái sè de bù xié lǎo bǎn niáng sòng tā hēi sè de xié dài hái sòng tā yì shuāng wà zi xiǎo měi xiǎng mǎi yǔ xié yīn wèi zuì jìn cháng xià yǔ diàn lǐ de rén zì tuō yě zài dǎ zhé ā míng yě xiǎng mǎi yì dǐng bàng qiú mào kě shì tā zhǐ yǒu yì zhāng yì qiān kuài de zhǐ chāo tā méi qián le suǒ yǐ gēn xiǎo měi jiè le sān bǎi kuài shuō xià ge xīng qí huì huán qián",
+      "id": "Aming dan Xiaomei pergi ke toko sepatu. Aming membeli sepasang sepatu kain putih; pemilik toko memberinya tali sepatu hitam dan juga sepasang kaus kaki gratis. Xiaomei ingin membeli sepatu hujan karena akhir-akhir ini sering hujan. Sandal jepit di toko itu juga sedang diskon. Aming juga ingin membeli topi bisbol, tapi dia hanya punya selembar uang kertas seribu dolar. Uangnya kurang, jadi dia meminjam tiga ratus dolar dari Xiaomei dan berjanji mengembalikannya minggu depan."
+    },
+    "q": [
+      { "q": "阿明買了什麼顏色的布鞋？", "id": "Aming membeli sepatu kain warna apa?", "opts": ["黑色", "白色", "藍色"], "a": 1 },
+      { "q": "小美為什麼想買雨鞋？", "id": "Kenapa Xiaomei ingin membeli sepatu hujan?", "opts": ["最近常下雨", "雨鞋在打折", "她沒有鞋子"], "a": 0 },
+      { "q": "小美借阿明多少錢？", "id": "Berapa uang yang dipinjamkan Xiaomei kepada Aming?", "opts": ["一千塊", "三百塊", "一千三"], "a": 1 }
+    ],
+    "note": { "zh": "人字拖", "id": "Di Taiwan, sandal jepit (人字拖, juga disebut 夾腳拖) dipakai di mana-mana saat musim panas, bahkan untuk ke minimarket atau pasar malam." }
+  }
+]

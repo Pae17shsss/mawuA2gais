@@ -1,0 +1,319 @@
+[
+  {
+    "id": "sht-01",
+    "topic": "健康及身體照護",
+    "lv": 3,
+    "title": { "zh": "感冒去診所", "id": "Ke klinik karena flu" },
+    "place": { "zh": "診所", "id": "klinik" },
+    "icon": "heart",
+    "cast": { "A": { "name": "阿明", "g": "M" }, "B": { "name": "醫生", "g": "F" }, "C": { "name": "護理師", "g": "F" } },
+    "targets": ["體溫計", "鼻塞", "打噴嚏", "發冷", "流感", "快篩", "開藥", "退燒藥", "請病假", "休養", "保重身體"],
+    "grammar": [
+      { "k": "", "form": "一直 + V", "id": "一直 berarti 'terus-menerus'. 一直打噴嚏 = bersin terus-menerus, dipakai untuk sesuatu yang berlangsung tanpa berhenti.", "line": 4 },
+      { "k": "", "form": "最好 + V", "id": "最好 dipakai untuk memberi saran yang paling baik: 最好請病假 = sebaiknya ambil izin sakit. Nadanya lebih halus daripada perintah langsung.", "line": 10 }
+    ],
+    "lines": [
+      { "sp": "C", "zh": "先用體溫計量一下體溫喔。", "py": "xiān yòng tǐ wēn jì liáng yí xià tǐ wēn o", "id": "Ukur suhu badan dulu pakai termometer, ya." },
+      { "sp": "A", "zh": "三十八度半，我發燒了嗎？", "py": "sān shí bā dù bàn wǒ fā shāo le ma", "id": "38,5 derajat, saya demam ya?" },
+      { "sp": "C", "zh": "對，有一點發燒。請進去看醫生。", "py": "duì yǒu yì diǎn fā shāo qǐng jìn qù kàn yī shēng", "id": "Iya, sedikit demam. Silakan masuk menemui dokter." },
+      { "sp": "B", "zh": "你哪裡不舒服？", "py": "nǐ nǎ lǐ bù shū fú", "id": "Apa keluhanmu?" },
+      { "sp": "A", "zh": "我鼻塞，一直打噴嚏，晚上還會發冷。", "py": "wǒ bí sè yì zhí dǎ pēn tì wǎn shàng hái huì fā lěng", "id": "Hidung saya tersumbat, bersin terus, malamnya juga menggigil." },
+      { "sp": "B", "zh": "最近流感很多，我們做一下快篩。", "py": "zuì jìn liú gǎn hěn duō wǒ men zuò yí xià kuài shāi", "id": "Akhir-akhir ini banyak kasus influenza, kita tes cepat dulu ya." },
+      { "sp": "B", "zh": "結果出來了，不是流感，是一般感冒。", "py": "jié guǒ chū lái le bú shì liú gǎn shì yì bān gǎn mào", "id": "Hasilnya sudah keluar, bukan influenza, cuma pilek biasa." },
+      { "sp": "A", "zh": "太好了！那要吃什麼藥？", "py": "tài hǎo le nà yào chī shén me yào", "id": "Syukurlah! Lalu harus minum obat apa?" },
+      { "sp": "B", "zh": "我幫你開藥。發燒的時候吃退燒藥。", "py": "wǒ bāng nǐ kāi yào fā shāo de shí hòu chī tuì shāo yào", "id": "Saya resepkan obat. Kalau demam, minum obat penurun panas." },
+      { "sp": "A", "zh": "我明天可以去上班嗎？", "py": "wǒ míng tiān kě yǐ qù shàng bān ma", "id": "Besok saya boleh masuk kerja?" },
+      { "sp": "B", "zh": "最好請病假，在家休養兩天。", "py": "zuì hǎo qǐng bìng jià zài jiā xiū yǎng liǎng tiān", "id": "Sebaiknya ambil izin sakit, istirahat di rumah dua hari." },
+      { "sp": "A", "zh": "好，我明天就請病假。謝謝醫生！", "py": "hǎo wǒ míng tiān jiù qǐng bìng jià xiè xie yī shēng", "id": "Baik, besok saya langsung ambil izin sakit. Terima kasih, Dok!" },
+      { "sp": "B", "zh": "不客氣。多喝水，保重身體！", "py": "bú kè qì duō hē shuǐ bǎo zhòng shēn tǐ", "id": "Sama-sama. Banyak minum air, jaga kesehatan!" }
+    ],
+    "read": {
+      "zh": "阿明感冒了，去診所看醫生。護理師先用體溫計幫他量體溫，他有一點發燒。阿明鼻塞，一直打噴嚏，晚上還會發冷。醫生幫他做快篩，還好不是流感。醫生幫他開藥，發燒的時候要吃退燒藥。醫生要他請病假，在家休養兩天，還請他保重身體。",
+      "py": "ā míng gǎn mào le qù zhěn suǒ kàn yī shēng hù lǐ shī xiān yòng tǐ wēn jì bāng tā liáng tǐ wēn tā yǒu yì diǎn fā shāo ā míng bí sè yì zhí dǎ pēn tì wǎn shàng hái huì fā lěng yī shēng bāng tā zuò kuài shāi hái hǎo bú shì liú gǎn yī shēng bāng tā kāi yào fā shāo de shí hòu yào chī tuì shāo yào yī shēng yào tā qǐng bìng jià zài jiā xiū yǎng liǎng tiān hái qǐng tā bǎo zhòng shēn tǐ",
+      "id": "Aming kena flu dan pergi ke klinik. Perawat lebih dulu mengukur suhu badannya dengan termometer; dia sedikit demam. Hidung Aming tersumbat, dia terus bersin, dan malamnya menggigil. Dokter melakukan tes cepat, untungnya bukan influenza. Dokter meresepkan obat; kalau demam dia harus minum obat penurun panas. Dokter menyuruhnya mengambil izin sakit dan beristirahat di rumah dua hari, juga berpesan agar dia menjaga kesehatan."
+    },
+    "q": [
+      { "q": "阿明量體溫的時候是幾度？", "id": "Berapa suhu badan Aming waktu diukur?", "opts": ["三十七度", "三十八度半", "四十度"], "a": 1 },
+      { "q": "快篩的結果是什麼？", "id": "Apa hasil tes cepatnya?", "opts": ["是流感", "不是流感", "還不知道"], "a": 1 },
+      { "q": "醫生要阿明做什麼？", "id": "Dokter menyuruh Aming melakukan apa?", "opts": ["明天去上班", "在家休養", "多吃東西"], "a": 1 }
+    ],
+    "note": { "zh": "健保卡", "id": "Ke klinik di Taiwan jangan lupa bawa kartu asuransi kesehatan (健保卡); dengan kartu itu biaya berobat flu biasa jadi murah sekali." }
+  },
+  {
+    "id": "sht-02",
+    "topic": "健康及身體照護",
+    "lv": 3,
+    "title": { "zh": "打球受傷了", "id": "Cedera saat main basket" },
+    "place": { "zh": "學校籃球場", "id": "lapangan basket sekolah" },
+    "icon": "bolt",
+    "cast": { "A": { "name": "阿傑", "g": "M" }, "B": { "name": "小美", "g": "F" } },
+    "targets": ["熱身", "摔倒", "腳踝", "扭傷", "膝蓋", "擦傷", "發腫", "急救箱", "藥膏", "繃帶", "包紮"],
+    "grammar": [
+      { "k": "b1_kuaiyao", "form": "快 + V + 了", "id": "快…了 berarti 'sebentar lagi akan…'. 比賽快開始了 = pertandingannya sebentar lagi mulai, jadi Ajie merasa tidak sempat pemanasan.", "line": 1 },
+      { "k": "b1_haoxiang", "form": "好像 + kalimat", "id": "好像 dipakai saat kita belum yakin: 好像扭傷了 = sepertinya terkilir. Ajie menduga dari rasa sakitnya, tapi belum pasti.", "line": 5 }
+    ],
+    "lines": [
+      { "sp": "B", "zh": "阿傑，打球前要先熱身喔！", "py": "ā jié dǎ qiú qián yào xiān rè shēn o", "id": "Ajie, sebelum main basket harus pemanasan dulu, lho!" },
+      { "sp": "A", "zh": "沒時間熱身了，比賽快開始了！", "py": "méi shí jiān rè shēn le bǐ sài kuài kāi shǐ le", "id": "Nggak sempat pemanasan, pertandingannya sebentar lagi mulai!" },
+      { "sp": "B", "zh": "阿傑！你怎麼了？", "py": "ā jié nǐ zěn me le", "id": "Ajie! Kamu kenapa?" },
+      { "sp": "A", "zh": "我摔倒了，好痛！", "py": "wǒ shuāi dǎo le hǎo tòng", "id": "Aku jatuh, sakit banget!" },
+      { "sp": "B", "zh": "哪裡痛？是腳踝嗎？", "py": "nǎ lǐ tòng shì jiǎo huái ma", "id": "Sakitnya di mana? Pergelangan kaki?" },
+      { "sp": "A", "zh": "對，好像扭傷了。膝蓋也擦傷了。", "py": "duì hǎo xiàng niǔ shāng le xī gài yě cā shāng le", "id": "Iya, sepertinya terkilir. Lututku juga lecet." },
+      { "sp": "B", "zh": "你的腳踝開始發腫了。我去拿急救箱。", "py": "nǐ de jiǎo huái kāi shǐ fā zhǒng le wǒ qù ná jí jiù xiāng", "id": "Pergelangan kakimu mulai bengkak. Aku ambil kotak P3K dulu." },
+      { "sp": "B", "zh": "先在膝蓋上擦一點藥膏。", "py": "xiān zài xī gài shàng cā yì diǎn yào gāo", "id": "Oleskan sedikit salep di lutut dulu." },
+      { "sp": "A", "zh": "藥膏好涼喔。那腳踝怎麼辦？", "py": "yào gāo hǎo liáng o nà jiǎo huái zěn me bàn", "id": "Salepnya dingin banget. Terus pergelangan kakiku gimana?" },
+      { "sp": "B", "zh": "我用繃帶幫你包紮一下。", "py": "wǒ yòng bēng dài bāng nǐ bāo zā yí xià", "id": "Aku balut pakai perban sebentar, ya." },
+      { "sp": "A", "zh": "謝謝你。下次我一定先熱身。", "py": "xiè xie nǐ xià cì wǒ yí dìng xiān rè shēn", "id": "Makasih ya. Lain kali aku pasti pemanasan dulu." },
+      { "sp": "B", "zh": "今天別打了，回家好好休息。", "py": "jīn tiān bié dǎ le huí jiā hǎo hǎo xiū xí", "id": "Hari ini jangan main lagi, pulang dan istirahat yang cukup." }
+    ],
+    "read": {
+      "zh": "阿傑打籃球以前沒有熱身，比賽的時候他摔倒了。他的腳踝扭傷了，膝蓋也擦傷了。小美看到他的腳踝發腫，馬上去拿急救箱。她在阿傑的膝蓋上擦藥膏，再用繃帶幫他包紮。阿傑說，下次打球前一定先熱身。",
+      "py": "ā jié dǎ lán qiú yǐ qián méi yǒu rè shēn bǐ sài de shí hòu tā shuāi dǎo le tā de jiǎo huái niǔ shāng le xī gài yě cā shāng le xiǎo měi kàn dào tā de jiǎo huái fā zhǒng mǎ shàng qù ná jí jiù xiāng tā zài ā jié de xī gài shàng cā yào gāo zài yòng bēng dài bāng tā bāo zā ā jié shuō xià cì dǎ qiú qián yí dìng xiān rè shēn",
+      "id": "Ajie tidak pemanasan sebelum main basket, dan saat pertandingan dia jatuh. Pergelangan kakinya terkilir dan lututnya juga lecet. Xiaomei melihat pergelangan kakinya bengkak, lalu segera mengambil kotak P3K. Dia mengoleskan salep di lutut Ajie, lalu membalutnya dengan perban. Ajie bilang lain kali dia pasti pemanasan dulu sebelum main."
+    },
+    "q": [
+      { "q": "阿傑哪裡扭傷了？", "id": "Bagian mana yang terkilir?", "opts": ["手腕", "腳踝", "脖子"], "a": 1 },
+      { "q": "小美去拿什麼？", "id": "Xiaomei pergi mengambil apa?", "opts": ["急救箱", "一瓶水", "籃球"], "a": 0 },
+      { "q": "阿傑下次打球前要做什麼？", "id": "Apa yang akan Ajie lakukan sebelum main lain kali?", "opts": ["先吃飯", "先熱身", "先睡覺"], "a": 1 }
+    ],
+    "note": { "zh": "傍晚打球", "id": "Lapangan basket sekolah dan taman di Taiwan biasanya ramai menjelang malam; orang yang belum saling kenal pun sering main bersama; cukup tanya '可以一起打嗎？'." }
+  },
+  {
+    "id": "sht-03",
+    "topic": "健康及身體照護",
+    "lv": 3,
+    "title": { "zh": "去藥局買胃藥", "id": "Membeli obat maag di apotek" },
+    "place": { "zh": "藥局", "id": "apotek" },
+    "icon": "bag",
+    "cast": { "A": { "name": "小玉", "g": "F" }, "B": { "name": "藥師", "g": "M" } },
+    "targets": ["肚子", "胃痛", "想吐", "腹瀉", "胃藥", "藥丸", "乾洗手", "洗手乳", "反胃"],
+    "grammar": [
+      { "k": "b1_dur", "form": "V + 了 + lama waktu", "id": "Lama waktu diletakkan sesudah 'V + 了': 胃痛了一個晚上 = sakit maag semalaman. Pola ini menjelaskan berapa lama sesuatu terjadi.", "line": 1 },
+      { "k": "b1x_ruguo", "form": "如果…，就…", "id": "如果…就… = 'kalau…, maka…'. 如果還是反胃，就去看醫生 = kalau masih mual, pergilah ke dokter. 就 menandai akibat atau tindakan berikutnya.", "line": 12 }
+    ],
+    "lines": [
+      { "sp": "B", "zh": "你好，需要什麼？", "py": "nǐ hǎo xū yào shén me", "id": "Halo, perlu apa?" },
+      { "sp": "A", "zh": "我肚子不舒服，胃痛了一個晚上。", "py": "wǒ dù zi bù shū fú wèi tòng le yí ge wǎn shàng", "id": "Perut saya tidak enak, semalaman sakit maag." },
+      { "sp": "B", "zh": "你昨天吃了什麼？", "py": "nǐ zuó tiān chī le shén me", "id": "Kemarin kamu makan apa?" },
+      { "sp": "A", "zh": "我在夜市吃了很多辣的東西。", "py": "wǒ zài yè shì chī le hěn duō là de dōng xi", "id": "Saya makan banyak makanan pedas di pasar malam." },
+      { "sp": "B", "zh": "會想吐嗎？有沒有腹瀉？", "py": "huì xiǎng tù ma yǒu méi yǒu fù xiè", "id": "Mual? Ada diare tidak?" },
+      { "sp": "A", "zh": "有一點想吐，早上腹瀉了兩次。", "py": "yǒu yì diǎn xiǎng tù zǎo shàng fù xiè le liǎng cì", "id": "Agak mual, tadi pagi diare dua kali." },
+      { "sp": "B", "zh": "那你先吃這個胃藥，一天三次。", "py": "nà nǐ xiān chī zhè ge wèi yào yì tiān sān cì", "id": "Kalau begitu minum obat maag ini dulu, sehari tiga kali." },
+      { "sp": "A", "zh": "這是藥丸嗎？我不太會吃藥丸。", "py": "zhè shì yào wán ma wǒ bú tài huì chī yào wán", "id": "Ini pil? Saya kurang bisa menelan pil." },
+      { "sp": "B", "zh": "沒問題，這個藥丸很小。", "py": "méi wèn tí zhè ge yào wán hěn xiǎo", "id": "Tidak masalah, pilnya kecil kok." },
+      { "sp": "B", "zh": "還有，吃東西前要洗手。這個乾洗手很方便。", "py": "hái yǒu chī dōng xi qián yào xǐ shǒu zhè ge gān xǐ shǒu hěn fāng biàn", "id": "Satu lagi, cuci tangan sebelum makan. Hand sanitizer ini praktis." },
+      { "sp": "A", "zh": "家裡有洗手乳，可是我常常忘記用。", "py": "jiā lǐ yǒu xǐ shǒu rǔ kě shì wǒ cháng cháng wàng jì yòng", "id": "Di rumah ada sabun cuci tangan, tapi saya sering lupa memakainya." },
+      { "sp": "B", "zh": "這幾天吃清淡一點，別吃辣。", "py": "zhè jǐ tiān chī qīng dàn yì diǎn bié chī là", "id": "Beberapa hari ini makan yang ringan dan tidak berminyak, jangan yang pedas." },
+      { "sp": "B", "zh": "如果還是反胃，就去看醫生喔。", "py": "rú guǒ hái shì fǎn wèi jiù qù kàn yī shēng o", "id": "Kalau masih mual, pergi ke dokter, ya." },
+      { "sp": "A", "zh": "好，我知道了。謝謝！", "py": "hǎo wǒ zhī dào le xiè xie", "id": "Baik, saya mengerti. Terima kasih!" }
+    ],
+    "read": {
+      "zh": "小玉昨天在夜市吃了很多辣的東西，今天肚子很不舒服。她胃痛，有一點想吐，早上還腹瀉了兩次。她去藥局買胃藥。藥師說這種藥丸很小，一天吃三次。藥師也請她吃東西前用洗手乳或乾洗手洗手。如果還是反胃，她就要去看醫生。",
+      "py": "xiǎo yù zuó tiān zài yè shì chī le hěn duō là de dōng xi jīn tiān dù zi hěn bù shū fú tā wèi tòng yǒu yì diǎn xiǎng tù zǎo shàng hái fù xiè le liǎng cì tā qù yào jú mǎi wèi yào yào shī shuō zhè zhǒng yào wán hěn xiǎo yì tiān chī sān cì yào shī yě qǐng tā chī dōng xi qián yòng xǐ shǒu rǔ huò gān xǐ shǒu xǐ shǒu rú guǒ hái shì fǎn wèi tā jiù yào qù kàn yī shēng",
+      "id": "Kemarin Xiaoyu makan banyak makanan pedas di pasar malam, hari ini perutnya tidak enak. Maagnya sakit, dia agak mual, dan tadi pagi diare dua kali. Dia pergi ke apotek membeli obat maag. Apoteker bilang pil ini kecil, diminum tiga kali sehari. Apoteker juga memintanya mencuci tangan dengan sabun atau hand sanitizer sebelum makan. Kalau masih mual, dia harus ke dokter."
+    },
+    "q": [
+      { "q": "小玉昨天在哪裡吃東西？", "id": "Kemarin Xiaoyu makan di mana?", "opts": ["夜市", "學校", "家裡"], "a": 0 },
+      { "q": "胃藥一天要吃幾次？", "id": "Obat maagnya diminum berapa kali sehari?", "opts": ["一次", "兩次", "三次"], "a": 2 },
+      { "q": "如果還是反胃，小玉要做什麼？", "id": "Kalau masih mual, apa yang harus dilakukan Xiaoyu?", "opts": ["去看醫生", "多吃辣的", "再去夜市"], "a": 0 }
+    ],
+    "note": { "zh": "藥局", "id": "Apotek di Taiwan (藥局) punya apoteker yang bisa memberi obat bebas untuk keluhan ringan seperti sakit maag; obat yang perlu resep harus dari dokter dulu." }
+  },
+  {
+    "id": "sht-04",
+    "topic": "健康及身體照護",
+    "lv": 3,
+    "title": { "zh": "公司健康檢查", "id": "Medical check-up kantor" },
+    "place": { "zh": "公司", "id": "kantor" },
+    "icon": "stats",
+    "cast": { "A": { "name": "志偉", "g": "M" }, "B": { "name": "護理師", "g": "F" } },
+    "targets": ["健康檢查", "抽血", "變胖", "量血壓", "高血壓", "做運動", "減肥", "卡路里", "視力", "隱形眼鏡", "眼科"],
+    "grammar": [
+      { "k": "", "form": "又 + V + 了", "id": "又…了 menunjukkan sesuatu terjadi lagi (sudah terjadi). 我又變胖了三公斤 = berat badanku naik lagi tiga kilo; nadanya agak mengeluh.", "line": 3 },
+      { "k": "b1_zhengzai", "form": "在 + V", "id": "在 di depan kata kerja berarti 'sedang': 我在減肥 = aku sedang diet. Dipakai untuk kegiatan yang sedang berlangsung, termasuk dalam jangka waktu panjang.", "line": 7 }
+    ],
+    "lines": [
+      { "sp": "B", "zh": "早安！今天健康檢查，你吃早餐了嗎？", "py": "zǎo ān jīn tiān jiàn kāng jiǎn chá nǐ chī zǎo cān le ma", "id": "Selamat pagi! Hari ini medical check-up, kamu sudah sarapan?" },
+      { "sp": "A", "zh": "沒有，因為要抽血。", "py": "méi yǒu yīn wèi yào chōu xiě", "id": "Belum, karena mau ambil darah." },
+      { "sp": "B", "zh": "很好。先量身高和體重。", "py": "hěn hǎo xiān liáng shēn gāo hé tǐ zhòng", "id": "Bagus. Ukur tinggi dan berat badan dulu." },
+      { "sp": "A", "zh": "哎呀，我又變胖了三公斤。", "py": "āi ya wǒ yòu biàn pàng le sān gōng jīn", "id": "Aduh, aku naik tiga kilo lagi." },
+      { "sp": "B", "zh": "再來量血壓。你的血壓有一點高。", "py": "zài lái liáng xiě yā nǐ de xiě yā yǒu yì diǎn gāo", "id": "Berikutnya ukur tekanan darah. Tekanan darahmu agak tinggi." },
+      { "sp": "A", "zh": "我爸爸有高血壓，我有點擔心。", "py": "wǒ bà ba yǒu gāo xiě yā wǒ yǒu diǎn dān xīn", "id": "Ayahku punya darah tinggi, aku agak khawatir." },
+      { "sp": "B", "zh": "那要少吃鹹的，多做運動。", "py": "nà yào shǎo chī xián de duō zuò yùn dòng", "id": "Kalau begitu kurangi makanan asin, perbanyak olahraga." },
+      { "sp": "A", "zh": "我在減肥，每天都算卡路里。", "py": "wǒ zài jiǎn féi měi tiān dōu suàn kǎ lù lǐ", "id": "Aku sedang diet, tiap hari menghitung kalori." },
+      { "sp": "B", "zh": "加油！現在去那邊抽血。", "py": "jiā yóu xiàn zài qù nà biān chōu xiě", "id": "Semangat! Sekarang ke sana untuk ambil darah." },
+      { "sp": "B", "zh": "最後是視力。你有戴眼鏡嗎？", "py": "zuì hòu shì shì lì nǐ yǒu dài yǎn jìng ma", "id": "Terakhir, penglihatan. Kamu pakai kacamata?" },
+      { "sp": "A", "zh": "我戴隱形眼鏡，要拿下來嗎？", "py": "wǒ dài yǐn xíng yǎn jìng yào ná xià lái ma", "id": "Aku pakai lensa kontak, perlu dilepas?" },
+      { "sp": "B", "zh": "要。你的視力不太好，最好去眼科。", "py": "yào nǐ de shì lì bú tài hǎo zuì hǎo qù yǎn kē", "id": "Perlu. Penglihatanmu kurang bagus, sebaiknya ke dokter mata." },
+      { "sp": "A", "zh": "好，下個星期我就去。", "py": "hǎo xià ge xīng qí wǒ jiù qù", "id": "Oke, minggu depan aku langsung ke sana." }
+    ],
+    "read": {
+      "zh": "志偉今天在公司做健康檢查。他又變胖了三公斤，量血壓的時候也有一點高。他爸爸有高血壓，所以他很擔心。護理師請他少吃鹹的，多做運動。志偉正在減肥，每天都算卡路里。抽血以後是視力。他戴隱形眼鏡，視力不太好，所以下個星期要去眼科。",
+      "py": "zhì wěi jīn tiān zài gōng sī zuò jiàn kāng jiǎn chá tā yòu biàn pàng le sān gōng jīn liáng xiě yā de shí hòu yě yǒu yì diǎn gāo tā bà ba yǒu gāo xiě yā suǒ yǐ tā hěn dān xīn hù lǐ shī qǐng tā shǎo chī xián de duō zuò yùn dòng zhì wěi zhèng zài jiǎn féi měi tiān dōu suàn kǎ lù lǐ chōu xiě yǐ hòu shì shì lì tā dài yǐn xíng yǎn jìng shì lì bú tài hǎo suǒ yǐ xià ge xīng qí yào qù yǎn kē",
+      "id": "Hari ini Zhiwei ikut medical check-up di kantor. Berat badannya naik lagi tiga kilo, dan waktu tekanan darahnya diukur juga agak tinggi. Ayahnya punya darah tinggi, jadi dia khawatir. Perawat memintanya mengurangi makanan asin dan lebih banyak olahraga. Zhiwei sedang diet, tiap hari menghitung kalori. Setelah diambil darah, giliran pemeriksaan penglihatan. Dia memakai lensa kontak dan penglihatannya kurang bagus, jadi minggu depan dia akan ke dokter mata."
+    },
+    "q": [
+      { "q": "志偉變胖了幾公斤？", "id": "Berat badan Zhiwei naik berapa kilo?", "opts": ["一公斤", "三公斤", "五公斤"], "a": 1 },
+      { "q": "誰有高血壓？", "id": "Siapa yang punya darah tinggi?", "opts": ["志偉的爸爸", "護理師", "志偉的媽媽"], "a": 0 },
+      { "q": "志偉下個星期要去哪裡？", "id": "Minggu depan Zhiwei akan pergi ke mana?", "opts": ["眼科", "皮膚科", "健身房"], "a": 0 }
+    ],
+    "note": { "zh": "空腹抽血", "id": "Perusahaan di Taiwan wajib mengadakan pemeriksaan kesehatan berkala untuk karyawan; karena ada tes darah, biasanya kita diminta tidak makan sejak malam sebelumnya." }
+  },
+  {
+    "id": "sht-05",
+    "topic": "健康及身體照護",
+    "lv": 3,
+    "title": { "zh": "上瑜伽課", "id": "Ikut kelas yoga" },
+    "place": { "zh": "運動中心", "id": "pusat olahraga" },
+    "icon": "flower",
+    "cast": { "A": { "name": "小芳", "g": "F" }, "B": { "name": "老師", "g": "F" } },
+    "targets": ["黑眼圈", "打呼", "打哈欠", "脖子", "酸痛", "伸展", "背部", "腰部", "出汗", "瑜伽"],
+    "grammar": [
+      { "k": "", "form": "多 + V + 一點", "id": "多 sebelum kata kerja dan 一點 sesudahnya berarti 'lakukan lebih banyak': 多做一點伸展 = lebih banyak peregangan. Kebalikannya 少 + V + 一點.", "line": 3 },
+      { "k": "le", "form": "不 + Vs + 了", "id": "了 di akhir kalimat menandai perubahan keadaan: 腰部不酸痛了 = pinggangnya sudah tidak pegal lagi (tadinya pegal, sekarang tidak).", "line": 9 }
+    ],
+    "lines": [
+      { "sp": "B", "zh": "小芳，你有黑眼圈，昨天沒睡好嗎？", "py": "xiǎo fāng nǐ yǒu hēi yǎn quān zuó tiān méi shuì hǎo ma", "id": "Xiaofang, matamu ada lingkaran hitam, semalam kurang tidur?" },
+      { "sp": "A", "zh": "對啊，我室友打呼，聲音好大。", "py": "duì a wǒ shì yǒu dǎ hū shēng yīn hǎo dà", "id": "Iya, teman sekamarku mendengkur, keras banget." },
+      { "sp": "A", "zh": "所以我一直打哈欠，脖子也很酸痛。", "py": "suǒ yǐ wǒ yì zhí dǎ hā qiàn bó zi yě hěn suān tòng", "id": "Jadi aku menguap terus, leherku juga pegal." },
+      { "sp": "B", "zh": "沒關係，今天我們多做一點伸展。", "py": "méi guān xi jīn tiān wǒ men duō zuò yì diǎn shēn zhǎn", "id": "Tidak apa-apa, hari ini kita perbanyak peregangan." },
+      { "sp": "B", "zh": "先轉一下脖子，左邊、右邊。", "py": "xiān zhuǎn yí xià bó zi zuǒ biān yòu biān", "id": "Pertama putar leher dulu, ke kiri, ke kanan." },
+      { "sp": "A", "zh": "啊，好舒服。我的背部也很酸痛。", "py": "a hǎo shū fú wǒ de bèi bù yě hěn suān tòng", "id": "Ah, enak sekali. Punggungku juga pegal." },
+      { "sp": "B", "zh": "這樣做可以伸展背部和腰部。", "py": "zhè yàng zuò kě yǐ shēn zhǎn bèi bù hé yāo bù", "id": "Gerakan ini bisa meregangkan punggung dan pinggang." },
+      { "sp": "A", "zh": "老師，我出汗了！瑜伽也這麼累啊？", "py": "lǎo shī wǒ chū hàn le yú jiā yě zhè me lèi a", "id": "Bu, aku berkeringat! Yoga ternyata capek juga, ya?" },
+      { "sp": "B", "zh": "出汗很好啊，你很認真！", "py": "chū hàn hěn hǎo a nǐ hěn rèn zhēn", "id": "Berkeringat itu bagus, berarti kamu serius!" },
+      { "sp": "A", "zh": "做完瑜伽，我的腰部不酸痛了。", "py": "zuò wán yú jiā wǒ de yāo bù bù suān tòng le", "id": "Selesai yoga, pinggangku sudah tidak pegal lagi." },
+      { "sp": "B", "zh": "今天早點睡覺，明天就沒有黑眼圈了。", "py": "jīn tiān zǎo diǎn shuì jiào míng tiān jiù méi yǒu hēi yǎn quān le", "id": "Malam ini tidur lebih awal, besok lingkaran hitamnya pasti hilang." },
+      { "sp": "A", "zh": "好！我下個星期再來上瑜伽課。", "py": "hǎo wǒ xià ge xīng qí zài lái shàng yú jiā kè", "id": "Oke! Minggu depan aku datang ikut kelas yoga lagi." }
+    ],
+    "read": {
+      "zh": "小芳的室友晚上打呼，所以小芳沒睡好，今天有黑眼圈。上瑜伽課的時候，她一直打哈欠，脖子也很酸痛。老師帶她多做伸展，伸展脖子、背部和腰部。小芳做到出汗了，可是覺得很舒服。下課以後，她的腰部不酸痛了。她決定下個星期再來上瑜伽課。",
+      "py": "xiǎo fāng de shì yǒu wǎn shàng dǎ hū suǒ yǐ xiǎo fāng méi shuì hǎo jīn tiān yǒu hēi yǎn quān shàng yú jiā kè de shí hòu tā yì zhí dǎ hā qiàn bó zi yě hěn suān tòng lǎo shī dài tā duō zuò shēn zhǎn shēn zhǎn bó zi bèi bù hé yāo bù xiǎo fāng zuò dào chū hàn le kě shì jué de hěn shū fú xià kè yǐ hòu tā de yāo bù bù suān tòng le tā jué dìng xià ge xīng qí zài lái shàng yú jiā kè",
+      "id": "Teman sekamar Xiaofang mendengkur di malam hari, jadi Xiaofang kurang tidur dan hari ini ada lingkaran hitam di matanya. Saat kelas yoga dia terus menguap, lehernya juga pegal. Guru mengajaknya lebih banyak peregangan: leher, punggung, dan pinggang. Xiaofang sampai berkeringat, tapi rasanya enak. Setelah kelas, pinggangnya tidak pegal lagi. Dia memutuskan minggu depan ikut kelas yoga lagi."
+    },
+    "q": [
+      { "q": "小芳為什麼沒睡好？", "id": "Kenapa Xiaofang kurang tidur?", "opts": ["室友打呼", "她喝了咖啡", "天氣太熱"], "a": 0 },
+      { "q": "老師帶小芳多做什麼？", "id": "Guru mengajak Xiaofang lebih banyak melakukan apa?", "opts": ["伸展", "跑步", "散步"], "a": 0 },
+      { "q": "下課以後，小芳覺得怎麼樣？", "id": "Setelah kelas, bagaimana keadaan Xiaofang?", "opts": ["更累了", "腰部不酸痛了", "很想吐"], "a": 1 }
+    ],
+    "note": { "zh": "運動中心", "id": "Banyak kota di Taiwan punya pusat olahraga umum (運動中心) dengan kelas yoga dan gym yang harganya terjangkau." }
+  },
+  {
+    "id": "rmh-01",
+    "topic": "房屋與家庭、環境",
+    "lv": 3,
+    "title": { "zh": "過年前大掃除", "id": "Bersih-bersih besar sebelum Imlek" },
+    "place": { "zh": "家裡", "id": "rumah" },
+    "icon": "home",
+    "cast": { "A": { "name": "媽媽", "g": "F" }, "B": { "name": "小凱", "g": "M" } },
+    "targets": ["掃地", "拖地", "掃把", "陽臺", "吸塵器", "拖把", "水桶", "櫃子", "垃圾袋", "倒垃圾"],
+    "grammar": [
+      { "k": "b1_xian", "form": "先 + V1，再 + V2", "id": "先…再… menjelaskan urutan: 先掃地，再拖地 = sapu dulu, baru pel. 先 = lebih dulu, 再 = setelah itu.", "line": 2 },
+      { "k": "b1_jiucai", "form": "waktu + 才 + V", "id": "才 sesudah keterangan waktu berarti 'baru' (lebih lambat dari perkiraan): 七點才來 = baru datang jam tujuh.", "line": 10 }
+    ],
+    "lines": [
+      { "sp": "A", "zh": "小凱，快過年了，我們來大掃除！", "py": "xiǎo kǎi kuài guò nián le wǒ men lái dà sǎo chú", "id": "Xiaokai, sebentar lagi Imlek, ayo kita bersih-bersih besar!" },
+      { "sp": "B", "zh": "好啊。我先掃地還是先拖地？", "py": "hǎo a wǒ xiān sǎo dì hái shì xiān tuō dì", "id": "Oke. Aku nyapu dulu atau ngepel dulu?" },
+      { "sp": "A", "zh": "當然是先掃地，再拖地。掃把在陽臺。", "py": "dāng rán shì xiān sǎo dì zài tuō dì sào bǎ zài yáng tái", "id": "Tentu nyapu dulu, baru ngepel. Sapunya di balkon." },
+      { "sp": "B", "zh": "用吸塵器比較快吧？", "py": "yòng xī chén qì bǐ jiào kuài ba", "id": "Pakai penyedot debu lebih cepat, kan?" },
+      { "sp": "A", "zh": "吸塵器壞了，用掃把就好。", "py": "xī chén qì huài le yòng sào bǎ jiù hǎo", "id": "Penyedot debunya rusak, pakai sapu saja." },
+      { "sp": "B", "zh": "掃好了。拖把和水桶在哪裡？", "py": "sǎo hǎo le tuō bǎ hé shuǐ tǒng zài nǎ lǐ", "id": "Sudah selesai nyapu. Pel dan embernya di mana?" },
+      { "sp": "A", "zh": "也在陽臺。水桶裡放一點水。", "py": "yě zài yáng tái shuǐ tǒng lǐ fàng yì diǎn shuǐ", "id": "Juga di balkon. Isi embernya dengan sedikit air." },
+      { "sp": "B", "zh": "媽，這個櫃子裡的舊東西要丟嗎？", "py": "mā zhè ge guì zi lǐ de jiù dōng xi yào diū ma", "id": "Ma, barang-barang lama di lemari ini mau dibuang?" },
+      { "sp": "A", "zh": "要，都放進垃圾袋。", "py": "yào dōu fàng jìn lè sè dài", "id": "Iya, masukkan semua ke kantong sampah." },
+      { "sp": "B", "zh": "垃圾袋滿了，我等一下去倒垃圾。", "py": "lè sè dài mǎn le wǒ děng yí xià qù dào lè sè", "id": "Kantong sampahnya penuh, nanti aku buang sampah." },
+      { "sp": "A", "zh": "垃圾車七點才來，別忘了喔。", "py": "lè sè chē qī diǎn cái lái bié wàng le o", "id": "Truk sampahnya baru datang jam tujuh, jangan lupa ya." },
+      { "sp": "B", "zh": "知道了。櫃子空了，家裡也乾淨了！", "py": "zhī dào le guì zi kōng le jiā lǐ yě gān jìng le", "id": "Siap. Lemarinya sudah kosong, rumah juga sudah bersih!" }
+    ],
+    "read": {
+      "zh": "快過年了，媽媽和小凱在家大掃除。小凱先掃地，再拖地。吸塵器壞了，所以他用陽臺的掃把。拖地的時候，他用拖把和水桶。櫃子裡的舊東西，他們都放進垃圾袋。晚上七點垃圾車來的時候，小凱要去倒垃圾。",
+      "py": "kuài guò nián le mā ma hé xiǎo kǎi zài jiā dà sǎo chú xiǎo kǎi xiān sǎo dì zài tuō dì xī chén qì huài le suǒ yǐ tā yòng yáng tái de sào bǎ tuō dì de shí hòu tā yòng tuō bǎ hé shuǐ tǒng guì zi lǐ de jiù dōng xi tā men dōu fàng jìn lè sè dài wǎn shàng qī diǎn lè sè chē lái de shí hòu xiǎo kǎi yào qù dào lè sè",
+      "id": "Imlek sudah dekat, Mama dan Xiaokai bersih-bersih besar di rumah. Xiaokai menyapu dulu, lalu mengepel. Penyedot debunya rusak, jadi dia memakai sapu dari balkon. Saat mengepel, dia memakai pel dan ember. Barang-barang lama di lemari mereka masukkan semua ke kantong sampah. Jam tujuh malam, saat truk sampah datang, Xiaokai harus pergi membuang sampah."
+    },
+    "q": [
+      { "q": "小凱為什麼不用吸塵器？", "id": "Kenapa Xiaokai tidak memakai penyedot debu?", "opts": ["吸塵器壞了", "吸塵器太吵", "家裡沒有電"], "a": 0 },
+      { "q": "掃把在哪裡？", "id": "Sapunya di mana?", "opts": ["浴室", "陽臺", "櫃子裡"], "a": 1 },
+      { "q": "垃圾車幾點來？", "id": "Truk sampah datang jam berapa?", "opts": ["六點", "七點", "八點"], "a": 1 }
+    ],
+    "note": { "zh": "垃圾車", "id": "Di banyak kota Taiwan tidak ada tempat sampah di pinggir jalan; warga menunggu truk sampah yang datang dengan musik khasnya pada jam tertentu, lalu membuang sampah langsung ke truk." }
+  },
+  {
+    "id": "rmh-02",
+    "topic": "房屋與家庭、環境",
+    "lv": 3,
+    "title": { "zh": "看房子", "id": "Melihat tempat sewa" },
+    "place": { "zh": "公寓", "id": "apartemen" },
+    "icon": "home",
+    "cast": { "A": { "name": "小安", "g": "F" }, "B": { "name": "房東", "g": "M" } },
+    "targets": ["房子", "頂樓", "書櫃", "檯燈", "床墊", "浴缸", "熱水器", "洗手臺", "除濕機", "門鎖", "管理員"],
+    "grammar": [
+      { "k": "b1_shide", "form": "是 + waktu + V + 的", "id": "是…的 menekankan kapan, di mana, atau bagaimana sesuatu yang sudah terjadi: 是上個月買的 = (kasur itu) dibelinya bulan lalu.", "line": 5 },
+      { "k": "", "form": "怎麼 + keadaan？", "id": "怎麼 di depan keadaan berarti 'kok bisa…?', menunjukkan heran: 怎麼濕濕的？ = kok basah-basah begini?", "line": 8 }
+    ],
+    "lines": [
+      { "sp": "B", "zh": "這間房子在五樓，有電梯。", "py": "zhè jiān fáng zi zài wǔ lóu yǒu diàn tī", "id": "Unit ini di lantai lima, ada liftnya." },
+      { "sp": "A", "zh": "不是頂樓吧？頂樓夏天太熱了。", "py": "bú shì dǐng lóu ba dǐng lóu xià tiān tài rè le", "id": "Bukan lantai paling atas, kan? Lantai atas panas sekali waktu musim panas." },
+      { "sp": "B", "zh": "不是，上面還有兩層。", "py": "bú shì shàng miàn hái yǒu liǎng céng", "id": "Bukan, di atasnya masih ada dua lantai." },
+      { "sp": "A", "zh": "房間裡有書櫃和檯燈，真好。", "py": "fáng jiān lǐ yǒu shū guì hé tái dēng zhēn hǎo", "id": "Di kamar ada rak buku dan lampu meja, enak sekali." },
+      { "sp": "A", "zh": "床墊是新的嗎？", "py": "chuáng diàn shì xīn de ma", "id": "Kasurnya baru?" },
+      { "sp": "B", "zh": "對，是上個月買的。", "py": "duì shì shàng ge yuè mǎi de", "id": "Iya, dibeli bulan lalu." },
+      { "sp": "A", "zh": "浴室有浴缸嗎？", "py": "yù shì yǒu yù gāng ma", "id": "Kamar mandinya ada bak mandi?" },
+      { "sp": "B", "zh": "沒有浴缸，但是熱水器是新的。", "py": "méi yǒu yù gāng dàn shì rè shuǐ qì shì xīn de", "id": "Tidak ada bak mandi, tapi pemanas airnya baru." },
+      { "sp": "A", "zh": "洗手臺下面怎麼濕濕的？", "py": "xǐ shǒu tái xià miàn zěn me shī shī de", "id": "Kok bawah wastafelnya basah-basah?" },
+      { "sp": "B", "zh": "臺北比較濕，我會給你一臺除濕機。", "py": "tái běi bǐ jiào shī wǒ huì gěi nǐ yì tái chú shī jī", "id": "Taipei memang lembap, nanti saya kasih satu dehumidifier." },
+      { "sp": "A", "zh": "門鎖安全嗎？我一個人住。", "py": "mén suǒ ān quán ma wǒ yí ge rén zhù", "id": "Kunci pintunya aman? Saya tinggal sendirian." },
+      { "sp": "B", "zh": "門鎖是新換的，樓下也有管理員。", "py": "mén suǒ shì xīn huàn de lóu xià yě yǒu guǎn lǐ yuán", "id": "Kunci pintunya baru diganti, di bawah juga ada petugas gedung." },
+      { "sp": "A", "zh": "太好了，這間房子我想租！", "py": "tài hǎo le zhè jiān fáng zi wǒ xiǎng zū", "id": "Bagus sekali, saya mau sewa unit ini!" }
+    ],
+    "read": {
+      "zh": "小安想租房子，今天去看一間五樓的房子。她不想住頂樓，因為頂樓夏天太熱。房間裡有書櫃、檯燈和新的床墊。浴室沒有浴缸，可是熱水器是新的。洗手臺下面有一點濕，所以房東會給她一臺除濕機。門鎖是新換的，樓下也有管理員，小安覺得很安全。",
+      "py": "xiǎo ān xiǎng zū fáng zi jīn tiān qù kàn yì jiān wǔ lóu de fáng zi tā bù xiǎng zhù dǐng lóu yīn wèi dǐng lóu xià tiān tài rè fáng jiān lǐ yǒu shū guì tái dēng hé xīn de chuáng diàn yù shì méi yǒu yù gāng kě shì rè shuǐ qì shì xīn de xǐ shǒu tái xià miàn yǒu yì diǎn shī suǒ yǐ fáng dōng huì gěi tā yì tái chú shī jī mén suǒ shì xīn huàn de lóu xià yě yǒu guǎn lǐ yuán xiǎo ān jué de hěn ān quán",
+      "id": "Xiao'an ingin menyewa tempat tinggal, hari ini dia melihat sebuah unit di lantai lima. Dia tidak mau tinggal di lantai paling atas karena musim panas di sana terlalu panas. Di kamar ada rak buku, lampu meja, dan kasur baru. Kamar mandinya tidak punya bak mandi, tapi pemanas airnya baru. Bagian bawah wastafel agak basah, jadi pemilik akan memberinya dehumidifier. Kunci pintunya baru diganti dan di bawah ada petugas gedung, jadi Xiao'an merasa aman."
+    },
+    "q": [
+      { "q": "這間房子在幾樓？", "id": "Unit ini di lantai berapa?", "opts": ["三樓", "五樓", "頂樓"], "a": 1 },
+      { "q": "浴室裡沒有什麼？", "id": "Apa yang tidak ada di kamar mandi?", "opts": ["浴缸", "熱水器", "洗手臺"], "a": 0 },
+      { "q": "房東會給小安什麼？", "id": "Pemilik rumah akan memberi Xiao'an apa?", "opts": ["除濕機", "冷氣", "書櫃"], "a": 0 }
+    ],
+    "note": { "zh": "除濕機", "id": "Udara Taiwan, apalagi Taipei, sangat lembap; hampir setiap rumah punya dehumidifier (除濕機) supaya baju dan dinding tidak berjamur." }
+  },
+  {
+    "id": "rmh-03",
+    "topic": "房屋與家庭、環境",
+    "lv": 3,
+    "title": { "zh": "夏天晚上在奶奶家", "id": "Malam musim panas di rumah nenek" },
+    "place": { "zh": "奶奶家", "id": "rumah nenek" },
+    "icon": "tree",
+    "cast": { "A": { "name": "奶奶", "g": "F" }, "B": { "name": "小婷", "g": "F" } },
+    "targets": ["院子", "盆栽", "澆水", "種花", "蚊子", "蚊香", "關窗", "遙控器", "桌子", "抱枕", "門鈴"],
+    "grammar": [
+      { "k": "bei", "form": "S + 被 + (pelaku) + V + 了", "id": "被 menandai kalimat pasif: 我被咬了 = aku digigit. Pelakunya (蚊子) boleh disebut atau dihilangkan bila sudah jelas.", "line": 3 },
+      { "k": "ba", "form": "S + 把 + O + V + 在 + tempat", "id": "把 membawa objek ke depan kata kerja untuk menunjukkan apa yang dilakukan pada benda itu: 把它種在院子裡 = menanamnya di halaman.", "line": 11 }
+    ],
+    "lines": [
+      { "sp": "A", "zh": "小婷，幫我給院子的盆栽澆水好嗎？", "py": "xiǎo tíng bāng wǒ gěi yuàn zi de pén zāi jiāo shuǐ hǎo ma", "id": "Xiaoting, tolong siram tanaman pot di halaman, ya?" },
+      { "sp": "B", "zh": "好啊。奶奶，這些花都是你種的嗎？", "py": "hǎo a nǎi nai zhè xiē huā dōu shì nǐ zhòng de ma", "id": "Oke. Nek, bunga-bunga ini semuanya Nenek yang tanam?" },
+      { "sp": "A", "zh": "對啊，我最喜歡種花了。", "py": "duì a wǒ zuì xǐ huān zhòng huā le", "id": "Iya, Nenek paling suka menanam bunga." },
+      { "sp": "B", "zh": "哎呀，有蚊子！我被咬了！", "py": "āi ya yǒu wén zi wǒ bèi yǎo le", "id": "Aduh, ada nyamuk! Aku digigit!" },
+      { "sp": "A", "zh": "院子的蚊子很多，我去點蚊香。", "py": "yuàn zi de wén zi hěn duō wǒ qù diǎn wén xiāng", "id": "Nyamuk di halaman banyak, Nenek nyalakan obat nyamuk bakar dulu." },
+      { "sp": "B", "zh": "我們進去吧。我來關窗。", "py": "wǒ men jìn qù ba wǒ lái guān chuāng", "id": "Kita masuk saja, yuk. Aku yang tutup jendela." },
+      { "sp": "A", "zh": "好。遙控器在桌子上，你可以看電視。", "py": "hǎo yáo kòng qì zài zhuō zi shàng nǐ kě yǐ kàn diàn shì", "id": "Oke. Remotenya di meja, kamu boleh nonton TV." },
+      { "sp": "B", "zh": "桌子上沒有遙控器啊。", "py": "zhuō zi shàng méi yǒu yáo kòng qì a", "id": "Di meja nggak ada remote, Nek." },
+      { "sp": "A", "zh": "在抱枕下面，你看！", "py": "zài bào zhěn xià miàn nǐ kàn", "id": "Ada di bawah bantal, lihat!" },
+      { "sp": "B", "zh": "有人按門鈴，我去開門。", "py": "yǒu rén àn mén líng wǒ qù kāi mén", "id": "Ada yang pencet bel, aku bukakan pintu." },
+      { "sp": "B", "zh": "是王阿姨，她送你一盆花。", "py": "shì wáng ā yí tā sòng nǐ yì pén huā", "id": "Tante Wang, dia kasih Nenek satu pot bunga." },
+      { "sp": "A", "zh": "太好了！明天我把它種在院子裡。", "py": "tài hǎo le míng tiān wǒ bǎ tā zhòng zài yuàn zi lǐ", "id": "Wah, bagus! Besok Nenek tanam di halaman." }
+    ],
+    "read": {
+      "zh": "晚上，小婷幫奶奶給院子的盆栽澆水。奶奶最喜歡種花，院子裡有很多花。可是院子的蚊子很多，小婷被蚊子咬了，所以奶奶去點蚊香。小婷進去關窗，想看電視。遙控器不在桌子上，在抱枕下面。這時候有人按門鈴，是王阿姨送花來了。奶奶要把花種在院子裡。",
+      "py": "wǎn shàng xiǎo tíng bāng nǎi nai gěi yuàn zi de pén zāi jiāo shuǐ nǎi nai zuì xǐ huān zhòng huā yuàn zi lǐ yǒu hěn duō huā kě shì yuàn zi de wén zi hěn duō xiǎo tíng bèi wén zi yǎo le suǒ yǐ nǎi nai qù diǎn wén xiāng xiǎo tíng jìn qù guān chuāng xiǎng kàn diàn shì yáo kòng qì bú zài zhuō zi shàng zài bào zhěn xià miàn zhè shí hòu yǒu rén àn mén líng shì wáng ā yí sòng huā lái le nǎi nai yào bǎ huā zhòng zài yuàn zi lǐ",
+      "id": "Malam itu Xiaoting membantu Nenek menyiram tanaman pot di halaman. Nenek paling suka menanam bunga, jadi di halaman ada banyak bunga. Tapi nyamuk di halaman banyak; Xiaoting digigit nyamuk, jadi Nenek menyalakan obat nyamuk bakar. Xiaoting masuk untuk menutup jendela dan ingin menonton TV. Remotenya tidak ada di meja, melainkan di bawah bantal. Saat itu ada yang menekan bel: Tante Wang datang membawa bunga. Nenek akan menanam bunga itu di halaman."
+    },
+    "q": [
+      { "q": "小婷幫奶奶做什麼？", "id": "Xiaoting membantu Nenek melakukan apa?", "opts": ["給盆栽澆水", "煮晚餐", "洗衣服"], "a": 0 },
+      { "q": "奶奶為什麼去點蚊香？", "id": "Kenapa Nenek menyalakan obat nyamuk bakar?", "opts": ["院子的蚊子很多", "天氣太冷", "她想睡覺"], "a": 0 },
+      { "q": "遙控器在哪裡？", "id": "Remotenya di mana?", "opts": ["桌子上", "抱枕下面", "院子裡"], "a": 1 }
+    ],
+    "note": { "zh": "點蚊香", "id": "Musim panas di Taiwan banyak nyamuk, apalagi di rumah berhalaman; banyak keluarga masih memakai obat nyamuk bakar (蚊香) atau raket nyamuk listrik." }
+  }
+]

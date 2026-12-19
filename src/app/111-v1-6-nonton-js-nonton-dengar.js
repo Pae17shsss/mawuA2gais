@@ -541,6 +541,4 @@ Object.assign(I18N_VI, {
   'Kecepatan 1×': 'Tốc độ 1×', 'Kecepatan 0.75×': 'Tốc độ 0.75×', 'Kecepatan 0.5×': 'Tốc độ 0.5×', 'Putar semua (suara app)': 'Phát tất cả', 'Berhenti': 'Dừng', 'Kembali': 'Quay lại'
 });
 
-/* V1.7: peak.js (lapisan V1.7) dimuat sesudah file ini dan memanggil boot() sendiri.
-   Tanpa penanda itu (index.html lama dari cache), boot langsung seperti biasa. */
-if (!window.XB_DEFER_BOOT) boot();
+/* boot(): lihat akhir 112-paket-belajar.js */
