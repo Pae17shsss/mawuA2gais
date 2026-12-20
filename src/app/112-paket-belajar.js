@@ -51,21 +51,36 @@ function pbSeg(zh) {
 }
 const pbKnown = wi => { const c = wi >= 0 && S.cards[wi]; return !!c && mastery(c) >= 2; };
 /* perkiraan cakupan kata yang sudah dikenal (ala LingQ): dasar untuk rekomendasi i+1 */
+/* hasilnya disimpan sebentar: hub memanggilnya 2× per kartu × 100+ paket di setiap render.
+   Kunci cache = jumlah kartu + menit sekarang, jadi kata yang baru dikuasai tetap terhitung dalam ≤1 menit. */
+let PB_COV = { k: '', m: {} };
 function pbCover(p) {
+  const key = Object.keys(S.cards).length + ':' + Math.floor(Date.now() / 60000);
+  if (PB_COV.k !== key) PB_COV = { k: key, m: {} };
+  if (PB_COV.m[p.id] != null) return PB_COV.m[p.id];
+  return (PB_COV.m[p.id] = pbCoverRaw(p));
+}
+function pbCoverRaw(p) {
   let n = 0, k = 0; const txt = p.lines.map(l => l.zh).join('') + p.read.zh;
   pbSeg(txt).forEach(x => { if (!x.han) return; n++; if (x.wi < 0 || pbKnown(x.wi) || (W[x.wi] && W[x.wi].l <= 0)) k++; });
   return n ? k / n : 1;
 }
 const pbTargets = p => p.targets.map(f => ({ f, wi: pbWi(f) })).filter(x => x.wi >= 0);
 
-/* paket yang disarankan berikutnya.
-   TODO(human): perhalus strategi rekomendasi — lihat penjelasan di percakapan. Versi awal: paket belum selesai
-   dengan cakupan kata dikenal tertinggi (paling "i+1"), urutan file sebagai pemecah seri. */
+/* paket yang disarankan berikutnya:
+   1) paket yang sudah dimulai tapi belum selesai (langkah terjauh dulu) — selesaikan yang sudah jalan;
+   2) selain itu, paket dengan cakupan kata dikenal tertinggi (paling "i+1"), dengan topik paket terakhir
+      yang diselesaikan dikurangi nilainya supaya topik bergiliran;
+   3) paket dengan cakupan < 85% hanya dipilih kalau tidak ada yang lebih mudah. */
 function pbNextPack(packs, st) {
   const open = packs.filter(p => !st.done[p.id]);
   if (!open.length) return null;
+  const started = open.filter(p => (st.step[p.id] || 0) > 0).sort((a, b) => st.step[b.id] - st.step[a.id]);
+  if (started.length) return started[0];
+  const last = st.last && packs.find(p => p.id === st.last);
+  const score = p => { const c = pbCover(p); return (c >= 0.85 ? 1 : 0) + c - (last && p.topic === last.topic ? 0.08 : 0); };
   let best = open[0], bv = -1;
-  open.forEach(p => { const v = pbCover(p); if (v > bv + 0.02) { bv = v; best = p; } });
+  open.forEach(p => { const v = score(p); if (v > bv + 0.005) { bv = v; best = p; } });   // seri → urutan file (dari mudah ke sulit)
   return best;
 }
 
@@ -358,6 +373,7 @@ function pbStepSelesai(p) {
   if (R) p.q.forEach((q, j) => { if (R.a[j] != null) { n++; if (R.a[j] === q.a) ok++; } });
   const acc = n ? ok / n : null;
   if (!st.done[p.id] || (acc != null && (st.done[p.id].acc == null || acc >= st.done[p.id].acc))) { st.done[p.id] = { d: todayKey(), acc: acc == null ? null : Math.round(acc * 100) / 100 }; save(); }
+  if (st.last !== p.id) { st.last = p.id; save(); }   // untuk rotasi topik di pbNextPack
   const T = pbTargets(p); const nx = pbNextPack(PBD, st);
   return `<section class="card glass pb-fin">${mascot(acc == null || acc >= 0.8 ? 'party' : 'happy', 110)}<h2>${t('Paket selesai!')}</h2>
     <p class="muted">${acc != null ? t('Ketepatan {p}%', { p: Math.round(acc * 100) }) + ' · ' : ''}${t('{n} kata baru masuk kartu hafalan', { n: T.length })}</p>

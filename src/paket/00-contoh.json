@@ -14,7 +14,7 @@
     ],
     "lines": [
       { "sp": "B", "zh": "你好！要吃什麼？", "py": "nǐ hǎo yào chī shén me", "id": "Halo! Mau makan apa?" },
-      { "sp": "A", "zh": "我要一份蚵仔煎，不要香菜。", "py": "wǒ yào yí fèn ó á jiān bú yào xiāng cài", "id": "Saya mau satu porsi omelet tiram, tanpa daun ketumbar." },
+      { "sp": "A", "zh": "我要一份蚵仔煎，不要香菜。", "py": "wǒ yào yí fèn é zǎi jiān bú yào xiāng cài", "id": "Saya mau satu porsi omelet tiram, tanpa daun ketumbar." },
       { "sp": "B", "zh": "好。要不要加大蒜？", "py": "hǎo yào bú yào jiā dà suàn", "id": "Baik. Mau ditambah bawang putih?" },
       { "sp": "A", "zh": "要，謝謝。我還想吃十個鍋貼。", "py": "yào xiè xie wǒ hái xiǎng chī shí ge guō tiē", "id": "Mau, terima kasih. Saya juga mau sepuluh potsticker." },
       { "sp": "B", "zh": "鍋貼要等一下，大概十分鐘。", "py": "guō tiē yào děng yí xià dà gài shí fēn zhōng", "id": "Potstickernya harus tunggu sebentar, kira-kira sepuluh menit." },
@@ -28,7 +28,7 @@
     ],
     "read": {
       "zh": "小美晚上去夜市吃晚餐。她點了蚵仔煎，可是她不喜歡香菜，所以請老闆不要加香菜。她很喜歡大蒜，也點了鍋貼和排骨湯麵。她用筷子吃飯。最後她買了一個芭樂，沒有拿塑膠袋。",
-      "py": "xiǎo měi wǎn shàng qù yè shì chī wǎn cān tā diǎn le ó á jiān kě shì tā bù xǐ huān xiāng cài suǒ yǐ qǐng lǎo bǎn bú yào jiā xiāng cài tā hěn xǐ huān dà suàn yě diǎn le guō tiē hé pái gǔ tāng miàn tā yòng kuài zi chī fàn zuì hòu tā mǎi le yí ge bā lè méi yǒu ná sù jiāo dài",
+      "py": "xiǎo měi wǎn shàng qù yè shì chī wǎn cān tā diǎn le é zǎi jiān kě shì tā bù xǐ huān xiāng cài suǒ yǐ qǐng lǎo bǎn bú yào jiā xiāng cài tā hěn xǐ huān dà suàn yě diǎn le guō tiē hé pái gǔ tāng miàn tā yòng kuài zi chī fàn zuì hòu tā mǎi le yí ge bā lè méi yǒu ná sù jiāo dài",
       "id": "Malam hari Xiaomei pergi makan malam ke pasar malam. Dia memesan omelet tiram, tapi dia tidak suka daun ketumbar, jadi dia minta penjual tidak menambahkan daun ketumbar. Dia suka sekali bawang putih, dan juga memesan potsticker serta mi kuah iga. Dia makan dengan sumpit. Terakhir dia membeli satu jambu biji, tanpa mengambil kantong plastik."
     },
     "q": [

@@ -187,14 +187,14 @@
       { "sp": "B", "zh": "知道了。奶奶要吃什麼？", "py": "zhī dào le nǎi nai yào chī shén me", "id": "Iya, iya. Nenek mau makan apa?" },
       { "sp": "A", "zh": "奶奶喜歡蜜餞和芒果乾。", "py": "nǎi nai xǐ huān mì jiàn hé máng guǒ gān", "id": "Nenek suka manisan buah dan mangga kering." },
       { "sp": "B", "zh": "媽媽呢？她最近在減肥。", "py": "mā ma ne tā zuì jìn zài jiǎn féi", "id": "Kalau Mama? Dia lagi diet." },
-      { "sp": "A", "zh": "媽媽要堅果和葡萄乾，比較健康。", "py": "mā ma yào jiān guǒ hé pú tao gān bǐ jiào jiàn kāng", "id": "Mama mau kacang-kacangan dan kismis, lebih sehat." },
+      { "sp": "A", "zh": "媽媽要堅果和葡萄乾，比較健康。", "py": "mā ma yào jiān guǒ hé pú táo gān bǐ jiào jiàn kāng", "id": "Mama mau kacang-kacangan dan kismis, lebih sehat." },
       { "sp": "B", "zh": "爸爸喜歡牛奶糖，買一包給他吧！", "py": "bà ba xǐ huān niú nǎi táng mǎi yì bāo gěi tā ba", "id": "Papa suka permen susu, belikan sebungkus buat dia!" },
       { "sp": "A", "zh": "好。還有，花蓮車站前面有賣栗子。", "py": "hǎo hái yǒu huā lián chē zhàn qián miàn yǒu mài lì zi", "id": "Oke. Satu lagi, di depan Stasiun Hualien ada yang jual kastanye." },
       { "sp": "B", "zh": "太好了！我最喜歡熱熱的栗子！", "py": "tài hǎo le wǒ zuì xǐ huān rè rè de lì zi", "id": "Asyik! Aku paling suka kastanye yang hangat!" }
     ],
     "read": {
       "zh": "明天姐姐和弟弟要跟家人坐火車去花蓮，所以他們去超市買零食。弟弟想要棉花糖和軟糖，可是只能選一個，他選了軟糖。姐姐買了海苔和魷魚絲。弟弟吃魷魚絲會舔手指，姐姐覺得很髒。他們幫奶奶買蜜餞和芒果乾，幫媽媽買堅果和葡萄乾，幫爸爸買牛奶糖。到了花蓮，他們還要吃栗子。",
-      "py": "míng tiān jiě jie hé dì di yào gēn jiā rén zuò huǒ chē qù huā lián suǒ yǐ tā men qù chāo shì mǎi líng shí dì di xiǎng yào mián huā táng hé ruǎn táng kě shì zhǐ néng xuǎn yí ge tā xuǎn le ruǎn táng jiě jie mǎi le hǎi tái hé yóu yú sī dì di chī yóu yú sī huì tiǎn shǒu zhǐ jiě jie jué de hěn zāng tā men bāng nǎi nai mǎi mì jiàn hé máng guǒ gān bāng mā ma mǎi jiān guǒ hé pú tao gān bāng bà ba mǎi niú nǎi táng dào le huā lián tā men hái yào chī lì zi",
+      "py": "míng tiān jiě jie hé dì di yào gēn jiā rén zuò huǒ chē qù huā lián suǒ yǐ tā men qù chāo shì mǎi líng shí dì di xiǎng yào mián huā táng hé ruǎn táng kě shì zhǐ néng xuǎn yí ge tā xuǎn le ruǎn táng jiě jie mǎi le hǎi tái hé yóu yú sī dì di chī yóu yú sī huì tiǎn shǒu zhǐ jiě jie jué de hěn zāng tā men bāng nǎi nai mǎi mì jiàn hé máng guǒ gān bāng mā ma mǎi jiān guǒ hé pú táo gān bāng bà ba mǎi niú nǎi táng dào le huā lián tā men hái yào chī lì zi",
       "id": "Besok kakak dan adik akan naik kereta bersama keluarga ke Hualien, jadi mereka pergi ke supermarket membeli camilan. Adik ingin marshmallow dan permen jeli, tapi cuma boleh pilih satu, jadi dia memilih permen jeli. Kakak membeli nori dan cumi kering. Adik suka menjilat jari kalau makan cumi kering, dan menurut kakaknya itu jorok. Mereka membelikan manisan buah dan mangga kering untuk Nenek, kacang-kacangan dan kismis untuk Mama, dan permen susu untuk Papa. Sesampainya di Hualien, mereka masih mau makan kastanye."
     },
     "q": [

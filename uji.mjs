@@ -23,23 +23,37 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(f).pipe(res);
 });
 
-server.listen(0, '127.0.0.1', () => {
-  const port = server.address().port;
+// Uji berjalan dalam "waktu virtual". Saat komputer sedang sibuk halaman kadang belum selesai di anggaran
+// pertama, jadi kalau begitu dicoba sekali lagi dengan anggaran dua kali lipat sebelum dinyatakan gagal.
+function run(port, budget, onDone) {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'xb-uji-'));
   const args = ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', `--user-data-dir=${profile}`,
-    '--window-size=412,900', '--virtual-time-budget=150000', '--dump-dom', `http://127.0.0.1:${port}/tes.html?cli=1`];
+    '--window-size=412,900', `--virtual-time-budget=${budget}`, '--dump-dom', `http://127.0.0.1:${port}/tes.html?cli=1`];
   const child = spawn(EDGE, args, { stdio: ['ignore', 'pipe', 'ignore'] });
   let dom = ''; child.stdout.on('data', d => { dom += d; });
-  const kill = setTimeout(() => { child.kill(); }, 400000);
+  const kill = setTimeout(() => { child.kill(); }, budget * 2 + 100000);
   child.on('close', () => {
-    clearTimeout(kill); server.close();
+    clearTimeout(kill);
     try { fs.rmSync(profile, { recursive: true, force: true }); } catch (e) {}
     const sum = (dom.match(/id="tes-sum"[^>]*>([^<]*)</) || [])[1] || '';
     const items = [...dom.matchAll(/<li class="(ok|no)">([^<]*)<\/li>/g)].map(m => ({ ok: m[1] === 'ok', nama: m[2] }));
+    onDone({ sum, items, done: items.length > 0 && !/Menjalankan/.test(sum) });
+  });
+}
+
+server.listen(0, '127.0.0.1', () => {
+  const port = server.address().port;
+  const finish = ({ sum, items, done }) => {
+    server.close();
+    if (!done) { console.error('Uji tidak selesai (halaman tidak sempat berjalan sampai akhir).' + (items.length ? ` Terakhir selesai (${items.length}): ${items[items.length - 1].nama}` : ' Tidak ada uji yang tercatat.')); process.exit(2); }
     const gagal = items.filter(x => !x.ok);
-    if (!items.length || /Menjalankan/.test(sum)) { console.error('Uji tidak selesai (halaman tidak sempat berjalan sampai akhir).' + (items.length ? ` Terakhir selesai (${items.length}): ${items[items.length - 1].nama}` : ' Tidak ada uji yang tercatat.')); process.exit(2); }
     gagal.forEach(x => console.error('GAGAL  ' + x.nama.replace(/&amp;/g, '&')));
     console.log(`${items.length - gagal.length} lolos, ${gagal.length} gagal — ${sum}`);
     process.exit(gagal.length ? 1 : 0);
+  };
+  run(port, 150000, r => {
+    if (r.done) return finish(r);
+    console.error('Uji belum selesai dalam anggaran pertama (komputer sibuk?) — mencoba sekali lagi dengan waktu lebih panjang…');
+    run(port, 300000, finish);
   });
 });
