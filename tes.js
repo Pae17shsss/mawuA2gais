@@ -219,6 +219,20 @@
     eq(ROUTE + ':' + KJ_UI.k, 'kerja:pabrik', 'kembali ke tempat kerja'); KJ_UI.k = null;
   });
 
+  /* ---------- mesin suara TTS Server (tts-server-android) ---------- */
+  await T('TTS Server: bahasa & suara per bahasa dipilih benar, cadangan ke suara browser bila server mati', async () => {
+    eq([XTS.langKey('zh-TW', '你好'), XTS.langKey('id-ID', 'halo'), XTS.langKey('fil-PH', 'x'), XTS.langKey('vi-VN', 'x'), XTS.langKey('', '火鍋')].join(','), 'zh,id,tl,vi,zh', 'kunci bahasa');
+    const vs = [{ name: 'DEFAULT_默认', locale: 'zh-CN' }, { name: '雲哲（zh-TW-YunJheNeural）_2', locale: 'zh-TW' }, { name: '曉臻（zh-TW-HsiaoChenNeural）_1', locale: 'zh-TW' }, { name: 'Gadis（id-ID-GadisNeural）_3', locale: 'id-ID' }];
+    eq(xtsAutoVoice('zh', vs), '曉臻（zh-TW-HsiaoChenNeural）_1', 'Mandarin → 曉臻'); eq(xtsAutoVoice('id', vs), 'Gadis（id-ID-GadisNeural）_3', 'Indonesia → Gadis');
+    eq(xtsAutoVoice('en', vs), null, 'English tanpa suara server → browser'); eq(xtsAutoVoice('zh', []), '', 'tanpa daftar → suara bawaan server');
+    const keep = { e: S.settings.ttsEng, u: S.settings.ttsrvUrl };
+    S.settings.ttsEng = 'ttsrv'; S.settings.ttsrvUrl = 'http://127.0.0.1:9'; XTS.failT = 0; XTS.mem.clear();
+    let ended = false; await new Promise(res => { TTS.speakWith(TTS.voice, '你好', 0.85, () => { ended = true; res(); }); setTimeout(res, 7000); });
+    ya(ended, 'ucapan tetap selesai lewat cadangan'); ya(XTS.failT > Date.now() && XTS.st === 'fail', 'server ditandai gagal 60 detik');
+    S.settings.ttsEng = keep.e; S.settings.ttsrvUrl = keep.u; XTS.failT = 0; XTS.st = 'idle';
+    ACT.voicepick(); await sl(150); ya(document.querySelector('.vp-sheet [data-xts]'), 'bagian Mesin suara di pemilih suara'); closeModal();
+  });
+
   /* ---------- rencana & sesi ---------- */
   await T('rencana harian: kata baru 0–40', () => { const p = planToday(); ya(p && p.new >= 0 && p.new <= 40, 'new = ' + (p && p.new)); });
   await T('sesi pintar: bisa disusun, dibuka, dan ditutup', async () => {
