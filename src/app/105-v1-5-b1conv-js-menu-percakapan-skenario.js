@@ -1,7 +1,7 @@
 /* ========== V1.5 b1conv.js — menu Percakapan: skenario Sehari-hari · Kampus Elektro · Pabrik Semikonduktor ==========
    Halaman skenario: tujuan, gelembung chat (pinyin/terjemahan ikut premode 'conv'), putar semua (nada beda per tokoh),
    Shadowing (dengar → rekam → bandingkan), Role-play (pilih A/B), frasa kunci, pola grammar, tugas bicara, kuis, progres S.conv[id]. */
-const b1Conv = id => (typeof CONV !== 'undefined' ? CONV.find(d => d.id === id) : null) || null;
+const b1Conv = id => (typeof CONV !== 'undefined' ? CONV.find(d => d.id === id) : null) || (typeof KJ_CONV !== 'undefined' ? KJ_CONV.find(d => d.id === id) : null) || null;
 const CV = { id: null, mode: 'read', role: 'A', rev: {}, dom: '', play: 0, k: -1, wait: -1 };
 const cvS = () => S.conv || (S.conv = {});
 const cvRec = id => cvS()[id] || (cvS()[id] = {});

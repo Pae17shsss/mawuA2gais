@@ -195,6 +195,30 @@
     ya(document.querySelector('.pl-ios-sheet a[href="pasang-iphone.html"]'), 'tautan panduan lengkap'); closeModal();
   });
 
+  /* ---------- Roleplay Kerja ---------- */
+  await T('roleplay kerja: 5 tempat, pinyin = jumlah hanzi, arti tiap hanzi, dialog terbuka, kuis lengkap', async () => {
+    eq(KJ.length, 5, 'jumlah tempat kerja');
+    const han = s => [...s].filter(c => /[\u3400-\u9fff]/.test(c)).length, syl = s => s.split(/\s+/).filter(Boolean).length;
+    KJ.forEach(p => {
+      p.vocab.forEach(v => { eq(syl(v[1]), han(v[0]), 'pinyin ' + v[0]); ya(v[3], 'arti ' + v[0]); ya(KJ_GLOSS[v[0]] && KJ_GLOSS[v[0]].split('|').length === [...v[0]].length, 'arti per hanzi ' + v[0]); });
+      p.story.lines.forEach(l => eq(syl(l.py), han(l.zh), 'cerita ' + l.zh));
+      p.conv.forEach(id => { const d = b1Conv(id); ya(d && d.kj, 'dialog ' + id); d.lines.forEach(l => eq(syl(l.py), han(l.zh), id + ' ' + l.zh)); });
+      const it = kjQuizItems(p); ya(it.length >= 10, 'kuis ' + p.k + ' cuma ' + it.length);
+      it.filter(x => x.type === 'lmcq').forEach(x => ya(x.a >= 0 && x.opts.length >= 3, 'opsi kuis ' + p.k + ' ' + x.label));
+    });
+    ya(!CONV.some(d => d.kj), 'dialog kerja tidak masuk daftar Percakapan/Jalur');
+    if (/[?&]cli=1/.test(location.search)) PK.noVT = true;   // lihat catatan di uji "halaman terbuka"
+    go('kerja'); for (let k = 0; k < 25 && ROUTE !== 'kerja'; k++) await sl(100); await sl(200);
+    document.querySelector('.kj-card[data-v="pabrik"]').click(); await sl(150);
+    ya(/滑軌/.test(document.querySelector('#main').textContent), 'kartu kata pabrik');
+    ya(/kerja/.test(document.querySelector('.kj-cs').textContent) && /pabrik/.test(document.querySelector('.kj-cs').textContent), 'arti per hanzi 工廠');
+    document.querySelector('.kj-tab[data-v="conv"]').click(); await sl(150); document.querySelector('.cv-card').click();
+    for (let k = 0; k < 30 && !(ROUTE === 'conv' && document.querySelector('[data-a="cvback"]')); k++) await sl(100);
+    eq(ROUTE, 'conv', 'dialog dibuka di Percakapan'); document.querySelector('[data-a="cvback"]').click();
+    for (let k = 0; k < 30 && ROUTE !== 'kerja'; k++) await sl(100); await sl(150);
+    eq(ROUTE + ':' + KJ_UI.k, 'kerja:pabrik', 'kembali ke tempat kerja'); KJ_UI.k = null;
+  });
+
   /* ---------- rencana & sesi ---------- */
   await T('rencana harian: kata baru 0–40', () => { const p = planToday(); ya(p && p.new >= 0 && p.new <= 40, 'new = ' + (p && p.new)); });
   await T('sesi pintar: bisa disusun, dibuka, dan ditutup', async () => {

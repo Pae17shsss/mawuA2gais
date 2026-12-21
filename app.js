@@ -9666,7 +9666,7 @@ setTimeout(() => { const f = () => { try { loadCtx(); } catch (e) {} }; if ('req
 /* ========== KELAS · 華語準備級課程(一) L1–6 + 當代中文課程 第一冊 L6–16 — Xiǎobù Kelas V0.2 ==========
    Materi diambil dari PDF kelas: kosakata (inti + tambahan), dialog, grammar, latihan.
    Semua kata lesson memakai mesin yang sama (SRS, suara, arcade), tapi arti & pengecoh diambil dari lesson. */
-const KLS_VER = 'V2.0';
+const KLS_VER = 'V2.1';
 ICON_PATHS.class = '<path d="M3 8.2 12 4l9 4.2-9 4.2z"/><path d="M6.6 10v4.6c0 1.6 2.4 3 5.4 3s5.4-1.4 5.4-3V10"/><path d="M21 8.2v5.4"/>';
 ICON_PATHS.cards = '<rect x="3.2" y="6.4" width="12.4" height="14" rx="2.2"/><path d="M8.4 6.4V5a1.8 1.8 0 0 1 1.8-1.8h8.6A1.8 1.8 0 0 1 20.6 5v11.2a1.8 1.8 0 0 1-1.8 1.8h-3.2"/>';
 ICON_PATHS.mic = '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.6 11a6.4 6.4 0 0 0 12.8 0M12 17.4V21M8.6 21h6.8"/>';
@@ -23215,7 +23215,7 @@ Object.assign(I18N_VI, {
 /* ========== V1.5 b1conv.js — menu Percakapan: skenario Sehari-hari · Kampus Elektro · Pabrik Semikonduktor ==========
    Halaman skenario: tujuan, gelembung chat (pinyin/terjemahan ikut premode 'conv'), putar semua (nada beda per tokoh),
    Shadowing (dengar → rekam → bandingkan), Role-play (pilih A/B), frasa kunci, pola grammar, tugas bicara, kuis, progres S.conv[id]. */
-const b1Conv = id => (typeof CONV !== 'undefined' ? CONV.find(d => d.id === id) : null) || null;
+const b1Conv = id => (typeof CONV !== 'undefined' ? CONV.find(d => d.id === id) : null) || (typeof KJ_CONV !== 'undefined' ? KJ_CONV.find(d => d.id === id) : null) || null;
 const CV = { id: null, mode: 'read', role: 'A', rev: {}, dom: '', play: 0, k: -1, wait: -1 };
 const cvS = () => S.conv || (S.conv = {});
 const cvRec = id => cvS()[id] || (cvS()[id] = {});
@@ -24956,3 +24956,552 @@ Object.assign(I18N_VI, { 'Paket Harian': 'Gói học hằng ngày', 'Klip & Scen
 /* V2.0: baris boot dipindah ke modul terakhir (dulu di 111) supaya pada index.html lama dari cache
    semua modul sudah terdefinisi sebelum boot. Normalnya peak.js yang memanggil boot(). */
 if (!window.XB_DEFER_BOOT) boot();
+
+/* ========== V2.0 data-kerja.js — Roleplay Kerja di Taiwan: restoran, hotpot, hotel, supermarket, pabrik ==========
+   Tiap tempat kerja: vocab [hanzi, pinyin per suku kata, kelas kata, arti Indonesia, arti Inggris],
+   conv = id percakapan di KJ_CONV (format sama dengan CONV, ditandai kj:1), story = cerita pendek untuk latihan membaca.
+   Pinyin ditulis per suku kata dengan spasi, satu suku kata untuk tiap hanzi (dipakai untuk soal susun kalimat). */
+const KJ = [
+  { k: 'resto', zh: '餐廳', ic: 'bowl', c: 'c3', name: 'Restoran', role: 'Pramusaji · 服務生',
+    desc: 'Menyambut tamu, mencatat pesanan, menangani alergi, dan menerima pembayaran.',
+    vocab: [
+      ['服務生', 'fú wù shēng', 'N', 'pramusaji', 'waiter'], ['菜單', 'cài dān', 'N', 'menu', 'menu'],
+      ['點菜', 'diǎn cài', 'V-sep', 'memesan makanan', 'to order food'], ['推薦', 'tuī jiàn', 'V', 'merekomendasikan', 'to recommend'],
+      ['招牌菜', 'zhāo pái cài', 'N', 'menu andalan', 'signature dish'], ['內用', 'nèi yòng', 'V', 'makan di tempat', 'to dine in'],
+      ['外帶', 'wài dài', 'V', 'bawa pulang', 'takeaway'], ['位子', 'wèi zi', 'N', 'tempat duduk', 'seat'],
+      ['上菜', 'shàng cài', 'V-sep', 'menghidangkan makanan', 'to serve dishes'], ['餐具', 'cān jù', 'N', 'alat makan', 'tableware'],
+      ['筷子', 'kuài zi', 'N', 'sumpit', 'chopsticks'], ['湯匙', 'tāng chí', 'N', 'sendok', 'spoon'],
+      ['香菜', 'xiāng cài', 'N', 'daun ketumbar', 'cilantro'], ['過敏', 'guò mǐn', 'Vs', 'alergi', 'allergic'],
+      ['花生', 'huā shēng', 'N', 'kacang tanah', 'peanut'], ['買單', 'mǎi dān', 'V-sep', 'minta bon, membayar', 'to pay the bill'],
+      ['發票', 'fā piào', 'N', 'struk (nota pajak)', 'receipt (invoice)'], ['慢用', 'màn yòng', 'Phr', 'silakan dinikmati', 'enjoy your meal'],
+      ['稍等', 'shāo děng', 'V', 'tunggu sebentar', 'to wait a moment'], ['歡迎光臨', 'huān yíng guāng lín', 'Phr', 'selamat datang', 'welcome']
+    ],
+    conv: ['kj_resto_order', 'kj_resto_bill'],
+    story: { zh: '我在餐廳打工', id: 'Aku kerja paruh waktu di restoran', en: 'My part-time job at a restaurant', lines: [
+      { zh: '我在台北一家小餐廳當服務生。', py: 'wǒ zài tái běi yì jiā xiǎo cān tīng dāng fú wù shēng', id: 'Aku menjadi pramusaji di sebuah restoran kecil di Taipei.', en: 'I work as a waiter at a small restaurant in Taipei.' },
+      { zh: '每天中午客人很多，我要幫忙帶位和點菜。', py: 'měi tiān zhōng wǔ kè rén hěn duō wǒ yào bāng máng dài wèi hé diǎn cài', id: 'Setiap siang tamunya banyak, aku membantu mengantar ke meja dan mencatat pesanan.', en: 'Every noon there are many customers; I help seat them and take orders.' },
+      { zh: '老闆說，看到客人要先說歡迎光臨。', py: 'lǎo bǎn shuō kàn dào kè rén yào xiān shuō huān yíng guāng lín', id: 'Bos bilang, begitu melihat tamu harus bilang "selamat datang" dulu.', en: 'The boss says that when you see customers you first say "welcome".' },
+      { zh: '有的客人不吃辣，有的客人不要香菜，所以我都會先問清楚。', py: 'yǒu de kè rén bù chī là yǒu de kè rén bú yào xiāng cài suǒ yǐ wǒ dōu huì xiān wèn qīng chǔ', id: 'Ada tamu yang tidak makan pedas, ada yang tidak mau ketumbar, jadi aku selalu bertanya dulu dengan jelas.', en: "Some customers don't eat spicy food and some don't want cilantro, so I always ask first." },
+      { zh: '上菜的時候，我會說請慢用。', py: 'shàng cài de shí hòu wǒ huì shuō qǐng màn yòng', id: 'Saat menghidangkan makanan, aku bilang "silakan dinikmati".', en: 'When I serve the food, I say "enjoy your meal".' },
+      { zh: '客人買單以後，我要把桌子擦乾淨，再擺好餐具。', py: 'kè rén mǎi dān yǐ hòu wǒ yào bǎ zhuō zi cā gān jìng zài bǎi hǎo cān jù', id: 'Setelah tamu membayar, aku mengelap meja sampai bersih, lalu menata alat makan lagi.', en: 'After customers pay, I wipe the table clean and set out the tableware again.' },
+      { zh: '雖然很累，可是我的中文越來越好了。', py: 'suī rán hěn lèi kě shì wǒ de zhōng wén yuè lái yuè hǎo le', id: 'Meskipun capek, bahasa Mandarinku makin lama makin bagus.', en: 'Although it is tiring, my Chinese keeps getting better.' }
+    ] } },
+  { k: 'hotpot', zh: '火鍋店', ic: 'pot', c: 'c8', name: 'Restoran hotpot', role: 'Pramusaji · 外場',
+    desc: 'Menjelaskan kuah dasar dan aturan makan sepuasnya, menambah kuah, dan membereskan meja.',
+    vocab: [
+      ['火鍋', 'huǒ guō', 'N', 'hotpot', 'hotpot'], ['湯底', 'tāng dǐ', 'N', 'kuah dasar', 'soup base'],
+      ['麻辣', 'má là', 'Vs', 'pedas mati rasa (mala)', 'numbing and spicy'], ['鴛鴦鍋', 'yuān yāng guō', 'N', 'panci dua kuah', 'split two-flavor pot'],
+      ['昆布', 'kūn bù', 'N', 'rumput laut kombu', 'kombu kelp'], ['肉片', 'ròu piàn', 'N', 'irisan daging', 'sliced meat'],
+      ['牛肉', 'niú ròu', 'N', 'daging sapi', 'beef'], ['豬肉', 'zhū ròu', 'N', 'daging babi', 'pork'],
+      ['海鮮', 'hǎi xiān', 'N', 'makanan laut', 'seafood'], ['火鍋料', 'huǒ guō liào', 'N', 'bahan hotpot (bakso, tahu, dll.)', 'hotpot add-ins'],
+      ['沾醬', 'zhān jiàng', 'N', 'saus cocolan', 'dipping sauce'], ['吃到飽', 'chī dào bǎo', 'Phr', 'makan sepuasnya', 'all-you-can-eat'],
+      ['加湯', 'jiā tāng', 'V-sep', 'menambah kuah', 'to add more broth'], ['小火', 'xiǎo huǒ', 'N', 'api kecil', 'low heat'],
+      ['滾', 'gǔn', 'Vp', 'mendidih', 'to boil'], ['燙', 'tàng', 'V', 'mencelup ke kuah panas', 'to blanch'],
+      ['撈', 'lāo', 'V', 'menyendok dari kuah', 'to scoop out'], ['漏勺', 'lòu sháo', 'N', 'sendok saring', 'slotted spoon'],
+      ['自助吧', 'zì zhù bā', 'N', 'bar swalayan', 'self-service bar'], ['冰淇淋', 'bīng qí lín', 'N', 'es krim', 'ice cream'],
+      ['收費', 'shōu fèi', 'V-sep', 'dikenakan biaya', 'to charge a fee'], ['清潔', 'qīng jié', 'V', 'membersihkan', 'to clean']
+    ],
+    conv: ['kj_hotpot_base', 'kj_hotpot_service'],
+    story: { zh: '火鍋店的晚上', id: 'Malam di restoran hotpot', en: 'An evening at the hotpot restaurant', lines: [
+      { zh: '晚上六點，火鍋店裡坐滿了客人。', py: 'wǎn shàng liù diǎn huǒ guō diàn lǐ zuò mǎn le kè rén', id: 'Jam enam sore, restoran hotpot penuh tamu.', en: 'At six in the evening, the hotpot restaurant is full of customers.' },
+      { zh: '我負責看每一桌的湯底，湯太少就幫客人加湯。', py: 'wǒ fù zé kàn měi yì zhuō de tāng dǐ tāng tài shǎo jiù bāng kè rén jiā tāng', id: 'Aku bertugas memperhatikan kuah tiap meja; kalau kuahnya terlalu sedikit, aku menambahkannya.', en: "I keep an eye on every table's soup base and add broth when it runs low." },
+      { zh: '很多客人喜歡鴛鴦鍋，一邊麻辣，一邊不辣。', py: 'hěn duō kè rén xǐ huān yuān yāng guō yì biān má là yì biān bú là', id: 'Banyak tamu suka panci dua kuah: satu sisi mala, satu sisi tidak pedas.', en: 'Many customers like the split pot: one side mala, the other not spicy.' },
+      { zh: '自助吧的火鍋料和沾醬要常常補，冰淇淋也不能沒有。', py: 'zì zhù bā de huǒ guō liào hé zhān jiàng yào cháng cháng bǔ bīng qí lín yě bù néng méi yǒu', id: 'Bahan hotpot dan saus di bar swalayan harus sering diisi ulang, es krim juga tidak boleh habis.', en: "The add-ins and sauces at the bar need frequent refilling, and the ice cream can't run out." },
+      { zh: '客人走了以後，我要很快清潔桌子，換新的鍋子。', py: 'kè rén zǒu le yǐ hòu wǒ yào hěn kuài qīng jié zhuō zi huàn xīn de guō zi', id: 'Setelah tamu pergi, aku harus cepat membersihkan meja dan mengganti dengan panci baru.', en: 'After customers leave, I quickly clean the table and swap in a new pot.' },
+      { zh: '下班的時候，我自己也很想吃一頓火鍋。', py: 'xià bān de shí hòu wǒ zì jǐ yě hěn xiǎng chī yí dùn huǒ guō', id: 'Saat pulang kerja, aku sendiri juga ingin sekali makan hotpot.', en: 'When my shift ends, I really want a hotpot meal myself.' }
+    ] } },
+  { k: 'hotel', zh: '飯店', ic: 'bed', c: 'c6', name: 'Hotel', role: 'Dapur · 廚房 & Pramusaji sarapan',
+    desc: 'Menyiapkan bahan di dapur dengan aturan kebersihan, lalu melayani tamu di prasmanan sarapan.',
+    vocab: [
+      ['飯店', 'fàn diàn', 'N', 'hotel', 'hotel'], ['廚房', 'chú fáng', 'N', 'dapur', 'kitchen'],
+      ['廚師', 'chú shī', 'N', 'koki', 'cook'], ['主廚', 'zhǔ chú', 'N', 'kepala koki', 'head chef'],
+      ['備料', 'bèi liào', 'V-sep', 'menyiapkan bahan', 'to prep ingredients'], ['切菜', 'qiē cài', 'V-sep', 'memotong sayur', 'to cut vegetables'],
+      ['洗菜', 'xǐ cài', 'V-sep', 'mencuci sayur', 'to wash vegetables'], ['冷藏', 'lěng cáng', 'V', 'menyimpan di pendingin', 'to refrigerate'],
+      ['冷凍', 'lěng dòng', 'V', 'membekukan', 'to freeze'], ['解凍', 'jiě dòng', 'V', 'mencairkan (bahan beku)', 'to thaw'],
+      ['保鮮膜', 'bǎo xiān mó', 'N', 'plastik wrap', 'cling film'], ['砧板', 'zhēn bǎn', 'N', 'talenan', 'cutting board'],
+      ['口罩', 'kǒu zhào', 'N', 'masker', 'face mask'], ['洗手', 'xǐ shǒu', 'V-sep', 'mencuci tangan', 'to wash hands'],
+      ['過期', 'guò qí', 'Vp', 'kedaluwarsa', 'expired'], ['生肉', 'shēng ròu', 'N', 'daging mentah', 'raw meat'],
+      ['早餐', 'zǎo cān', 'N', 'sarapan', 'breakfast'], ['自助餐', 'zì zhù cān', 'N', 'prasmanan', 'buffet'],
+      ['補菜', 'bǔ cài', 'V-sep', 'mengisi ulang hidangan', 'to refill dishes'], ['盤子', 'pán zi', 'N', 'piring', 'plate'],
+      ['房號', 'fáng hào', 'N', 'nomor kamar', 'room number'], ['餐券', 'cān quàn', 'N', 'kupon makan', 'meal voucher']
+    ],
+    conv: ['kj_hotel_kitchen', 'kj_hotel_buffet'],
+    story: { zh: '飯店廚房的一天', id: 'Sehari di dapur hotel', en: 'A day in a hotel kitchen', lines: [
+      { zh: '我在飯店的廚房工作，每天早上五點就要上班。', py: 'wǒ zài fàn diàn de chú fáng gōng zuò měi tiān zǎo shàng wǔ diǎn jiù yào shàng bān', id: 'Aku bekerja di dapur hotel, setiap pagi jam lima sudah harus masuk kerja.', en: 'I work in a hotel kitchen and start at five every morning.' },
+      { zh: '進廚房以前，我一定先洗手，戴好口罩和帽子。', py: 'jìn chú fáng yǐ qián wǒ yí dìng xiān xǐ shǒu dài hǎo kǒu zhào hé mào zi', id: 'Sebelum masuk dapur, aku pasti cuci tangan dulu, lalu memakai masker dan topi.', en: 'Before entering the kitchen, I always wash my hands and put on a mask and cap.' },
+      { zh: '主廚教我備料，洗菜切菜，生的和熟的要分開放。', py: 'zhǔ chú jiāo wǒ bèi liào xǐ cài qiē cài shēng de hé shóu de yào fēn kāi fàng', id: 'Kepala koki mengajariku menyiapkan bahan: mencuci dan memotong sayur, yang mentah dan matang harus dipisah.', en: 'The head chef taught me to prep: wash and cut vegetables, and keep raw and cooked food apart.' },
+      { zh: '冷凍的肉要放在冷藏庫慢慢解凍。', py: 'lěng dòng de ròu yào fàng zài lěng cáng kù màn màn jiě dòng', id: 'Daging beku harus dicairkan pelan-pelan di ruang pendingin.', en: 'Frozen meat must thaw slowly in the walk-in fridge.' },
+      { zh: '早餐時間，外場的服務生會告訴我們哪道菜要補。', py: 'zǎo cān shí jiān wài chǎng de fú wù shēng huì gào sù wǒ men nǎ dào cài yào bǔ', id: 'Saat sarapan, pramusaji di depan memberi tahu kami hidangan mana yang harus diisi ulang.', en: 'During breakfast, the front-of-house waiters tell us which dish needs refilling.' },
+      { zh: '雖然廚房很熱，可是看到客人吃得很開心，我也很開心。', py: 'suī rán chú fáng hěn rè kě shì kàn dào kè rén chī de hěn kāi xīn wǒ yě hěn kāi xīn', id: 'Walaupun dapur panas, melihat tamu makan dengan senang, aku juga senang.', en: 'Although the kitchen is hot, seeing guests enjoy their food makes me happy too.' }
+    ] } },
+  { k: 'market', zh: '超市', ic: 'cart', c: 'c5', name: 'Supermarket', role: 'Kasir · 收銀員',
+    desc: 'Melayani pembayaran: kartu member, promo, kantong belanja, EasyCard, struk dan carrier, serta penukaran barang.',
+    vocab: [
+      ['超市', 'chāo shì', 'N', 'supermarket', 'supermarket'], ['收銀員', 'shōu yín yuán', 'N', 'kasir', 'cashier'],
+      ['結帳', 'jié zhàng', 'V-sep', 'membayar di kasir', 'to check out'], ['條碼', 'tiáo mǎ', 'N', 'barcode', 'barcode'],
+      ['掃描', 'sǎo miáo', 'V', 'memindai', 'to scan'], ['購物袋', 'gòu wù dài', 'N', 'kantong belanja', 'shopping bag'],
+      ['環保袋', 'huán bǎo dài', 'N', 'tas belanja pakai ulang', 'reusable bag'], ['會員卡', 'huì yuán kǎ', 'N', 'kartu member', 'membership card'],
+      ['載具', 'zài jù', 'N', 'carrier e-struk (barcode di HP)', 'e-invoice carrier'], ['統一編號', 'tǒng yī biān hào', 'N', 'nomor pajak perusahaan', 'business tax ID'],
+      ['現金', 'xiàn jīn', 'N', 'uang tunai', 'cash'], ['刷卡', 'shuā kǎ', 'V-sep', 'bayar pakai kartu', 'to pay by card'],
+      ['悠遊卡', 'yōu yóu kǎ', 'N', 'kartu EasyCard', 'EasyCard'], ['找錢', 'zhǎo qián', 'V-sep', 'memberi kembalian', 'to give change'],
+      ['零錢', 'líng qián', 'N', 'uang receh', 'small change'], ['特價', 'tè jià', 'N', 'harga promo', 'special price'],
+      ['買一送一', 'mǎi yī sòng yī', 'Phr', 'beli satu gratis satu', 'buy one get one free'], ['打折', 'dǎ zhé', 'V-sep', 'diskon', 'to give a discount'],
+      ['退貨', 'tuì huò', 'V-sep', 'mengembalikan barang', 'to return goods'], ['補貨', 'bǔ huò', 'V-sep', 'mengisi ulang stok', 'to restock'],
+      ['保存期限', 'bǎo cún qí xiàn', 'N', 'batas tanggal simpan', 'best-before date'], ['排', 'pái', 'M', 'lorong, deret (rak)', 'aisle; row']
+    ],
+    conv: ['kj_market_checkout', 'kj_market_return'],
+    story: { zh: '超市收銀員的工作', id: 'Pekerjaan kasir supermarket', en: "A supermarket cashier's job", lines: [
+      { zh: '我在一家二十四小時的超市當收銀員。', py: 'wǒ zài yì jiā èr shí sì xiǎo shí de chāo shì dāng shōu yín yuán', id: 'Aku menjadi kasir di sebuah supermarket 24 jam.', en: 'I am a cashier at a 24-hour supermarket.' },
+      { zh: '客人結帳的時候，我先問有沒有會員卡，再掃描條碼。', py: 'kè rén jié zhàng de shí hòu wǒ xiān wèn yǒu méi yǒu huì yuán kǎ zài sǎo miáo tiáo mǎ', id: 'Saat tamu membayar, aku tanya dulu ada kartu member atau tidak, lalu memindai barcode.', en: 'When customers check out, I first ask about a membership card, then scan the barcodes.' },
+      { zh: '在台灣，塑膠袋要錢，很多人自己帶環保袋。', py: 'zài tái wān sù jiāo dài yào qián hěn duō rén zì jǐ dài huán bǎo dài', id: 'Di Taiwan kantong plastik berbayar, jadi banyak orang membawa tas belanja sendiri.', en: 'In Taiwan plastic bags cost money, so many people bring their own reusable bags.' },
+      { zh: '客人可以付現金、刷卡，也可以用悠遊卡。', py: 'kè rén kě yǐ fù xiàn jīn shuā kǎ yě kě yǐ yòng yōu yóu kǎ', id: 'Tamu bisa bayar tunai, pakai kartu, atau pakai EasyCard.', en: 'Customers can pay in cash, by card, or with EasyCard.' },
+      { zh: '最後我會問發票要不要存載具。', py: 'zuì hòu wǒ huì wèn fā piào yào bú yào cún zài jù', id: 'Terakhir aku bertanya apakah struknya mau disimpan ke carrier.', en: 'Finally I ask whether the receipt should be saved to their carrier.' },
+      { zh: '不忙的時候，我要補貨，也要檢查東西有沒有過期。', py: 'bù máng de shí hòu wǒ yào bǔ huò yě yào jiǎn chá dōng xi yǒu méi yǒu guò qí', id: 'Saat tidak sibuk, aku mengisi stok dan memeriksa apakah ada barang yang kedaluwarsa.', en: "When it isn't busy, I restock and check whether anything has expired." }
+    ] } },
+  { k: 'pabrik', zh: '工廠', ic: 'factory', c: 'c4', name: 'Pabrik rel server', role: 'Operator produksi · 作業員',
+    desc: 'Hari pertama di lini produksi pabrik rel geser untuk server (seperti King Slide, 川湖): perakitan, QC, dan ganti shift.',
+    vocab: [
+      ['工廠', 'gōng chǎng', 'N', 'pabrik', 'factory'], ['作業員', 'zuò yè yuán', 'N', 'operator produksi', 'production operator'],
+      ['組長', 'zǔ zhǎng', 'N', 'ketua regu', 'team leader'], ['主管', 'zhǔ guǎn', 'N', 'atasan, supervisor', 'supervisor'],
+      ['產線', 'chǎn xiàn', 'N', 'lini produksi', 'production line'], ['機台', 'jī tái', 'N', 'mesin produksi', 'machine'],
+      ['滑軌', 'huá guǐ', 'N', 'rel geser (slide rail)', 'slide rail'], ['伺服器', 'sì fú qì', 'N', 'server (komputer)', 'server'],
+      ['沖壓', 'chōng yā', 'V', 'pengepresan logam (stamping)', 'stamping'], ['組裝', 'zǔ zhuāng', 'V', 'merakit', 'to assemble'],
+      ['螺絲', 'luó sī', 'N', 'sekrup', 'screw'], ['品管', 'pǐn guǎn', 'N', 'kontrol kualitas (QC)', 'quality control'],
+      ['檢驗', 'jiǎn yàn', 'V', 'memeriksa, inspeksi', 'to inspect'], ['不良品', 'bù liáng pǐn', 'N', 'barang cacat', 'defective product'],
+      ['尺寸', 'chǐ cùn', 'N', 'ukuran, dimensi', 'dimensions'], ['良率', 'liáng lǜ', 'N', 'tingkat hasil baik (yield)', 'yield rate'],
+      ['包裝', 'bāo zhuāng', 'V', 'mengemas', 'to pack'], ['出貨', 'chū huò', 'V-sep', 'mengirim barang', 'to ship goods'],
+      ['打卡', 'dǎ kǎ', 'V-sep', 'absen (kartu)', 'to clock in'], ['換班', 'huàn bān', 'V-sep', 'ganti shift', 'to change shifts'],
+      ['夜班', 'yè bān', 'N', 'shift malam', 'night shift'], ['安全鞋', 'ān quán xié', 'N', 'sepatu safety', 'safety shoes'],
+      ['手套', 'shǒu tào', 'N', 'sarung tangan', 'gloves'], ['加班費', 'jiā bān fèi', 'N', 'upah lembur', 'overtime pay']
+    ],
+    conv: ['kj_factory_first', 'kj_factory_qc'],
+    story: { zh: '我在滑軌工廠工作', id: 'Aku bekerja di pabrik rel geser', en: 'I work at a slide-rail factory', lines: [
+      { zh: '我在桃園的一家工廠工作，我們做伺服器用的滑軌。', py: 'wǒ zài táo yuán de yì jiā gōng chǎng gōng zuò wǒ men zuò sì fú qì yòng de huá guǐ', id: 'Aku bekerja di sebuah pabrik di Taoyuan, kami membuat rel geser untuk server.', en: 'I work at a factory in Taoyuan; we make slide rails for servers.' },
+      { zh: '每天早上我先打卡，換上安全鞋，戴好手套。', py: 'měi tiān zǎo shàng wǒ xiān dǎ kǎ huàn shàng ān quán xié dài hǎo shǒu tào', id: 'Setiap pagi aku absen dulu, ganti sepatu safety, dan memakai sarung tangan.', en: 'Every morning I clock in first, change into safety shoes, and put on gloves.' },
+      { zh: '我的工作是組裝，一天要鎖很多螺絲。', py: 'wǒ de gōng zuò shì zǔ zhuāng yì tiān yào suǒ hěn duō luó sī', id: 'Pekerjaanku merakit, sehari harus memasang banyak sekrup.', en: 'My job is assembly; I drive lots of screws every day.' },
+      { zh: '品管會檢驗尺寸，不良品不能出貨。', py: 'pǐn guǎn huì jiǎn yàn chǐ cùn bù liáng pǐn bù néng chū huò', id: 'QC memeriksa ukuran, barang cacat tidak boleh dikirim.', en: "QC inspects the dimensions; defective products can't be shipped." },
+      { zh: '這個月訂單很多，所以常常要加班，有時候還要上夜班。', py: 'zhè ge yuè dìng dān hěn duō suǒ yǐ cháng cháng yào jiā bān yǒu shí hòu hái yào shàng yè bān', id: 'Bulan ini pesanan banyak, jadi sering lembur, kadang juga harus shift malam.', en: 'Orders are high this month, so we often work overtime and sometimes night shifts.' },
+      { zh: '組長說，安全第一，品質第二，速度第三。', py: 'zǔ zhǎng shuō ān quán dì yī pǐn zhí dì èr sù dù dì sān', id: 'Ketua regu bilang: keselamatan nomor satu, kualitas nomor dua, kecepatan nomor tiga.', en: 'The team leader says: safety first, quality second, speed third.' }
+    ] } }
+];
+
+/* percakapan role-play — format CONV (id, dom, lv, title, goal, lines, phrases, grammar, task) + kj:1 */
+const KJ_CONV = [
+  { id: 'kj_resto_order', dom: 'kj_resto', kj: 1, lv: 3, title: { zh: '帶位與點菜', id: 'Mengantar tamu dan mencatat pesanan', en: 'Seating guests and taking orders' },
+    goal: { id: 'Setelah ini kamu bisa menyambut tamu, menawarkan menu andalan, dan bertanya makan di tempat atau dibawa pulang.' },
+    lines: [
+      { sp: '服務生', zh: '歡迎光臨！請問幾位？', py: 'huān yíng guāng lín qǐng wèn jǐ wèi', id: 'Selamat datang! Berapa orang?', en: 'Welcome! How many people?' },
+      { sp: '客人', zh: '兩位。有靠窗的位子嗎？', py: 'liǎng wèi yǒu kào chuāng de wèi zi ma', id: 'Dua orang. Ada tempat duduk dekat jendela?', en: 'Two. Is there a seat by the window?' },
+      { sp: '服務生', zh: '有，這邊請。這是菜單，請慢慢看。', py: 'yǒu zhè biān qǐng zhè shì cài dān qǐng màn màn kàn', id: 'Ada, silakan ke sini. Ini menunya, silakan lihat pelan-pelan.', en: "Yes, this way please. Here's the menu, take your time." },
+      { sp: '客人', zh: '你們有什麼推薦的嗎？', py: 'nǐ men yǒu shén me tuī jiàn de ma', id: 'Ada yang direkomendasikan?', en: 'Do you have any recommendations?' },
+      { sp: '服務生', zh: '我們的招牌菜是牛肉麵和三杯雞。', py: 'wǒ men de zhāo pái cài shì niú ròu miàn hé sān bēi jī', id: 'Menu andalan kami mi daging sapi dan ayam tiga cawan.', en: 'Our signature dishes are beef noodle soup and three-cup chicken.' },
+      { sp: '客人', zh: '好，一碗牛肉麵，不要香菜。會很辣嗎？', py: 'hǎo yì wǎn niú ròu miàn bú yào xiāng cài huì hěn là ma', id: 'Baik, satu mangkuk mi daging sapi, tanpa ketumbar. Pedas sekali tidak?', en: 'OK, one beef noodle soup, no cilantro. Is it very spicy?' },
+      { sp: '服務生', zh: '不會，只有一點點辣。請問內用還是外帶？', py: 'bú huì zhǐ yǒu yì diǎn diǎn là qǐng wèn nèi yòng hái shì wài dài', id: 'Tidak, hanya sedikit pedas. Makan di sini atau dibawa pulang?', en: 'Not really, just a little. Dine in or takeaway?' },
+      { sp: '客人', zh: '內用。', py: 'nèi yòng', id: 'Makan di sini.', en: 'Dine in.' },
+      { sp: '服務生', zh: '好的，請稍等，馬上幫您上菜。', py: 'hǎo de qǐng shāo děng mǎ shàng bāng nín shàng cài', id: 'Baik, mohon tunggu sebentar, segera saya hidangkan.', en: "Sure, please wait a moment. I'll serve it right away." }
+    ],
+    phrases: [{ zh: '請問幾位', py: 'qǐng wèn jǐ wèi', id: 'berapa orang?' }, { zh: '這邊請', py: 'zhè biān qǐng', id: 'silakan ke sini' }, { zh: '內用還是外帶', py: 'nèi yòng hái shì wài dài', id: 'makan di sini atau dibawa pulang?' }, { zh: '請稍等', py: 'qǐng shāo děng', id: 'mohon tunggu sebentar' }],
+    grammar: [], task: { id: 'Kamu pramusaji. Sambut dua tamu, antar ke meja, tawarkan menu andalan, lalu tanyakan makan di tempat atau dibawa pulang.' } },
+  { id: 'kj_resto_bill', dom: 'kj_resto', kj: 1, lv: 3, title: { zh: '過敏與買單', id: 'Alergi dan pembayaran', en: 'Allergies and the bill' },
+    goal: { id: 'Setelah ini kamu bisa menanggapi permintaan alat makan, menangani alergi, dan menerima pembayaran.' },
+    lines: [
+      { sp: '客人', zh: '不好意思，可以幫我們加一雙筷子嗎？', py: 'bù hǎo yì si kě yǐ bāng wǒ men jiā yì shuāng kuài zi ma', id: 'Permisi, bisa tambahkan sepasang sumpit?', en: 'Excuse me, could you bring us another pair of chopsticks?' },
+      { sp: '服務生', zh: '好的，馬上拿給您。還需要湯匙嗎？', py: 'hǎo de mǎ shàng ná gěi nín hái xū yào tāng chí ma', id: 'Baik, segera saya ambilkan. Perlu sendok juga?', en: 'Sure, right away. Do you need a spoon too?' },
+      { sp: '客人', zh: '要，謝謝。我對花生過敏，這道菜有花生嗎？', py: 'yào xiè xie wǒ duì huā shēng guò mǐn zhè dào cài yǒu huā shēng ma', id: 'Iya, terima kasih. Saya alergi kacang tanah, hidangan ini ada kacangnya?', en: "Yes, thanks. I'm allergic to peanuts — does this dish have peanuts?" },
+      { sp: '服務生', zh: '這道菜有花生，我幫您問廚房能不能不要加。', py: 'zhè dào cài yǒu huā shēng wǒ bāng nín wèn chú fáng néng bù néng bú yào jiā', id: 'Hidangan ini ada kacangnya, saya tanyakan ke dapur apakah bisa tanpa kacang.', en: "This dish has peanuts; I'll ask the kitchen if they can leave them out." },
+      { sp: '客人', zh: '麻煩你了。我們吃完了，可以買單嗎？', py: 'má fán nǐ le wǒ men chī wán le kě yǐ mǎi dān ma', id: 'Maaf merepotkan. Kami sudah selesai makan, boleh minta bon?', en: "Thanks for the trouble. We're done — can we get the bill?" },
+      { sp: '服務生', zh: '一共是六百五十元。請問要刷卡還是付現金？', py: 'yí gòng shì liù bǎi wǔ shí yuán qǐng wèn yào shuā kǎ hái shì fù xiàn jīn', id: 'Totalnya 650 yuan. Bayar pakai kartu atau tunai?', en: "That's 650 dollars in total. Card or cash?" },
+      { sp: '客人', zh: '付現金。發票可以存到載具嗎？', py: 'fù xiàn jīn fā piào kě yǐ cún dào zài jù ma', id: 'Tunai. Struknya bisa disimpan ke carrier?', en: 'Cash. Can the receipt go to my e-invoice carrier?' },
+      { sp: '服務生', zh: '可以，請給我看一下條碼。找您五十元，謝謝光臨！', py: 'kě yǐ qǐng gěi wǒ kàn yí xià tiáo mǎ zhǎo nín wǔ shí yuán xiè xie guāng lín', id: 'Bisa, tolong tunjukkan barcodenya. Kembaliannya 50 yuan, terima kasih atas kunjungannya!', en: 'Sure, please show me the barcode. Here is 50 dollars change. Thanks for coming!' }
+    ],
+    phrases: [{ zh: '我對花生過敏', py: 'wǒ duì huā shēng guò mǐn', id: 'saya alergi kacang tanah' }, { zh: '可以買單嗎', py: 'kě yǐ mǎi dān ma', id: 'boleh minta bon?' }, { zh: '刷卡還是付現金', py: 'shuā kǎ hái shì fù xiàn jīn', id: 'pakai kartu atau tunai?' }, { zh: '謝謝光臨', py: 'xiè xie guāng lín', id: 'terima kasih atas kunjungannya' }],
+    grammar: [], task: { id: 'Tamu meminta alat makan tambahan dan bilang alergi kacang. Tanggapi, lalu terima pembayaran tunai dan tawarkan menyimpan struk ke carrier.' } },
+  { id: 'kj_hotpot_base', dom: 'kj_hotpot', kj: 1, lv: 3, title: { zh: '選湯底', id: 'Memilih kuah dasar', en: 'Choosing a soup base' },
+    goal: { id: 'Setelah ini kamu bisa menjelaskan aturan makan sepuasnya, pilihan kuah, dan cara memesan daging.' },
+    lines: [
+      { sp: '服務生', zh: '您好，我們是吃到飽，用餐時間九十分鐘。', py: 'nín hǎo wǒ men shì chī dào bǎo yòng cān shí jiān jiǔ shí fēn zhōng', id: 'Halo, di sini makan sepuasnya, waktu makan 90 menit.', en: "Hello, we're all-you-can-eat, with a 90-minute dining limit." },
+      { sp: '客人', zh: '好。湯底有哪幾種？', py: 'hǎo tāng dǐ yǒu nǎ jǐ zhǒng', id: 'Baik. Kuah dasarnya ada apa saja?', en: 'OK. What soup bases do you have?' },
+      { sp: '服務生', zh: '有麻辣、昆布和番茄。也可以點鴛鴦鍋，一次選兩種。', py: 'yǒu má là kūn bù hé fān qié yě kě yǐ diǎn yuān yāng guō yí cì xuǎn liǎng zhǒng', id: 'Ada mala, kombu, dan tomat. Bisa juga pesan panci dua kuah, pilih dua sekaligus.', en: 'We have mala, kombu, and tomato. You can also order a split pot and choose two.' },
+      { sp: '客人', zh: '那我們要鴛鴦鍋，一半麻辣，一半昆布。麻辣可以小辣嗎？', py: 'nà wǒ men yào yuān yāng guō yí bàn má là yí bàn kūn bù má là kě yǐ xiǎo là ma', id: 'Kalau begitu panci dua kuah, separuh mala, separuh kombu. Mala-nya bisa pedas ringan?', en: 'Then a split pot: half mala, half kombu. Can the mala be mild?' },
+      { sp: '服務生', zh: '可以。肉片請在平板上點，火鍋料和沾醬在自助吧，請自己拿。', py: 'kě yǐ ròu piàn qǐng zài píng bǎn shàng diǎn huǒ guō liào hé zhān jiàng zài zì zhù bā qǐng zì jǐ ná', id: 'Bisa. Irisan daging silakan pesan di tablet; bahan hotpot dan saus cocolan di bar swalayan, silakan ambil sendiri.', en: 'Sure. Order sliced meat on the tablet; add-ins and dipping sauces are at the self-service bar.' },
+      { sp: '客人', zh: '冰淇淋也是吃到飽嗎？', py: 'bīng qí lín yě shì chī dào bǎo ma', id: 'Es krimnya juga sepuasnya?', en: 'Is the ice cream all-you-can-eat too?' },
+      { sp: '服務生', zh: '對。湯滾了以後，肉片燙十秒就可以吃了。', py: 'duì tāng gǔn le yǐ hòu ròu piàn tàng shí miǎo jiù kě yǐ chī le', id: 'Ya. Setelah kuahnya mendidih, daging dicelup sepuluh detik sudah bisa dimakan.', en: 'Yes. Once the soup boils, dip the meat for ten seconds and it is ready.' }
+    ],
+    phrases: [{ zh: '吃到飽', py: 'chī dào bǎo', id: 'makan sepuasnya' }, { zh: '湯底有哪幾種', py: 'tāng dǐ yǒu nǎ jǐ zhǒng', id: 'kuah dasarnya ada apa saja?' }, { zh: '請自己拿', py: 'qǐng zì jǐ ná', id: 'silakan ambil sendiri' }, { zh: '可以小辣嗎', py: 'kě yǐ xiǎo là ma', id: 'bisa pedas ringan?' }],
+    grammar: [], task: { id: 'Jelaskan kepada tamu baru aturan makan sepuasnya 90 menit, pilihan kuah dasar, dan di mana mengambil bahan dan saus.' } },
+  { id: 'kj_hotpot_service', dom: 'kj_hotpot', kj: 1, lv: 3, title: { zh: '加湯與收桌', id: 'Menambah kuah dan membereskan meja', en: 'Adding broth and clearing the table' },
+    goal: { id: 'Setelah ini kamu bisa menanggapi permintaan tambah kuah, mengingatkan batas waktu, dan menjelaskan biaya daging sisa.' },
+    lines: [
+      { sp: '客人', zh: '不好意思，我們的湯快乾了，可以加湯嗎？', py: 'bù hǎo yì si wǒ men de tāng kuài gān le kě yǐ jiā tāng ma', id: 'Permisi, kuah kami hampir habis, bisa ditambah?', en: 'Excuse me, our soup is almost dry — could you add more?' },
+      { sp: '服務生', zh: '好，馬上幫您加湯。火有點大，我先幫您調小火。', py: 'hǎo mǎ shàng bāng nín jiā tāng huǒ yǒu diǎn dà wǒ xiān bāng nín tiáo xiǎo huǒ', id: 'Baik, segera saya tambahkan kuah. Apinya agak besar, saya kecilkan dulu.', en: "Sure, I'll add broth right away. The flame is a bit high, let me turn it down first." },
+      { sp: '客人', zh: '謝謝。可以再給我們一個漏勺嗎？撈不到丸子。', py: 'xiè xie kě yǐ zài gěi wǒ men yí ge lòu sháo ma lāo bú dào wán zi', id: 'Terima kasih. Bisa minta satu sendok saring lagi? Baksonya tidak terambil.', en: "Thanks. Could we have another slotted spoon? We can't scoop up the meatballs." },
+      { sp: '服務生', zh: '沒問題。提醒您，用餐時間還有二十分鐘。', py: 'méi wèn tí tí xǐng nín yòng cān shí jiān hái yǒu èr shí fēn zhōng', id: 'Tidak masalah. Mengingatkan, waktu makan tinggal 20 menit.', en: 'No problem. Just a reminder: you have 20 minutes left.' },
+      { sp: '客人', zh: '那再來一盤牛肉和一盤豬肉。', py: 'nà zài lái yì pán niú ròu hé yì pán zhū ròu', id: 'Kalau begitu tambah satu piring daging sapi dan satu piring daging babi.', en: 'Then one more plate of beef and one of pork.' },
+      { sp: '服務生', zh: '好的。吃不完的肉片要另外收費，請斟酌點餐喔。', py: 'hǎo de chī bù wán de ròu piàn yào lìng wài shōu fèi qǐng zhēn zhuó diǎn cān o', id: 'Baik. Daging yang tidak habis dikenakan biaya tambahan, mohon pesan secukupnya ya.', en: 'Sure. Leftover meat is charged extra, so please order wisely.' },
+      { sp: '客人', zh: '了解。我們吃飽了，可以幫我們收一下盤子嗎？', py: 'liǎo jiě wǒ men chī bǎo le kě yǐ bāng wǒ men shōu yí xià pán zi ma', id: 'Mengerti. Kami sudah kenyang, bisa bantu bereskan piringnya?', en: "Got it. We're full — could you clear the plates for us?" },
+      { sp: '服務生', zh: '當然。結帳在門口的櫃檯，謝謝光臨！', py: 'dāng rán jié zhàng zài mén kǒu de guì tái xiè xie guāng lín', id: 'Tentu. Pembayaran di konter dekat pintu, terima kasih atas kunjungannya!', en: 'Of course. Checkout is at the counter by the door. Thanks for coming!' }
+    ],
+    phrases: [{ zh: '可以加湯嗎', py: 'kě yǐ jiā tāng ma', id: 'bisa tambah kuah?' }, { zh: '調小火', py: 'tiáo xiǎo huǒ', id: 'mengecilkan api' }, { zh: '另外收費', py: 'lìng wài shōu fèi', id: 'dikenakan biaya tambahan' }, { zh: '收一下盤子', py: 'shōu yí xià pán zi', id: 'membereskan piring' }],
+    grammar: [], task: { id: 'Tamu minta tambah kuah dan sendok saring. Layani, ingatkan sisa waktu makan, lalu jelaskan bahwa daging sisa dikenakan biaya.' } },
+  { id: 'kj_hotel_kitchen', dom: 'kj_hotel', kj: 1, lv: 4, title: { zh: '廚房備料', id: 'Menyiapkan bahan di dapur hotel', en: 'Prep in the hotel kitchen' },
+    goal: { id: 'Setelah ini kamu bisa memahami perintah kepala koki dan aturan kebersihan dapur: talenan, pencairan, dan bahan kedaluwarsa.' },
+    lines: [
+      { sp: '主廚', zh: '早！今天早餐有三百位客人，先洗手、戴口罩和帽子。', py: 'zǎo jīn tiān zǎo cān yǒu sān bǎi wèi kè rén xiān xǐ shǒu dài kǒu zhào hé mào zi', id: 'Pagi! Hari ini sarapan ada 300 tamu. Cuci tangan dulu, pakai masker dan topi.', en: 'Morning! 300 guests for breakfast today. Wash your hands first, put on a mask and cap.' },
+      { sp: '助手', zh: '好的，主廚。我要先做什麼？', py: 'hǎo de zhǔ chú wǒ yào xiān zuò shén me', id: 'Baik, Chef. Saya kerjakan apa dulu?', en: 'Yes, Chef. What should I do first?' },
+      { sp: '主廚', zh: '先備料。把冷藏庫裡的青菜拿出來洗，再切成小段。', py: 'xiān bèi liào bǎ lěng cáng kù lǐ de qīng cài ná chū lái xǐ zài qiē chéng xiǎo duàn', id: 'Siapkan bahan dulu. Ambil sayur hijau dari ruang pendingin, cuci, lalu potong kecil-kecil.', en: 'Prep first. Take the greens out of the walk-in fridge, wash them, then cut them into short pieces.' },
+      { sp: '助手', zh: '生肉和青菜可以用同一塊砧板嗎？', py: 'shēng ròu hé qīng cài kě yǐ yòng tóng yí kuài zhēn bǎn ma', id: 'Daging mentah dan sayur boleh pakai talenan yang sama?', en: 'Can raw meat and vegetables share a cutting board?' },
+      { sp: '主廚', zh: '不行！紅色砧板切生肉，綠色切青菜，不可以混用。', py: 'bù xíng hóng sè zhēn bǎn qiē shēng ròu lǜ sè qiē qīng cài bù kě yǐ hùn yòng', id: 'Tidak boleh! Talenan merah untuk daging mentah, hijau untuk sayur, tidak boleh dicampur.', en: 'No! The red board is for raw meat, green for vegetables. Never mix them.' },
+      { sp: '助手', zh: '知道了。冷凍的雞肉要先解凍嗎？', py: 'zhī dào le lěng dòng de jī ròu yào xiān jiě dòng ma', id: 'Mengerti. Ayam beku perlu dicairkan dulu?', en: 'Got it. Does the frozen chicken need thawing first?' },
+      { sp: '主廚', zh: '要，放在冷藏庫慢慢解凍。過期的東西一定要丟掉。', py: 'yào fàng zài lěng cáng kù màn màn jiě dòng guò qí de dōng xi yí dìng yào diū diào', id: 'Iya, cairkan pelan-pelan di ruang pendingin. Barang kedaluwarsa wajib dibuang.', en: 'Yes, thaw it slowly in the fridge. Anything expired must be thrown away.' },
+      { sp: '助手', zh: '好，用剩的我會包好保鮮膜，寫上日期。', py: 'hǎo yòng shèng de wǒ huì bāo hǎo bǎo xiān mó xiě shàng rì qí', id: 'Baik, sisa bahan akan saya bungkus plastik wrap dan saya tulis tanggalnya.', en: "OK, I'll wrap leftovers in cling film and write the date on them." }
+    ],
+    phrases: [{ zh: '先洗手', py: 'xiān xǐ shǒu', id: 'cuci tangan dulu' }, { zh: '不可以混用', py: 'bù kě yǐ hùn yòng', id: 'tidak boleh dicampur' }, { zh: '慢慢解凍', py: 'màn màn jiě dòng', id: 'mencairkan pelan-pelan' }, { zh: '寫上日期', py: 'xiě shàng rì qí', id: 'menuliskan tanggal' }],
+    grammar: [], task: { id: 'Kamu asisten dapur di hari pertama. Tanyakan tugas pertamamu, aturan talenan, dan cara mencairkan daging beku.' } },
+  { id: 'kj_hotel_buffet', dom: 'kj_hotel', kj: 1, lv: 3, title: { zh: '早餐自助餐', id: 'Melayani prasmanan sarapan', en: 'Serving the breakfast buffet' },
+    goal: { id: 'Setelah ini kamu bisa memeriksa nomor kamar, menunjukkan letak makanan, dan menanggapi hidangan yang habis.' },
+    lines: [
+      { sp: '服務生', zh: '早安！請問房號幾號？', py: 'zǎo ān qǐng wèn fáng hào jǐ hào', id: 'Selamat pagi! Nomor kamarnya berapa?', en: "Good morning! What's your room number?" },
+      { sp: '房客', zh: '八一二。這是我的餐券。', py: 'bā yāo èr zhè shì wǒ de cān quàn', id: 'Delapan satu dua. Ini kupon makan saya.', en: "Eight-one-two. Here's my meal voucher." },
+      { sp: '服務生', zh: '謝謝。自助餐在這邊，中式在左邊，西式在右邊。', py: 'xiè xie zì zhù cān zài zhè biān zhōng shì zài zuǒ biān xī shì zài yòu biān', id: 'Terima kasih. Prasmanan di sebelah sini: menu Tionghoa di kiri, menu Barat di kanan.', en: 'Thank you. The buffet is over here: Chinese on the left, Western on the right.' },
+      { sp: '房客', zh: '炒蛋好像沒有了，還會補嗎？', py: 'chǎo dàn hǎo xiàng méi yǒu le hái huì bǔ ma', id: 'Telur orak-ariknya sepertinya habis, akan diisi lagi?', en: 'The scrambled eggs seem to be gone — will you refill them?' },
+      { sp: '服務生', zh: '會的，廚房正在做，五分鐘後幫您補菜。', py: 'huì de chú fáng zhèng zài zuò wǔ fēn zhōng hòu bāng nín bǔ cài', id: 'Iya, dapur sedang membuat, lima menit lagi saya isi.', en: "Yes, the kitchen is making more. I'll refill it in five minutes." },
+      { sp: '房客', zh: '好。請問有咖啡嗎？', py: 'hǎo qǐng wèn yǒu kā fēi ma', id: 'Baik. Ada kopi?', en: 'OK. Is there coffee?' },
+      { sp: '服務生', zh: '有，咖啡機在果汁旁邊。用完的盤子放著就好，我們會來收。', py: 'yǒu kā fēi jī zài guǒ zhī páng biān yòng wán de pán zi fàng zhe jiù hǎo wǒ men huì lái shōu', id: 'Ada, mesin kopi di samping jus. Piring bekas pakai biarkan saja, nanti kami bereskan.', en: "Yes, the coffee machine is next to the juice. Just leave your used plates; we'll clear them." },
+      { sp: '房客', zh: '謝謝，你們的服務很好。', py: 'xiè xie nǐ men de fú wù hěn hǎo', id: 'Terima kasih, pelayanan kalian bagus.', en: 'Thanks, your service is great.' }
+    ],
+    phrases: [{ zh: '請問房號幾號', py: 'qǐng wèn fáng hào jǐ hào', id: 'nomor kamarnya berapa?' }, { zh: '幫您補菜', py: 'bāng nín bǔ cài', id: 'mengisikan hidangan untuk Anda' }, { zh: '放著就好', py: 'fàng zhe jiù hǎo', id: 'biarkan saja' }, { zh: '我們會來收', py: 'wǒ men huì lái shōu', id: 'nanti kami bereskan' }],
+    grammar: [], task: { id: 'Sambut tamu hotel di restoran sarapan: tanyakan nomor kamar, tunjukkan letak menu, dan tanggapi hidangan yang habis.' } },
+  { id: 'kj_market_checkout', dom: 'kj_market', kj: 1, lv: 3, title: { zh: '收銀台結帳', id: 'Melayani pembayaran di kasir', en: 'Checking out at the register' },
+    goal: { id: 'Setelah ini kamu bisa menanyakan kartu member, menawarkan promo dan kantong, serta menanyakan cara bayar dan struk.' },
+    lines: [
+      { sp: '收銀員', zh: '歡迎光臨！請問有會員卡嗎？', py: 'huān yíng guāng lín qǐng wèn yǒu huì yuán kǎ ma', id: 'Selamat datang! Ada kartu member?', en: 'Welcome! Do you have a membership card?' },
+      { sp: '客人', zh: '有，這是我的會員卡。', py: 'yǒu zhè shì wǒ de huì yuán kǎ', id: 'Ada, ini kartu member saya.', en: "Yes, here's my membership card." },
+      { sp: '收銀員', zh: '好的，我幫您掃描。這瓶牛奶買一送一，您要再拿一瓶嗎？', py: 'hǎo de wǒ bāng nín sǎo miáo zhè píng niú nǎi mǎi yī sòng yī nín yào zài ná yì píng ma', id: 'Baik, saya pindai. Susu ini beli satu gratis satu, mau ambil satu botol lagi?', en: 'OK, let me scan it. This milk is buy one get one free — would you like another bottle?' },
+      { sp: '客人', zh: '真的嗎？好，我馬上去拿。', py: 'zhēn de ma hǎo wǒ mǎ shàng qù ná', id: 'Benarkah? Baik, saya ambil sekarang.', en: "Really? OK, I'll grab one now." },
+      { sp: '收銀員', zh: '請問需要購物袋嗎？一個兩元。', py: 'qǐng wèn xū yào gòu wù dài ma yí ge liǎng yuán', id: 'Perlu kantong belanja? Satu harganya dua yuan.', en: 'Do you need a shopping bag? Two dollars each.' },
+      { sp: '客人', zh: '不用，我有帶環保袋。可以用悠遊卡付嗎？', py: 'bú yòng wǒ yǒu dài huán bǎo dài kě yǐ yòng yōu yóu kǎ fù ma', id: 'Tidak usah, saya bawa tas belanja sendiri. Bisa bayar pakai EasyCard?', en: 'No need, I brought a reusable bag. Can I pay with EasyCard?' },
+      { sp: '收銀員', zh: '可以，請放在這裡感應。發票要存載具嗎？', py: 'kě yǐ qǐng fàng zài zhè lǐ gǎn yìng fā piào yào cún zài jù ma', id: 'Bisa, tempelkan di sini. Struknya mau disimpan ke carrier?', en: 'Sure, tap it here. Would you like the receipt saved to your carrier?' },
+      { sp: '客人', zh: '不用，請印出來，要打統一編號，謝謝。', py: 'bú yòng qǐng yìn chū lái yào dǎ tǒng yī biān hào xiè xie', id: 'Tidak, tolong dicetak dengan nomor pajak perusahaan, terima kasih.', en: 'No, please print it with the company tax ID, thanks.' }
+    ],
+    phrases: [{ zh: '有會員卡嗎', py: 'yǒu huì yuán kǎ ma', id: 'ada kartu member?' }, { zh: '買一送一', py: 'mǎi yī sòng yī', id: 'beli satu gratis satu' }, { zh: '需要購物袋嗎', py: 'xū yào gòu wù dài ma', id: 'perlu kantong belanja?' }, { zh: '發票要存載具嗎', py: 'fā piào yào cún zài jù ma', id: 'struknya disimpan ke carrier?' }],
+    grammar: [], task: { id: 'Layani satu pelanggan di kasir: tanyakan kartu member, tawarkan promo beli satu gratis satu, kantong belanja, cara bayar, dan struk.' } },
+  { id: 'kj_market_return', dom: 'kj_market', kj: 1, lv: 3, title: { zh: '過期商品換貨', id: 'Menukar barang kedaluwarsa', en: 'Exchanging an expired item' },
+    goal: { id: 'Setelah ini kamu bisa meminta maaf, menanyakan struk, menukar barang, dan menunjukkan letak barang di rak.' },
+    lines: [
+      { sp: '客人', zh: '不好意思，我昨天買的優格已經過期了。', py: 'bù hǎo yì si wǒ zuó tiān mǎi de yōu gé yǐ jīng guò qí le', id: 'Permisi, yogurt yang saya beli kemarin ternyata sudah kedaluwarsa.', en: 'Excuse me, the yogurt I bought yesterday has already expired.' },
+      { sp: '收銀員', zh: '真抱歉！請問有帶發票嗎？可以幫您退貨或換新的。', py: 'zhēn bào qiàn qǐng wèn yǒu dài fā piào ma kě yǐ bāng nín tuì huò huò huàn xīn de', id: 'Mohon maaf! Bawa struknya? Bisa saya bantu kembalikan atau tukar dengan yang baru.', en: 'So sorry! Did you bring the receipt? I can process a return or an exchange.' },
+      { sp: '客人', zh: '有。我想換一盒新的。', py: 'yǒu wǒ xiǎng huàn yì hé xīn de', id: 'Bawa. Saya mau tukar dengan satu kotak baru.', en: "Yes. I'd like to exchange it for a new one." },
+      { sp: '收銀員', zh: '好的，我請同事去冷藏區拿。過期的商品我們會馬上下架。', py: 'hǎo de wǒ qǐng tóng shì qù lěng cáng qū ná guò qí de shāng pǐn wǒ men huì mǎ shàng xià jià', id: 'Baik, saya minta rekan ambil di area pendingin. Barang kedaluwarsa akan segera kami turunkan dari rak.', en: "Sure, I'll ask a coworker to get one from the chilled section. We'll take expired items off the shelf right away." },
+      { sp: '客人', zh: '謝謝。對了，衛生紙在哪一排？', py: 'xiè xie duì le wèi shēng zhǐ zài nǎ yì pái', id: 'Terima kasih. Oh ya, tisu toilet di lorong mana?', en: 'Thanks. By the way, which aisle is the toilet paper in?' },
+      { sp: '收銀員', zh: '在第五排，今天有打八折。', py: 'zài dì wǔ pái jīn tiān yǒu dǎ bā zhé', id: 'Di lorong kelima, hari ini diskon 20%.', en: "Aisle five — it's 20% off today." },
+      { sp: '客人', zh: '太好了，我去看看。', py: 'tài hǎo le wǒ qù kàn kàn', id: 'Bagus sekali, saya lihat dulu.', en: "Great, I'll go take a look." },
+      { sp: '收銀員', zh: '這是您的新優格，已經幫您換好了。', py: 'zhè shì nín de xīn yōu gé yǐ jīng bāng nín huàn hǎo le', id: 'Ini yogurt baru Anda, sudah saya tukarkan.', en: "Here's your new yogurt — all exchanged." }
+    ],
+    phrases: [{ zh: '已經過期了', py: 'yǐ jīng guò qí le', id: 'sudah kedaluwarsa' }, { zh: '有帶發票嗎', py: 'yǒu dài fā piào ma', id: 'bawa struknya?' }, { zh: '換新的', py: 'huàn xīn de', id: 'menukar dengan yang baru' }, { zh: '打八折', py: 'dǎ bā zhé', id: 'diskon 20%' }],
+    grammar: [], task: { id: 'Pelanggan mengembalikan barang kedaluwarsa. Minta maaf, tanyakan struk, tawarkan tukar atau pengembalian, dan tunjukkan letak barang lain.' } },
+  { id: 'kj_factory_first', dom: 'kj_pabrik', kj: 1, lv: 4, title: { zh: '第一天上產線', id: 'Hari pertama di lini produksi', en: 'First day on the production line' },
+    goal: { id: 'Setelah ini kamu bisa memahami arahan ketua regu: absen, sepatu safety, tugas perakitan, dan cara menangani barang cacat.' },
+    lines: [
+      { sp: '組長', zh: '歡迎你來我們工廠！你先去打卡，再換安全鞋。', py: 'huān yíng nǐ lái wǒ men gōng chǎng nǐ xiān qù dǎ kǎ zài huàn ān quán xié', id: 'Selamat datang di pabrik kami! Absen dulu, lalu ganti sepatu safety.', en: 'Welcome to our factory! Clock in first, then change into safety shoes.' },
+      { sp: '作業員', zh: '好。我們這條產線是做什麼的？', py: 'hǎo wǒ men zhè tiáo chǎn xiàn shì zuò shén me de', id: 'Baik. Lini produksi kita ini membuat apa?', en: 'OK. What does this production line make?' },
+      { sp: '組長', zh: '我們做伺服器用的滑軌。這台機台是沖壓，那邊是組裝。', py: 'wǒ men zuò sì fú qì yòng de huá guǐ zhè tái jī tái shì chōng yā nà biān shì zǔ zhuāng', id: 'Kita membuat rel geser untuk server. Mesin ini untuk pengepresan, yang di sana perakitan.', en: 'We make slide rails for servers. This machine does stamping; over there is assembly.' },
+      { sp: '作業員', zh: '我要負責哪一個部分？', py: 'wǒ yào fù zé nǎ yí ge bù fèn', id: 'Saya bertanggung jawab di bagian mana?', en: 'Which part am I responsible for?' },
+      { sp: '組長', zh: '你先在組裝區鎖螺絲。每一支滑軌都要拉拉看順不順。', py: 'nǐ xiān zài zǔ zhuāng qū suǒ luó sī měi yì zhī huá guǐ dōu yào lā lā kàn shùn bú shùn', id: 'Mulai di area perakitan memasang sekrup. Setiap rel harus dicoba ditarik, lancar atau tidak.', en: 'Start in the assembly area driving screws. Pull-test every rail to see if it slides smoothly.' },
+      { sp: '作業員', zh: '如果發現不良品怎麼辦？', py: 'rú guǒ fā xiàn bù liáng pǐn zěn me bàn', id: 'Kalau menemukan barang cacat bagaimana?', en: 'What if I find a defective product?' },
+      { sp: '組長', zh: '放到紅色的箱子，寫上原因，再告訴品管。手套一定要戴好。', py: 'fàng dào hóng sè de xiāng zi xiě shàng yuán yīn zài gào sù pǐn guǎn shǒu tào yí dìng yào dài hǎo', id: 'Taruh di kotak merah, tulis alasannya, lalu beri tahu QC. Sarung tangan wajib dipakai.', en: 'Put it in the red box, write the reason, then tell QC. Always wear your gloves.' },
+      { sp: '作業員', zh: '了解，謝謝組長。', py: 'liǎo jiě xiè xie zǔ zhǎng', id: 'Mengerti, terima kasih Ketua.', en: 'Understood, thank you.' }
+    ],
+    phrases: [{ zh: '先去打卡', py: 'xiān qù dǎ kǎ', id: 'absen dulu' }, { zh: '我要負責哪一個部分', py: 'wǒ yào fù zé nǎ yí ge bù fèn', id: 'saya bertanggung jawab di bagian mana?' }, { zh: '寫上原因', py: 'xiě shàng yuán yīn', id: 'menuliskan alasannya' }, { zh: '手套一定要戴好', py: 'shǒu tào yí dìng yào dài hǎo', id: 'sarung tangan wajib dipakai' }],
+    grammar: [], task: { id: 'Hari pertama di pabrik: tanyakan apa yang dibuat lini produksimu, tugasmu, dan apa yang harus dilakukan kalau menemukan barang cacat.' } },
+  { id: 'kj_factory_qc', dom: 'kj_pabrik', kj: 1, lv: 4, title: { zh: '品管與換班', id: 'QC dan ganti shift', en: 'Quality control and shift change' },
+    goal: { id: 'Setelah ini kamu bisa menanggapi temuan QC, menghentikan mesin, dan mengurus serah terima shift.' },
+    lines: [
+      { sp: '品管', zh: '這一批滑軌的尺寸有問題，良率只有九成。', py: 'zhè yì pī huá guǐ de chǐ cùn yǒu wèn tí liáng lǜ zhǐ yǒu jiǔ chéng', id: 'Ukuran rel batch ini bermasalah, yield-nya hanya 90%.', en: 'This batch of rails has a dimension problem; the yield is only 90%.' },
+      { sp: '作業員', zh: '是哪一台機台的？我去檢查一下。', py: 'shì nǎ yì tái jī tái de wǒ qù jiǎn chá yí xià', id: 'Dari mesin yang mana? Saya periksa sebentar.', en: "Which machine are they from? I'll go check." },
+      { sp: '品管', zh: '三號沖壓機。先停機，等主管來看。', py: 'sān hào chōng yā jī xiān tíng jī děng zhǔ guǎn lái kàn', id: 'Mesin press nomor tiga. Hentikan mesinnya dulu, tunggu atasan datang memeriksa.', en: 'Press number three. Stop the machine first and wait for the supervisor.' },
+      { sp: '作業員', zh: '好。那今天還能出貨嗎？', py: 'hǎo nà jīn tiān hái néng chū huò ma', id: 'Baik. Lalu hari ini masih bisa kirim barang?', en: 'OK. Can we still ship today?' },
+      { sp: '品管', zh: '好的可以先包裝出貨，不良品要全部挑出來。', py: 'hǎo de kě yǐ xiān bāo zhuāng chū huò bù liáng pǐn yào quán bù tiāo chū lái', id: 'Yang bagus bisa dikemas dan dikirim dulu, barang cacat harus disortir semua.', en: 'The good ones can be packed and shipped first; every defect must be sorted out.' },
+      { sp: '作業員', zh: '我今天是夜班，八點換班。要交接什麼？', py: 'wǒ jīn tiān shì yè bān bā diǎn huàn bān yào jiāo jiē shén me', id: 'Hari ini saya shift malam, jam delapan ganti shift. Apa yang perlu diserahterimakan?', en: "I'm on the night shift today; we change at eight. What do I need to hand over?" },
+      { sp: '品管', zh: '把數量和不良原因寫在交接表上。加班的話，加班費另外算。', py: 'bǎ shù liàng hé bù liáng yuán yīn xiě zài jiāo jiē biǎo shàng jiā bān de huà jiā bān fèi lìng wài suàn', id: 'Tulis jumlah dan penyebab cacat di formulir serah terima. Kalau lembur, upah lembur dihitung terpisah.', en: 'Write the quantity and defect causes on the handover sheet. If you work overtime, OT pay is counted separately.' },
+      { sp: '作業員', zh: '好，我知道了。', py: 'hǎo wǒ zhī dào le', id: 'Baik, saya mengerti.', en: 'OK, got it.' }
+    ],
+    phrases: [{ zh: '尺寸有問題', py: 'chǐ cùn yǒu wèn tí', id: 'ukurannya bermasalah' }, { zh: '先停機', py: 'xiān tíng jī', id: 'hentikan mesin dulu' }, { zh: '全部挑出來', py: 'quán bù tiāo chū lái', id: 'sortir semuanya' }, { zh: '加班費另外算', py: 'jiā bān fèi lìng wài suàn', id: 'upah lembur dihitung terpisah' }],
+    grammar: [], task: { id: 'QC menemukan ukuran rel yang salah. Tanyakan mesinnya, apa yang harus dilakukan, dan apa yang perlu kamu serahkan saat ganti shift.' } }
+];
+
+/* arti tiap hanzi SESUAI KONTEKS kata (dipisah "|", urut per karakter) — kamus umum sering memberi arti lain
+   (服 "pakaian" padahal di 服務 artinya "melayani"), jadi kosakata kerja memakai uraian sendiri. */
+const KJ_GLOSS = {
+  '服務生': 'melayani|urusan|orang', '菜單': 'hidangan|lembar daftar', '點菜': 'menunjuk, memilih|hidangan', '推薦': 'menyodorkan|menyarankan',
+  '招牌菜': 'menarik (tamu)|papan nama|hidangan', '內用': 'dalam|pakai, makan', '外帶': 'luar|bawa', '位子': 'tempat|(akhiran benda)',
+  '上菜': 'naik, menyajikan|hidangan', '餐具': 'makan|alat', '筷子': 'sumpit|(akhiran benda)', '湯匙': 'sup, kuah|sendok',
+  '香菜': 'harum|sayur', '過敏': 'berlebihan|peka', '花生': 'bunga|tumbuh', '買單': 'membeli, membayar|bon',
+  '發票': 'mengeluarkan|lembar nota', '慢用': 'pelan-pelan|menikmati', '稍等': 'sebentar|menunggu', '歡迎光臨': 'gembira|menyambut|kehormatan|datang',
+  '火鍋': 'api|panci', '湯底': 'kuah|dasar', '麻辣': 'kebas, mati rasa|pedas', '鴛鴦鍋': 'itik mandarin jantan|itik mandarin betina|panci',
+  '昆布': 'kombu (rumput laut)|lembaran', '肉片': 'daging|irisan', '牛肉': 'sapi|daging', '豬肉': 'babi|daging',
+  '海鮮': 'laut|segar', '火鍋料': 'api|panci|bahan', '沾醬': 'mencocol|saus', '吃到飽': 'makan|sampai|kenyang',
+  '加湯': 'tambah|kuah', '小火': 'kecil|api', '滾': 'bergolak, mendidih', '燙': 'mencelup ke air panas',
+  '撈': 'menyerok dari cairan', '漏勺': 'bocor, berlubang|sendok besar', '自助吧': 'sendiri|membantu|bar', '冰淇淋': 'es|(bunyi "qí")|(bunyi "lín", dari cream)',
+  '收費': 'memungut|biaya', '清潔': 'bersih|bersih, murni',
+  '飯店': 'makan (nasi)|tempat usaha', '廚房': 'dapur|ruang', '廚師': 'dapur|ahli', '主廚': 'utama, kepala|dapur',
+  '備料': 'menyiapkan|bahan', '切菜': 'memotong|sayur', '洗菜': 'mencuci|sayur', '冷藏': 'dingin|menyimpan',
+  '冷凍': 'dingin|beku', '解凍': 'melepas|beku', '保鮮膜': 'menjaga|segar|lapisan tipis', '砧板': 'landasan potong|papan',
+  '口罩': 'mulut|penutup', '洗手': 'mencuci|tangan', '過期': 'melewati|batas waktu', '生肉': 'mentah|daging',
+  '早餐': 'pagi|makan', '自助餐': 'sendiri|membantu|makan', '補菜': 'mengisi ulang|hidangan', '盤子': 'piring|(akhiran benda)',
+  '房號': 'kamar|nomor', '餐券': 'makan|kupon',
+  '超市': 'super, melampaui|pasar', '收銀員': 'menerima|uang (perak)|petugas', '結帳': 'menutup|tagihan', '條碼': 'garis batang|kode',
+  '掃描': 'menyapu|menggambar', '購物袋': 'membeli|barang|kantong', '環保袋': 'lingkungan|melindungi|kantong', '會員卡': 'perkumpulan|anggota|kartu',
+  '載具': 'memuat|alat', '統一編號': 'menyatukan|satu|menomori|nomor', '現金': 'tunai, saat ini|uang', '刷卡': 'menggesek|kartu',
+  '悠遊卡': 'santai|jalan-jalan|kartu', '找錢': 'memberi kembalian|uang', '零錢': 'receh (pecahan kecil)|uang', '特價': 'khusus|harga',
+  '買一送一': 'membeli|satu|memberi gratis|satu', '打折': '(melakukan)|memotong harga', '退貨': 'mengembalikan|barang', '補貨': 'mengisi ulang|barang',
+  '保存期限': 'menjaga|menyimpan|periode|batas', '排': 'deret, baris',
+  '工廠': 'kerja|pabrik', '作業員': 'mengerjakan|pekerjaan|petugas', '組長': 'regu|kepala', '主管': 'utama|mengurus',
+  '產線': 'produksi|jalur', '機台': 'mesin|unit, dudukan', '滑軌': 'meluncur|rel', '伺服器': 'melayani|melayani|perangkat',
+  '沖壓': 'menumbuk|menekan', '組裝': 'menyusun|memasang', '螺絲': 'ulir (seperti keong)|benang', '品管': 'mutu barang|mengurus',
+  '檢驗': 'memeriksa|menguji', '不良品': 'tidak|baik|barang', '尺寸': 'chi (satuan ±30 cm)|cun (satuan ±3 cm)', '良率': 'baik|tingkat, rasio',
+  '包裝': 'membungkus|mengemas', '出貨': 'keluar|barang', '打卡': 'mengecap|kartu', '換班': 'mengganti|giliran kerja',
+  '夜班': 'malam|giliran kerja', '安全鞋': 'aman|utuh|sepatu', '手套': 'tangan|sarung', '加班費': 'tambah|giliran kerja|biaya'
+};
+
+/* ========== V2.1 kerja.js — ROLEPLAY KERJA: Mandarin untuk tempat kerja di Taiwan ==========
+   5 tempat kerja (data: 113-data-kerja.js). Alur tiap tempat: Kata (arti tiap hanzi) → Percakapan (role-play,
+   memakai mesin Percakapan 105) → Cerita (latihan membaca hanzi) → Kuis (sesi pilihan ganda + susun kalimat).
+   Kosakata kerja TIDAK ditambahkan ke W (indeks kata = kunci progres); progres disimpan di S.kerja[k]:
+   { v: tgl buka kata, st: tgl baca cerita, q: skor kuis terbaik, qd: tgl lulus, w: { hanzi: [benar, salah] } }.
+   Nama global berawalan kj / KJ_. */
+const KJ_UI = { k: null, tab: 'kata', py: 1, tr: 0 };
+const kjOf = k => KJ.find(p => p.k === k);
+const kjW = r => ({ zh: r[0], py: r[1], pos: r[2], id: r[3], en: r[4] });
+const kjMean = w => (meanLang() === 'id' || !w.en ? w.id : w.en);
+function kjS(k) { const x = S.kerja || (S.kerja = {}); const r = x[k] || (x[k] = {}); if (!r.w) r.w = {}; return r; }
+const kjKnown = (r, zh) => { const s = r.w[zh]; return !!s && s[0] > 0 && s[0] >= s[1]; };
+const kjConvs = p => p.conv.map(id => KJ_CONV.find(d => d.id === id)).filter(Boolean);
+function kjStat(p) {
+  const r = kjS(p.k); const V = p.vocab.map(kjW);
+  const kn = V.filter(w => kjKnown(r, w.zh)).length; const dl = kjConvs(p).filter(d => cvDone(d.id)).length;
+  const steps = [!!r.v, dl >= p.conv.length, !!r.st, (r.q || 0) >= 70];
+  return { r, V, kn, dl, steps, pct: Math.round((kn / V.length * 40) + (dl / p.conv.length * 30) + (r.st ? 10 : 0) + Math.min(r.q || 0, 100) * 0.2) };
+}
+
+/* ikon tempat kerja (garis, currentColor — gaya sama dengan ICON_PATHS lain) */
+Object.assign(ICON_PATHS, {
+  briefcase: '<rect x="3" y="7.2" width="18" height="12.6" rx="2"/><path d="M8.6 7.2V5.4A1.6 1.6 0 0 1 10.2 3.8h3.6a1.6 1.6 0 0 1 1.6 1.6v1.8"/><path d="M3 12.4h18M10.4 12.4v1.8h3.2v-1.8"/>',
+  bowl: '<path d="M3.4 11.2h17.2a8.6 8.6 0 0 1-17.2 0z"/><path d="M8 20.4h8"/><path d="M14.6 3.6 9.4 11.2M19.2 4.6l-6.4 6.6"/>',
+  pot: '<path d="M4.4 10.4h15.2v5.2a4 4 0 0 1-4 4H8.4a4 4 0 0 1-4-4z"/><path d="M2.4 11.6h2M19.6 11.6h2M12 10.4v9.2"/><path d="M8.6 7.6c0-1.4 1-1.4 1-2.8M13.4 7.6c0-1.4 1-1.4 1-2.8"/>',
+  chef: '<path d="M7 13.6V20h10v-6.4"/><path d="M7 13.6a3.6 3.6 0 0 1-.6-7.1A4.4 4.4 0 0 1 12 3.6a4.4 4.4 0 0 1 5.6 2.9 3.6 3.6 0 0 1-.6 7.1z"/><path d="M7 16.8h10"/>',
+  cart: '<path d="M2.6 4h2.6l2.4 11h10.6l2-7.8H6.4"/><circle cx="9.4" cy="19" r="1.4"/><circle cx="16.6" cy="19" r="1.4"/>',
+  factory: '<path d="M3 20.4V10l5.4 3.4V10l5.4 3.4V6.6h4.6l1 13.8z"/><path d="M7 17h2M11.6 17h2"/><path d="M15.4 6.6V3.6h2.2v3"/>'
+});
+
+/* ranah percakapan per tempat → dipakai vConvPage / b1TagChip / cvCard */
+KJ.forEach(p => {
+  B1_DOM['kj_' + p.k] = { w: 'kj', ic: p.ic, c: p.c, name: p.name, long: p.role };
+  B1_TAGNAME['kj_' + p.k] = p.name;
+});
+
+/* ---------- tampilan ---------- */
+function vKerja() {
+  const p = KJ_UI.k && kjOf(KJ_UI.k); if (p) return kjPlace(p);
+  KJ_UI.k = null;
+  const cards = KJ.map(p => {
+    const s = kjStat(p);
+    return `<button class="kj-card" data-a="kjopen" data-v="${p.k}" style="--tc:var(--${p.c})">
+      <span class="kj-ch">${TILE(p.ic, 'lg tint ' + p.c)}<span class="kj-ct"><b>${t(p.name)}</b><span class="hz">${esc(p.zh)}</span><span class="small muted">${esc(p.role)}</span></span></span>
+      <span class="small kj-cd">${esc(t(p.desc))}</span>
+      <span class="kj-steps">${['Kata', 'Percakapan', 'Cerita', 'Kuis'].map((n, j) => `<span class="kj-st ${s.steps[j] ? 'on' : ''}">${ICON(s.steps[j] ? 'check' : KJ_TABS[j][1])} ${t(n)}</span>`).join('')}</span>
+      <span class="kj-cm"><span class="small muted">${t('{a}/{b} kata dikuasai', { a: s.kn, b: s.V.length })}</span><span class="bar"><i style="width:${s.pct}%"></i></span></span></button>`;
+  }).join('');
+  return `<section class="card glass kj-hero"><div class="row" style="gap:14px;align-items:flex-start">${TILE('briefcase', 'lg tint c3')}<div class="grow" style="min-width:0">
+      <h1 style="margin:0">${t('Roleplay Kerja')} <span class="hz muted" style="font-weight:500">職場中文</span></h1>
+      <p class="muted small" style="margin:6px 0 0">${t('Pilih tempat kerjamu. Kenali katanya lewat arti tiap hanzi, mainkan percakapannya, baca ceritanya, lalu uji dengan kuis.')}</p></div></div></section>
+    <div class="kj-grid">${cards}</div>`;
+}
+const KJ_TABS = [['kata', 'cards', 'Kata'], ['conv', 'chat', 'Percakapan'], ['cerita', 'book', 'Cerita'], ['kuis', 'target', 'Kuis']];
+function kjPlace(p) {
+  const s = kjStat(p); const tab = KJ_TABS.some(x => x[0] === KJ_UI.tab) ? KJ_UI.tab : 'kata';
+  if (tab === 'kata' && !s.r.v) { s.r.v = todayKey(); save(); }
+  const body = tab === 'conv' ? kjTabConv(p) : tab === 'cerita' ? kjTabStory(p, s) : tab === 'kuis' ? kjTabQuiz(p, s) : kjTabWords(p, s);
+  return `<section class="card glass kj-head" style="--tc:var(--${p.c})">
+      <div class="row" style="gap:8px;align-items:center"><button class="btn ghost small" data-a="kjback">‹ ${t('Roleplay Kerja')}</button><span class="grow"></span><span class="chip">${s.pct}%</span></div>
+      <div class="row" style="gap:12px;align-items:center;margin-top:8px">${TILE(p.ic, 'lg tint ' + p.c)}<div class="grow" style="min-width:0"><h1 style="margin:0"><span class="hz">${esc(p.zh)}</span> · ${t(p.name)}</h1><span class="small muted">${esc(p.role)}</span></div></div>
+      <div class="kj-tabs" role="tablist">${KJ_TABS.map(([id, ic, n], j) => `<button class="kj-tab ${tab === id ? 'on' : ''} ${s.steps[j] ? 'done' : ''}" role="tab" aria-selected="${tab === id}" data-a="kjtab" data-v="${id}"><span class="kj-tn">${s.steps[j] ? ICON('check') : j + 1}</span>${t(n)}</button>`).join('')}</div></section>
+    ${body}`;
+}
+
+/* 1 · Kata: hanzi + pinyin + arti, dipecah per karakter (arti sesuai konteks dari KJ_GLOSS, cadangan kamus umum) */
+const kjCharMean = (zh, j) => { const g = KJ_GLOSS[zh]; const a = g ? g.split('|') : []; return a[j] || charMean([...zh][j], 'id') || ''; };
+function kjChars(w) {
+  const cs = [...w.zh]; const ys = w.py.split(/\s+/);
+  return cs.map((c, j) => { const m = kjCharMean(w.zh, j); return `<span class="kj-cc"><b class="hz">${esc(c)}</b><span class="py t${toneOfPy(ys[j] || '')}">${esc(ys[j] || '')}</span><span class="small">${esc(m || '—')}</span></span>`; }).join('<span class="kj-plus">+</span>');
+}
+function kjTabWords(p, s) {
+  const inW = s.V.map(w => pbWi(w.zh)).filter(i => i >= 0); const fresh = inW.filter(i => !S.cards[i]).length;
+  return `<section class="card glass"><div class="row wrap kj-hd" style="gap:8px;align-items:center"><div class="grow" style="min-width:0"><h2 style="margin:0">${t('Kosakata kerja')}</h2>
+      <span class="small muted">${t('Ketuk kata untuk mendengar. Perhatikan arti tiap hanzi: dari situ arti katanya terbentuk.')}</span></div>
+      ${fresh ? `<button class="btn sec small" data-a="kjcards" data-v="${p.k}">${ICON('plus')} ${t('Masukkan {n} kata ke kartu hafalan', { n: fresh })}</button>` : ''}</div>
+    <div class="kj-words">${s.V.map(w => `<div class="kj-w ${kjKnown(s.r, w.zh) ? 'known' : ''}">
+      <button class="kj-wh" data-cx="say" data-v="${esc(w.zh)}" aria-label="${t('Putar suara')}"><span class="hz">${esc(w.zh)}</span><span class="py">${esc(w.py)}</span>${ICON('speaker')}</button>
+      <div class="kj-wm"><b>${esc(kjMean(w))}</b><span class="small muted">${esc(posLabel(w.pos) || w.pos)}</span></div>
+      <div class="kj-cs">${kjChars(w)}</div></div>`).join('')}</div>
+    <div class="pb-foot"><button class="btn pri big wide" data-a="kjtab" data-v="conv">${t('Lanjut ke percakapan')} ›</button></div></section>`;
+}
+/* 2 · Percakapan: kartu skenario Percakapan (baca → shadowing → role-play → kuis) */
+function kjTabConv(p) {
+  return `<section class="card glass"><h2 style="margin:0 0 4px">${t('Percakapan kerja')}</h2>
+    <p class="small muted" style="margin:0 0 10px">${t('Dengarkan dulu, tirukan (shadowing), lalu mainkan peranmu sendiri. Skenario selesai bila kuisnya ≥ 70%.')}</p>
+    <div class="cv-grid">${kjConvs(p).map(cvCard).join('')}</div>
+    <div class="pb-foot"><button class="btn pri big wide" data-a="kjtab" data-v="cerita">${t('Lanjut ke cerita')} ›</button></div></section>`;
+}
+/* 3 · Cerita: latihan membaca hanzi, pinyin & arti bisa disembunyikan */
+function kjTabStory(p, s) {
+  const st = p.story; const V = s.V;
+  const lines = st.lines.map((x, k) => {
+    const ws = V.filter(w => x.zh.includes(w.zh));
+    return `<div class="kj-sl"><button class="kj-sz" data-cx="say" data-v="${esc(x.zh)}">${b1Line(x.zh, x.py, { py: !!KJ_UI.py })}</button>
+      ${ws.length ? `<div class="kj-sw">${ws.map(w => `<span class="chip"><span class="hz">${esc(w.zh)}</span> ${esc(kjMean(w))}</span>`).join('')}</div>` : ''}
+      <details class="kj-str" ${KJ_UI.tr ? 'open' : ''}><summary>${ICON('eye')} ${t('Arti')}</summary><span>${esc(b1TrId(x))}</span></details></div>`;
+  }).join('');
+  return `<section class="card glass kj-story"><div class="row wrap kj-hd" style="gap:8px;align-items:center"><div class="grow" style="min-width:0"><h2 style="margin:0" class="hz">${esc(st.zh)}</h2><span class="small muted">${esc(b1TrId(st))}</span></div>
+      <button class="btn ghost small" data-a="kjpy">${ICON('tone')} ${KJ_UI.py ? t('Sembunyikan pinyin') : t('Tampilkan pinyin')}</button>
+      <button class="btn ghost small" data-a="kjtr">${ICON('eye')} ${KJ_UI.tr ? t('Tutup arti') : t('Buka semua arti')}</button>
+      <button class="btn sec small" data-cx="say" data-v="${esc(st.lines.map(x => x.zh).join(''))}">${ICON('play')} ${t('Dengarkan cerita')}</button></div>
+    <p class="small muted" style="margin:8px 0 0">${t('Coba baca dulu tanpa pinyin. Ketuk kalimat untuk mendengar, buka arti hanya bila perlu.')}</p>
+    <div class="kj-lines">${lines}</div>
+    <div class="pb-foot">${s.r.st ? `<button class="btn pri big wide" data-a="kjtab" data-v="kuis">${t('Lanjut ke kuis')} ›</button>` : `<button class="btn pri big wide" data-a="kjread" data-v="${p.k}">${ICON('check')} ${t('Selesai membaca')}</button>`}</div></section>`;
+}
+/* 4 · Kuis */
+function kjTabQuiz(p, s) {
+  const weak = s.V.filter(w => { const x = s.r.w[w.zh]; return x && x[1] > x[0]; });
+  return `<section class="card glass"><div class="row" style="gap:12px;align-items:flex-start">${TILE('target', 'lg tint ' + p.c)}<div class="grow" style="min-width:0">
+      <h2 style="margin:0">${t('Kuis {name}', { name: t(p.name) })}</h2>
+      <p class="small muted" style="margin:4px 0 0">${t('Arti kata, hanzi yang tepat, dengar-pilih, arti satu hanzi, lengkapi kalimat dari percakapan & cerita, dan susun kalimat.')}</p></div></div>
+    <div class="row wrap" style="gap:8px;margin-top:10px"><span class="chip">${ICON('award')} ${t('Skor terbaik')}: ${s.r.q || 0}%</span><span class="chip">${ICON('cards')} ${t('{a}/{b} kata dikuasai', { a: s.kn, b: s.V.length })}</span></div>
+    ${weak.length ? `<div class="gtip" style="margin-top:10px">${ICON('lightbulb')}<span><b>${t('Perlu diulang')}:</b> ${weak.map(w => `<span class="hz">${esc(w.zh)}</span> (${esc(kjMean(w))})`).join(', ')}</span></div>` : ''}
+    <div class="pb-foot"><button class="btn pri big wide" data-a="kjquiz" data-v="${p.k}">${ICON('play')} ${t('Mulai kuis')}</button></div></section>`;
+}
+
+/* ---------- kuis ---------- */
+/* Pilih kata yang diuji. rec = S.kerja[k].w → { hanzi: [benar, salah] }.
+   TODO(human): aturan prioritas di bawah ini bisa kamu ubah — mis. kata yang lama tidak diuji naik prioritas,
+   atau kata yang sudah dikuasai sama sekali tidak keluar. Kembalikan array kata (objek kjW) sepanjang n. */
+function kjPickWords(V, rec, n) {
+  const score = w => { const x = rec[w.zh] || [0, 0]; return (x[0] + x[1] === 0 ? 2 : 0) + (x[1] - x[0]) + Math.random(); };
+  return V.slice().sort((a, b) => score(b) - score(a)).slice(0, n);
+}
+const kjOpts = (right, pool, f, n = 3) => shuffle([right, ...shuffle(pool.filter(x => x !== right && f(x) && f(x) !== f(right))).slice(0, n - 1)]);
+function kjQuizItems(p) {
+  const r = kjS(p.k); const V = p.vocab.map(kjW); const items = []; const tag = { kjk: p.k };
+  const ws = kjPickWords(V, r.w, 8);
+  ws.slice(0, 4).forEach(w => { const o = kjOpts(w, V, kjMean, 4);
+    items.push(b1Mcq(Object.assign({ label: 'Apa arti kata ini?', ic: 'book', q: esc(w.zh), qhz: 1, qpy: w.py, opts: o.map(x => ({ t: kjMean(x) })), a: o.indexOf(w), say: w.zh, kjw: w.zh }, tag))); });
+  ws.slice(4, 6).forEach(w => { const o = kjOpts(w, V, x => x.zh);
+    items.push(b1Mcq(Object.assign({ label: 'Pilih hanzi yang tepat', ic: 'hanzi', q: esc(kjMean(w)), opts: o.map(x => ({ t: x.zh, hz: 1, sub: '' })), a: o.indexOf(w), say: w.zh, kjw: w.zh }, tag))); });
+  ws.slice(6, 8).forEach(w => { const o = kjOpts(w, V, kjMean);
+    items.push(b1Mcq(Object.assign({ label: 'Dengar, lalu pilih artinya', ic: 'headphone', q: `<button class="speak huge" data-s="saysent" data-v="${esc(w.zh)}" aria-label="${t('Putar suara')}">${ICON('speaker')}</button>`, b1say: w.zh, opts: o.map(x => ({ t: kjMean(x) })), a: o.indexOf(w), say: w.zh, fb: `<div class="hz">${esc(w.zh)}</div>`, kjw: w.zh }, tag))); });
+  /* arti satu hanzi di dalam kata */
+  const cpool = []; V.forEach(w => [...w.zh].forEach((c, j) => { const m = kjCharMean(w.zh, j); if (m && !m.startsWith('(') && !cpool.some(x => x.c === c || x.m === m)) cpool.push({ c, m, w, j }); }));
+  const ci = shuffle(cpool.filter(x => x.w.zh.length > 1))[0];
+  if (ci) { const o = kjOpts(ci, cpool, x => x.m); if (o.length >= 3) {
+    const hl = [...ci.w.zh].map((c, j) => (j === ci.j ? `<b class="kj-hl">${esc(c)}</b>` : esc(c))).join('');
+    items.push(b1Mcq(Object.assign({ label: 'Arti satu hanzi', ic: 'hanzi', q: hl, qhz: 1, qpy: ci.w.py, sub: esc(t('Kata {w} = {m}. Hanzi yang ditandai artinya…', { w: ci.w.zh, m: kjMean(ci.w) })), opts: o.map(x => ({ t: x.m })), a: o.indexOf(ci), say: ci.w.zh }, tag))); } }
+  /* lengkapi kalimat dari percakapan & cerita */
+  const lines = [...kjConvs(p).flatMap(d => d.lines), ...p.story.lines];
+  const clz = shuffle(lines.map(x => ({ x, w: shuffle(V.filter(w => w.zh.length > 1 && x.zh.includes(w.zh)))[0] })).filter(c => c.w)).slice(0, 2);
+  clz.forEach(({ x, w }) => { const o = kjOpts(w, V.filter(v => !x.zh.includes(v.zh)).concat(w), v => v.zh);
+    items.push(b1Mcq(Object.assign({ label: 'Lengkapi kalimatnya', ic: 'quote', q: esc(x.zh.replace(w.zh, '＿＿')), qhz: 1, sub: esc(b1TrId(x)), opts: o.map(v => ({ t: v.zh, hz: 1 })), a: o.indexOf(w), say: x.zh, kjw: w.zh }, tag))); });
+  /* susun kalimat dari cerita */
+  for (const x of shuffle(p.story.lines.slice()).sort((a, b) => a.zh.length - b.zh.length)) { const it = b1BuildItem(x.zh, x.py, { id: x.id, en: x.en }); if (it) { items.push(Object.assign(it, tag)); break; } }
+  return items;
+}
+function kjStartQuiz(k) {
+  const p = kjOf(k); if (!p) return;
+  const mk = () => kjQuizItems(p);
+  startSession(mk(), { title: p.zh, noCover: true, rebuild: mk, xbDone: acc => {
+    const r = kjS(k); const first = acc >= 70 && !r.qd; r.q = Math.max(r.q || 0, acc); if (first) { r.qd = todayKey(); addXP(20); } save();
+    const V = p.vocab.map(kjW); const weak = V.filter(w => { const x = r.w[w.zh]; return x && x[1] > x[0]; });
+    return `<div class="notice b1-sumn">${acc >= 70 ? `${ICON('check')} ${first ? t('Kuis {name} lulus! +20 XP', { name: t(p.name) }) : t('Skor {n}% — skor terbaik {b}%.', { n: acc, b: r.q })}` : `${ICON('lightbulb')} ${t('Skor {n}% — butuh 70%. Ulangi kartu kata dan ceritanya, lalu coba lagi.', { n: acc })}`}
+      ${weak.length ? `<div class="small" style="margin-top:6px">${t('Perlu diulang')}: ${weak.map(w => `<span class="hz">${esc(w.zh)}</span> ${esc(kjMean(w))}`).join(' · ')}</div>` : ''}</div>`;
+  } });
+}
+/* catat benar/salah per kata kerja (soal pilihan ganda berlabel kjw) */
+const kjLxBase = lxAnswer;
+lxAnswer = function (ok) {
+  const it = SES && !SES.answered ? cur() : null;
+  if (it && it.kjk && it.kjw && !it.again) { const x = kjS(it.kjk).w; const s = x[it.kjw] || (x[it.kjw] = [0, 0]); s[ok ? 0 : 1]++; }
+  return kjLxBase.apply(this, arguments);
+};
+
+/* ---------- Percakapan: tombol kembali ke tempat kerja, pintasan dari daftar Percakapan ---------- */
+const kjConvPageBase = vConvPage;
+vConvPage = function (d) {
+  const h = kjConvPageBase.apply(this, arguments); if (!d || !d.kj) return h;
+  const p = KJ.find(x => x.conv.includes(d.id));
+  return p ? h.replace(`data-a="cvback">‹ ${t('Percakapan')}`, `data-a="cvback">‹ ${esc(t(p.name))}`) : h;
+};
+const kjConvListBase = vConvList;
+vConvList = function () {
+  const h = kjConvListBase.apply(this, arguments);
+  const card = `<section class="card glass pb-entry kj-entry" data-a="kerja" role="button" tabindex="0">${TILE('briefcase', 'lg tint c3')}<div class="grow" style="min-width:0"><b>${t('Roleplay Kerja')}</b><div class="small muted">${t('{n} dialog kerja: restoran, hotpot, hotel, kasir supermarket, pabrik.', { n: KJ_CONV.length })}</div></div>${ICON('chevron')}</section>`;
+  return lgInsertAfter(h, 1, card);
+};
+
+/* ---------- beranda ---------- */
+const kjHomeBase = vHome;
+vHome = function () {
+  const h = kjHomeBase.apply(this, arguments);
+  try {
+    const card = `<section class="card glass pb-entry kj-entry" data-a="kerja" role="button" tabindex="0">${TILE('briefcase', 'lg tint c3')}<div class="grow" style="min-width:0"><div class="u2-eyebrow">${t('Baru')} · ${t('Role-play')}</div><b>${t('Roleplay Kerja')}</b><div class="small muted">${t('Resto, hotpot, hotel, kasir & pabrik')}</div></div>${ICON('chevron')}</section>`;
+    return lgInsertAfter(h, 3, card);
+  } catch (e) { return h; }
+};
+
+/* ---------- aksi & route ---------- */
+Object.assign(ACT, {
+  kerja: () => { KJ_UI.k = null; go('kerja'); },
+  kjopen: b => { KJ_UI.k = b.dataset.v; KJ_UI.tab = 'kata'; if (ROUTE !== 'kerja') go('kerja'); else render(); window.scrollTo(0, 0); },
+  kjback: () => { KJ_UI.k = null; render(); window.scrollTo(0, 0); },
+  kjtab: b => { KJ_UI.tab = b.dataset.v; render(); window.scrollTo(0, 0); },
+  kjpy: () => { KJ_UI.py = KJ_UI.py ? 0 : 1; render(); },
+  kjtr: () => { KJ_UI.tr = KJ_UI.tr ? 0 : 1; render(); },
+  kjread: b => { const r = kjS(b.dataset.v); if (!r.st) { r.st = todayKey(); addXP(5); } save(); KJ_UI.tab = 'kuis'; render(); window.scrollTo(0, 0); },
+  kjcards: b => { const p = kjOf(b.dataset.v); if (!p) return; let n = 0; p.vocab.forEach(v => { const i = pbWi(v[0]); if (i >= 0 && !S.cards[i]) { introduce(i); n++; } }); save(); toast(t('{n} kata masuk kartu hafalan', { n })); render(); },
+  kjquiz: b => kjStartQuiz(b.dataset.v)
+});
+START_ACTS.add('kjquiz');
+const kjCvBack = ACT.cvback;
+ACT.cvback = function (b) {
+  const d = CV.id && b1Conv(CV.id); const p = d && d.kj && KJ.find(x => x.conv.includes(d.id));
+  if (!p) return kjCvBack.apply(this, arguments);
+  cvStop(); CV.id = null; KJ_UI.k = p.k; KJ_UI.tab = 'conv'; go('kerja'); window.scrollTo(0, 0);
+};
+
+XVIEWS.kerja = vKerja;
+if (!ROUTES.some(r => r[0] === 'kerja')) { const k = ROUTES.findIndex(r => r[0] === 'conv'); ROUTES.splice(k >= 0 ? k + 1 : 2, 0, ['kerja', 'briefcase', 'Roleplay Kerja']); }
+Object.assign(TAB_SHORT, { kerja: 'Kerja' });
+Object.assign(ROUTE_DESC, { kerja: 'Resto, hotpot, hotel, kasir & pabrik' });
+Object.assign(ROUTE_COLOR, { kerja: 'c3' });
+(function () { const g = U2_GROUPS.find(x => x[0] === 'Belajar'); if (g && !g[1].includes('kerja')) { const k = g[1].indexOf('paket'); g[1].splice(k >= 0 ? k + 1 : g[1].length, 0, 'kerja'); } })();
+
+Object.assign(I18N, {
+  'Roleplay Kerja': ['Workplace Role-play', 'Role-play sa Trabaho'], 'Role-play': ['Role-play', 'Role-play'], 'Kerja': ['Work', 'Trabaho'],
+  'Restoran': ['Restaurant', 'Restawran'], 'Restoran hotpot': ['Hotpot restaurant', 'Hotpot na restawran'], 'Hotel': ['Hotel', 'Hotel'], 'Supermarket': ['Supermarket', 'Supermarket'], 'Pabrik rel server': ['Server-rail factory', 'Pabrika ng server rail'],
+  'Cerita': ['Story', 'Kuwento'],
+  'Pilih tempat kerjamu. Kenali katanya lewat arti tiap hanzi, mainkan percakapannya, baca ceritanya, lalu uji dengan kuis.': ['Choose your workplace. Learn its words through the meaning of each character, role-play the conversations, read the story, then test yourself with a quiz.', 'Piliin ang iyong trabaho. Alamin ang mga salita sa kahulugan ng bawat hanzi, gampanan ang usapan, basahin ang kuwento, saka sumagot sa pagsusulit.'],
+  '{a}/{b} kata dikuasai': ['{a}/{b} words mastered', '{a}/{b} salitang kabisado'], 'Kosakata kerja': ['Work vocabulary', 'Bokabularyo sa trabaho'],
+  'Ketuk kata untuk mendengar. Perhatikan arti tiap hanzi: dari situ arti katanya terbentuk.': ['Tap a word to hear it. Notice the meaning of each character: that is how the word gets its meaning.', 'I-tap ang salita para marinig. Pansinin ang kahulugan ng bawat hanzi: doon nabubuo ang kahulugan ng salita.'],
+  'Masukkan {n} kata ke kartu hafalan': ['Add {n} words to flashcards', 'Idagdag ang {n} salita sa flashcards'], '{n} kata masuk kartu hafalan': ['{n} words added to flashcards', '{n} salita ang naidagdag sa flashcards'],
+  'Lanjut ke percakapan': ['Continue to conversations', 'Tumuloy sa usapan'], 'Percakapan kerja': ['Work conversations', 'Usapan sa trabaho'],
+  'Dengarkan dulu, tirukan (shadowing), lalu mainkan peranmu sendiri. Skenario selesai bila kuisnya ≥ 70%.': ['Listen first, shadow it, then play your own role. A scenario is done when its quiz is ≥ 70%.', 'Makinig muna, gayahin (shadowing), saka gampanan ang iyong papel. Tapos ang eksena kapag ≥ 70% ang pagsusulit.'],
+  'Lanjut ke cerita': ['Continue to the story', 'Tumuloy sa kuwento'], 'Sembunyikan pinyin': ['Hide pinyin', 'Itago ang pinyin'], 'Tampilkan pinyin': ['Show pinyin', 'Ipakita ang pinyin'],
+  'Tutup arti': ['Hide meanings', 'Itago ang kahulugan'], 'Buka semua arti': ['Show all meanings', 'Ipakita lahat ng kahulugan'], 'Dengarkan cerita': ['Listen to the story', 'Pakinggan ang kuwento'],
+  'Coba baca dulu tanpa pinyin. Ketuk kalimat untuk mendengar, buka arti hanya bila perlu.': ['Try reading without pinyin first. Tap a sentence to hear it; open the meaning only when needed.', 'Subukang basahin muna nang walang pinyin. I-tap ang pangungusap para marinig; buksan lang ang kahulugan kung kailangan.'],
+  'Selesai membaca': ['Done reading', 'Tapos nang basahin'], 'Lanjut ke kuis': ['Continue to the quiz', 'Tumuloy sa pagsusulit'], 'Kuis {name}': ['{name} quiz', 'Pagsusulit: {name}'],
+  'Arti kata, hanzi yang tepat, dengar-pilih, arti satu hanzi, lengkapi kalimat dari percakapan & cerita, dan susun kalimat.': ['Word meanings, the right characters, listen-and-pick, single-character meanings, fill-in sentences from the conversations and story, and sentence building.', 'Kahulugan ng salita, tamang hanzi, makinig-at-pumili, kahulugan ng isang hanzi, punan ang pangungusap mula sa usapan at kuwento, at pagbuo ng pangungusap.'],
+  'Perlu diulang': ['Needs review', 'Kailangang ulitin'],
+  'Apa arti kata ini?': ['What does this word mean?', 'Ano ang kahulugan ng salitang ito?'], 'Pilih hanzi yang tepat': ['Pick the right characters', 'Piliin ang tamang hanzi'], 'Arti satu hanzi': ['Meaning of one character', 'Kahulugan ng isang hanzi'],
+  'Kata {w} = {m}. Hanzi yang ditandai artinya…': ['The word {w} = {m}. The marked character means…', 'Ang salitang {w} = {m}. Ang may markang hanzi ay nangangahulugang…'], 'Lengkapi kalimatnya': ['Complete the sentence', 'Kumpletuhin ang pangungusap'],
+  'Kuis {name} lulus! +20 XP': ['{name} quiz passed! +20 XP', 'Pasado ang pagsusulit sa {name}! +20 XP'], 'Skor {n}% — skor terbaik {b}%.': ['Score {n}% — best {b}%.', 'Marka {n}% — pinakamataas {b}%.'],
+  'Skor {n}% — butuh 70%. Ulangi kartu kata dan ceritanya, lalu coba lagi.': ['Score {n}% — 70% needed. Review the word cards and the story, then try again.', 'Marka {n}% — kailangan ng 70%. Balikan ang mga salita at kuwento, saka subukan muli.'],
+  '{n} dialog kerja: restoran, hotpot, hotel, kasir supermarket, pabrik.': ['{n} work dialogues: restaurant, hotpot, hotel, supermarket cashier, factory.', '{n} usapan sa trabaho: restawran, hotpot, hotel, kahera, pabrika.'],
+  'Resto, hotpot, hotel, kasir & pabrik': ['Restaurant, hotpot, hotel, cashier & factory', 'Restawran, hotpot, hotel, kahera at pabrika']
+});
