@@ -926,3 +926,13 @@ Tambahkan `content-manifest.json` yang mencatat sumber dan lisensi tiap paket; b
 - [ ] Tidak ada layar buntu saat luring: tiap fitur online punya jalur bot/lokal
 - [ ] Sesi belajar tidak pernah berhenti karena TTS macet
 - [ ] Halaman Lisensi lengkap; build gagal bila ada paket konten tanpa entri manifest
+
+---
+
+## Lampiran — V2.3 Hacimi Guru (`src/app/116`, `src/app/117`, `hacimi3d.js`, `hacimi.css`)
+
+- **Maskot 3D.** `hacimi3d.js` = WebGL murni tanpa library. Bentuk dibangun dari koordinat SVG maskot asli dan wajahnya diambil langsung dari `mascot()`, jadi desainnya tidak berubah. Bila WebGL tidak ada, SVG asli tetap tampil.
+- **Data.** Semua pelajaran dirakit dari isi app (`KLS`, `W`, kartu FSRS, data huruf). Data baru hanya `HC_PAT` (pola → penjelasan), `HC_VS` (pasangan yang sering tertukar), `HC_ERR` (aturan pemeriksa kalimat), `HC_BAB` (pengait, jebakan, dan bahasa Taiwan masa kini per bab).
+- **Mesin adaptif.** Penguasaan per kata/pola memakai Bayesian Knowledge Tracing (`S.hc.kc`), tempo (`hcPace`: ringkas/normal/pelan) dari 8 jawaban terakhir, dan `hcPlan` memilih kegiatan yang paling berguna sekarang. Butir yang salah masuk `S.hc.ch[n].re` dan diajarkan ulang dengan cara lain sebelum cek penguasaan.
+- **Tanya Hacimi.** Pencarian di perangkat atas seluruh isi app + aturan. Bukan model bahasa generatif: di luar bahan, jawabannya "tidak tahu".
+- **Aturan pemeriksa kalimat.** Tambahan pada `HC_ERR` wajib tetap 0 salah tuduh pada dialog buku (diuji di `tes.js`).
