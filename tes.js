@@ -241,6 +241,35 @@
     endSession(true, true); await sl(100); ya(!SES && !document.getElementById('session'), 'sesi tidak tertutup');
   });
 
+  /* ---------- Hacimi Guru ---------- */
+  await T('Hacimi: Bab 1–15 lengkap, semua kata & pola kebagian bagian', () => {
+    const ls = hcLs(); eq(ls.length, 15, 'jumlah bab');
+    ls.forEach(L => { const U = hcUnits(L.n), v = new Set(U.flatMap(u => u.vi || [])), g = U.filter(u => u.gi !== undefined).length; eq(v.size, L.vocab.length, 'kata bab ' + L.num); eq(g, L.grammar.length, 'pola bab ' + L.num); ya(HC_BAB[L.num] && HC_BAB[L.num].tw.length >= 2, 'bahan Taiwan bab ' + L.num); });
+  });
+  await T('Hacimi: setiap bagian bisa disusun dan soalnya punya satu jawaban benar', () => {
+    const w = HC.win; hcLs().forEach((L, i) => { HC.win = i % 2 ? [0, 0, 0, 0, 0, 0] : [1, 1, 1, 1, 1, 1]; hcUnits(L.n).forEach(u => { const B = hcBuild(L.n, u); ya(B.length > 0, L.num + ' ' + u.k + ' kosong'); B.forEach(b => { if (b.t === 'q') { ya(b.a >= 0 && b.a < b.opts.length, 'jawaban ' + u.k); eq(new Set(b.opts).size, b.opts.length, 'pilihan kembar ' + L.num + ' ' + u.k); } }); }); }); HC.win = w;
+  });
+  await T('Hacimi: tingkat penguasaan naik saat benar, turun saat salah, dan tidak pernah macet di 100%', () => {
+    const k = 'w:__uji'; delete hcS().kc[k]; const p0 = hcKc(k); for (let i = 0; i < 20; i++) hcKc(k, true); const hi = hcKc(k); ya(hi > 0.9 && hi < 1, 'naik ' + hi); hcKc(k, false); const a1 = hcKc(k); hcKc(k, false); ya(a1 < hi && hcKc(k) < 0.8 && p0 < 0.5, 'turun ' + a1 + ' ' + hcKc(k)); delete hcS().kc[k];
+  });
+  await T('Hacimi: yang salah diajarkan ulang dulu sebelum cek penguasaan', () => {
+    const n = hcLs()[0].n, h = hcS(), was = h.ch[n]; const U = hcUnits(n); h.ch[n] = {}; U.forEach(u => { if (u.k !== 'cek') h.ch[n][u.k] = 80; }); eq(hcChStat(n).next.k, 'cek');
+    const k = 'w:' + KL(n).vocab[0].hz, kc = h.kc[k]; h.kc[k] = [0.3, 2, 2]; h.ch[n].re = [k]; eq(hcChStat(n).next.k, 're'); ya(hcBuild(n, hcReUnit()).some(b => b.t === 'q'), 'tanpa soal'); if (kc) h.kc[k] = kc; else delete h.kc[k]; if (was) h.ch[n] = was; else delete h.ch[n];
+  });
+  await T('Hacimi: pemeriksa kalimat menangkap salah umum dan tidak menuduh kalimat buku', () => {
+    [['我是很忙。', '我很忙。'], ['我有二個妹妹', '我有兩個妹妹'], ['我不有錢', '我沒有錢'], ['今天比昨天很冷', '今天比昨天冷'], ['我吃飯在家。', '我在家吃飯。'], ['我去也', '我也去'], ['我有三書', '我有三本書'], ['他說中文得很好', '他說中文說得很好']].forEach(([a, b]) => eq(hcCheck(a).fix, b, a));
+    hcLs().forEach(L => L.dialog.forEach(x => { const c = hcCheck(x.zh); ya(!c.errs.length, 'salah tuduh: ' + x.zh); }));
+  });
+  await T('Hacimi: menjawab pertanyaan dari isi app, dan jujur kalau tidak tahu', () => {
+    ['beda 不 dan 沒', 'kapan pakai 得?', 'apa arti 朋友?', '我是很忙'].forEach(q => { const r = hcAsk(q); ya(r && r.h && !/undefined|NaN|\[object/.test(r.h), q); }); ya(hcAsk('beda 不 dan 沒').h.includes('沒'), 'penjelasan pasangan');
+    eq(hcPyOf('今天是星期一，你不去嗎？'), 'jīn tiān shì xīng qí yī nǐ bú qù ma', 'pinyin otomatis');
+  });
+  await T('Hacimi: satu bagian dijalani sampai selesai lewat tombol', async () => {
+    const n = hcLs()[0].n, h = hcS(), was = h.ch[n] ? JSON.parse(JSON.stringify(h.ch[n])) : null; go('hacimi'); for (let k = 0; k < 25 && ROUTE !== 'hacimi'; k++) await sl(80); hcStart(n, 'w:' + KL(n).vocab[0].g + ':1');
+    for (let i = 0; i < 90 && HC.v === 'kelas'; i++) { const b = hcBeat(); if (b.t === 'q') document.querySelector('.hc-o[data-v="' + b.a + '"]').click(); document.querySelector('.btn[data-a="hcnext"]').click(); }
+    eq(HC.v, 'usai', 'layar selesai'); eq(HC.fin.sc, 100, 'nilai'); HC.v = 'home'; if (was) h.ch[n] = was; else delete h.ch[n];
+  });
+
   /* ---------- semua halaman ---------- */
   // Dari baris perintah (uji.mjs → ?cli=1) browser tanpa jendela tidak menggambar frame,
   // jadi transisi antar halaman tidak pernah selesai di sana: dimatikan khusus untuk jalur itu.

@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.dirname(fileURLToPath(import.meta.url));
 const mode = process.argv[2] || 'build';
 const MARK = 'k170';
-const DEPLOY = ['index.html', 'app.js', 'app.css', 'peak.js', 'peak.css', 'plus.js', 'plus.css', 'kompak.css', 'pasang-iphone.html', 'guru.html', 'guru.js', 'guru.css', 'guru.webmanifest', 'qr.js', 'data.js', 'sd.js', 'ctx.js', 'tocfl.js', 'hw.js', 'mdict.js', 'paket.js', 'paket.css', 'sw.js',
+const DEPLOY = ['index.html', 'app.js', 'app.css', 'peak.js', 'peak.css', 'plus.js', 'plus.css', 'kompak.css', 'pasang-iphone.html', 'guru.html', 'guru.js', 'guru.css', 'guru.webmanifest', 'qr.js', 'data.js', 'sd.js', 'ctx.js', 'tocfl.js', 'hw.js', 'mdict.js', 'paket.js', 'paket.css', 'hacimi3d.js', 'hacimi.css', 'sw.js',
   'manifest.webmanifest', 'netlify.toml', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'LICENSES-kamus.txt'];
 const TEXT_STAMP = ['index.html', 'sw.js', 'app.js', 'peak.js', 'plus.js', 'guru.html', 'guru.js', 'pasang-iphone.html'];          // file yang memuat penanda versi
 
@@ -40,7 +40,7 @@ function iosSafe(files) {
   const bad = files.filter(f => /\(\?<[=!]/.test(fs.readFileSync(path.join(root, f), 'utf8')));
   if (bad.length) throw new Error('Regex lookbehind (?<= / (?<!) tidak didukung iPhone lama — ganti di: ' + bad.join(', '));
 }
-const SHIP_JS = ['app.js', 'peak.js', 'plus.js', 'guru.js', 'sw.js', 'qr.js', 'data.js', 'sd.js', 'ctx.js', 'tocfl.js', 'hw.js', 'mdict.js', 'paket.js'];
+const SHIP_JS = ['app.js', 'peak.js', 'plus.js', 'guru.js', 'sw.js', 'qr.js', 'data.js', 'sd.js', 'ctx.js', 'tocfl.js', 'hw.js', 'mdict.js', 'paket.js', 'hacimi3d.js'];
 
 /* Paket Harian: gabungkan src/paket/*.json (file berawalan _ dilewati) + daftar audio neural pra-render */
 function assemblePaket() {
@@ -65,7 +65,7 @@ const current = fs.existsSync(target) ? fs.readFileSync(target, 'utf8') : '';
 if (mode === 'cek') {
   if (current !== text) { console.error('BEDA: app.js tidak sama dengan src/app — jalankan: npm run build'); process.exit(1); }
   if (pkCurrent !== PK.text) { console.error('BEDA: paket.js tidak sama dengan src/paket — jalankan: npm run build'); process.exit(1); }
-  syntax(['app.js', 'peak.js', 'plus.js', 'guru.js', 'sw.js', 'tes.js', 'paket.js']); iosSafe(SHIP_JS);
+  syntax(['app.js', 'peak.js', 'plus.js', 'guru.js', 'sw.js', 'tes.js', 'paket.js', 'hacimi3d.js']); iosSafe(SHIP_JS);
   console.log(`OK: paket.js = ${PK.n} paket; `);
   console.log(`OK: app.js = gabungan ${n} file; sintaks app.js, peak.js, sw.js, tes.js sah`);
   process.exit(0);
@@ -73,7 +73,7 @@ if (mode === 'cek') {
 
 if (current !== text) fs.writeFileSync(target, text);
 if (pkCurrent !== PK.text) fs.writeFileSync(pkTarget, PK.text);
-syntax(['app.js', 'peak.js', 'plus.js', 'guru.js', 'sw.js', 'tes.js', 'paket.js']); iosSafe(SHIP_JS);
+syntax(['app.js', 'peak.js', 'plus.js', 'guru.js', 'sw.js', 'tes.js', 'paket.js', 'hacimi3d.js']); iosSafe(SHIP_JS);
 console.log(`paket.js: ${PK.n} paket, ${PK.au} file suara neural`);
 console.log(`app.js dirakit dari ${n} file (${text.length.toLocaleString('id-ID')} karakter)${current === text ? ' — tidak berubah' : ''}; sintaks sah`);
 
