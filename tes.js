@@ -266,8 +266,30 @@
   });
   await T('Hacimi: satu bagian dijalani sampai selesai lewat tombol', async () => {
     const n = hcLs()[0].n, h = hcS(), was = h.ch[n] ? JSON.parse(JSON.stringify(h.ch[n])) : null; go('hacimi'); for (let k = 0; k < 25 && ROUTE !== 'hacimi'; k++) await sl(80); hcStart(n, 'w:' + KL(n).vocab[0].g + ':1');
-    for (let i = 0; i < 90 && HC.v === 'kelas'; i++) { const b = hcBeat(); if (b.t === 'q') document.querySelector('.hc-o[data-v="' + b.a + '"]').click(); document.querySelector('.btn[data-a="hcnext"]').click(); }
+    for (let i = 0; i < 90 && HC.v === 'kelas'; i++) { const b = hcBeat(); if (b.t === 'q') document.querySelector('.hc-o[data-v="' + b.a + '"]').click(); else if (b.t === 'build') { b.ch.forEach(w => document.querySelector('[data-a="hcpk"][data-v="' + b.pool.findIndex(o => o.x === w && !b.pick.includes(o)) + '"]').click()); document.querySelector('[data-a="hcchk"]').click(); } document.querySelector('.btn[data-a="hcnext"]').click(); }
     eq(HC.v, 'usai', 'layar selesai'); eq(HC.fin.sc, 100, 'nilai'); HC.v = 'home'; if (was) h.ch[n] = was; else delete h.ch[n];
+  });
+  await T('Hacimi: 99 pola buku dan 18 pola lanjutan punya naskah ajar yang utuh', () => {
+    const cek = (A, tag) => { ya(A, 'tanpa naskah ' + tag); ya(A.s && A.s[0] && A.a && A.a[0] && A.m && A.m[0], 'inti ' + tag); ya(A.e.length >= 2, 'contoh ' + tag); ya(A.q[2].length >= 2 && A.q[4] < A.q[2].length, 'tebakan ' + tag); ya(A.x[0] !== A.x[1] && A.x[2], 'jebakan ' + tag); A.y[3].split(' ').filter(Boolean).forEach(k => ya(A.y[2].includes(k), 'kata wajib ' + tag + ' ' + k)); ya(!A.b || hcLane(A.b), 'urutan ' + tag); ya(!A.v || hcVis(A.v), 'gambar ' + tag);
+      [...A.e.map(e => hcEx(e).zh), A.x[1], A.y[2]].forEach(z => { const c = hcCheck(z); ya(!c.errs.length, 'salah tuduh ' + tag + ': ' + z); ya(hcPyOf(z), 'tanpa pinyin ' + tag + ': ' + z); }); };
+    let n = 0; hcLs().forEach(L => L.grammar.forEach((g, i) => { cek(hcAj(L.n, i), L.num + '.' + i); n++; })); eq(n, 99, 'pola buku'); HC_AJX.forEach((A, i) => cek(A, 'x' + i)); eq(HC_AJX.length, 18, 'pola lanjutan');
+  });
+  await T('Hacimi: semua huruf Bab 1–15 dan kosakata pelengkap punya cerita bentuk', () => {
+    const cs = new Set(hcLs().flatMap(L => L.vocab.flatMap(v => [...v.hz].filter(isHan)))); Object.keys(HC_PLUS).forEach(k => hcPlusV(k).forEach(v => [...v.hz].forEach(c => cs.add(c)))); const kurang = [...cs].filter(c => !HC_HZ[c] || !HC_HZ[c][1]); eq(kurang.join(''), '', 'tanpa cerita'); ya(cs.size > 700, 'jumlah ' + cs.size);
+    [...cs].forEach(c => { const ps = hcHzParts(c); ya(ps.length && ps.every(x => x.m), 'bagian tanpa arti ' + c); ya(!/undefined|NaN/.test(hcShape(c)), 'kartu ' + c); });
+  });
+  await T('Hacimi: kosakata pelengkap di luar buku, 10 kata per bab, contohnya memuat katanya', () => {
+    const buku = new Set(hcLs().flatMap(L => L.vocab.map(v => v.hz))); hcLs().forEach(L => { const P = hcPlusV(L.num); eq(P.length, 10, 'Bab ' + L.num); P.forEach(v => { ya(!buku.has(v.hz), 'sudah ada di buku ' + v.hz); ya(v.ex.zh.includes(v.hz) && v.py && hcTr(v), 'isi ' + v.hz); ya(!hcCheck(v.ex.zh).errs.length, 'salah tuduh ' + v.ex.zh); }); });
+  });
+  await T('Hacimi: salah pertama memberi petunjuk lalu boleh coba lagi, dan hanya dinilai sekali', async () => {
+    const n = hcLs()[0].n; go('hacimi'); for (let k = 0; k < 25 && ROUTE !== 'hacimi'; k++) await sl(80); hcStart(n, 'w:' + KL(n).vocab[0].g + ':1'); const i = HC.beats.findIndex(b => b.t === 'q' && !b.guess && b.opts.length > 2); HC.i = i; hcEnter(); const b = hcBeat(), q0 = HC.qN;
+    hcPick((b.a + 1) % b.opts.length); ya(!HC.ans && b.try !== undefined, 'belum dikunci'); ya(document.querySelector('.hc-fb.hint'), 'petunjuk tampil'); eq(HC.qN, q0 + 1, 'dinilai'); hcPick(b.a); ya(HC.ans && HC.ans.ok, 'benar di percobaan kedua'); eq(HC.qN, q0 + 1, 'tidak dinilai dua kali'); eq(HC.okN, 0, 'tetap dihitung belum lancar'); ya(HC.beats.length > i, 'ditanya lagi');
+    const g = HC.beats.findIndex(x => x.guess); if (g >= 0) { HC.i = g; hcEnter(); const x = hcBeat(), q1 = HC.qN; hcPick((x.a + 1) % x.opts.length); ya(HC.ans, 'tebakan langsung dibahas'); eq(HC.qN, q1, 'tebakan tidak dinilai'); } HC.v = 'home';
+  });
+  await T('Hacimi: kalimat jebakan yang ditulis murid dikenali di polanya sendiri', async () => {
+    go('hacimi'); for (let k = 0; k < 25 && ROUTE !== 'hacimi'; k++) await sl(80); hcLs().forEach(L => L.grammar.forEach((g, i) => { const A = hcAj(L.n, i); if (A.x[4]) return; hcStart(L.n, 'g:' + i); HC.i = HC.beats.findIndex(b => b.t === 'free'); hcEnter(); hcFree(A.x[0]); ya(HC.ans && !HC.ans.ok, 'lolos: ' + L.num + '.' + i + ' ' + A.x[0]); })); HC.v = 'home';
+    [['我是姓王，叫小明', '我姓王，叫小明'], ['我吃飯跟朋友', '我跟朋友吃飯'], ['他比較很高', '他比較高']].forEach(([a, z]) => eq(hcCheck(a).fix, z, a));
+    ['我要去車站坐公車', '我去那裡坐捷運', '就我一個人去', '這樣很好對嗎', '你是姓王還是姓李？', '我把飯吃完了', '他沒有我高', '我在寫功課了', '請你幫我把門關上', '我也很喜歡這裡', '我們先去吃飯吧', '我跟朋友去看電影', '因為下雨，所以我沒去', '你昨天去了哪裡？', '我從來沒吃過臭豆腐', '他高高興興地回家了'].forEach(z => ya(!hcCheck(z).errs.length, 'salah tuduh: ' + z + ' → ' + (hcCheck(z).errs[0] || {}).id));
   });
 
   /* ---------- semua halaman ---------- */

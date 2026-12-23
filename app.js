@@ -9666,7 +9666,7 @@ setTimeout(() => { const f = () => { try { loadCtx(); } catch (e) {} }; if ('req
 /* ========== KELAS · 華語準備級課程(一) L1–6 + 當代中文課程 第一冊 L6–16 — Xiǎobù Kelas V0.2 ==========
    Materi diambil dari PDF kelas: kosakata (inti + tambahan), dialog, grammar, latihan.
    Semua kata lesson memakai mesin yang sama (SRS, suara, arcade), tapi arti & pengecoh diambil dari lesson. */
-const KLS_VER = 'V2.3';
+const KLS_VER = 'V2.4';
 ICON_PATHS.class = '<path d="M3 8.2 12 4l9 4.2-9 4.2z"/><path d="M6.6 10v4.6c0 1.6 2.4 3 5.4 3s5.4-1.4 5.4-3V10"/><path d="M21 8.2v5.4"/>';
 ICON_PATHS.cards = '<rect x="3.2" y="6.4" width="12.4" height="14" rx="2.2"/><path d="M8.4 6.4V5a1.8 1.8 0 0 1 1.8-1.8h8.6A1.8 1.8 0 0 1 20.6 5v11.2a1.8 1.8 0 0 1-1.8 1.8h-3.2"/>';
 ICON_PATHS.mic = '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.6 11a6.4 6.4 0 0 0 12.8 0M12 17.4V21M8.6 21h6.8"/>';
@@ -26000,12 +26000,12 @@ const HC_ERR = [
   [(s, k) => { const n = k.length; return n > 1 && n <= 4 && !/[不別多少]/.test(s) && k[n - 2].t === '太' && /^Vs/.test(k[n - 1].p) && !/(不|別|不要)$/.test((k[n - 3] || { t: '' }).t) && !/[了？?]$/.test(s.replace(/[。！!]$/, '')); }, '太 + sifat biasanya ditutup 了: 太…了.', '太 + adjective normally closes with 了.', s => s.replace(/([。！!]?)$/, '了$1')]
 ];
 
-/* ========== V2.3 hacimi-guru.js — HACIMI GURU: menu serba ada + guru 3D yang menyesuaikan diri ==========
+/* ========== V2.4 hacimi-guru.js — HACIMI GURU: menu serba ada + guru 3D yang menyesuaikan diri ==========
    1. MODEL MURID   Bayesian Knowledge Tracing per butir (kata, pola, dialog) di S.hc.kc, digabung dengan FSRS (S.cards),
                     akurasi per jenis soal, kekeliruan nada, dan buku kesalahan yang sudah dicatat app.
    2. OTAK HARIAN   hcPlan(): menilai semua kegiatan di app (manfaat × kebutuhan) → urutan + alasannya.
-   3. KELAS         Bab 1–15 (時代華語 1) dipecah jadi bagian 5–8 menit. Tiap butir: jelaskan → contoh dibedah → tanya →
-                    koreksi sesuai jenis salahnya → tanya lagi nanti. Tempo (ringkas/normal/pelan) ikut jawaban murid.
+   3. KELAS         Bab 1–15 (時代華語 1) dipecah jadi bagian 5–8 menit. Cara mengajarnya ada di 121 (naskah di 118–120):
+                    situasi → tebak → inti → salah vs benar → latihan → kalimat sendiri. Salah = petunjuk dulu, lalu coba lagi. Tempo (ringkas/normal/pelan) ikut jawaban murid.
    4. TANYA         mesin pencari atas seluruh isi app (kata, pola, dialog, paket, slang) dengan pengenalan maksud.
    Semua berjalan di perangkat, tanpa server dan tanpa biaya. Nama global berawalan hc / HC_.                        */
 const HC = { v: 'home', n: 0, u: null, beats: [], i: 0, ans: null, pick: null, win: [], t0: 0, miss: [], okN: 0, qN: 0, open: '', qa: [], more: 0, h3: null, cv: null, ld: 0, fail: 0, bub: null, expr: 'wave', bd: null, scores: {} };
@@ -26032,7 +26032,7 @@ const hcLs = () => KLS.filter(L => L.course === 'sd').sort((a, b) => a.num - b.n
 const hcNum = n => (KL(n) ? KL(n).num : 0);
 function hcUnits(n) {
   const L = KL(n); if (!L) return []; const out = [{ k: 'buka', ti: 'Pemanasan & tujuan', ic: 'sun', min: 3 }];
-  const size = 6; const add = (g, tag) => { const v = L.vocab.filter(x => x.g === g); for (let a = 0, j = 1; a < v.length; j++) { const left = v.length - a; const c = left <= size + 2 ? left : size; out.push({ k: 'w:' + g + ':' + j, ti: 'Kata baru ' + tag + ' · ' + j, ic: 'seed', min: Math.max(4, c), vi: v.slice(a, a + c).map(x => L.vocab.indexOf(x)) }); a += c; } };
+  const size = 6; const add = (g, tag) => { const v = L.vocab.filter(x => x.g === g); for (let a = 0, j = 1; a < v.length; j++) { const left = v.length - a; const c = left <= size + 2 ? left : size; out.push({ k: 'w:' + g + ':' + j, ti: 'Kata baru ' + tag + ' · ' + j, ic: 'seed', min: c + 4, vi: v.slice(a, a + c).map(x => L.vocab.indexOf(x)) }); a += c; } };
   const D = kbBook(n).dialogs;
   D.forEach((d, j) => {
     add(d.k, 'dialog ' + (j + 1));
@@ -26044,6 +26044,7 @@ function hcUnits(n) {
   if (L.tf && L.tf.length) out.push({ k: 'baca', ti: 'Bacaan', ic: 'book', min: 6 });
   if (L.speak && L.speak.length) out.push({ k: 'obrol', ti: 'Ngobrol dengan Hacimi', ic: 'chat', min: 6 });
   if (HC_BAB[L.num]) out.push({ k: 'tw', ti: 'Taiwan sekarang', ic: 'sparkle', min: 4 });
+  if (HC_PLUS[L.num]) [1, 2].forEach(h => out.push({ k: 'plus:' + h, ti: 'Kosakata pelengkap · ' + h, ic: 'seed', min: 9, opt: h }));
   out.push({ k: 'cek', ti: 'Cek penguasaan', ic: 'target', min: 6 });
   return out;
 }
@@ -26054,7 +26055,7 @@ const hcUDone = (n, u) => { const v = (hcS().ch[n] || {})[u.k]; return v !== und
 const hcReList = n => { const c = hcS().ch[n]; return c && Array.isArray(c.re) ? c.re.filter(k => hcKc(k) < 0.8) : []; };
 const hcBare = p => String(p || '').normalize('NFD').replace(/[\u0300-\u0307\u0309-\u036f]/g, '').replace(/[^a-z\u0308]/gi, '').toLowerCase();
 const hcReUnit = () => ({ k: 're', ti: 'Perbaiki yang goyah', ic: 'refresh', min: 5 });
-function hcChStat(n) { const U = hcUnits(n); const d = U.filter(u => hcUDone(n, u)).length; const nx = U.find(u => !hcUDone(n, u)) || null, re = hcReList(n).length; return { U, d, n: U.length, pct: U.length ? d / U.length : 0, next: re && (re >= 6 || (nx && nx.k === 'cek')) ? hcReUnit() : nx, khatam: kbLessonDone(n) }; }
+function hcChStat(n) { const U = hcUnits(n), M = U.filter(u => !u.opt); const d = M.filter(u => hcUDone(n, u)).length; const nx = M.find(u => !hcUDone(n, u)) || null, re = hcReList(n).length; return { U, d, n: M.length, pct: M.length ? d / M.length : 0, next: re && (re >= 6 || (nx && nx.k === 'cek')) ? hcReUnit() : nx, khatam: kbLessonDone(n) }; }
 function hcCur() { const ls = hcLs(); const h = hcS(); const L0 = ls.find(L => L.n === h.last && !kbLessonDone(L.n)); if (L0) return L0.n; const L = ls.find(L => !kbLessonDone(L.n)); return L ? L.n : ls[ls.length - 1].n; }
 /* bagian Hacimi yang tuntas ikut mengisi langkah "Khatam Band A" (kosakata, dialog, grammar, bacaan) */
 function hcSyncKb(n) {
@@ -26129,17 +26130,17 @@ const hcMix = x => String(x).split(/([\u3400-\u9fff]+)/).map((q, i) => (i % 2 ? 
 function hcSeg(zh) {
   const s = String(zh || ''), out = []; let p = 0; HC_NMRE.lastIndex = 0; let m;
   while ((m = HC_NMRE.exec(s))) { if (m.index > p) out.push(...pbSeg(s.slice(p, m.index))); out.push({ t: m[0], wi: -1, han: 1, nm: [...m[0]].length === 1 ? 2 : 1 }); p = m.index + m[0].length; }
-  if (p < s.length) out.push(...pbSeg(s.slice(p))); return out;
+  if (p < s.length) out.push(...pbSeg(s.slice(p))); out.forEach((x, i) => { if (i && !x.nm && HC_SUR[x.t] && out[i - 1].t === '姓') out[i] = { t: x.t, wi: -1, han: 1, nm: 2 }; }); return out;
 }
 /* pinyin otomatis untuk kalimat yang tidak ada di buku (kalimat murid & hasil perbaikannya), lengkap dengan perubahan nada 不 dan 一 */
 function hcPyOf(zh) {
   const y = []; hcSeg(zh).filter(x => x.han).forEach(x => { if (x.nm) { let t0 = x.t; if (x.nm === 2) y.push(HC_SUR[t0]); else { const k = Object.keys(HC_NAMES).find(k => t0.endsWith(k)); const a = t0.slice(0, -k.length); if (a) y.push(...(HC_NAMES[a] || [HC_SUR[a]])); y.push(...HC_NAMES[k]); } } else { const w = x.wi >= 0 ? W[x.wi] : null, cs = [...x.t]; if (w && w.y && w.y.length === cs.length) y.push(...w.y); else cs.forEach(c => y.push(charPy(c) || '')); } });
   const al = [...zh], ix = al.map((c, i) => (isHan(c) ? i : -1)).filter(i => i >= 0), cs = ix.map(i => al[i]); if (y.length !== cs.length || y.some(a => !a)) return '';
-  return y.map((a, i) => { const nx = y[i + 1] && ix[i + 1] === ix[i] + 1 ? toneOfSyl(y[i + 1]) : 0; if (cs[i] === '不' && nx === 4) return 'bú'; if (cs[i] === '一' && !/[第期拜週]/.test(cs[i - 1] || '') && !/[一二三四五六七八九十零月號]/.test(cs[i + 1] || '') && !/[十百零]/.test(cs[i - 1] || '')) return nx === 4 || cs[i + 1] === '個' ? 'yí' : nx ? 'yì' : 'yī'; return a; }).join(' ');
+  return y.map((a, i) => { if (cs[i] === '得' && (i === 0 || /[我你妳他她們定也就都還]/.test(cs[i - 1])) && !/[很不到]/.test(cs[i + 1] || '')) return 'děi'; const nx = y[i + 1] && ix[i + 1] === ix[i] + 1 ? toneOfSyl(y[i + 1]) : 0; if (cs[i] === '不' && nx === 4) return 'bú'; if (cs[i] === '一' && !/[第期拜週]/.test(cs[i - 1] || '') && !/[一二三四五六七八九十零月號]/.test(cs[i + 1] || '') && !/[十百零]/.test(cs[i - 1] || '')) return nx === 4 || cs[i + 1] === '個' ? 'yí' : nx ? 'yì' : 'yī'; return a; }).join(' ');
 }
 function hcParse(zh, o = {}) {
   const toks = hcSeg(zh).filter(x => x.han).map(x => { const w = x.wi >= 0 ? W[x.wi] : null; const m = x.nm ? (x.nm === 2 ? hcL('marga', 'surname') : hcL('nama orang', 'name')) : w ? shortMean(wMean(w)) : [...x.t].map(c => charMean(c)).filter(Boolean).join(' + '); return `<span class="hc-tk"${x.wi >= 0 ? ` data-a="word" data-v="${x.wi}" role="button" tabindex="0"` : ''}><b class="hz">${esc(x.t)}</b><i>${esc(m || '—')}</i></span>`; }).join('');
-  const ps = hcPats(zh, o.num, o.max || 3);
+  let ps = hcPats(zh, o.num, o.seen ? 9 : o.max || 3); if (o.seen) { ps = ps.filter(p => !o.seen.has(p[1]) && p[2] >= (o.num || 1) - 1).slice(0, o.max || 1); ps.forEach(p => o.seen.add(p[1])); }
   return `<div class="hc-tks">${toks}</div>${ps.length ? `<div class="hc-why"><b>${hcL('Kenapa begini?', 'Why like this?')}</b>${ps.map(p => `<p><span class="hc-pat hz">${esc(hcPt(p[1]))}</span> ${esc(hcL(p[3], p[4]))}</p>`).join('')}</div>` : ''}`;
 }
 const hcSent = (zh, py, tr, o = {}) => `<div class="hc-sent">${hcSpk(zh)}<div><div class="hc-zh">${hcRuby(zh, py)}</div><div class="hc-tr">${esc(tr || '')}</div></div></div>${o.parse ? hcParse(zh, o) : ''}`;
@@ -26149,13 +26150,12 @@ function hcSame(L, v) { return L.vocab.filter(x => x !== v && x.pos === v.pos); 
 /* kartu kata: arti → logika huruf → cara pakai → nada → contoh dibedah → versi Taiwan */
 function hcWordHTML(n, v, deep) {
   const L = KL(n); const cs = [...v.hz].filter(isHan); const ps = hcPos(v.pos); const y = v.y && v.y.length === cs.length ? v.y : hcSylls(v.py);
-  const lg = cs.length > 1 ? `<div class="hc-lg">${cs.map((c, k) => `<button class="hc-ch" data-a="char" data-v="${c}"><b class="hz">${c}</b><i class="py t${toneOfPy(y[k])}">${esc(y[k] || '')}</i><small>${esc(charMean(c) || '')}</small></button>`).join('<span class="hc-plus">+</span>')}</div>` : (typeof charStory === 'function' && charStory(cs[0]) ? `<p class="hc-note">${esc(charStory(cs[0]))}</p>` : '');
+  const lg = cs.length > 1 ? `<div class="hc-lg">${cs.map((c, k) => `<button class="hc-ch" data-a="char" data-v="${c}"><b class="hz">${c}</b><i class="py t${toneOfPy(y[k])}">${esc(y[k] || '')}</i><small>${esc(charMean(c) || '')}</small></button>`).join('<span class="hc-plus">+</span>')}</div>` : '';
   const cn = HC_CN[v.hz]; const later = deep ? hcLs().filter(x => x.n !== n && kbBook(x.n).dialogs.some(d => d.lines.some(l => l.zh.includes(v.hz)))).map(x => x.num) : [];
-  return `<div class="hc-word"><div class="hc-big hz">${esc(v.hz)}</div><div class="hc-wpy">${y.map(s => `<span class="py t${toneOfPy(s)}">${esc(s)}</span>`).join(' ')} ${hcSpk(v.hz)}<button class="hc-spk" data-a="hcslow" data-v="${esc(v.hz)}" aria-label="${esc(t('Pelan'))}">${ICON('slow')}</button></div><div class="hc-mean">${esc(hcTr(v))}</div></div>
-  ${lg}${ps ? `<p class="hc-use"><b>${esc(hcL(ps[0], ps[1]))}</b> ${esc(hcL(ps[2], ps[3]))}</p>` : ''}
-  ${deep || HC.pc !== 'ringkas' ? `<p class="hc-note"><b>${hcL('Nada', 'Tones')}:</b> ${hcToneTip(y, v.hz)}</p>` : ''}
-  ${v.ex ? hcSent(v.ex.zh, v.ex.py, hcTr(v.ex), { parse: deep || HC.pc === 'pelan', num: L.num, max: 2 }) : ''}
+  return `<div class="hc-word"><div class="hc-big hz">${esc(v.hz)}</div><div class="hc-wpy">${y.map(s => `<span class="py t${toneOfPy(s)}">${hcToneSvg(toneOfPy(s))}${esc(s)}</span>`).join(' ')} ${hcSpk(v.hz)}<button class="hc-spk" data-a="hcslow" data-v="${esc(v.hz)}" aria-label="${esc(t('Pelan'))}">${ICON('slow')}</button></div><div class="hc-mean">${esc(hcTr(v))}</div></div>
+  ${lg}${v.ex ? hcSent(v.ex.zh, v.ex.py, hcTr(v.ex), deep ? { parse: 1, num: L.num, max: 2 } : {}) : ''}
   ${cn ? `<p class="hc-note"><b>Taiwan:</b> ${hcL('di sini orang bilang', 'people here say')} <span class="hz">${esc(v.hz)}</span>; ${hcL('di Tiongkok', 'in China it is')} <span class="hz">${esc(cn)}</span>.</p>` : ''}
+  ${deep ? `${cs.filter(c => HC_HZ[c] || charStory(c)).slice(0, 3).map(c => hcShape(c, { twin: false })).join('')}${ps ? `<p class="hc-use"><b>${esc(hcL(ps[0], ps[1]))}</b> ${esc(hcL(ps[2], ps[3]))}</p>` : ''}<p class="hc-note"><b>${hcL('Nada', 'Tones')}:</b> ${hcToneTip(y, v.hz)}</p>` : ''}
   ${later.length ? `<p class="hc-note">${hcL('Kata ini muncul lagi di Bab ', 'You will meet it again in Chapter ')}${later.slice(0, 5).join(', ')}.</p>` : ''}`;
 }
 
@@ -26178,6 +26178,9 @@ function hcQWord(n, v, mode) {
     if (share.length) return hcL(`Wajar tertukar, keduanya punya ${share.join('、')}. Bedanya: ${x.hz} = ${hcTr(x)}, sedangkan ${v.hz} = ${hcTr(v)}.`, `Easy to mix up, both contain ${share.join('、')}. ${x.hz} = ${hcTr(x)}, but ${v.hz} = ${hcTr(v)}.`);
     if (mode === 'cloze' && x.pos !== v.pos) { const a = hcPos(x.pos), b = hcPos(v.pos); if (a && b) return hcL(`Tempat kosong itu butuh ${b[0]}, sedangkan ${x.hz} adalah ${a[0]}.`, `The gap needs a ${b[1]}, but ${x.hz} is a ${a[1]}.`); }
     return hcL(`${x.hz} (${x.py}) artinya ${hcTr(x)}.`, `${x.hz} (${x.py}) means ${hcTr(x)}.`); };
+  q.hint = k => { const x = o[k], cs = [...v.hz].filter(isHan), ans = hcTr(v).toLowerCase(); const low = c => (charMean(c) || '').toLowerCase().split(/[,;(/]/).map(z => z.trim()).filter(Boolean), an0 = ans.split(/[,;(/]/)[0].trim(); const open = cs.length > 1 && !cs.some(c => low(c).some(m => ans.includes(m) || m.includes(an0))); const ex = v.ex && v.ex.zh.length <= 22 ? v.ex.zh : '';
+    return mode === 'mean' || mode === 'hear' ? hcL(`Itu arti dari ${x.hz}. `, `That is ${x.hz}. `) + (open ? hcL('Coba dari hurufnya: ', 'Try the characters: ') + cs.map(c => c + ' (' + (charMean(c) || '?') + ')').join(' + ') + '.' : ex ? hcL('Ingat kalimat ini: ', 'Remember this sentence: ') + ex : hcL('Yang ini dibaca ', 'This one is read ') + v.py + '.')
+      : mode === 'hz' ? hcL(`${x.hz} artinya ${hcTr(x)}. Yang dicari dibaca ${v.py}.`, `${x.hz} means ${hcTr(x)}. The one you need is read ${v.py}.`) : hcL(`${x.hz} artinya ${hcTr(x)}. Yang dicari artinya “${hcTr(v)}”.`, `${x.hz} means ${hcTr(x)}. You need “${hcTr(v)}”.`); };
   return q;
 }
 function hcQMcq(n, m, kc) {
@@ -26186,8 +26189,10 @@ function hcQMcq(n, m, kc) {
     why: () => `<p>${esc(hcTr(m.why))}</p>${hcSent(full, '', hcTr(m.tr), { parse: 1, num: L.num, max: 2 })}`,
     diag: k => { const x = o[k][0]; const wi = pbWi(x); return wi >= 0 ? hcL(`${x} artinya “${shortMean(wMean(W[wi]))}”, jadi tidak cocok dengan maksud kalimat ini.`, `${x} means “${shortMean(wMean(W[wi]))}”, which does not fit here.`) : hcL(`${x} tidak cocok dengan pola kalimat ini.`, `${x} does not fit this pattern.`); } };
 }
+/* nama orang tidak dipecah per huruf */
+function hcChunks(z) { const sg = hcSeg(z); if (!sg.some(x => x.nm)) return pbChunks(z); const o = []; let c = ''; const fl = () => { if (c) o.push(...pbChunks(c)); c = ''; }; sg.forEach(x => { if (x.nm) { fl(); o.push(x.t); } else c += x.t; }); fl(); return o.length < 3 ? sg.map(x => x.t) : o; }
 function hcQBuild(n, zh, py, tr, kc, chunks, endX) {
-  const clean = zh.replace(/[。！？!?.]+$/, ''); if (!chunks && /[^㐀-鿿]/.test(clean)) return null; const ch = (chunks || pbChunks(clean)).filter(Boolean); if (ch.length < 3 || ch.length > 8 || (!chunks && ch.join('') !== clean)) return null; let s = shuffle(ch.map((x, k) => ({ x, k }))); if (s.every((o, k) => o.k === k)) s = s.reverse();
+  const clean = zh.replace(/[。！？!?.]+$/, ''); if (!chunks && /[^㐀-鿿]/.test(clean)) return null; const ch = (chunks || hcChunks(clean)).filter(Boolean); if (ch.length < 3 || ch.length > 8 || (!chunks && ch.join('') !== clean)) return null; let s = shuffle(ch.map((x, k) => ({ x, k }))); if (s.every((o, k) => o.k === k)) s = s.reverse();
   return { t: 'build', kc, ty: 'build', ask: hcL('Susun kalimatnya', 'Build the sentence'), big: esc(tr), ch, pool: s, pick: [], end: endX || (zh.match(/[。！？!?]+$/) || ['。'])[0], say: zh, why: () => hcSent(zh, py, tr, { parse: 1, num: KL(n) ? KL(n).num : 0 }),
     diag: got => { let j = 0; while (j < ch.length && got[j] === ch[j]) j++; const x = ch[j] || ''; const wi = pbWi(x); const ps = wi >= 0 ? hcPos(W[wi].o) : null; return hcL(`Bagian depannya ${j ? 'sudah benar sampai “' + ch.slice(0, j).join('') + '”' : 'perlu diubah'}. Sesudah itu seharusnya “${x}”.${ps ? ' ' + ps[2] : ''}`, `${j ? 'Correct up to “' + ch.slice(0, j).join('') + '”' : 'The start needs changing'}. Next should be “${x}”.${ps ? ' ' + ps[3] : ''}`); } };
 }
@@ -26209,21 +26214,13 @@ function hcWarm(n, k) {                                                         
   return pool.map(x => [x, hcKc('w:' + x[1].hz) + (S.cards[x[1].wid] ? recallProb(x[1].wid) : 0) + Math.random() * 0.2]).sort((a, b) => a[1] - b[1]).slice(0, k).map(([x]) => hcQWord(x[0], x[1]));
 }
 function hcBuild(n, u) {
-  const L = KL(n), B = HC_BAB[L.num], out = []; HC.pc = hcPace(); const nm = S.name ? ', ' + esc(S.name) : '';
+  const L = KL(n), B = HC_BAB[L.num], out = []; HC.pc = hcPace(); if (u.xi !== undefined) { hcTeachGram(n, L, null, out, HC_AJX[u.xi], 'x:' + u.xi); return out; } if (u.opt) { hcTeachWords(n, L, { plus: hcPlusV(L.num, u.opt) }, out); return out; } const nm = S.name ? ', ' + esc(S.name) : '';
   if (u.k === 'buka') {
-    out.push(hcSay(`<h3><span class="hz">${esc(L.title.zh)}</span></h3><p class="hc-py2">${esc(L.title.py)} · ${esc(hcTr(L.title))}</p><p>${B ? esc(hcL(...B.hook)) : ''}</p><p><b>${hcL('Setelah bab ini', 'After this chapter')}:</b> ${esc(hcTr(L.goal).replace(/^(Setelah pelajaran ini|After this lesson)\s*/i, ''))}</p>`, { ex: 'wave', g: 'wave', b: hcL(`Halo${nm}! Bab ${L.num} kita mulai pelan-pelan ya.`, `Hi${nm}! Let’s start Chapter ${L.num}.`), say: L.title.zh }));
-    const w = hcWarm(n, 3); if (w.length) { out.push(hcSay(`<p>${hcL('Tiga pertanyaan dari bab sebelumnya dulu. Mengingat ulang sebentar membuat pelajaran baru lebih mudah menempel.', 'Three questions from earlier chapters first. A quick recall makes new material stick.')}</p>`, { ex: 'think', b: hcL('Pemanasan dulu!', 'Warm-up first!') })); out.push(...w); }
-    if (B) out.push(hcSay(`<h3>${hcL('Jebakan bab ini', 'Watch out for this')}</h3><p>${esc(hcL(...B.trap))}</p><p class="hc-note">${hcL('Ini kesalahan yang paling sering dibuat orang Indonesia di bab ini. Kalau dari awal kamu sudah tahu, separuh masalahnya hilang.', 'This is the most common slip in this chapter. Knowing it early solves half the problem.')}</p>`, { ex: 'wow', g: 'point', b: hcL('Simpan ini baik-baik.', 'Keep this in mind.') }));
-    out.push(hcSay(`<h3>${hcL('Rencana kita', 'Our plan')}</h3><ol class="hc-ol">${hcUnits(n).slice(1).reduce((a, x) => { const g = x.k[0] === 'w' ? hcL('Kata baru, 6 per bagian', 'New words, 6 at a time') : x.k[0] === 'g' ? hcL('Pola kalimat, satu per satu', 'Patterns, one by one') : x.k[0] === 'd' ? hcL('Dialog dibedah baris demi baris', 'Dialogues, line by line') : t(x.ti); if (!a.includes(g)) a.push(g); return a; }, []).map(x => `<li>${esc(x)}</li>`).join('')}</ol>`, { ex: 'joy', b: hcL('Santai, satu bagian cuma beberapa menit.', 'Relax, each part takes only minutes.') }));
+    hcTeachOpen(n, L, B, out, nm);
   } else if (u.vi) {
-    const V = u.vi.map(i => L.vocab[i]); const grp = HC.pc === 'pelan' ? 2 : 3;
-    out.push(hcSay(`<p>${hcL('Kata yang akan kita kuasai', 'Words we will master')}:</p><div class="hc-chips">${V.map(v => `<span class="hz">${esc(v.hz)}</span>`).join('')}</div>`, { ex: 'happy', b: hcL(V.length + ' kata. Dengar, tiru, lalu kutanya.', V.length + ' words. Listen, repeat, then I’ll quiz you.') }));
-    for (let a = 0; a < V.length; a += grp) {
-      const g = V.slice(a, a + grp); g.forEach((v, j) => { const kn = hcKc('w:' + v.hz) > 0.8 && v.wid !== undefined && pbKnown(v.wid); if (kn && HC.pc === 'ringkas') return; out.push(hcSay(hcWordHTML(n, v), { w: v, n, say: v.hz, ex: ['happy', 'joy', 'wow'][(a + j) % 3], g: j === 0 ? 'point' : 'nod', b: hcL('Tirukan keras-keras: ', 'Say it out loud: ') + v.hz, more: () => hcWordHTML(n, v, 1) })); });
-      shuffle(g).forEach(v => out.push(hcQWord(n, v, hcKc('w:' + v.hz) < 0.45 ? 'mean' : undefined)));
-    }
-    shuffle(V).slice(0, Math.min(4, V.length)).forEach(v => out.push(hcQWord(n, v, v.ex && v.ex.zh.includes(v.hz) ? 'cloze' : 'hz')));
+    hcTeachWords(n, L, u, out);
   } else if (u.gi !== undefined) {
+    if (HC_AJ[L.num + '.' + u.gi]) { hcTeachGram(n, L, u.gi, out); return out; }
     const g = L.grammar[u.gi], ex = g.ex.flatMap(hcSplitAB), qs = hcGramQs(n, u.gi);
     const key = HC_PAT.filter(p => ex.length && p[0].test(ex[0].zh) && [...p[1]].some(c => isHan(c) && g.form.includes(c)))[0];
     out.push(hcSay(`<h3>${esc(hcTr(g.t))}</h3>${hcFormEx(g.form) ? '' : `<div class="hc-form">${hcForm(g.form.replace(/^A\.\s+/, ''))}</div>`}<p>${esc(hcTr(g.note))}</p>`, { ex: 'happy', g: 'point', b: hcFormEx(g.form) ? hcL('Pola baru. Baca pelan-pelan, lalu lihat contohnya.', 'A new pattern. Read slowly, then see the example.') : hcL('Ini rumusnya. Yang berwarna tidak pernah berubah.', 'Here is the formula. The coloured part never changes.'), more: () => `${g.table && g.table.length > 1 ? `<div class="hc-tb">${g.table.filter(r => r.length > 1).map((r, k) => `<div class="${k ? '' : 'h'}">${r.map(c => `<span class="hz">${esc(c)}</span>`).join('')}</div>`).join('')}</div>` : ''}${key ? `<p class="hc-why"><b class="hz">${esc(hcPt(key[1]))}</b> ${esc(hcL(key[3], key[4]))}</p>` : ''}` }));
@@ -26234,7 +26231,8 @@ function hcBuild(n, u) {
   } else if (u.dk) {
     const D = kbDlg(n, u.dk), ls = D.lines.filter(x => x.sp); const pl = D.place ? hcTr(D.place) : '';
     out.push(hcSay(`<h3><span class="hz">${esc(D.label)}</span>${pl ? ' · ' + esc(pl) : ''}</h3><p>${hcL('Pertama, dengarkan saja tanpa membaca. Tangkap siapa yang bicara dan soal apa. Tidak perlu paham semuanya.', 'First just listen without reading. Catch who is speaking and about what.')}</p><button class="btn sec" data-a="hcdlg">${ICON('headphone')} ${hcL('Putar dialognya', 'Play the dialogue')}</button>`, { ex: 'happy', b: hcL('Telinga dulu, mata belakangan.', 'Ears first, eyes later.') }));
-    const step = HC.pc === 'ringkas' ? 2 : 1; for (let a = 0; a < ls.length; a += step) { const g = ls.slice(a, a + step); out.push(hcSay(g.map(x => `<div class="hc-who hz">${esc(x.sp)}</div>${hcSent(x.zh, x.py, hcTr(x), { parse: 1, num: L.num, max: 2 })}`).join(''), { say: g.map(x => x.zh).join(' '), ex: ['happy', 'joy', 'think', 'wow'][a % 4], b: '', prog: (a + 1) + '/' + ls.length })); 
+    const gist = hcQGist(n, u.dk, ls); if (gist) out.push(gist); const seen = new Set();
+    const step = HC.pc === 'ringkas' ? 2 : 1; for (let a = 0; a < ls.length; a += step) { const g = ls.slice(a, a + step); out.push(hcSay(g.map(x => hcLine(x, L, seen)).join(''), { say: g.map(x => x.zh).join(' '), ex: ['happy', 'joy', 'think', 'wow'][a % 4], b: a ? '' : hcL('Baca, tebak artinya, baru buka.', 'Read, guess, then open it.'), prog: (a + 1) + '/' + ls.length }));
       if (a > 0 && a % 3 === 2 && ls[a + step]) { const right = ls[a + step], oth = shuffle(ls.filter(x => x !== right && x.zh !== right.zh)).slice(0, 2), o = shuffle([right, ...oth]); if (oth.length === 2) out.push({ t: 'q', kc: 'd:' + n + ':' + u.dk, ty: 'lq', ask: hcL('Menurutmu, apa balasan berikutnya?', 'What do you think comes next?'), big: `<span class="hz">${esc(ls[a].sp)}：${esc(g[g.length - 1].zh)}</span>`, opts: o.map(x => `<span class="hz">${esc(x.zh)}</span>`), a: o.indexOf(right), say: right.zh, why: () => `<p>${hcL('Jawabannya menyambung isi kalimat sebelumnya:', 'It follows from the line before:')}</p>${hcSent(right.zh, right.py, hcTr(right))}`, diag: k => hcL(`Kalimat itu artinya “${hcTr(o[k])}”. Tidak menyambung dengan yang baru diucapkan ${ls[a].sp}.`, `That means “${hcTr(o[k])}”, which does not follow.`) }); } }
     const me = ls.find(x => x.sp !== ls[0].sp) || ls[0]; ls.filter(x => x.sp === me.sp && [...x.zh].length <= 22).slice(0, 3).forEach((x, k) => out.push({ t: 'speak', zh: x.zh, py: x.py, tr: hcTr(x), kc: 'd:' + n + ':' + u.dk, role: k === 0 ? me.sp : '', cue: ls[Math.max(0, ls.indexOf(x) - 1)] }));
   } else if (u.k === 'baca') {
@@ -26250,10 +26248,10 @@ function hcBuild(n, u) {
     const l = hcReList(n).sort((a, b) => hcKc(a) - hcKc(b)).slice(0, HC.pc === 'pelan' ? 5 : 7); const ws = l.filter(k => k[0] === 'w').map(k => L.vocab.find(v => v.hz === k.slice(2))).filter(Boolean), gi = l.filter(k => k[0] === 'g').map(k => +k.split(':')[2]).filter(i => L.grammar[i]); HC.reNow = l;
     out.push(hcSay(`<p>${hcL('Ini yang tadi masih tertukar', 'These got mixed up earlier')}:</p><div class="hc-chips">${[...ws.map(v => v.hz), ...gi.map(i => hcTr(L.grammar[i].t))].map(x => `<span>${hcMix(x)}</span>`).join('')}</div><p>${hcL('Mengulang tes tanpa belajar lagi tidak ada gunanya, jadi kujelaskan dulu dengan cara yang berbeda.', 'Repeating a test without relearning is pointless, so let me explain them another way first.')}</p>`, { ex: 'happy', g: 'nod', b: hcL('Kita bereskan ini dulu, pelan-pelan.', 'Let’s fix these first, slowly.') }));
     for (let a = 0; a < ws.length; a += 2) { const g = ws.slice(a, a + 2); g.forEach(v => { const near = L.vocab.filter(x => x !== v && x.py && v.py && ([...x.hz].some(c => v.hz.includes(c)) || hcBare(x.py) === hcBare(v.py))).slice(0, 2); out.push(hcSay(hcWordHTML(n, v, 1) + (near.length ? `<p class="hc-note">${hcL('Jangan tertukar dengan', 'Don’t mix up with')} ${near.map(x => `<span class="hz">${esc(x.hz)}</span> (${esc(x.py)}, ${esc(hcTr(x))})`).join(', ')}.</p>` : ''), { w: v, n, say: v.hz, ex: 'think', b: hcL('Perhatikan bagian hurufnya, lalu ucapkan: ', 'Look at its parts, then say: ') + v.hz })); }); shuffle(g).forEach(v => out.push(hcQWord(n, v, 'mean'))); shuffle(g).forEach(v => out.push(hcQWord(n, v, 'hz'))); }
-    gi.forEach(i => { const g = L.grammar[i], ex = g.ex.flatMap(hcSplitAB), x = ex[ex.length - 1]; const chars = [...new Set([...g.form].filter(isHan))], vs = HC_VS.find(z => z[0].some(q => q.length <= 2 && [...q].every(c => chars.includes(c)))); out.push(hcSay(`<h3>${esc(hcTr(g.t))}</h3>${hcFormEx(g.form) ? '' : `<div class="hc-form">${hcForm(g.form.replace(/^A\.\s+/, ''))}</div>`}<p>${esc(hcTr(g.note))}</p>${x ? hcSent(x.zh, x.py, x.tr, { parse: 1, num: L.num }) : ''}`, { say: x && x.zh, ex: 'think', g: 'point', b: hcL('Kali ini lewat contoh yang lain.', 'This time with another example.') })); if (vs) out.push(hcSay(hcVsHTML(vs), { ex: 'wow', b: hcL('Ini pasangan yang paling sering tertukar.', 'This is the pair people mix up most.') })); out.push(...shuffle(hcGramQs(n, i)).slice(0, 2)); });
+    gi.forEach(i => hcTeachAgain(n, L, i, out));
   } else {                                                                                 // cek penguasaan: dicampur, yang paling lemah dulu
     const wk = shuffle(L.vocab).sort((a, b) => hcKc('w:' + a.hz) - hcKc('w:' + b.hz)).slice(0, 4).map(v => hcQWord(n, v, v.ex && v.ex.zh.includes(v.hz) && hcKc('w:' + v.hz) > 0.4 ? 'cloze' : 'hz'));
-    const gk = L.grammar.map((g, i) => [i, hcKc('g:' + n + ':' + i)]).sort((a, b) => a[1] - b[1]).slice(0, 4).map(([i]) => shuffle(hcGramQs(n, i))[0]).filter(Boolean); const dl = hcQMcq(n, shuffle(L.mcq)[0]);
+    const gk = L.grammar.map((g, i) => [i, hcKc('g:' + n + ':' + i)]).sort((a, b) => a[1] - b[1]).slice(0, 4).map(([i], k) => (k % 2 && hcQTrap(n, i)) || shuffle(hcGramQs(n, i))[0] || hcQTrap(n, i)).filter(Boolean); const dl = hcQMcq(n, shuffle(L.mcq)[0]);
     out.push(hcSay(`<p>${hcL('Sekitar 9 soal campuran. Aku pilih dari bagian yang paling sering kamu ragukan. Yang salah langsung kita bahas dan kutanyakan lagi.', 'About 9 mixed questions, chosen from what you are least sure about. We will go over any mistakes right away.')}</p>`, { ex: 'joy', b: hcL('Saatnya buktikan!', 'Time to prove it!') })); const a = shuffle(wk), b = shuffle([...gk, dl]); for (let k = 0; k < Math.max(a.length, b.length); k++) { if (a[k]) out.push(a[k]); if (b[k]) out.push(b[k]); }
   }
   return out;
@@ -26261,33 +26259,44 @@ function hcBuild(n, u) {
 
 /* ---------- jalannya kelas ---------- */
 function hcStart(n, uk) {
-  const u = uk === 're' && hcReList(n).length ? hcReUnit() : hcUnits(n).find(x => x.k === uk) || hcChStat(n).next; if (!u) return; hushAll(); hcS().last = n; save();
+  const u = /^x:\d+$/.test(uk) && HC_AJX[+uk.slice(2)] ? hcXUnit(+uk.slice(2)) : uk === 're' && hcReList(n).length ? hcReUnit() : hcUnits(n).find(x => x.k === uk) || hcChStat(n).next; if (!u) return; hushAll(); hcS().last = n; save();
   Object.assign(HC, { v: 'kelas', n, u, beats: [], i: 0, ans: null, more: 0, okN: 0, qN: 0, miss: [], fin: null, t0: Date.now(), qa: [] }); HC.beats = hcBuild(n, u); hcEnter();
 }
 const hcBeat = () => HC.beats[HC.i] || null;
 function hcEnter() {
   const b = hcBeat(); HC.ans = null; HC.more = 0; HC.t0 = Date.now();
-  if (b) { if (b.t === 'say') { HC.expr = b.ex || 'happy'; HC.bub = b.b || ''; if (b.w && b.w.wid !== undefined && !S.cards[b.w.wid]) { introduce(b.w.wid); dayRec().new++; } } else { HC.expr = b.t === 'speak' ? 'joy' : b.t === 'free' ? 'happy' : 'think'; HC.bub = b.t === 'free' ? `${HC.react || ''}<span class="hz">${esc(b.q.q)}</span> <small>${esc(b.q.qpy)}</small>` : b.t === 'speak' ? (b.role ? hcL(`Kita main peran. Kamu jadi ${b.role}!`, `Role-play: you are ${b.role}!`) : hcL('Giliranmu bicara!', 'Your turn to speak!')) : b.ask; b.pick = []; b.bad = -1; } }
+  if (b) { if (b.t === 'say') { HC.expr = b.ex || 'happy'; HC.bub = b.b || ''; if (b.w && b.w.wid !== undefined && !S.cards[b.w.wid]) { introduce(b.w.wid); dayRec().new++; } if (b.hz) { const m = hcSeenHz(); b.hz.forEach(c => { m[c] = 1; }); } } else { HC.expr = b.t === 'speak' ? 'joy' : b.t === 'free' ? 'happy' : 'think'; HC.bub = b.t === 'free' && b.q.pr ? hcL('Giliranmu! Tulis kalimat tentang dirimu.', 'Your turn! Write one about yourself.') : b.t === 'free' ? `${HC.react || ''}<span class="hz">${esc(b.q.q)}</span> <small>${esc(b.q.qpy)}</small>` : b.t === 'speak' ? (b.role ? hcL(`Kita main peran. Kamu jadi ${b.role}!`, `Role-play: you are ${b.role}!`) : hcL('Giliranmu bicara!', 'Your turn to speak!')) : b.ask; b.pick = []; b.bad = -1; } }
   hcPaint(); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
   if (b && b.g) hcGest(b.g); const au = b && (b.t === 'say' ? b.say : b.t === 'q' || b.t === 'free' ? b.auto : b.t === 'speak' ? (b.cue && b.cue.zh !== b.zh ? b.cue.zh : b.zh) : ''); if (au && S.settings.autoplay !== false) { clearTimeout(HC.st); HC.st = setTimeout(() => hcSpeak(au), 420); }
 }
-function hcAnswer(ok, k) {
-  const b = hcBeat(); if (!b || HC.ans) return; const ms = Date.now() - HC.t0; HC.ans = { ok, k }; HC.win.push(ok ? 1 : 0); if (HC.win.length > 8) HC.win.shift();
-  if (!b.redo) { HC.qN++; if (ok) HC.okN++; } hcKc(b.kc, ok, b.redo); try { recAnswer(b.ty || 'mc_mean', ok, ms); } catch (e) {}
+function hcScore(b, ok) {
+  const ms = Date.now() - HC.t0; HC.win.push(ok ? 1 : 0); if (HC.win.length > 8) HC.win.shift();
+  if (!b.redo) { HC.qN++; if (ok) HC.okN++; } hcKc(b.kc, ok, b.redo || (b.opts && b.opts.length === 2)); try { recAnswer(b.ty || 'mc_mean', ok, ms); } catch (e) {}
   const day = dayRec(); day[ok ? 'ok' : 'bad']++; if (b.ty === 'listen' && ok) day.listen = (day.listen || 0) + 1; if (b.t === 'build' || b.ty === 'cloze') day.sent = (day.sent || 0) + 1;
   if (b.wi !== undefined && !b.redo) grade(b.wi, ok, ms > 9000 ? 'slow' : 'fast');
-  if (ok) { addXP(b.t === 'build' ? 6 : 4); FX.play('ok'); } else { FX.play('bad'); HC.miss.push(b.kc); /* tanya lagi setelah 2–3 langkah, dengan bentuk soal yang berbeda */
-    let r = null; if (b.v) r = hcQWord(b.n, b.v, b.mode === 'mean' ? 'hz' : 'mean'); else if (b.t === 'build') r = Object.assign({}, b, { pool: shuffle(b.pool.slice()), pick: [] }); else if (b.t === 'free') r = null; else if (!b.fix) { const ix = shuffle(b.opts.map((_, j) => j)); r = Object.assign({}, b, { opts: ix.map(j => b.opts[j]), a: ix.indexOf(b.a), diag: j => b.diag(ix[j]) }); }
-    if (r && (b.rn || 0) < 2) { r.redo = 1; r.rn = (b.rn || 0) + 1; HC.beats.splice(Math.min(HC.beats.length, HC.i + 3), 0, r); } }
+  if (ok) { addXP(b.t === 'build' ? 6 : 4); } else { HC.miss.push(b.kc); /* tanya lagi setelah 2–3 langkah, dengan bentuk soal yang berbeda */
+    let r = null; if (b.v) r = hcQWord(b.n, b.v, b.mode === 'mean' ? 'hz' : 'mean'); else if (b.t === 'build') r = Object.assign({}, b, { pool: shuffle(b.pool.slice()), pick: [] }); else if (b.t === 'free') r = null; else if (!b.fix) { const ix = shuffle(b.opts.map((_, j) => j)); r = Object.assign({}, b, { opts: ix.map(j => b.opts[j]), a: ix.indexOf(b.a), diag: j => b.diag(ix[j]), hint: b.hint && (j => b.hint(ix[j])) }); }
+    if (r && (b.rn || 0) < 2) { delete r.try; r.redo = 1; r.rn = (b.rn || 0) + 1; HC.beats.splice(Math.min(HC.beats.length, HC.i + 3), 0, r); } }
   const pc = hcPace(); if (pc !== HC.pc) { HC.pc = pc; HC.note = pc === 'pelan' ? hcL('Aku pelankan temponya dan tambah penjelasan ya.', 'I’ll slow down and explain more.') : pc === 'ringkas' ? hcL('Kamu cepat paham! Penjelasannya kuringkas.', 'You’re quick! I’ll keep it shorter.') : ''; } else HC.note = '';
   /* sudah jelas menguasai → soal mudah berikutnya untuk butir yang sama dilewati */
   if (ok && pc === 'ringkas' && hcKc(b.kc) > 0.9) { const j = HC.beats.findIndex((x, q) => q > HC.i + 1 && x.t === 'q' && x.kc === b.kc && !x.redo); if (j > 0 && HC.beats.slice(HC.i + 1).filter(x => x.t !== 'say').length > 3) HC.beats.splice(j, 1); }
-  HC.expr = ok ? 'joy' : 'oops'; HC.bub = ok ? hcPraise() : hcL('Tidak apa-apa, justru di sini kita belajar.', 'No problem, this is where we learn.'); hcGest(ok ? (Math.random() < 0.35 ? 'jump' : 'nod') : 'shake'); checkQuests(); save(); hcPaint(); if (b.say) { clearTimeout(HC.st); HC.st = setTimeout(() => hcSpeak(b.say), 650); }
+}
+/* pilihan ganda: salah pertama tidak langsung dibocorkan, tapi diberi petunjuk dan satu kesempatan lagi */
+function hcPick(k) {
+  const b = hcBeat(); if (!b || HC.ans || b.try === k) return; const ok = k === b.a;
+  if (!ok && !b.guess && !b.fix && b.opts.length > 2 && b.try === undefined) { hcScore(b, false); b.try = k; FX.play('bad'); HC.expr = 'think'; HC.bub = hcL('Hampir. Baca petunjuknya, lalu coba sekali lagi.', 'Almost. Read the hint and try once more.'); hcGest('point'); save(); return hcPaint(); }
+  hcAnswer(ok, k);
+}
+function hcAnswer(ok, k) {
+  const b = hcBeat(); if (!b || HC.ans) return; HC.ans = { ok, k }; if (!b.guess && b.try === undefined) hcScore(b, ok); else if (b.guess) { HC.note = ''; addXP(2); }
+  FX.play(ok ? 'ok' : b.guess ? 'tap' : 'bad');
+  HC.expr = ok ? 'joy' : b.guess ? 'wow' : 'oops'; HC.bub = b.guess ? (ok ? hcL('Tebakanmu tepat!', 'Good guess!') : hcL('Menebak dulu bikin lebih ingat. Sekarang lihat kenapa.', 'Guessing first helps you remember. Now see why.')) : ok ? (b.try !== undefined ? hcL('Nah, itu dia! Petunjuknya terpakai.', 'There it is! The hint helped.') : hcPraise()) : hcL('Tidak apa-apa, justru di sini kita belajar.', 'No problem, this is where we learn.'); hcGest(ok ? (Math.random() < 0.35 ? 'jump' : 'nod') : b.guess ? 'point' : 'shake'); checkQuests(); save(); hcPaint(); if (b.say) { clearTimeout(HC.st); HC.st = setTimeout(() => hcSpeak(b.say), 650); }
 }
 /* jawaban bebas: diperiksa polanya, lalu dibahas; bukan dicocokkan huruf demi huruf */
 function hcFree(raw) {
   const b = hcBeat(); if (!b || b.t !== 'free' || HC.ans) return; const v = String(raw || '').trim().slice(0, 80); if (!/[㐀-鿿]/.test(v)) { toast(hcL('Tulis dengan hanzi, atau tekan mikrofon lalu bicara.', 'Write in characters, or tap the mic and speak.'), 2600); return; }
-  const c = hcCheck(v); const key = [...new Set([...b.q.tpl].filter(isHan))]; const cov = key.length ? key.filter(x => c.zh.includes(x)).length / key.length : 1; const own = pbSeg(c.zh).filter(x => x.han && x.wi >= 0 && !b.q.tpl.includes(x.t) && /^(N|V|Vs|Vst)/.test(W[x.wi].o || '')).map(x => x.t)[0];
+  const c = hcCheck(v); const need = b.q.need || null, tpl = b.q.tpl || b.q.md || ''; const key = [...new Set([...tpl].filter(isHan))]; const lack = need ? need.filter(x => !c.zh.includes(x)) : []; const cov = need ? (lack.length ? 0 : 1) : key.length ? key.filter(x => c.zh.includes(x)).length / key.length : 1; b.lack = lack; const own = pbSeg(c.zh).filter(x => x.han && x.wi >= 0 && !tpl.includes(x.t) && /^(N|V|Vs|Vst)/.test(W[x.wi].o || '')).map(x => x.t)[0];
+  const X = b.kc[0] === 'x' ? HC_AJX[+b.kc.slice(2)].x : b.kc[0] === 'g' && hcAj(+b.kc.split(':')[1], b.kc.split(':')[2]) ? hcAj(+b.kc.split(':')[1], b.kc.split(':')[2]).x : null; const nz = z => String(z).replace(/[^㐀-鿿]/g, ''); const cz = c.zh.split(/[，,。！？!?；]/).filter(Boolean); const xi = X && !X[4] ? cz.findIndex(z => nz(z) === nz(X[0])) : -1; if (X && !X[4] && (nz(c.zh) === nz(X[0]) || xi >= 0)) { c.errs = [{ id: X[2], en: X[3] }]; c.fix = xi >= 0 && cz.length > 1 ? c.zh.replace(cz[xi], X[1].replace(/[。！？!?]+$/, '')) : X[1]; }
   b.said = c; b.cov = cov; const ok = !c.errs.length && cov >= 0.5; HC.react = own ? `<span class="hz">喔，${esc(own)}！</span> ` : ''; b.say = c.fix || c.zh; b.redoable = 0; hcAnswer(ok, -1);
 }
 function hcMic() {
@@ -26325,6 +26334,8 @@ function hcIndex() {
   GRAM2.forEach(g => { add('g', g.form, '', g.name[0] + '. ' + g.gloss[0], g.name[1] + '. ' + g.gloss[1], hcL('Tata bahasa', 'Grammar'), { b1: g.k }); (g.ex || []).forEach(e => add('s', e[0], e[1], e[2], e[3], hcL('Tata bahasa', 'Grammar'))); });
   CONV.forEach(c => c.lines.forEach(l => add('s', l.zh, l.py, l.id, l.en, hcL('Percakapan', 'Conversation')))); (PBD || []).forEach(p => p.lines.forEach(l => add('s', l.zh, l.py, l.id, l.en, hcL('Paket Harian', 'Daily Packs'))));
   SLANG.forEach(s => add('sl', s.zh, s.py, s.p.id + '. ' + s.n.id, s.p.en + '. ' + s.n.en, 'Slang')); Object.keys(HC_BAB).forEach(b => HC_BAB[b].tw.forEach(x => add('sl', x[0], x[1], x[2] + '. ' + x[5], x[3] + '. ' + x[6], hcL('Taiwan sekarang', 'Taiwan now'))));
+  HC_AJX.forEach((A, i) => { add('g', A.f, '', A.t[0] + '. ' + A.a[0], A.t[1] + '. ' + A.a[1], hcL('Pola menuju A2', 'Patterns to A2'), { xi: i }); A.e.map(e => e.split('|')).forEach(e => add('s', e[0], hcPyOf(e[0]), e[1], e[2], hcL('Pola menuju A2', 'Patterns to A2'))); });
+  Object.keys(HC_PLUS).forEach(b => hcPlusV(b).forEach(v => { add('w', v.hz, v.py, v.id, v.en, hcL('Pelengkap Bab ', 'Extra, Ch. ') + b, { wi: v.wid }); add('s', v.ex.zh, v.ex.py, v.ex.id, v.ex.en, hcL('Pelengkap Bab ', 'Extra, Ch. ') + b); }));
   const inv = new Map(); D.forEach((d, i) => { const tk = [...new Set(hcTok(d.zh + ' ' + d.id + ' ' + d.en))]; d.len = tk.length; tk.forEach(x => { let l = inv.get(x); if (!l) inv.set(x, l = []); l.push(i); }); }); return (HC_IX = { D, inv, pb: !!PBD });
 }
 function hcFind(q, kinds, lim = 5, boost) {
@@ -26340,20 +26351,22 @@ function hcWordAns(hz) {
 }
 const hcAct = (l, a, v, n) => `<button class="btn sec small" data-a="${a}"${v !== undefined ? ` data-v="${esc(v)}"` : ''}${n !== undefined ? ` data-n="${n}"` : ''}>${esc(l)}</button>`;
 function hcGramAns(d) {
-  if (d.x && d.x.gi !== undefined) { const g = KL(d.x.n).grammar[d.x.gi]; const ex = g.ex.flatMap(hcSplitAB).slice(0, 2); return `<h3>${esc(hcTr(g.t))}</h3>${hcFormEx(g.form) ? '' : `<p><span class="hc-pat hz">${esc(hcFormT(g.form))}</span></p>`}<p>${esc(hcTr(g.note))}</p>${ex.map(x => hcSent(x.zh, x.py, x.tr, { parse: 1, max: 1 })).join('')}<div class="hc-src">${esc(d.src)}</div>${d.x.sd ? `<div class="hc-acts">${hcAct(hcL('Belajar pola ini', 'Study this pattern'), 'hcgo', 'g:' + d.x.gi, d.x.n)}</div>` : ''}`; }
+  if (d.x && (d.x.xi !== undefined || (d.x.sd && HC_AJ[KL(d.x.n).num + '.' + d.x.gi]))) return hcAjAns(d); if (d.x && d.x.gi !== undefined) { const g = KL(d.x.n).grammar[d.x.gi]; const ex = g.ex.flatMap(hcSplitAB).slice(0, 2); return `<h3>${esc(hcTr(g.t))}</h3>${hcFormEx(g.form) ? '' : `<p><span class="hc-pat hz">${esc(hcFormT(g.form))}</span></p>`}<p>${esc(hcTr(g.note))}</p>${ex.map(x => hcSent(x.zh, x.py, x.tr, { parse: 1, max: 1 })).join('')}<div class="hc-src">${esc(d.src)}</div>${d.x.sd ? `<div class="hc-acts">${hcAct(hcL('Belajar pola ini', 'Study this pattern'), 'hcgo', 'g:' + d.x.gi, d.x.n)}</div>` : ''}`; }
   const g = GRAM2.find(x => x.k === d.x.b1); return `<h3 class="hz">${esc(g.form)}</h3><p>${esc(hcL(g.gloss[0], g.gloss[1]))}</p>${g.ex.slice(0, 2).map(e => hcSent(e[0], e[1], hcL(e[2], e[3]), { parse: 1, max: 1 })).join('')}`;
 }
-const hcVsHTML = x => `<h3 class="hz">${x[0].map(esc).join(' · ')}</h3><p>${esc(hcL(x[1], x[2]))}</p>${x.slice(3).map(e => hcSent(e[0], e[1], hcL(e[2], e[3]))).join('')}`;
+const hcVsHTML = x => `<h3 class="hz">${x[0].map(esc).join(' · ')}</h3><p>${esc(hcL(x[1], x[2]))}</p>${x.slice(3).map(e => hcSent(e[0], e[1] || hcPyOf(e[0]), hcL(e[2], e[3]))).join('')}`;
 /* "kapan pakai 得?" → pola yang memuat kata itu, bukan sekadar kartu kata */
 function hcGramWord(hs) {
-  const c = [...new Set([...hs.join('')])]; const ps = HC_PAT.filter(p => { const k = [...p[1]].filter(isHan); return k.length && c.every(x => k.includes(x)); }); const gs = hcIndex().D.filter(d => d.k === 'g' && c.every(x => d.zh.includes(x) || d.id.split('. ')[0].includes(x))).sort((a, b) => (b.x && b.x.sd ? 1 : 0) - (a.x && a.x.sd ? 1 : 0)); if (!ps.length && !gs.length) return '';
+  const c = [...new Set([...hs.join('')])]; const ps = HC_PAT.filter(p => { const k = [...p[1]].filter(isHan); return k.length && c.every(x => k.includes(x)); }); const gs = hcIndex().D.filter(d => d.k === 'g' && c.every(x => d.zh.includes(x) || d.id.split('. ')[0].includes(x))).sort((a, b) => (b.x && b.x.sd ? 2 : b.x && b.x.xi !== undefined ? 1 : 0) - (a.x && a.x.sd ? 2 : a.x && a.x.xi !== undefined ? 1 : 0) || new Set([...a.zh].filter(isHan)).size - new Set([...b.zh].filter(isHan)).size); if (!ps.length && !gs.length) return '';
   const vs = HC_VS.find(x => hs.length === 1 && x[0].includes(hs[0]));
-  return `<h3 class="hz">${esc(hs.join(' … '))}</h3>${ps.slice(0, 3).map(p => `<p><span class="hc-pat hz">${esc(hcPt(p[1]))}</span> ${esc(hcL(p[3], p[4]))}</p>`).join('')}${gs[0] ? hcGramAns(gs[0]) : ''}${gs.length > 1 ? `<div class="hc-acts">${gs.slice(1, 4).filter(d => d.x && d.x.sd).map(d => hcAct(d.src + ': ' + hcTr(KL(d.x.n).grammar[d.x.gi].t).slice(0, 44), 'hcgo', 'g:' + d.x.gi, d.x.n)).join('')}</div>` : ''}${vs ? `<p class="hc-note">${hcL('Sering tertukar:', 'Often confused:')}</p>${hcVsHTML(vs)}` : ''}`;
+  return `${gs[0] && gs[0].x && (gs[0].x.xi !== undefined || gs[0].x.sd) ? '' : `<h3 class="hz">${esc(hs.join(' … '))}</h3>`}${(gs.length ? [] : ps).slice(0, 3).map(p => `<p><span class="hc-pat hz">${esc(hcPt(p[1]))}</span> ${esc(hcL(p[3], p[4]))}</p>`).join('')}${gs[0] ? hcGramAns(gs[0]) : ''}${gs.length > 1 ? `<div class="hc-acts">${gs.slice(1, 4).filter(d => d.x && d.x.sd).map(d => hcAct(d.src + ': ' + hcTr(KL(d.x.n).grammar[d.x.gi].t).slice(0, 44), 'hcgo', 'g:' + d.x.gi, d.x.n)).join('')}</div>` : ''}${vs ? `<p class="hc-note">${hcL('Sering tertukar:', 'Often confused:')}</p>${hcVsHTML(vs)}` : ''}`;
 }
 function hcAsk(q0) {
   const q = String(q0 || '').trim().slice(0, 200); const l = q.toLowerCase(); const hz = (q.match(/[㐀-鿿]+/g) || []); const R = (h, ex, say) => ({ q, h, ex: ex || 'happy', say }); let m;
   const b = HC.v === 'kelas' ? hcBeat() : null; const ctx = b ? (b.say || (b.cue && b.zh) || b.zh || '') : '';
   if ((m = l.match(/(?:bab|lesson|pelajaran|chapter)\s*(\d{1,2})/)) && +m[1] >= 1 && +m[1] <= 15) { const L = hcLs().find(x => x.num === +m[1]); const st = hcChStat(L.n); return R(`<h3>${hcL('Bab', 'Chapter')} ${L.num} · <span class="hz">${esc(L.title.zh)}</span></h3><p>${esc(hcTr(L.title))}. ${esc(hcTr(L.goal))}</p><p>${hcL('Pola utama', 'Key patterns')}: ${L.grammar.map(g => esc(hcTr(g.t))).join('; ')}</p><div class="hc-acts">${st.next ? hcAct(hcL('Mulai: ', 'Start: ') + t(st.next.ti), 'hcgo', st.next.k, L.n) : ''}${hcAct(hcL('Lihat isi bab', 'See chapter'), 'hcbab', L.n)}</div>`, 'wave'); }
+  if (hz.length && /(ingat|hafal|bentuk|huruf|hanzi|goresan|cerita|remember|memor|shape|character)/.test(l)) { const cs = [...new Set([...hz.join('')])].filter(c => HC_HZ[c] || charStory(c) || charParts(c).length).slice(0, 3); if (cs.length) return R(cs.map(c => hcShape(c)).join(''), 'think', cs.join('')); }
+  if (/(beda|perbedaan|bedanya|difference|versus|\bvs\b|atau)/.test(l) && hz.length >= 2 && !HC_VS.some(x => hz.every(h => x[0].includes(h)))) { const tw = HC_KEMBAR.find(x => hz.every(h => h.length === 1 && x[0].includes(h))); if (tw) return R(`<p class="hc-core">${hcEm(hcL(tw[1], tw[2]))}</p>${hz.slice(0, 3).map(c => hcShape(c, { twin: false })).join('')}`, 'think', hz.join('')); }
   if (/(beda|perbedaan|bedanya|difference|versus|\bvs\b|atau)/.test(l) && hz.length >= 2) { const vs = HC_VS.map(x => [x, hz.filter(h => x[0].includes(h)).length]).filter(x => x[1] >= 2).sort((a, c) => c[1] - a[1])[0]; if (vs) return R(hcVsHTML(vs[0]), 'think', vs[0][3][0]); }
   if (/(beda|perbedaan|difference|versus|\bvs\b)/.test(l) && hz.length >= 2) { const [a, c] = hz; const wa = hcWordAns(a), wc = hcWordAns(c); const g = hcFind(a + ' ' + c, ['g'], 6).map(x => x[0]).find(d => d.zh.includes(a) && (d.zh.includes(c) || d.id.includes(c))) || hcFind(a + ' ' + c, ['g'], 1).map(x => x[0]).find(d => (d.zh + d.id).includes(a) && (d.zh + d.id).includes(c)); if (wa || wc) return R(`${g ? hcGramAns(g) : ''}<div class="hc-two"><div>${wa || esc(a)}</div><div>${wc || esc(c)}</div></div>`, 'think'); }
   if (b && !hz.length && /^(kenapa|mengapa|maksud|jelas|why|explain|bingung|nggak paham|gak paham|tidak paham|ga ngerti|belum paham)/.test(l) && ctx) { const full = b.w ? hcWordHTML(b.n, b.w, 1) : hcSent(ctx, b.py || '', b.tr || '', { parse: 1, num: hcNum(HC.n), max: 4 }); return R(`<p>${hcL('Kita lihat lagi dari dekat.', 'Let’s look closer.')}</p>${full}`, 'think', ctx); }
@@ -26372,7 +26385,7 @@ function hcAsk(q0) {
   if (wd[0] && wd[0][1] > 0.5) return R(hcWordAns(wd[0][0].zh), 'happy', wd[0][0].zh);
   return R(`<p>${hcL('Aku belum punya bahan tentang itu, jadi aku tidak mau mengarang. Coba tanya seperti ini:', 'I have nothing on that, and I won’t make it up. Try asking like this:')}</p><div class="hc-chips q">${hcSugs().map(s => `<button data-a="hcq" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div>`, 'oops');
 }
-function hcSugs() { const L = KL(hcCur()); const k = L.grammar.map(g => [...new Set([...g.form].filter(isHan))].join('')).filter(x => x.length === 1)[0] || (HC_PAT.find(p => p[2] === L.num && [...p[1]].filter(isHan).length) || ['', ''])[1]; const v = L.vocab[Math.floor(L.vocab.length / 3)]; return [k ? hcL('Kapan pakai ' + k + '?', 'When do I use ' + k + '?') : '', hcL('Apa arti ' + v.hz + '?', 'What does ' + v.hz + ' mean?'), hcL('Beda 不 dan 沒', 'Difference 不 vs 沒'), hcL('Cek kalimatku: 我是很忙', 'Check: 我是很忙'), hcL('Cara bilang “berapa harganya”', 'How do I say “how much”'), hcL('Bahasa gaul terbaru', 'Latest slang'), hcL('Aku lemah di apa?', 'What am I weak at?')].filter(Boolean); }
+function hcSugs() { const L = KL(hcCur()); const k = L.grammar.map(g => [...new Set([...g.form].filter(isHan))].join('')).filter(x => x.length === 1)[0] || (HC_PAT.find(p => p[2] === L.num && [...p[1]].filter(isHan).length) || ['', ''])[1]; const v = L.vocab[Math.floor(L.vocab.length / 3)]; return [k ? hcL('Kapan pakai ' + k + '?', 'When do I use ' + k + '?') : '', hcL('Apa arti ' + v.hz + '?', 'What does ' + v.hz + ' mean?'), hcL('Cara ingat huruf ' + (HC_HZ[[...v.hz][0]] ? [...v.hz][0] : '請'), 'How to remember ' + (HC_HZ[[...v.hz][0]] ? [...v.hz][0] : '請')), hcL('Beda 不 dan 沒', 'Difference 不 vs 沒'), hcL('Cek kalimatku: 我是很忙', 'Check: 我是很忙'), hcL('Cara bilang “berapa harganya”', 'How do I say “how much”'), hcL('Bahasa gaul terbaru', 'Latest slang'), hcL('Aku lemah di apa?', 'What am I weak at?')].filter(Boolean); }
 function hcReport() {
   const kc = hcS().kc; const e = Object.entries(kc).filter(x => x[1][1] >= 1 && x[1][0] < 0.85); const w = e.filter(x => x[0][0] === 'w').sort((a, b) => a[1][0] - b[1][0]).slice(0, 6), g = e.filter(x => x[0][0] === 'g').sort((a, b) => a[1][0] - b[1][0]).slice(0, 3); const tc = toneConfusion(), wt = weakestType(); const pc = x => Math.round(x * 100) + '%'; const P = [];
   if (g.length) P.push(`<p><b>${hcL('Pola yang masih goyah', 'Shaky patterns')}</b></p>${g.map(([k, v]) => { const [, n, i] = k.split(':'); const G0 = KL(+n) && KL(+n).grammar[+i]; return G0 ? `<div class="hc-bar"><span>${esc(hcTr(G0.t))}</span><i><u style="width:${pc(v[0])}"></u></i><b>${pc(v[0])}</b></div>` : ''; }).join('')}`);
@@ -26403,38 +26416,45 @@ function hcHome() {
   return `<section class="card glass hc-c"><h2>${hcL('Untukmu sekarang', 'For you now')}</h2>${P.slice(0, 1).map((p, k) => hcPlanRow(p, k)).join('')}<details class="hc-det"${HC.open === 'plan' ? ' open' : ''}><summary>${hcL('Pilihan lain', 'Other options')} (${Math.min(5, P.length - 1)})</summary>${P.slice(1, 6).map((p, k) => hcPlanRow(p, k + 1)).join('')}</details></section>
   ${hcAskBox()}
   <section class="card glass hc-c"><div class="hc-hd"><h2>${hcL('Khatam Bab 1–15', 'Complete Chapters 1–15')}</h2><b>${Math.round(tot * 100)}%</b></div><p class="small muted">${hcL(`${kh} dari 15 bab khatam. Ketuk bab untuk melihat isinya.`, `${kh} of 15 chapters completed. Tap one to open it.`)}</p><div class="hc-map">${ls.map(L => { const s = hcChStat(L.n); return `<button class="hc-b${s.khatam ? ' ok' : ''}${L.n === cur ? ' on' : ''}" data-a="hcbab" data-v="${L.n}" style="--p:${Math.round(s.pct * 360)}deg"><span><b>${L.num}</b></span><i class="hz">${esc(L.title.zh.replace(/[？！?!]/g, ''))}</i></button>`; }).join('')}</div></section>
+  ${hcXCard()}
   <section class="card glass hc-c"><h2>${hcL('Semua menu', 'All menus')}</h2><p class="small muted">${hcL('Semua fitur app dari satu tempat.', 'Every feature from one place.')}</p>${u2Groups().map(([g, l]) => [g, l.filter(r => !['hacimi', 'home'].includes(r[0]))]).filter(g => g[1].length).map(([g, l]) => `<h3 class="u2-eyebrow">${esc(t(g || 'Belajar'))}</h3><div class="hc-mn">${l.map(([r, ic, lb]) => `<button data-a="goto" data-v="${r}">${TILE(ic, 'tint ' + (ROUTE_COLOR[r] || 'c0'))}<span>${esc(t(TAB_SHORT[r] || lb))}</span></button>`).join('')}</div>`).join('')}</section>`;
 }
 const hcAskBox = () => `<section class="card glass hc-c hc-ask"><h2>${hcL('Tanya Hacimi', 'Ask Hacimi')}</h2><form class="hc-f" data-hcf="1"><input class="inp" id="hcq" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="${esc(hcL('Kata, kalimat, atau tata bahasa…', 'A word, sentence or grammar…'))}"><button class="btn pri" type="submit" aria-label="${esc(hcL('Kirim', 'Send'))}">${ICON('chevron')}</button></form>${HC.qa.length ? '' : `<div class="hc-chips q">${hcSugs().slice(0, HC.v === 'home' ? 6 : 2).map(s => `<button data-a="hcq" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div>`}<div class="hc-qa" aria-live="polite">${HC.qa.map(x => `<div class="hc-qx"><p class="me">${esc(x.q)}</p><div class="an">${x.h}</div></div>`).join('')}</div></section>`;
 function hcBabV() {
   const L = KL(HC.n), s = hcChStat(HC.n), B = HC_BAB[L.num];
   return `<section class="card glass hc-c"><button class="btn ghost small" data-a="hchome">‹ ${hcL('Semua bab', 'All chapters')}</button><h1><small>${hcL('Bab', 'Chapter')} ${L.num}</small><span class="hz">${esc(L.title.zh)}</span></h1><p class="hc-py2">${esc(L.title.py)} · ${esc(hcTr(L.title))}</p><p>${B ? esc(hcL(...B.hook)) : ''}</p><div class="bar" style="height:8px"><i style="width:${Math.round(s.pct * 100)}%"></i></div><p class="small muted">${s.d}/${s.n} ${hcL('bagian selesai', 'parts done')}${s.khatam ? ' · ' + hcL('sudah khatam', 'completed') : ''}</p>${s.next ? `<button class="btn pri big wide" data-a="hcgo" data-v="${s.next.k}" data-n="${L.n}">${ICON('play')} ${hcL('Lanjut belajar', 'Continue')}</button>` : `<button class="btn pri big wide" data-a="hcexam" data-n="${L.n}">${ICON('crown')} ${hcL('Ujian bab', 'Chapter test')}</button>`}</section>
-  <section class="card glass hc-c">${hcReList(HC.n).length ? `<button class="hc-u on" data-a="hcgo" data-v="re" data-n="${L.n}" style="margin-bottom:8px"><span class="n">${ICON('refresh')}</span><span class="grow"><b>${esc(t('Perbaiki yang goyah'))}</b><small>${hcReList(HC.n).length} ${hcL('hal dijelaskan ulang dengan cara lain', 'items explained another way')}</small></span><i>±5′</i></button>` : ''}<div class="hc-us">${s.U.map((u, k) => { const d = hcUDone(HC.n, u), sc = (hcS().ch[HC.n] || {})[u.k]; return `<button class="hc-u${d ? ' ok' : ''}${s.next && s.next.k === u.k ? ' on' : ''}" data-a="hcgo" data-v="${u.k}" data-n="${L.n}"><span class="n">${d ? ICON('check') : k + 1}</span><span class="grow"><b>${esc(t(u.ti))}</b><small>${u.vi ? esc(u.vi.map(i => L.vocab[i].hz).join('、')) : u.gi !== undefined && !hcFormEx(L.grammar[u.gi].form) ? `<span class="hz">${esc(hcFormT(L.grammar[u.gi].form))}</span>` : ''}</small></span><i>${sc !== undefined ? sc + '%' : '±' + u.min + '′'}</i></button>`; }).join('')}</div>${s.next ? `<button class="btn sec wide" data-a="hcexam" data-n="${L.n}">${ICON('crown')} ${hcL('Sudah bisa? Langsung ujian bab', 'Know it already? Take the test')}</button>` : ''}</section>`;
+  <section class="card glass hc-c">${hcReList(HC.n).length ? `<button class="hc-u on" data-a="hcgo" data-v="re" data-n="${L.n}" style="margin-bottom:8px"><span class="n">${ICON('refresh')}</span><span class="grow"><b>${esc(t('Perbaiki yang goyah'))}</b><small>${hcReList(HC.n).length} ${hcL('hal dijelaskan ulang dengan cara lain', 'items explained another way')}</small></span><i>±5′</i></button>` : ''}<div class="hc-us">${s.U.map((u, k) => { const d = hcUDone(HC.n, u), sc = (hcS().ch[HC.n] || {})[u.k]; return `<button class="hc-u${d ? ' ok' : ''}${s.next && s.next.k === u.k ? ' on' : ''}" data-a="hcgo" data-v="${u.k}" data-n="${L.n}"><span class="n">${d ? ICON('check') : k + 1}</span><span class="grow"><b>${esc(t(u.ti))}</b><small>${u.opt ? hcL('Bonus di luar buku: ', 'Bonus beyond the book: ') + esc(hcPlusV(L.num, u.opt).map(v => v.hz).join('、')) : u.vi ? esc(u.vi.map(i => L.vocab[i].hz).join('、')) : u.gi !== undefined && !hcFormEx(L.grammar[u.gi].form) ? `<span class="hz">${esc(hcFormT(L.grammar[u.gi].form))}</span>` : ''}</small></span><i>${sc !== undefined ? sc + '%' : '±' + u.min + '′'}</i></button>`; }).join('')}</div>${s.next ? `<button class="btn sec wide" data-a="hcexam" data-n="${L.n}">${ICON('crown')} ${hcL('Sudah bisa? Langsung ujian bab', 'Know it already? Take the test')}</button>` : ''}</section>`;
 }
 function hcKelas() {
   const b = hcBeat(); if (!b) return ''; const L = KL(HC.n); const pr = Math.round(HC.i / HC.beats.length * 100); const A = HC.ans;
-  const head = `<div class="hc-top"><button class="ibtn" data-a="hcbab" data-v="${HC.n}" aria-label="${esc(t('Tutup'))}">${ICON('close')}</button><div class="pb-bar"><i style="width:${pr}%"></i></div><small>${hcL('Bab', 'Ch.')} ${L.num}</small></div>`; let h = '', act = '';
-  if (b.t === 'say') { h = b.h + (HC.more && b.more ? `<div class="hc-more">${b.more()}</div>` : '') + (HC.oth && b.other ? `<div class="hc-more">${b.other()}</div>` : ''); act = `<div class="hc-acts">${b.more && !HC.more ? hcAct(hcL('Jelaskan lebih detail', 'Explain more'), 'hcmore') : ''}${b.other && !HC.oth ? hcAct(hcL('Contoh lain', 'Another example'), 'hcoth') : ''}</div><button class="btn pri big wide" data-a="hcnext">${hcL('Lanjut', 'Next')} ${ICON('chevron')}</button>`; }
-  else if (b.t === 'q') { h = `<div class="q-kind">${b.redo ? hcL('Tadi sempat keliru, coba lagi', 'Missed earlier, try again') + ' · ' : ''}${esc(b.ask)}</div><div class="hc-qbig">${b.big}</div><div class="hc-opts${b.opts.length === 2 ? ' two' : ''}">${b.opts.map((o, k) => `<button class="hc-o${A ? (k === b.a ? ' ok' : k === A.k ? ' bad' : ' dim') : ''}" data-a="hcans" data-v="${k}" ${A ? 'disabled' : ''}>${o}</button>`).join('')}</div>`; }
+  const head = `<div class="hc-top"><button class="ibtn" data-a="hcbab" data-v="${HC.n}" aria-label="${esc(t('Tutup'))}">${ICON('close')}</button><div class="pb-bar"><i style="width:${pr}%"></i></div><small>${HC.u.xi !== undefined ? 'A2' : hcL('Bab', 'Ch.') + ' ' + L.num}</small></div>`; let h = '', act = '';
+  if (b.t === 'say') { h = (typeof b.h === 'function' ? b.h() : b.h) + (HC.more && b.more ? `<div class="hc-more">${b.more()}</div>` : '') + (HC.oth && b.other ? `<div class="hc-more">${b.other()}</div>` : ''); act = `<div class="hc-acts">${b.more && !HC.more ? hcAct(hcL('Jelaskan lebih detail', 'Explain more'), 'hcmore') : ''}${b.other && !HC.oth ? hcAct(hcL('Contoh lain', 'Another example'), 'hcoth') : ''}</div><button class="btn pri big wide" data-a="hcnext">${hcL('Lanjut', 'Next')} ${ICON('chevron')}</button>`; }
+  else if (b.t === 'q') { h = `<div class="q-kind">${b.redo ? hcL('Tadi sempat keliru, coba lagi', 'Missed earlier, try again') + ' · ' : ''}${esc(b.ask)}</div>${b.big ? `<div class="${b.bigc || 'hc-qbig'}">${b.big}</div>` : ''}<div class="hc-opts${b.opts.length === 2 && !b.col ? ' two' : ''}">${b.opts.map((o, k) => `<button class="hc-o${A ? (k === b.a ? ' ok' : k === A.k || k === b.try ? ' bad' : ' dim') : b.try === k ? ' bad' : ''}" data-a="hcans" data-v="${k}" ${A || b.try === k ? 'disabled' : ''}>${o}</button>`).join('')}</div>${!A && b.try !== undefined ? `<div class="hc-fb hint"><p><b>${hcL('Petunjuk', 'Hint')}:</b> ${hcMix((b.hint || b.diag)(b.try))}</p></div>` : ''}`; }
   else if (b.t === 'build') { h = `<div class="q-kind">${esc(b.ask)}</div><div class="hc-qbig sm">${b.big}</div><div class="hc-line${A ? (A.ok ? ' ok' : ' bad') : ''}">${b.pick.length ? b.pick.map((o, j) => `<button class="hz" data-a="hcun" data-v="${j}" ${A ? 'disabled' : ''}>${esc(o.x)}</button>`).join('') : `<span class="muted small">${hcL('Ketuk potongan kata sesuai urutan', 'Tap the pieces in order')}</span>`}</div><div class="hc-pool">${b.pool.map((o, j) => `<button class="hz" data-a="hcpk" data-v="${j}" ${A || b.pick.includes(o) ? 'disabled' : ''}>${esc(o.x)}</button>`).join('')}</div>`; if (!A) act = `<button class="btn pri big wide" data-a="hcchk" ${b.pick.length === b.ch.length ? '' : 'disabled'}>${hcL('Periksa', 'Check')}</button>`; }
-  else if (b.t === 'free') { const q = b.q; h = `<div class="q-kind">${hcL('Jawab dengan kalimatmu sendiri', 'Answer in your own words')}</div>${hcSent(q.q, q.qpy, hcTr(q))}`;
-    if (!A) { h += `<form class="hc-f" data-hcfree="1"><input class="inp hz" id="hcfree" maxlength="80" autocomplete="off" autocapitalize="off" enterkeyhint="send" placeholder="${esc(hcL('Tulis jawabanmu…', 'Your answer…'))}"><button class="btn sec hc-mic" type="button" data-a="hcmic" aria-label="${esc(hcL('Bicara', 'Speak'))}">${ICON('mic')}</button><button class="btn pri" type="submit" aria-label="${esc(hcL('Kirim', 'Send'))}">${ICON('chevron')}</button></form>${HC.more ? `<p class="hc-note" style="margin-top:10px">${hcL('Rangkanya', 'Frame')}: <span class="hz">${esc(q.tpl)}</span> (${esc(q.tplpy)})</p>` : ''}`; act = `<div class="hc-acts">${HC.more ? '' : hcAct(hcL('Beri petunjuk', 'Give me a hint'), 'hcmore')}${hcAct(hcL('Lewati', 'Skip'), 'hcnext')}</div>`; }
-    else { const c = b.said; h += `<div class="hc-me"><b class="hz">${esc(c.zh)}</b></div>${!c.errs.length && hcPyOf(c.zh) ? `<div class="hc-sent">${hcSpk(c.zh)}<div class="hc-zh">${hcRuby(c.zh, hcPyOf(c.zh))}</div></div>` : ''}${hcCheckHTML(c)}<div class="hc-fb ${A.ok ? 'ok' : 'bad'}">${A.ok ? `<p>${hcL('Kalimatmu bisa dimengerti dan polanya tepat.', 'Clear, and the pattern is right.')}</p>` : !c.errs.length ? `<p>${hcL('Bisa dimengerti, tapi untuk pertanyaan ini lebih pas memakai rangka:', 'Understandable, but this frame fits the question better:')} <span class="hz">${esc(q.tpl)}</span> (${esc(q.tplpy)})</p>` : ''}${hcParse(c.fix || c.zh, { num: L.num, max: 2 })}</div>`; act = `<button class="btn pri big wide" data-a="hcnext">${hcL('Lanjut', 'Next')} ${ICON('chevron')}</button>`; } }
-  else { h = `<div class="q-kind">${hcL('Ucapkan dengan suara keras', 'Say it out loud')}</div>${b.cue && b.cue.zh !== b.zh ? `<div class="hc-cue"><span class="hc-who hz">${esc(b.cue.sp)}</span>${hcSent(b.cue.zh, b.cue.py, hcTr(b.cue))}</div>` : ''}<div class="hc-spkb">${hcSent(b.zh, b.py, b.tr)}</div><p class="small muted">${hcL('Dengar, tirukan dua kali, lalu nilai sendiri dengan jujur.', 'Listen, repeat twice, then rate yourself honestly.')}</p>`; act = `<div class="hc-rate"><button class="btn sec" data-a="hcrate" data-v="0">${hcL('Masih sulit', 'Still hard')}</button><button class="btn pri" data-a="hcrate" data-v="1">${hcL('Sudah lancar', 'Got it')}</button></div>`; }
-  if (A && b.t !== 'say' && b.t !== 'speak' && b.t !== 'free') { h += `<div class="hc-fb ${A.ok ? 'ok' : 'bad'}">${A.ok ? '' : `<p><b>${hcL('Jawabannya', 'Answer')}:</b> ${b.t === 'build' ? `<span class="hz">${esc(b.ch.join('') + b.end)}</span>` : b.opts[b.a]}</p><p>${esc(b.t === 'build' ? b.diag(b.pick.map(o => o.x)) : b.diag(A.k))}</p>`}${b.why()}${HC.note ? `<p class="hc-note">${esc(HC.note)}</p>` : ''}</div>`; act = `<button class="btn pri big wide" data-a="hcnext">${hcL('Lanjut', 'Next')} ${ICON('chevron')}</button>`; }
+  else if (b.t === 'free') { const q = b.q; h = `<div class="q-kind">${q.pr ? hcL('Giliranmu', 'Your turn') : hcL('Jawab dengan kalimatmu sendiri', 'Answer in your own words')}</div>${q.pr ? `<p class="hc-task">${hcMix(hcL(q.pr[0], q.pr[1]))}</p>` : hcSent(q.q, q.qpy, hcTr(q))}`;
+    if (!A) { h += `<form class="hc-f" data-hcfree="1"><input class="inp hz" id="hcfree" maxlength="80" autocomplete="off" autocapitalize="off" enterkeyhint="send" placeholder="${esc(hcL('Tulis jawabanmu…', 'Your answer…'))}"><button class="btn sec hc-mic" type="button" data-a="hcmic" aria-label="${esc(hcL('Bicara', 'Speak'))}">${ICON('mic')}</button><button class="btn pri" type="submit" aria-label="${esc(hcL('Kirim', 'Send'))}">${ICON('chevron')}</button></form>${q.pr ? hcBank(q, HC.more) : ''}${HC.more && q.tpl ? `<p class="hc-note" style="margin-top:10px">${hcL('Rangkanya', 'Frame')}: <span class="hz">${esc(q.tpl)}</span> (${esc(q.tplpy)})</p>` : ''}`; act = `<div class="hc-acts">${HC.more ? '' : hcAct(hcL('Beri petunjuk', 'Give me a hint'), 'hcmore')}${hcAct(hcL('Lewati', 'Skip'), 'hcnext')}</div>`; }
+    else { const c = b.said; h += `<div class="hc-me"><b class="hz">${esc(c.zh)}</b></div>${!c.errs.length && hcPyOf(c.zh) ? `<div class="hc-sent">${hcSpk(c.zh)}<div class="hc-zh">${hcRuby(c.zh, hcPyOf(c.zh))}</div></div>` : ''}${hcCheckHTML(c)}<div class="hc-fb ${A.ok ? 'ok' : 'bad'}">${A.ok ? `<p>${hcL('Bagus, polanya terpakai. Aku tidak menemukan kesalahan yang biasa terjadi.', 'Nice, you used the pattern. I found none of the usual mistakes.')}</p>` : !c.errs.length ? (q.pr ? `<p>${hcL('Kalimatnya bisa dimengerti, tapi pola yang kita latih belum muncul:', 'Understandable, but the pattern we practised is missing:')} <span class="hz">${esc((b.lack || []).join('、'))}</span></p>` : `<p>${hcL('Bisa dimengerti, tapi untuk pertanyaan ini lebih pas memakai rangka:', 'Understandable, but this frame fits the question better:')} <span class="hz">${esc(q.tpl)}</span> (${esc(q.tplpy)})</p>`) : ''}${q.md && c.zh !== q.md ? `<p class="hc-note">${hcL('Versi Hacimi', 'Hacimi’s version')}:</p>${hcSent(q.md, hcPyOf(q.md), '')}` : ''}${hcParse(c.fix || c.zh, { num: L.num, max: 2 })}</div>`; act = `<button class="btn pri big wide" data-a="hcnext">${hcL('Lanjut', 'Next')} ${ICON('chevron')}</button>`; } }
+  else { h = `<div class="q-kind">${hcL('Ucapkan dengan suara keras', 'Say it out loud')}</div>${b.cue && b.cue.zh !== b.zh ? `<div class="hc-cue"><span class="hc-who hz">${esc(b.cue.sp)}</span>${hcSent(b.cue.zh, b.cue.py, hcTr(b.cue))}</div>` : ''}<div class="hc-spkb">${hcSent(b.zh, b.py, b.tr)}</div>${hcLadder(b.zh)}<p class="small muted">${hcL('Dengar, tirukan dua kali, lalu nilai sendiri dengan jujur.', 'Listen, repeat twice, then rate yourself honestly.')}</p>`; act = `<div class="hc-rate"><button class="btn sec" data-a="hcrate" data-v="0">${hcL('Masih sulit', 'Still hard')}</button><button class="btn pri" data-a="hcrate" data-v="1">${hcL('Sudah lancar', 'Got it')}</button></div>`; }
+  if (A && b.guess) { h += `<div class="hc-fb ${A.ok ? 'ok' : 'hint'}"><p>${A.ok ? hcL('Tepat.', 'Right.') : `${hcL('Jawabannya', 'Answer')}: <b>${b.opts[b.a]}</b>.`} ${b.after ? b.after() : ''}</p></div>`; act = `<button class="btn pri big wide" data-a="hcnext">${hcL('Lihat kenapa', 'See why')} ${ICON('chevron')}</button>`; }
+  else if (A && b.t !== 'say' && b.t !== 'speak' && b.t !== 'free') { h += `<div class="hc-fb ${A.ok ? 'ok' : 'bad'}">${A.ok ? '' : `<p><b>${hcL('Jawabannya', 'Answer')}:</b> ${b.t === 'build' ? `<span class="hz">${esc(b.ch.join('') + b.end)}</span>` : b.opts[b.a]}</p>${(x => (x ? `<p>${hcMix(x)}</p>` : ''))(b.t === 'build' ? b.diag(b.pick.map(o => o.x)) : b.diag(A.k))}`}${b.why()}${HC.note ? `<p class="hc-note">${esc(HC.note)}</p>` : ''}</div>`; act = `<button class="btn pri big wide" data-a="hcnext">${hcL('Lanjut', 'Next')} ${ICON('chevron')}</button>`; }
   return `<section class="card glass hc-c hc-les">${head}<div class="hc-bd">${h}</div>${act}</section>${hcAskBox()}`;
 }
 function hcUsai() {
-  const F = HC.fin, L = KL(HC.n), nx = F.st.next;
-  return `<section class="card glass hc-c hc-fin"><h1>${esc(t(HC.u.ti))}</h1><div class="kpis"><div class="kpi"><b>${F.sc}%</b><span>${hcL('benar', 'correct')}</span></div><div class="kpi"><b>${F.st.d}/${F.st.n}</b><span>${hcL('bagian Bab ', 'parts of Ch. ')}${L.num}</span></div></div>${F.weak.length ? `<p><b>${hcL('Yang masih goyah', 'Still shaky')}</b></p><div class="hc-chips">${F.weak.map(w => `<button ${w.g !== undefined ? `data-a="hcgo" data-v="g:${w.g}" data-n="${HC.n}"` : `data-a="hcq" data-v="${esc(w.zh)}"`}>${hcMix(w.zh)}</button>`).join('')}</div><p class="small muted">${hcL('Sudah kucatat. Sebelum cek penguasaan, semuanya kujelaskan lagi dengan cara lain.', 'Noted. Before the mastery check I’ll explain them all again another way.')}</p>` : ''}
-  ${nx ? `<button class="btn pri big wide" data-a="hcgo" data-v="${nx.k}" data-n="${HC.n}">${hcL('Lanjut', 'Next')}: ${esc(t(nx.ti))}</button>` : `<button class="btn pri big wide" data-a="hcexam" data-n="${HC.n}">${ICON('crown')} ${hcL('Ujian Bab ', 'Test Chapter ')}${L.num}</button>`}<button class="btn sec wide" data-a="hchome">${hcL('Istirahat dulu', 'Take a break')}</button></section>${HC.qa.length ? hcAskBox() : ''}`;
+  const X = HC.u.xi !== undefined, F = HC.fin, L = KL(HC.n), nx = X ? hcXNext() : F.st.next; const xd = X ? HC_AJX.filter((_, i) => hcXDone(i)).length : 0;
+  return `<section class="card glass hc-c hc-fin"><h1>${esc(t(HC.u.ti))}</h1><div class="kpis"><div class="kpi"><b>${F.sc}%</b><span>${hcL('benar', 'correct')}</span></div><div class="kpi"><b>${X ? xd + '/' + HC_AJX.length : F.st.d + '/' + F.st.n}</b><span>${X ? hcL('pola menuju A2', 'patterns to A2') : hcL('bagian Bab ', 'parts of Ch. ') + L.num}</span></div></div>${F.weak.length ? `<p><b>${hcL('Yang masih goyah', 'Still shaky')}</b></p><div class="hc-chips">${F.weak.map(w => `<button ${w.g !== undefined ? `data-a="hcgo" data-v="g:${w.g}" data-n="${HC.n}"` : `data-a="hcq" data-v="${esc(w.zh)}"`}>${hcMix(w.zh)}</button>`).join('')}</div><p class="small muted">${hcL('Sudah kucatat. Sebelum cek penguasaan, semuanya kujelaskan lagi dengan cara lain.', 'Noted. Before the mastery check I’ll explain them all again another way.')}</p>` : ''}
+  ${nx ? `<button class="btn pri big wide" data-a="hcgo" data-v="${nx.k}" data-n="${HC.n}">${hcL('Lanjut', 'Next')}: ${esc(t(nx.ti))}</button>` : X ? '' : `<button class="btn pri big wide" data-a="hcexam" data-n="${HC.n}">${ICON('crown')} ${hcL('Ujian Bab ', 'Test Chapter ')}${L.num}</button>`}<button class="btn sec wide" data-a="hchome">${hcL('Istirahat dulu', 'Take a break')}</button></section>${HC.qa.length ? hcAskBox() : ''}`;
 }
 const hcBody = () => (HC.v === 'kelas' ? hcKelas() : HC.v === 'usai' ? hcUsai() : HC.v === 'bab' ? hcBabV() : hcHome());
 function vHacimi() {
   if (typeof pbLoad === 'function' && !PBD) pbLoad(() => {}); if (HC.v === 'home' || HC.v === 'bab') { const P = hcPlan(); HC.expr = P[0] && P[0].k === 'risk' ? 'think' : new Date().getHours() >= 22 ? 'sleepy' : 'wave'; HC.bub = HC.v === 'bab' ? esc(hcL(...((HC_BAB[hcNum(HC.n)] || {}).trap || ['', '']))) : hcHello(P); }
   return `<div class="hc${HC.v === 'kelas' ? ' cls' : ''}"><div class="hc-stage"><div id="hc3"></div><div class="hc-bub" ${HC.bub ? '' : 'hidden'}>${HC.bub || ''}</div></div><div id="hcb">${hcBody()}</div></div>`;
 }
-function hcPaint() { const r = document.querySelector('.hc'), b = document.getElementById('hcb'); if (!r || !b) return render(); r.classList.toggle('cls', HC.v === 'kelas'); b.innerHTML = hcBody(); const u = r.querySelector('.hc-bub'); if (u) { u.innerHTML = HC.bub || ''; u.hidden = !HC.bub; } hcMount(); }
+function hcPaint() { const r = document.querySelector('.hc'), b = document.getElementById('hcb'); if (!r || !b) return render(); r.classList.toggle('cls', HC.v === 'kelas'); b.innerHTML = hcBody(); const u = r.querySelector('.hc-bub'); if (u) { u.innerHTML = HC.bub || ''; u.hidden = !HC.bub; } hcMount(); hcReveal(); }
+/* sesudah menjawab, pembahasan dan tombol lanjut harus terlihat tanpa menggulir sendiri */
+function hcReveal() {
+  const x = HC.v === 'kelas' && hcBeat(); if (!x || x.t === 'say' || !(HC.ans || x.try !== undefined)) return; const fb = document.querySelector('.hc-les .hc-fb'), bt = document.querySelector('.hc-les>.btn.big.wide,.hc-les>.hc-acts'); if (!fb) return;
+  const lim = innerHeight - (innerWidth < 900 ? 92 : 24), top = fb.getBoundingClientRect().top, bot = (bt && HC.ans ? bt : fb).getBoundingClientRect().bottom; if (bot > lim) { try { window.scrollBy({ top: Math.min(bot - lim + 10, Math.max(0, top - 84)), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); } catch (e) {} }
+}
 function hcRunQ(v) { v = String(v || '').trim(); if (!v) return; const a = hcAsk(v); HC.qa = [a, ...HC.qa].slice(0, 4); HC.expr = a.ex; hcPaint(); hcGest(a.ex === 'oops' ? 'shake' : 'nod'); const e = document.querySelector('.hc-ask'); if (e) e.scrollIntoView({ block: 'start', behavior: 'smooth' }); if (a.say) setTimeout(() => hcSpeak(a.say), 350); }
 
 /* ---------- aksi ---------- */
@@ -26444,7 +26464,7 @@ Object.assign(ACT, {
   hcgo: b => { const n = +b.dataset.n || HC.n || hcCur(), k = b.dataset.v; closeModal(); if (ROUTE !== 'hacimi') { HC.v = 'home'; location.hash = 'hacimi'; setTimeout(() => hcStart(n, k), 60); } else hcStart(n, k); },
   hcexam: b => { hushAll(); kbRun(+b.dataset.n || HC.n, 'test'); }, hcnext: () => { FX.play('tap'); HC.oth = 0; hcNext(); },
   hcmore: () => { HC.more = 1; HC.expr = 'think'; hcPaint(); }, hcoth: () => { HC.oth = 1; hcPaint(); },
-  hcans: b => hcAnswer(+b.dataset.v === hcBeat().a, +b.dataset.v), hcrate: b => { const ok = b.dataset.v === '1'; const x = hcBeat(); hcKc(x.kc, ok); addXP(3); hcGest(ok ? 'nod' : 'point'); if (!ok && !x.rn) { HC.beats.splice(Math.min(HC.beats.length, HC.i + 2), 0, Object.assign({}, x, { rn: 1, role: '' })); } hcNext(); },
+  hcans: b => hcPick(+b.dataset.v), hcput: b => { const i = document.getElementById('hcfree'); if (i) { i.value += b.dataset.v; FX.play('tap'); } }, hcdel: () => { const i = document.getElementById('hcfree'); if (i) i.value = ''; }, hcrate: b => { const ok = b.dataset.v === '1'; const x = hcBeat(); hcKc(x.kc, ok); addXP(3); hcGest(ok ? 'nod' : 'point'); if (!ok && !x.rn) { HC.beats.splice(Math.min(HC.beats.length, HC.i + 2), 0, Object.assign({}, x, { rn: 1, role: '' })); } hcNext(); },
   hcpk: b => { const x = hcBeat(), o = x.pool[+b.dataset.v]; if (!x.pick.includes(o)) x.pick.push(o); FX.play('tap'); hcPaint(); }, hcun: b => { hcBeat().pick.splice(+b.dataset.v, 1); hcPaint(); }, hcchk: () => { const x = hcBeat(); hcAnswer(x.pick.map(o => o.x).join('') === x.ch.join('')); },
   hcsay: (b, e) => { if (e) e.stopPropagation(); hcSpeak(b.dataset.v); }, hcslow: b => hcSpeak(b.dataset.v, 1), hcdlg: () => { const D = kbDlg(HC.n, HC.u.dk); hushAll(); kbPlayLines(D.lines.filter(x => x.sp), 0, {}); if (HC.h3) HC.h3.talk(D.lines.length * 2600); },
   hcmic: () => hcMic(), hcq: b => hcRunQ(b.dataset.v)
@@ -26465,10 +26485,2055 @@ vHome = function () {
 };
 Object.assign(I18N, {
   'Hacimi Guru': ['Hacimi Teacher', 'Gurong Hacimi'], 'Guru pribadi': ['Personal teacher', 'Sariling guro'], 'Belajar dengan Hacimi': ['Learn with Hacimi', 'Mag-aral kasama si Hacimi'], 'Guru pribadi: Bab 1–15, tanya-jawab, semua menu': ['Personal teacher: Chapters 1–15, Q&A, all menus', 'Sariling guro: Kabanata 1–15, tanong-sagot, lahat ng menu'],
-  'Pemanasan & tujuan': ['Warm-up & goals', 'Warm-up at layunin'], 'Cek penguasaan': ['Mastery check', 'Pagsusuri'], 'Taiwan sekarang': ['Taiwan now', 'Taiwan ngayon'], 'Bacaan': ['Reading', 'Babasahin'], 'Ngobrol dengan Hacimi': ['Chat with Hacimi', 'Makipag-usap kay Hacimi'], 'Perbaiki yang goyah': ['Fix the shaky bits', 'Ayusin ang mahihina'], 'Selamatkan kata yang memudar': ['Save fading words', 'Iligtas ang mga nalilimutan'], 'Ulangan hari ini': ['Today’s reviews', 'Mga balik-aral ngayon'], 'Ulang bab lama (dicampur)': ['Mixed review of old chapters', 'Halong balik-aral'], 'Buku kesalahan': ['Mistake book', 'Aklat ng mali'], 'Ulang sebelum tidur': ['Bedtime review', 'Balik-aral bago matulog'], 'Main sambil belajar': ['Play and learn', 'Maglaro habang nag-aaral'], 'Latih': ['Practise', 'Sanayin']
+  'Pemanasan & tujuan': ['Warm-up & goals', 'Warm-up at layunin'], 'Cek penguasaan': ['Mastery check', 'Pagsusuri'], 'Taiwan sekarang': ['Taiwan now', 'Taiwan ngayon'], 'Bacaan': ['Reading', 'Babasahin'], 'Ngobrol dengan Hacimi': ['Chat with Hacimi', 'Makipag-usap kay Hacimi'], 'Perbaiki yang goyah': ['Fix the shaky bits', 'Ayusin ang mahihina'], 'Kosakata pelengkap · 1': ['Extra vocabulary · 1', 'Dagdag na bokabularyo · 1'], 'Kosakata pelengkap · 2': ['Extra vocabulary · 2', 'Dagdag na bokabularyo · 2'], 'Selamatkan kata yang memudar': ['Save fading words', 'Iligtas ang mga nalilimutan'], 'Ulangan hari ini': ['Today’s reviews', 'Mga balik-aral ngayon'], 'Ulang bab lama (dicampur)': ['Mixed review of old chapters', 'Halong balik-aral'], 'Buku kesalahan': ['Mistake book', 'Aklat ng mali'], 'Ulang sebelum tidur': ['Bedtime review', 'Balik-aral bago matulog'], 'Main sambil belajar': ['Play and learn', 'Maglaro habang nag-aaral'], 'Latih': ['Practise', 'Sanayin']
 });
 [1, 2].forEach(j => { for (let k = 1; k <= 8; k++) I18N['Kata baru dialog ' + j + ' · ' + k] = [`New words, dialogue ${j} · ${k}`, `Bagong salita, diyalogo ${j} · ${k}`]; I18N['Dialog ' + j + ' dibedah'] = [`Dialogue ${j} explained`, `Diyalogo ${j}, ipinaliwanag`]; }); for (let k = 1; k <= 5; k++) I18N['Kata baru tambahan · ' + k] = [`Extra words · ${k}`, `Dagdag na salita · ${k}`];
-Object.assign(I18N_VI, { 'Hacimi Guru': 'Cô giáo Hacimi', 'Guru pribadi': 'Gia sư riêng', 'Belajar dengan Hacimi': 'Học cùng Hacimi', 'Guru pribadi: Bab 1–15, tanya-jawab, semua menu': 'Gia sư riêng: Bài 1–15, hỏi đáp, mọi menu', 'Pemanasan & tujuan': 'Khởi động & mục tiêu', 'Cek penguasaan': 'Kiểm tra', 'Taiwan sekarang': 'Đài Loan hiện nay', 'Bacaan': 'Bài đọc', 'Ngobrol dengan Hacimi': 'Trò chuyện với Hacimi', 'Perbaiki yang goyah': 'Sửa chỗ còn yếu' });
+Object.assign(I18N_VI, { 'Hacimi Guru': 'Cô giáo Hacimi', 'Guru pribadi': 'Gia sư riêng', 'Belajar dengan Hacimi': 'Học cùng Hacimi', 'Guru pribadi: Bab 1–15, tanya-jawab, semua menu': 'Gia sư riêng: Bài 1–15, hỏi đáp, mọi menu', 'Pemanasan & tujuan': 'Khởi động & mục tiêu', 'Cek penguasaan': 'Kiểm tra', 'Taiwan sekarang': 'Đài Loan hiện nay', 'Bacaan': 'Bài đọc', 'Ngobrol dengan Hacimi': 'Trò chuyện với Hacimi', 'Perbaiki yang goyah': 'Sửa chỗ còn yếu', 'Kosakata pelengkap · 1': 'Từ vựng bổ sung · 1', 'Kosakata pelengkap · 2': 'Từ vựng bổ sung · 2' });
+
+/* ========== V2.4 ajar-hacimi — naskah mengajar tiap pola Bab 1–15 (時代華語 1) ==========
+   Alur tiap pola: situasi nyata → contoh → murid menebak → inti → urutan Indonesia vs Mandarin → salah vs benar → latihan → kalimat sendiri.
+   Kunci 'bab.urutan pola'. Setiap teks [Indonesia, Inggris].
+   s  situasi            e  contoh 'hanzi|id|en'           q  [tanya id, en, pilihan id[], pilihan en[], indeks benar]
+   a  inti               b  blok urutan [id, zh, en]: 'teks1|teks*2' (angka = warna pasangan, * = yang pindah tempat)
+   v  gambar bantu       x  [salah, benar, alasan id, en]  r  yang benar-benar terdengar di Taiwan
+   m  kalimat pengingat  y  [tugas id, en, contoh jawaban, kata yang wajib ada (pisah spasi)]
+   Kalimat contoh hanya memakai kata yang sudah dipelajari sampai bab itu. */
+const HC_AJ = {
+  '1.0': { s: ['Teman sekamar baru masuk ke kamarmu. Kamu mau menyebut marga dan namamu.', 'A new roommate walks in. You want to say your surname and name.'],
+    e: ['我姓王。|Margaku Wang.|My surname is Wang.', '我叫宜文。|Namaku Yiwen.|My name is Yiwen.', '我叫王宜文。|Namaku Wang Yiwen.|My name is Wang Yiwen.'],
+    q: ['Kata mana yang khusus untuk marga?', 'Which word is only for a surname?', ['姓', '叫', 'Dua-duanya'], ['姓', '叫', 'Both'], 0],
+    a: ['姓 khusus marga. 叫 untuk nama panggilan atau nama lengkap. 是 menyamakan dua hal: A = B.', '姓 is for the surname only. 叫 is for a given or full name. 是 equates two things: A = B.'],
+    b: ['Aku1|bernama2|Youmei3', '我1|叫2|友美3', 'I1|am called2|Youmei3'],
+    x: ['我是姓王。', '我姓王。', '姓 sudah kata kerja, jadi tidak perlu 是.', '姓 is already a verb, so no 是.'],
+    r: ['Ke orang yang lebih tua, sebut marga dulu baru sebutannya: 王先生, 王老師.', 'For older people, say surname first, then the title: 王先生, 王老師.'],
+    m: ['姓 untuk marga, 叫 untuk nama.', '姓 for surname, 叫 for name.'], y: ['Kenalkan dirimu: marga dulu, lalu nama.', 'Introduce yourself: surname first, then name.', '我姓王，叫宜文。', '姓 叫'] },
+  '1.1': { s: ['Kamu melihat foto adik temanmu dan mau bilang, “Dia imut.”', 'You see a photo of your friend’s sister and want to say “She is cute.”'],
+    e: ['她很可愛。|Dia imut.|She is cute.', '友美很漂亮。|Youmei cantik.|Youmei is pretty.'],
+    q: ['Kata “adalah” (是) ada di mana?', 'Where is “is” (是)?', ['Tidak ada. Sifat disambung 很.', '很 artinya “adalah”.', 'Disimpan di akhir.'], ['Nowhere. 很 links the adjective.', '很 means “is”.', 'At the end.'], 0],
+    a: ['Kata sifat langsung disambung dengan 很. Di sini 很 cuma penghubung, belum tentu berarti “sangat”.', 'Adjectives are linked with 很. Here 很 is just a link; it need not mean “very”.'],
+    b: ['Dia1|imut2', '她1|很*3|可愛2', 'She1|is3|cute2'],
+    x: ['她是可愛。', '她很可愛。', '是 hanya untuk benda: 她是同學. Untuk sifat pakai 很.', '是 is for nouns: 她是同學. Adjectives take 很.'],
+    m: ['Benda pakai 是, sifat pakai 很.', 'Nouns take 是, adjectives take 很.'], y: ['Puji temanmu dengan satu kata sifat.', 'Compliment a friend with one adjective.', '妳很漂亮。', '很'] },
+  '1.2': { s: ['Kamu bertemu seseorang di lift dan penasaran: dia orang Jepang, ya?', 'You meet someone in the lift and wonder: is she Japanese?'],
+    e: ['她是日本人。|Dia orang Jepang.|She is Japanese.', '她是日本人嗎？|Apakah dia orang Jepang?|Is she Japanese?'],
+    q: ['Apa yang berubah dari kalimat pertama?', 'What changed from the first sentence?', ['Cuma ditambah 嗎 di akhir', 'Urutan katanya dibalik', '是 pindah ke depan'], ['Only 嗎 was added at the end', 'The word order flipped', '是 moved to the front'], 0],
+    a: ['嗎 itu seperti tanda tanya yang diucapkan. Buat dulu kalimat biasa, lalu tempelkan 嗎.', '嗎 is a spoken question mark. Make a normal sentence, then stick 嗎 on the end.'],
+    v: ['grow', '她是日本人', '她是日本人嗎？'],
+    x: ['嗎她是日本人？', '她是日本人嗎？', '“Apakah” ada di depan, tapi 嗎 selalu di paling belakang.', '嗎 always goes at the very end.'],
+    m: ['Kalimat biasa + 嗎 = pertanyaan.', 'Statement + 嗎 = question.'], y: ['Tanya temanmu apakah dia suka minum teh.', 'Ask a friend whether they like tea.', '你喜歡喝茶嗎？', '嗎'] },
+  '1.3': { s: ['Kamu sudah bilang asalmu. Sekarang giliran lawan bicaramu, tanpa mengulang pertanyaan panjang.', 'You just said where you are from. Now bounce the question back.'],
+    e: ['我是印尼人，你呢？|Aku orang Indonesia, kalau kamu?|I’m Indonesian, and you?', '我喜歡喝茶，她呢？|Aku suka minum teh, kalau dia?|I like tea. What about her?'],
+    q: ['呢 di sini paling mirip dengan…', '呢 here is closest to…', ['“kalau …?”', '“apakah …?”', '“siapa …?”'], ['“what about …?”', '“is it …?”', '“who …?”'], 0],
+    a: ['呢 melempar balik pertanyaan yang sama. Cukup sebut orangnya + 呢, sisanya sudah dimengerti.', '呢 bounces the same question back. Just name the person + 呢.'],
+    x: ['我是印尼人，你嗎？', '我是印尼人，你呢？', '嗎 butuh kalimat lengkap. Untuk melempar balik pakai 呢.', '嗎 needs a full sentence. To bounce back, use 呢.'],
+    m: ['Orang + 呢 = “kalau kamu?”', 'Person + 呢 = “and you?”'], y: ['Sebut asalmu, lalu tanya balik.', 'Say where you are from, then ask back.', '我是印尼人，你呢？', '呢'] },
+  '1.4': { s: ['Di kantin temanmu bertanya kamu suka minum apa.', 'At the canteen a friend asks what you like to drink.'],
+    e: ['我喝水。|Aku minum air.|I drink water.', '我不喝茶。|Aku tidak minum teh.|I don’t drink tea.'],
+    q: ['Dibanding bahasa Indonesia, urutannya…', 'Compared with English, the order is…', ['Sama: siapa, kerja, benda', 'Terbalik semua', 'Bendanya di depan'], ['Same: who, verb, object', 'Fully reversed', 'Object first'], 0],
+    a: ['Kabar baik: kerangka dasarnya sama dengan bahasa Indonesia. Untuk “tidak”, taruh 不 tepat di depan kata kerja.', 'Good news: the basic frame matches English. For “not”, put 不 right before the verb.'],
+    b: ['Aku1|tidak2|minum3|teh4', '我1|不2|喝3|茶4', 'I1|don’t2|drink3|tea4'],
+    x: ['我喝不茶。', '我不喝茶。', '不 menempel di depan kata kerja, bukan di depan bendanya.', '不 goes before the verb, not the noun.'],
+    m: ['Siapa, kerja, benda. 不 di depan kerja.', 'Who, verb, object. 不 before the verb.'], y: ['Sebut satu yang kamu suka dan satu yang tidak.', 'Say one thing you like and one you don’t.', '我喜歡喝茶，不喜歡喝水。', '喜歡 不'] },
+  '2.0': { s: ['Kamu mengisi formulir di kampus dan harus menulis tanggal.', 'You are filling in a campus form and need to write a date.'],
+    e: ['五月十六號|16 Mei|May 16', '星期三晚上八點|Rabu malam jam delapan|Wednesday, 8 p.m.'],
+    q: ['Urutannya mulai dari yang mana?', 'Which comes first?', ['Yang besar dulu: bulan, hari, jam', 'Yang kecil dulu: jam, hari, bulan'], ['Big first: month, day, hour', 'Small first: hour, day, month'], 0],
+    a: ['Mandarin selalu dari besar ke kecil: bulan, tanggal, hari, pagi/malam, jam, menit.', 'Chinese always goes big to small: month, date, day, part of day, hour, minute.'],
+    b: ['16*2|Mei1', '五月1|十六號*2', 'May1|162'],
+    x: ['十六號五月', '五月十六號', 'Bulan lebih besar dari tanggal, jadi disebut dulu.', 'The month is bigger, so it comes first.'],
+    r: ['Di formulir Taiwan, tahun sering memakai hitungan 民國 (mín guó): 2026 = 115.', 'Taiwanese forms often use the 民國 (mín guó) year: 2026 = 115.'],
+    m: ['Besar dulu, kecil belakangan.', 'Big first, small last.'], y: ['Tulis tanggal hari ini.', 'Write today’s date.', '今天五月十六號。', '月 號'] },
+  '2.1': { s: ['Temanmu mau menjemputmu. Kamu harus memberi tahu jam berapa kelasmu mulai.', 'A friend will pick you up. Tell them when your class starts.'],
+    e: ['我八點上課。|Aku masuk kelas jam delapan.|I have class at eight.', '她晚上十點睡覺。|Dia tidur jam sepuluh malam.|She sleeps at 10 p.m.'],
+    q: ['Letak jamnya di mana?', 'Where does the time go?', ['Sebelum kata kerja', 'Di akhir kalimat'], ['Before the verb', 'At the end'], 0],
+    a: ['Kita bilang “masuk kelas jam delapan”. Mandarin: “jam delapan masuk kelas”. Panggungnya disiapkan dulu, baru aksinya.', 'English puts the time last. Chinese sets the scene first, then the action.'],
+    b: ['Aku1|masuk kelas3|jam delapan*2', '我1|八點*2|上課3', 'I1|have class3|at eight*2'], v: ['grow', '我上課', '我八點上課', '我今天八點上課'],
+    x: ['我上課八點。', '我八點上課。', 'Waktu selalu sebelum kata kerja.', 'Time always comes before the verb.'],
+    m: ['Kapan dulu, baru ngapain.', 'When first, then what.'], y: ['Jam berapa kamu bangun?', 'What time do you get up?', '我早上七點起床。', '點 起床'] },
+  '2.2': { s: ['Temanmu mengajak jalan. Kamu cek jadwal: besok kosong.', 'A friend invites you out. You check: no class tomorrow.'],
+    e: ['我有課。|Aku ada kelas.|I have class.', '我明天沒有課。|Besok aku tidak ada kelas.|I have no class tomorrow.'],
+    q: ['“Tidak punya” memakai kata apa?', 'How do you say “don’t have”?', ['沒有', '不有', '不是'], ['沒有', '不有', '不是'], 0],
+    a: ['有 berarti punya atau ada. Hanya 沒 yang boleh menyangkalnya. 不有 tidak pernah ada.', '有 means have or there is. Only 沒 can negate it. 不有 does not exist.'],
+    b: ['Aku1|tidak*2|punya3|kelas4', '我1|沒*2|有3|課4', 'I1|don’t2|have3|class4'],
+    x: ['我不有課。', '我沒有課。', '有 cuma berpasangan dengan 沒.', '有 only pairs with 沒.'],
+    r: ['Kalau santai, 有 sering hilang: 我沒課, 我沒空 (méi kòng).', 'Casually 有 drops: 我沒課, 我沒空 (méi kòng).'],
+    m: ['有 cuma mau berteman dengan 沒.', '有 is only friends with 沒.'], y: ['Besok kamu ada kelas atau tidak?', 'Do you have class tomorrow?', '我明天沒有課。', '有 課'] },
+  '2.3': { s: ['Kamu mau menyebut “ulang tahun Mama” dan “rumah temanku”.', 'You want to say “Mom’s birthday” and “my friend’s home”.'],
+    e: ['媽媽的生日|ulang tahun Mama|Mom’s birthday', '老師的名字|nama guru|the teacher’s name'],
+    q: ['Siapa yang disebut lebih dulu?', 'Who is mentioned first?', ['Pemiliknya', 'Bendanya'], ['The owner', 'The thing'], 0],
+    a: ['Pemiliknya di depan, kebalikan dari bahasa Indonesia. Untuk keluarga dan teman dekat, 的 boleh dibuang: 我媽媽.', 'Owner first, like “Mom’s birthday”. With family and close friends 的 can drop: 我媽媽.'],
+    b: ['ulang tahun2|Mama*1', '媽媽*1|的3|生日2', 'Mom1|’s3|birthday2'],
+    x: ['生日的媽媽', '媽媽的生日', 'Pemilik dulu, baru bendanya.', 'Owner first, then the thing.'],
+    m: ['Yang punya duduk di depan.', 'The owner sits in front.'], y: ['Kapan ulang tahun ibumu?', 'When is your mother’s birthday?', '我媽媽的生日是五月十六號。', '的生日'] },
+  '2.4': { s: ['Pelayan bertanya kamu mau minum apa.', 'The waiter asks what you want to drink.'],
+    e: ['我要喝茶。|Aku mau minum teh.|I want to drink tea.', '我不要喝茶。|Aku tidak mau minum teh.|I don’t want to drink tea.'],
+    q: ['Kalau menolak, 不 menempel ke kata apa?', 'When refusing, 不 attaches to which word?', ['要 (mau)', '喝 (minum)', '茶 (teh)'], ['要 (want)', '喝 (drink)', '茶 (tea)'], 0],
+    a: ['Urutannya sama dengan Indonesia: mau + minum. Yang ditolak “mau”-nya, jadi 不 menempel di depan 要.', 'Same order as English: want + drink. You negate the wanting, so 不 goes before 要.'],
+    b: ['Aku1|tidak2|mau3|minum teh4', '我1|不2|要3|喝茶4', 'I1|don’t2|want3|to drink tea4'],
+    x: ['我要不喝茶。', '我不要喝茶。', '不 di depan 要.', '不 goes before 要.'],
+    r: ['Menolak tawaran dengan sopan: 不用，謝謝 (bú yòng, xiè xie).', 'Politely decline: 不用，謝謝 (bú yòng, xiè xie).'],
+    m: ['Tidak mau = 不要 + kerja.', 'Don’t want = 不要 + verb.'], y: ['Kamu mau makan atau minum apa sekarang?', 'What do you want to eat or drink now?', '我要喝水。', '要'] },
+  '2.5': { s: ['Kamu mau tahu temanmu sibuk atau tidak, dengan gaya yang sering dipakai di Taiwan.', 'You want to ask if a friend is busy, the way people do in Taiwan.'],
+    e: ['你忙不忙？|Kamu sibuk nggak?|Are you busy?', '你有沒有課？|Kamu ada kelas nggak?|Do you have class?'],
+    q: ['Bagaimana cara membuat pertanyaannya?', 'How is the question made?', ['Ya dan tidak dijejerkan', 'Ditambah 嗎', 'Dibalik urutannya'], ['Yes and no side by side', 'By adding 嗎', 'By flipping the order'], 0],
+    a: ['Kamu menyodorkan dua pilihan sekaligus: sibuk atau tidak sibuk. Karena pilihannya sudah ada, 嗎 tidak perlu.', 'You offer both options at once: busy or not busy. So 嗎 is not needed.'],
+    x: ['你忙不忙嗎？', '你忙不忙？', 'Sudah ada pilihan, jadi 嗎 dibuang.', 'The choice is already there, so drop 嗎.'],
+    r: ['Kata dua suku dipendekkan: 喜不喜歡, 可不可愛.', 'Two-syllable words shorten: 喜不喜歡, 可不可愛.'],
+    m: ['Pilih salah satu: 嗎 atau A不A.', 'Pick one: 嗎 or A不A.'], y: ['Tanya temanmu: suka minum teh atau tidak? Tanpa 嗎.', 'Ask a friend if they like tea, without 嗎.', '你喜不喜歡喝茶？', '不'] },
+  '3.0': { s: ['Di toko kue kamu mau membeli dua kue dan tiga buku resep.', 'At a bakery you want two cakes and three cookbooks.'],
+    e: ['一個蛋糕|sebuah kue|a cake', '兩本書|dua buku|two books', '三朵花|tiga tangkai bunga|three flowers'],
+    q: ['Apa yang selalu muncul di antara angka dan benda?', 'What always sits between number and noun?', ['Kata bantu yang beda-beda menurut bendanya', 'Kata 的', 'Tidak ada'], ['A counting word that depends on the noun', 'The word 的', 'Nothing'], 0],
+    a: ['Mirip “dua ekor”, “tiga lembar”, tapi di Mandarin WAJIB. Lupa yang tepat? Pakai 個 dulu. Dan “dua” di sini 兩, bukan 二.', 'Like “two sheets of paper”, but required every time. Forgot which? Use 個. And “two” here is 兩, not 二.'],
+    v: ['mw'], x: ['我有二個朋友。', '我有兩個朋友。', 'Menghitung jumlah memakai 兩. 二 untuk nomor.', 'Quantities use 兩; 二 is for numbers.'],
+    m: ['Angka, kata bantu, benda.', 'Number, counter, noun.'], y: ['Kamu punya berapa teman orang Taiwan?', 'How many Taiwanese friends do you have?', '我有三個臺灣朋友。', '有 個'] },
+  '3.1': { s: ['Mama ulang tahun. Kamu mau memberinya bunga.', 'It’s Mom’s birthday. You want to give her flowers.'],
+    e: ['我送媽媽花。|Aku memberi Mama bunga.|I give Mom flowers.', '他送我一本書。|Dia memberiku sebuah buku.|He gives me a book.'],
+    q: ['Siapa atau apa yang disebut duluan sesudah 送?', 'What comes right after 送?', ['Orangnya', 'Barangnya'], ['The person', 'The thing'], 0],
+    a: ['Orangnya dulu, baru barangnya. Persis “memberi Mama bunga”.', 'Person first, then the thing, just like “give Mom flowers”.'],
+    b: ['Aku1|memberi2|Mama3|bunga4', '我1|送2|媽媽3|花4', 'I1|give2|Mom3|flowers4'],
+    x: ['我送花媽媽。', '我送媽媽花。', 'Kalau barangnya duluan, harus ada 給: 我送花給媽媽.', 'If the thing comes first you need 給: 我送花給媽媽.'],
+    r: ['Bentuk 送花給媽媽 juga sangat sering terdengar di Taiwan.', '送花給媽媽 is also very common in Taiwan.'],
+    m: ['送 + orang + barang.', '送 + person + thing.'], y: ['Temanmu ulang tahun. Kamu mau memberi apa?', 'Your friend’s birthday: what will you give?', '我想送他一個蛋糕。', '送'] },
+  '3.2': { s: ['Kamu menunjuk barang di etalase: “Yang ini, bukan yang itu.”', 'You point at a display: “This one, not that one.”'],
+    e: ['這個蛋糕|kue ini|this cake', '那兩本書|dua buku itu|those two books', '哪枝筆？|pena yang mana?|which pen?'],
+    q: ['“Ini” dan “itu” ditaruh di mana?', 'Where do “this” and “that” go?', ['Paling depan', 'Paling belakang, seperti Indonesia'], ['At the front', 'At the end'], 0],
+    a: ['Kita bilang “dua buku ITU”. Mandarin: “ITU dua buku”. Kata bantunya tetap harus ada.', '這/那 come first, then number, counter and noun. The counter must stay.'],
+    b: ['dua2|buku3|itu*1', '那*1|兩本2|書3', 'those1|two2|books3'],
+    x: ['書這本', '這本書', '這 dan 那 selalu di depan.', '這 and 那 always go first.'],
+    r: ['Belanja paling praktis: tunjuk barangnya sambil bilang 我要這個，謝謝.', 'Easiest way to shop: point and say 我要這個，謝謝.'],
+    m: ['Tunjuk dulu, sebut bendanya belakangan.', 'Point first, name it after.'], y: ['Di toko kue, tunjuk kue yang kamu mau.', 'At the bakery, point to the cake you want.', '我要這個蛋糕。', '這'] },
+  '3.3': { s: ['Kamu bercerita tentang temanmu: “teman yang sangat imut”.', 'You describe “a very cute friend”.'],
+    e: ['很可愛的孩子|anak yang imut|a very cute child', '很貴的衣服|baju yang mahal|very expensive clothes'],
+    q: ['Letak bendanya di mana?', 'Where is the noun?', ['Paling belakang', 'Paling depan'], ['At the end', 'At the front'], 0],
+    a: ['的 mirip “yang”, tapi dibaca terbalik: sifatnya dulu, 的, baru bendanya.', '的 links a description to a noun: description, 的, noun.'],
+    b: ['anak3|yang2|imut*1', '可愛*1|的2|孩子3', 'cute1|(的)2|child3'],
+    x: ['孩子的可愛', '可愛的孩子', 'Benda selalu paling belakang.', 'The noun always comes last.'],
+    m: ['Hias dulu, bendanya di ujung.', 'Describe first, noun last.'], y: ['Ceritakan seorang temanmu dengan satu sifat.', 'Describe a friend with one adjective.', '我有一個很可愛的朋友。', '的'] },
+  '3.4': { s: ['Kamu mau bilang “buku baru” dan “sahabat”, singkat saja.', 'You want to say “new book” and “good friend”, short and natural.'],
+    e: ['新書|buku baru|a new book', '好朋友|sahabat|a good friend', '很新的書|buku yang sangat baru|a very new book'],
+    q: ['Kapan 的 muncul lagi?', 'When does 的 come back?', ['Kalau sifatnya diberi 很', 'Kalau bendanya orang', 'Tidak pernah'], ['When the adjective has 很', 'When the noun is a person', 'Never'], 0],
+    a: ['Sifat satu suku kata langsung menempel: 新書. Begitu diberi 很, 的 wajib kembali: 很新的書.', 'One-syllable adjectives attach directly: 新書. Add 很 and 的 must return: 很新的書.'],
+    x: ['很新書', '很新的書', 'Ada 很, jadi butuh 的.', 'With 很 you need 的.'],
+    m: ['Pendek menempel, panjang pakai 的.', 'Short sticks, long needs 的.'], y: ['Kamu punya berapa sahabat?', 'How many good friends do you have?', '我有兩個好朋友。', '好朋友'] },
+  '3.5': { s: ['Ada kue besar dan kue kecil. Penjual bertanya kamu mau yang mana.', 'There is a big cake and a small one. Which do you want?'],
+    e: ['我要大的。|Aku mau yang besar.|I want the big one.', '紅色的很好看。|Yang merah bagus.|The red one looks nice.'],
+    q: ['大的 paling mirip dengan…', '大的 is closest to…', ['“yang besar”', '“sangat besar”', '“kebesaran”'], ['“the big one”', '“very big”', '“too big”'], 0],
+    a: ['Bendanya sudah jelas, jadi tidak disebut lagi. Cukup sifat + 的 = “yang …”.', 'The noun is obvious, so drop it. Adjective + 的 = “the … one”.'],
+    b: ['yang2|besar*1', '大*1|的2', 'big1|one2'],
+    x: ['我要的大。', '我要大的。', '的 di belakang sifatnya.', '的 goes after the adjective.'],
+    m: ['大的 = yang besar.', '大的 = the big one.'], y: ['Mau yang murah atau yang mahal?', 'The cheap one or the expensive one?', '我要便宜的。', '的'] },
+  '3.6': { s: ['Kamu dan teman-teman sekamarmu punya kesukaan yang sama.', 'You and your roommates all like the same thing.'],
+    e: ['我們都喜歡喝茶。|Kami semua suka minum teh.|We all like tea.', '這些都很好看。|Ini semua bagus.|These all look nice.'],
+    q: ['都 merangkum yang ada di sebelah mana?', '都 sums up what is on which side?', ['Sebelum 都', 'Sesudah 都'], ['Before 都', 'After 都'], 0],
+    a: ['都 menoleh ke belakang: ia merangkum yang SUDAH disebut. Jadi sebut dulu orang atau bendanya, baru 都.', '都 looks back: it sums up what was ALREADY mentioned. Name the people or things first, then 都.'],
+    b: ['Semua*2|temanku1|suka minum teh3', '我朋友1|都*2|喜歡喝茶3', 'My friends1|all2|like tea3'],
+    x: ['都我們喜歡喝茶。', '我們都喜歡喝茶。', '都 tidak pernah membuka kalimat seperti “semua”.', '都 does not open the sentence.'],
+    m: ['Sebut dulu, baru dirangkum 都.', 'Name them, then 都.'], y: ['Kamu dan keluargamu semua suka apa?', 'What does your whole family like?', '我們都喜歡吃水果。', '都'] },
+  '4.0': { s: ['Temanmu menawarkan kopi dan teh. Kamu mau menegaskan: kopi sih, tidak.', 'A friend offers coffee and tea. You want to stress: coffee, no.'],
+    e: ['茶，我喜歡。|Teh, aku suka.|Tea, I like.', '咖啡，我不喜歡。|Kopi, aku nggak suka.|Coffee, I don’t like.'],
+    q: ['Kenapa kopi ditaruh di depan?', 'Why is coffee at the front?', ['Karena itu yang sedang dibahas', 'Karena itu subjeknya', 'Karena salah urutan'], ['It is what we are talking about', 'It is the subject', 'It is a mistake'], 0],
+    a: ['Yang mau dibahas ditaruh duluan, seperti ngobrol di Indonesia: “Kopi sih, aku nggak suka.”', 'Put the thing under discussion first: “Coffee? I don’t like it.”'],
+    b: ['Aku2|tidak suka3|kopi*1', '咖啡*1|我2|不喜歡3', 'I2|don’t like3|coffee*1'],
+    x: ['咖啡，我不喜歡咖啡。', '咖啡，我不喜歡。', 'Sudah disebut di depan, tidak perlu diulang.', 'Already mentioned, no need to repeat.'],
+    m: ['Topik dulu, komentar belakangan.', 'Topic first, comment after.'], y: ['Bandingkan dua minuman: satu kamu suka, satu tidak.', 'Compare two drinks: one you like, one you don’t.', '紅茶，我喜歡；咖啡，我不喜歡。', '喜歡'] },
+  '4.1': { s: ['Temanmu bilang 我很餓 (aku lapar). Kamu juga!', 'Your friend says 我很餓 (I’m hungry). So are you!'],
+    e: ['我也很餓。|Aku juga lapar.|I’m hungry too.', '他喝茶，我也喝茶。|Dia minum teh, aku juga.|He drinks tea and so do I.'],
+    q: ['也 selalu duduk di mana?', 'Where does 也 always sit?', ['Setelah orangnya, sebelum kerja/sifat', 'Di akhir kalimat', 'Di awal kalimat'], ['After the person, before the verb', 'At the end', 'At the start'], 0],
+    a: ['Tempatnya terkunci: setelah orangnya, sebelum kata kerja atau sifat. Jangan pernah di akhir.', 'Its seat is fixed: after the person, before the verb or adjective. Never at the end.'],
+    b: ['Aku1|minum teh3|juga*2', '我1|也*2|喝茶3', 'I1|drink tea3|too*2'],
+    x: ['我喝茶也。', '我也喝茶。', '“Juga” boleh di akhir, 也 tidak.', '“Too” can go last; 也 cannot.'],
+    m: ['Aku juga = 我也.', 'Me too = 我也.'], y: ['Temanmu haus. Bilang kamu juga haus.', 'Your friend is thirsty. So are you. Say it.', '我也很渴。', '也'] },
+  '4.2': { s: ['Kamu lihat harga minuman di kafe: NT$250. Kaget!', 'You see a drink for NT$250. Whoa!'],
+    e: ['太貴了！|Kemahalan!|Too expensive!', '太好了！|Asyik banget!|Great!'],
+    q: ['Apa yang mengapit kata sifatnya?', 'What wraps around the adjective?', ['太 di depan, 了 di belakang', 'Cuma 太', '很 dan 了'], ['太 before, 了 after', 'Only 太', '很 and 了'], 0],
+    a: ['Seperti roti lapis: 太 + sifat + 了. Nadanya penuh perasaan, bisa mengeluh atau senang sekali.', 'Like a sandwich: 太 + adjective + 了. It carries feeling: a complaint or delight.'],
+    x: ['太貴。', '太貴了。', 'Roti lapisnya kurang satu: tambah 了.', 'The sandwich is missing its 了.'],
+    r: ['Versi santai anak muda: 超貴 (chāo guì), 好貴喔 (hǎo guì o).', 'Casual version: 超貴 (chāo guì), 好貴喔 (hǎo guì o).'],
+    m: ['太 … 了, jangan dilepas.', '太 … 了, never split.'], y: ['Hari ini panas sekali. Mengeluhlah!', 'It’s so hot today. Complain!', '今天太熱了！', '太 了'] },
+  '4.3': { s: ['Harga laptop NT$25.000. Kasir menyebutnya cepat sekali.', 'A laptop costs NT$25,000 and the cashier says it fast.'],
+    e: ['一萬|10.000|10,000', '十萬|100.000|100,000', '一百萬|1.000.000|1,000,000'],
+    q: ['Kalau 十萬 = 100.000, 萬 itu berapa?', 'If 十萬 = 100,000, how much is 萬?', ['10.000', '1.000', '100.000'], ['10,000', '1,000', '100,000'], 0],
+    a: ['Indonesia memotong tiap 3 nol (ribu). Mandarin memotong tiap 4 nol (萬). Tutup empat angka dari belakang, sisanya dibaca + 萬.', 'English cuts every 3 zeros. Chinese cuts every 4 (萬). Cover the last four digits, read the rest + 萬.'],
+    v: ['wan'], x: ['十千', '一萬', 'Tidak ada “sepuluh ribu”. Sudah naik kelas jadi 一萬.', 'No “ten thousand” as 十千; it becomes 一萬.'],
+    r: ['Lisan sering dipotong: 兩萬五 = 25.000.', 'In speech it is cut: 兩萬五 = 25,000.'],
+    m: ['Empat nol = satu 萬.', 'Four zeros = one 萬.'], y: ['Bacakan harga NT$25.000 dengan hanzi.', 'Write NT$25,000 in characters.', '兩萬五千塊。', '萬'] },
+  '4.4': { s: ['Jas hujan harganya seratus sekian. Kamu tidak ingat persisnya.', 'A raincoat costs a hundred-something. You forget exactly.'],
+    e: ['十多個人|belasan orang|ten-odd people', '一百多塊|seratus sekian dolar|a hundred-odd dollars'],
+    q: ['多 menempel langsung ke mana?', 'What does 多 attach to?', ['Ke angka bulatnya', 'Ke bendanya'], ['The round number', 'The noun'], 0],
+    a: ['多 di belakang angka bulat (10, 20, 100, 1000) = “lebih, tapi belum sampai angka bulat berikutnya”.', '多 after a round number (10, 20, 100, 1000) = “and some more”.'],
+    v: ['rng', '10', '十多個', '20'], x: ['十個多人', '十多個人', 'Untuk belasan, 多 dulu baru 個.', 'For “ten-odd”, 多 comes before 個.'],
+    m: ['Angka bulat + 多 + kata bantu.', 'Round number + 多 + counter.'], y: ['Sebut harga sekitar seratus sekian dolar.', 'Say a price of a hundred-odd dollars.', '一百多塊錢。', '百多'] },
+  '4.5': { s: ['Sekarang jam tiga lewat. Kamu tidak perlu menyebut menitnya.', 'It’s past three. No need for the minutes.'],
+    e: ['三點多|jam tiga lewat|a bit past three', '五塊多|lima dolar lebih sedikit|five dollars and a bit'],
+    q: ['Kali ini 多 ada di mana?', 'Where is 多 this time?', ['Sesudah kata bantu', 'Sebelum kata bantu'], ['After the counter', 'Before the counter'], 0],
+    a: ['Letak 多 menentukan besarnya. 十多塊 = 11–19. 十塊多 = 10 koma sekian. Sesudah kata bantu, lebihnya cuma sedikit.', 'Position sets the size. 十多塊 = 11–19. 十塊多 = 10 point something.'],
+    v: ['rng', '3:00', '三點多', '4:00'], x: ['兩多個星期', '兩個多星期', 'Angka 1–9 memakai 多 sesudah kata bantu.', 'With 1–9, 多 goes after the counter.'],
+    m: ['Di belakang kata bantu = lebih sedikit saja.', 'After the counter = just a bit more.'], y: ['Sekarang jam berapa? Pakai “lewat”.', 'What time is it? Use “past”.', '現在三點多。', '點多'] },
+  '5.0': { s: ['Temanmu chat: “Kamu di mana?”', 'A friend texts: “Where are you?”'],
+    e: ['我在家。|Aku di rumah.|I’m at home.', '她不在學校。|Dia tidak di sekolah.|She isn’t at school.'],
+    q: ['在 di sini berperan sebagai…', '在 here works as…', ['Kata kerja “berada di”', 'Pengganti 是', 'Kata waktu'], ['The verb “be at”', 'A copy of 是', 'A time word'], 0],
+    a: ['在 = “berada di”. Dia sudah jadi kata kerjanya, jadi 是 tidak perlu ikut.', '在 = “be at”. It is already the verb, so no 是.'],
+    b: ['Dia1|di2|rumah3', '他1|在2|家3', 'He1|is at2|home3'],
+    x: ['他是在學校。', '他在學校。', 'Cukup 在, tanpa 是.', 'Just 在, no 是.'],
+    r: ['Di chat biasanya dipendekkan: 你在哪？', 'In chat it shortens to 你在哪？'],
+    m: ['在 + tempat, selesai.', '在 + place, done.'], y: ['Kamu sekarang di mana?', 'Where are you now?', '我在圖書館。', '在'] },
+  '5.1': { s: ['Temanmu mengajak ketemu. Kamu sedang minum kopi di rumah.', 'A friend wants to meet. You’re drinking coffee at home.'],
+    e: ['我在家喝咖啡。|Aku minum kopi di rumah.|I drink coffee at home.', '他在圖書館看書。|Dia membaca di perpustakaan.|He reads in the library.'],
+    q: ['Letak tempatnya di mana?', 'Where does the place go?', ['Sebelum kegiatannya', 'Di akhir, seperti Indonesia'], ['Before the activity', 'At the end, like English'], 0],
+    a: ['Ini salah nomor satu orang Indonesia. Bayangkan begini: kamu harus SAMPAI di tempatnya dulu, baru bisa berkegiatan.', 'The number-one word-order slip. Picture it: you must ARRIVE first, then act.'],
+    b: ['Aku1|minum kopi3|di rumah*2', '我1|在家*2|喝咖啡3', 'I1|drink coffee3|at home*2'], v: ['grow', '我喝咖啡', '我在家喝咖啡', '我今天下午在家喝咖啡'],
+    x: ['我喝咖啡在家。', '我在家喝咖啡。', 'Tempat dulu, baru kegiatan.', 'Place first, then activity.'],
+    m: ['Sampai dulu, baru ngapain.', 'Arrive first, then act.'], y: ['Kamu biasanya belajar di mana?', 'Where do you usually study?', '我在圖書館看書。', '在 書'] },
+  '5.2': { s: ['Kelas selesai, kamu lapar, dan mau mengajak teman makan.', 'Class is over, you’re hungry, and want to invite a friend.'],
+    e: ['我們去吃飯吧。|Yuk kita makan.|Let’s go eat.', '你喝這杯吧。|Kamu minum yang ini saja.|Have this one.'],
+    q: ['吧 membuat kalimatnya terasa…', '吧 makes the sentence feel…', ['Mengajak, lembut', 'Memerintah', 'Marah'], ['Inviting, soft', 'Commanding', 'Angry'], 0],
+    a: ['吧 = “yuk” atau “saja deh”. Tanpa 吧, kalimatnya terdengar seperti perintah.', '吧 = “let’s” or “how about”. Without it you sound like you’re giving orders.'],
+    x: ['吧我們去吃飯。', '我們去吃飯吧。', '“Yuk” boleh di depan, 吧 selalu di akhir.', '吧 always goes last.'],
+    r: ['Ajakan paling sering: 走吧！(zǒu ba) = yuk jalan!', 'The most common one: 走吧！(zǒu ba) = let’s go!'],
+    m: ['Mau mengajak? Tutup dengan 吧.', 'Inviting? End with 吧.'], y: ['Ajak temanmu minum kopi.', 'Invite a friend for coffee.', '我們去喝咖啡吧。', '吧'] },
+  '5.3': { s: ['Kamu mencari dompet. Ternyata di atas meja.', 'You’re looking for your wallet. It’s on the table.'],
+    e: ['桌子上面|di atas meja|on top of the table', '椅子下面|di bawah kursi|under the chair'],
+    q: ['Yang disebut duluan…', 'What is said first?', ['Bendanya (meja, kursi)', 'Sisinya (atas, bawah)'], ['The object (table, chair)', 'The side (top, bottom)'], 0],
+    a: ['Pikirkan sebagai kepemilikan: “meja punya bagian atas”. Meja dulu, atasnya belakangan.', 'Think ownership: “the table’s top”. Table first, top second.'],
+    b: ['atas*2|meja1', '桌子1|上面*2', 'on top of*2|the table1'], v: ['pos'],
+    x: ['上面桌子', '桌子上面', 'Bendanya dulu, baru sisinya.', 'Object first, then the side.'],
+    m: ['Benda dulu, sisi belakangan.', 'Object first, side after.'], y: ['Dompetmu ada di mana?', 'Where is your wallet?', '我的錢包在桌子上面。', '在'] },
+  '5.4': { s: ['Kamu menceritakan isi kamarmu ke Mama lewat telepon.', 'You describe your room to Mom on the phone.'],
+    e: ['桌子上面有一本書。|Di atas meja ada sebuah buku.|There is a book on the table.', '書在桌子上面。|Bukunya di atas meja.|The book is on the table.'],
+    q: ['Kalimat mana yang menjawab “di situ ada apa?”', 'Which answers “what is there?”', ['Yang memakai 有', 'Yang memakai 在'], ['The one with 有', 'The one with 在'], 0],
+    a: ['Dua pertanyaan berbeda. 有 menjawab “di situ ada apa?”. 在 menjawab “bendanya di mana?”.', 'Two different questions. 有 answers “what is there?”. 在 answers “where is it?”.'],
+    b: ['Di atas meja1|ada2|sebuah buku3', '桌子上面1|有2|一本書3', 'On the table1|there is2|a book3'],
+    x: ['在桌子上面有書。', '桌子上面有書。', 'Tempatnya sudah di depan, 在 dibuang.', 'The place is already up front, so drop 在.'],
+    m: ['Tempat + 有 + benda.', 'Place + 有 + thing.'], y: ['Di kamarmu ada apa?', 'What is in your room?', '我的房間裡面有一張床。', '有'] }
+};
+
+/* ajar-hacimi bagian 2: Bab 6–10 (format di 118) */
+Object.assign(HC_AJ, {
+  '6.0': { s: ['Teman mengajak berenang. Kamu belum pernah belajar berenang.', 'A friend invites you to swim. You never learned how.'],
+    e: ['我會說中文。|Aku bisa bahasa Mandarin.|I can speak Chinese.', '我不會游泳。|Aku tidak bisa berenang.|I can’t swim.'],
+    q: ['會 dipakai untuk “bisa” yang seperti apa?', 'What kind of “can” is 會?', ['Keahlian hasil belajar', 'Izin dari orang lain', 'Karena hari ini kosong'], ['A skill you learned', 'Permission', 'Being free today'], 0],
+    a: ['“Bisa” di Indonesia satu kata, di Mandarin tiga: 會 (sudah belajar), 能 (keadaan memungkinkan), 可以 (boleh).', 'English “can” splits in three: 會 (learned), 能 (circumstances allow), 可以 (allowed).'],
+    b: ['Aku1|tidak2|bisa3|berenang4', '我1|不2|會3|游泳4', 'I1|not2|can3|swim4'],
+    x: ['我不能說中文。', '我不會說中文。', 'Belum belajar = 不會. 不能 berarti ada yang menghalangi.', 'Never learned = 不會. 不能 means something stops you.', 'Kamu belum pernah belajar Mandarin. Mana yang pas?', 'You never learned Chinese. Which fits?'],
+    m: ['Pernah belajar? Pakai 會.', 'Learned it? Use 會.'], y: ['Sebut satu yang kamu bisa dan satu yang belum bisa.', 'One thing you can do and one you can’t.', '我會做飯，不會游泳。', '會'] },
+  '6.1': { s: ['Kamu menonton temanmu lari di lapangan. Cepat sekali!', 'You watch a friend run. So fast!'],
+    e: ['他跑得很快。|Dia larinya cepat.|He runs fast.', '我睡得很好。|Tidurku nyenyak.|I slept well.'],
+    q: ['Apa tugas 得?', 'What does 得 do?', ['Menilai cara melakukannya', 'Menyatakan kepemilikan', 'Menyatakan sudah selesai'], ['Judges how it is done', 'Shows possession', 'Shows completion'], 0],
+    a: ['Anggap 得 sebagai “-nya” di “larinya cepat”. Lakukan dulu, baru dinilai: kerja + 得 + nilai.', 'Do it first, then rate it: verb + 得 + rating.'],
+    b: ['Dia1|lari2|-nya3|cepat4', '他1|跑2|得3|很快4', 'He1|runs2|(得)3|fast4'],
+    x: ['他跑很快。', '他跑得很快。', 'Di buku dan di tes 得 wajib ada. Dalam obrolan santai kadang memang hilang.', 'Books and tests require 得. In casual speech it is sometimes dropped.'],
+    m: ['Kerja + 得 + nilai.', 'Verb + 得 + rating.'], y: ['Bagaimana tidurmu semalam?', 'How did you sleep last night?', '我睡得很好。', '得'] },
+  '6.2': { s: ['Temanmu bicara Mandarin dengan lancar. Kamu mau memujinya.', 'Your friend speaks great Chinese. Compliment them.'],
+    e: ['他說中文說得很好。|Dia bicara Mandarin dengan bagus.|He speaks Chinese very well.', '我妹妹吃飯吃得很慢。|Adikku makannya lambat.|My sister eats slowly.'],
+    q: ['Kenapa 說 disebut dua kali?', 'Why is 說 said twice?', ['Karena 得 harus menempel di kata kerja', 'Supaya lebih sopan', 'Salah ketik'], ['得 must touch the verb', 'To be polite', 'It’s a typo'], 0],
+    a: ['得 harus menempel langsung ke kata kerja. Kalau objek sudah menyelip di tengah, sebut kata kerjanya sekali lagi.', '得 must touch the verb. If an object got in between, say the verb again.'],
+    v: ['grow', '他說中文', '他說中文說得', '他說中文說得很好'],
+    x: ['他說中文得很好。', '他說中文說得很好。', '中文 bukan kata kerja, 得 tidak bisa menempel di situ.', '中文 is not a verb, so 得 cannot attach to it.'],
+    m: ['Ada objek? Ulangi kata kerjanya.', 'Got an object? Repeat the verb.'], y: ['Puji temanmu yang jago main basket.', 'Compliment a friend who is great at basketball.', '你打籃球打得很好。', '得'] },
+  '6.3': { s: ['Kalimat tadi agak panjang. Orang Taiwan punya versi hematnya.', 'That last pattern was long. Here is the short version.'],
+    e: ['他中文說得很好。|Mandarinnya bagus.|His Chinese is great.', '你飯做得很好。|Masakanmu enak.|You cook well.'],
+    q: ['Apa yang dihemat?', 'What was saved?', ['Kata kerja pertama dibuang', '得 dibuang', 'Orangnya dibuang'], ['The first verb is dropped', '得 is dropped', 'The person is dropped'], 0],
+    a: ['Buang kata kerja pertama, objeknya maju ke depan. Pendek, dan ini yang sering terdengar.', 'Drop the first verb and the object moves up. Short, and very common in speech.'],
+    b: ['Dia1|Mandarin2|bicaranya3|bagus4', '他1|中文2|說得3|很好4', 'He1|Chinese2|speaks3|well4'],
+    x: ['他說得中文很好。', '他中文說得很好。', 'Sesudah 得 langsung nilainya, bukan objeknya.', 'After 得 comes the rating, not the object.'],
+    m: ['Objek maju, 說得 tetap menempel.', 'Object up front, 說得 stays together.'], y: ['Puji masakan temanmu.', 'Compliment your friend’s cooking.', '你飯做得很好。', '得'] },
+  '6.4': { s: ['Kamu pasti pernah dipuji begini: “Mandarinmu bagus!”', 'You’ve surely heard this one: “Your Chinese is great!”'],
+    e: ['你的中文說得很好。|Bahasa Mandarinmu bagus.|You speak Chinese well.', '他的網球打得不錯。|Tenisnya lumayan.|His tennis is not bad.'],
+    q: ['Yang jadi pokok kalimat adalah…', 'The topic is…', ['“Mandarinmu”', '“kamu”', '“bagus”'], ['“your Chinese”', '“you”', '“good”'], 0],
+    a: ['Sama seperti tadi, hanya disambung 的: “Mandarin-mu”. Pilih versi yang paling enak di lidahmu, artinya sama.', 'Same idea, joined with 的: “your Chinese”. Use whichever version you like.'],
+    x: ['你的說得中文很好。', '你的中文說得很好。', 'Sesudah 的 langsung bendanya.', 'After 的 comes the noun.'],
+    r: ['Dipuji 你的中文好好喔！ Balas santai: 沒有啦，謝謝 (méi yǒu la).', 'Told 你的中文好好喔！? Reply 沒有啦，謝謝 (méi yǒu la).'],
+    m: ['Punyamu + benda + kerja 得.', 'Your + thing + verb 得.'], y: ['Balas memuji: bahasa Inggrisnya bagus.', 'Return the compliment: their English is good.', '你的英文說得很好。', '的 得'] },
+  '6.5': { s: ['Kamu mencoba minuman baru. Kemanisan sedikit.', 'You try a new drink. A bit too sweet.'],
+    e: ['這件衣服有一點貴。|Baju ini agak mahal.|This is a bit expensive.', '我今天有一點累。|Hari ini aku agak capek.|I’m a bit tired today.'],
+    q: ['Perasaan pembicaranya…', 'The speaker feels…', ['Kurang puas', 'Senang', 'Biasa saja'], ['Not quite happy', 'Pleased', 'Neutral'], 0],
+    a: ['有一點 + sifat = “agak …”, dan nadanya mengeluh. Untuk hal yang bagus jangan pakai ini.', '有一點 + adjective = “a bit …”, as a complaint. Don’t use it for good things.'],
+    b: ['Ini1|agak2|manis3', '這杯1|有一點2|甜3', 'This1|is a bit2|sweet3'],
+    x: ['我一點累。', '我有一點累。', 'Lengkap: 有一點. 有-nya jangan hilang.', 'You need the full 有一點.'],
+    r: ['Lisan sering jadi 有點: 有點貴, 有點累.', 'Spoken form: 有點貴, 有點累.'],
+    m: ['Mengeluh halus = 有一點.', 'A soft complaint = 有一點.'], y: ['Minumanmu kemanisan. Keluhkan dengan halus.', 'Your drink is too sweet. Complain softly.', '這杯有一點甜。', '有 點'] },
+  '6.6': { s: ['Temanmu bosan dan tidak tahu mau ngapain akhir pekan.', 'A friend is bored and has no weekend plans.'],
+    e: ['你可以去看電影。|Kamu bisa nonton film.|You could go see a movie.', '我們可以在家休息。|Kita bisa istirahat di rumah.|We could rest at home.'],
+    q: ['可以 di sini artinya…', '可以 here means…', ['Memberi saran', 'Punya keahlian', 'Melarang'], ['Making a suggestion', 'Having a skill', 'Forbidding'], 0],
+    a: ['可以 = “bisa kok …”. Kamu memberi jalan, tanpa memaksa.', '可以 = “you could …”. A suggestion without pressure.'],
+    x: ['你可以熱茶。', '你可以喝熱茶。', '可以 butuh kata kerja sesudahnya.', '可以 needs a verb after it.'],
+    m: ['Kasih saran? 你可以…', 'Giving advice? 你可以…'], y: ['Temanmu bosan. Beri dia saran.', 'Your friend is bored. Suggest something.', '你可以去看電影。', '可以'] },
+  '6.7': { s: ['Ada kue di meja temanmu. Kamu mau minta izin mencicipi.', 'There’s cake on your friend’s desk. Ask to try it.'],
+    e: ['我可以吃這個嗎？|Boleh aku makan ini?|May I eat this?', '不可以。|Tidak boleh.|No, you may not.'],
+    q: ['Kalau dibolehkan, jawabannya cukup…', 'If allowed, just answer…', ['可以', '會', '是'], ['可以', '會', '是'], 0],
+    a: ['Minta izin: 我可以…嗎？ Jawabannya satu kata: 可以 atau 不可以.', 'Ask with 我可以…嗎？ Answer in one word: 可以 or 不可以.'],
+    x: ['我會吃這個嗎？', '我可以吃這個嗎？', 'Minta izin bukan soal keahlian.', 'Permission is not a skill.'],
+    r: ['Penolakan ringan sehari-hari: 不行喔 (bù xíng o).', 'A light everyday no: 不行喔 (bù xíng o).'],
+    m: ['Boleh nggak? 可以嗎？', 'May I? 可以嗎？'], y: ['Minta izin melihat buku temanmu.', 'Ask to look at a friend’s book.', '我可以看你的書嗎？', '可以 嗎'] },
+  '7.0': { s: ['Sopir taksi bertanya kamu dari mana dan mau ke mana.', 'The driver asks where you came from and where you’re going.'],
+    e: ['我從學校來。|Aku datang dari sekolah.|I came from school.', '我到車站去。|Aku pergi ke stasiun.|I’m going to the station.'],
+    q: ['Kata geraknya (來/去) ada di mana?', 'Where are 來/去?', ['Di akhir', 'Di depan tempatnya'], ['At the end', 'Before the place'], 0],
+    a: ['Tunjuk dulu titik di peta, baru bergerak. 從 = dari, 到 = ke.', 'Point at the map first, then move. 從 = from, 到 = to.'],
+    b: ['Aku1|pergi3|ke stasiun*2', '我1|到車站*2|去3', 'I1|go3|to the station*2'], v: ['map', '學校', '車站'],
+    x: ['我去到車站。', '我到車站去。', 'Titik tujuan dulu, geraknya di akhir.', 'Destination first, movement last.'],
+    r: ['Sehari-hari versi pendek 我去車站 lebih sering dipakai.', 'The short 我去車站 is more common day to day.'],
+    m: ['Titik dulu, gerak belakangan.', 'Point first, move last.'], y: ['Kamu datang dari mana?', 'Where did you come from?', '我從學校來。', '從 來'] },
+  '7.1': { s: ['Teman sekelas bertanya kamu ke kampus naik apa.', 'A classmate asks how you get to campus.'],
+    e: ['我坐公車去學校。|Aku ke sekolah naik bus.|I go to school by bus.', '他騎腳踏車來。|Dia datang naik sepeda.|He came by bike.'],
+    q: ['Mana yang disebut duluan?', 'Which comes first?', ['Naik apa', 'Mau ke mana'], ['How', 'Where to'], 0],
+    a: ['Sama seperti waktu dan tempat: semua latar di depan, aksinya di belakang. Naik busnya dulu, baru sampai sekolah.', 'Like time and place: the setup goes first. You board the bus before you arrive.'],
+    b: ['Aku1|ke sekolah3|naik bus*2', '我1|坐公車*2|去學校3', 'I1|go to school3|by bus*2'], v: ['grow', '我去學校', '我坐公車去學校', '我每天坐公車去學校'],
+    x: ['我去學校坐公車。', '我坐公車去學校。', 'Naik dulu, baru sampai.', 'Board first, arrive later.'],
+    r: ['坐 = duduk di dalamnya (bus, MRT). 騎 = dikangkangi (sepeda, motor 機車 jī chē).', '坐 = sit inside (bus, MRT). 騎 = straddle (bike, scooter 機車 jī chē).'],
+    m: ['Kapan, di mana, naik apa: semua sebelum aksi.', 'When, where, how: all before the action.'], y: ['Kamu ke kampus naik apa?', 'How do you get to campus?', '我走路去學校。', '去'] },
+  '7.2': { s: ['Tadi kamu belum lapar. Sekarang perutmu bunyi.', 'You weren’t hungry before. Now your stomach growls.'],
+    e: ['我餓了。|Aku lapar nih.|I’m hungry now.', '公車來了。|Busnya datang.|The bus is here.'],
+    q: ['了 di akhir memberi tahu bahwa…', '了 at the end tells you…', ['Ada yang berubah', 'Kejadiannya kemarin', 'Kalimatnya sopan'], ['Something changed', 'It happened yesterday', 'It’s polite'], 0],
+    a: ['了 di akhir kalimat = ada yang BERUBAH. Tadi belum, sekarang iya. Ini bukan penanda masa lalu.', '了 at the end = something CHANGED. Before no, now yes. It is not past tense.'],
+    v: ['tl', 'chg', 'belum lapar', 'lapar', 'not hungry', 'hungry'],
+    x: ['我餓。', '我餓了。', 'Tanpa 了 tidak terdengar bahwa keadaannya baru berubah.', 'Without 了 the change isn’t expressed.', 'Tadi belum lapar, sekarang lapar. Mana yang pas?', 'You weren’t hungry before. Which fits?'],
+    r: ['Kalimat wajib di halte: 車來了！ (chē lái le).', 'At every bus stop: 車來了！ (chē lái le).'],
+    m: ['Berubah? Tutup dengan 了.', 'Changed? End with 了.'], y: ['Tadi segar, sekarang capek. Bilang.', 'You were fine, now you’re tired. Say it.', '我累了。', '了'] },
+  '7.3': { s: ['Kamu mau merekomendasikan MRT ke teman yang baru datang.', 'You recommend the MRT to a newcomer.'],
+    e: ['坐捷運很方便。|Naik MRT itu praktis.|Taking the MRT is convenient.', '學中文很有趣。|Belajar Mandarin itu seru.|Learning Chinese is fun.'],
+    q: ['Yang dikomentari adalah…', 'What is being commented on?', ['Sebuah kegiatan', 'Seseorang', 'Sebuah benda'], ['An activity', 'A person', 'A thing'], 0],
+    a: ['Kegiatan boleh jadi pokok kalimat, seperti “Naik MRT itu praktis”. Kata “itu” tidak diterjemahkan, cukup 很.', 'An activity can be the topic: “Taking the MRT is convenient”. Link it with 很.'],
+    b: ['Naik MRT1|praktis2', '坐捷運1|很3|方便2', 'Taking the MRT1|is3|convenient2'],
+    x: ['坐捷運是方便。', '坐捷運很方便。', 'Sifat tetap memakai 很, bukan 是.', 'Adjectives still take 很, not 是.'],
+    m: ['Kegiatan + 很 + sifat.', 'Activity + 很 + adjective.'], y: ['Menurutmu belajar Mandarin bagaimana?', 'What do you think of learning Chinese?', '學中文很有趣。', '很'] },
+  '7.4': { s: ['Kamu mempromosikan warung langgananmu: murah dan enak.', 'You hype your favorite diner: cheap and tasty.'],
+    e: ['又便宜又好吃|murah dan enak|both cheap and tasty', '又快又方便|cepat dan praktis|both fast and convenient'],
+    q: ['Kedua sifatnya harus…', 'The two adjectives must…', ['Searah: sama-sama bagus atau jelek', 'Berlawanan'], ['Point the same way: both good or both bad', 'Be opposites'], 0],
+    a: ['又…又… = “sudah …, … pula”. Dua sifatnya searah: bagus dengan bagus, jelek dengan jelek.', '又…又… = “both … and …”. Pair good with good, bad with bad.'],
+    x: ['又便宜和好吃', '又便宜又好吃', '和 hanya menyambung benda. Untuk sifat pakai 又…又….', '和 only joins nouns. For adjectives use 又…又….'],
+    m: ['又 + sifat, 又 + sifat.', '又 + adjective, 又 + adjective.'], y: ['Promosikan tempat makan favoritmu.', 'Promote your favorite place to eat.', '那家餐廳又便宜又好吃。', '又'] },
+  '8.0': { s: ['Teman bertanya mi sapinya enak atau tidak.', 'A friend asks if the beef noodles are good.'],
+    e: ['這個很好吃。|Ini enak.|This is tasty.', '那杯茶很難喝。|Teh itu tidak enak.|That tea tastes bad.', '中文不難學。|Mandarin tidak susah dipelajari.|Chinese isn’t hard to learn.'],
+    q: ['好 + 吃 jadi “enak dimakan”. Jadi 好聽 = ?', 'If 好吃 is “good to eat”, 好聽 is…', ['Enak didengar', 'Suka mendengar', 'Mendengar dengan baik'], ['Nice to listen to', 'Likes listening', 'Listens well'], 0],
+    a: ['好 + indra = enak di indra itu (吃, 喝, 看, 聽). 好 + kegiatan = gampang (好找 gampang dicari). 難 kebalikannya.', '好 + a sense = pleasant (吃, 喝, 看, 聽). 好 + an action = easy (好找). 難 is the opposite.'],
+    x: ['這個很好的吃。', '這個很好吃。', '好吃 sudah satu kata, jangan dipisah.', '好吃 is one word; don’t split it.'],
+    r: ['難吃 terdengar keras. Lebih halus: 不太好吃.', '難吃 is blunt. Softer: 不太好吃.'],
+    m: ['好 = enak, 難 = kebalikannya.', '好 = nice, 難 = the opposite.'], y: ['Komentari makanan terakhir yang kamu makan.', 'Comment on the last thing you ate.', '牛肉麵很好吃。', '吃'] },
+  '8.1': { s: ['Guru bertanya kenapa kamu tidak masuk kemarin.', 'The teacher asks why you were absent.'],
+    e: ['因為我很累，所以我在家休息。|Karena capek, aku istirahat di rumah.|I was tired, so I rested at home.', '因為便宜，所以我常常買。|Karena murah, aku sering beli.|It’s cheap, so I often buy it.'],
+    q: ['Bedanya dengan bahasa Indonesia?', 'What’s different from English?', ['Sebab dan akibat dua-duanya diberi tanda', 'Tidak ada bedanya', 'Akibatnya disebut dulu'], ['Both cause and effect are marked', 'No difference', 'The effect comes first'], 0],
+    a: ['Di Indonesia cukup “karena”. Di Mandarin pasangannya ikut disebut: 因為 sebabnya, 所以 akibatnya.', 'English uses one word. Chinese pairs them: 因為 the cause, 所以 the effect.'],
+    b: ['Aku istirahat di rumah2|karena capek*1', '因為我很累*1|所以我在家休息2', 'I rest at home2|because I’m tired*1'],
+    x: ['所以我很累，因為我在家休息。', '因為我很累，所以我在家休息。', '因為 menempel di sebabnya, bukan akibatnya.', '因為 goes with the cause.'],
+    m: ['Sebab dulu, akibat kemudian.', 'Cause first, then effect.'], y: ['Kenapa kamu belajar Mandarin?', 'Why are you learning Chinese?', '因為我在臺灣上課，所以我學中文。', '因為 所以'] },
+  '8.2': { s: ['Temanmu menguap terus. Kamu yakin dia kurang tidur.', 'Your friend keeps yawning. You’re pretty sure they’re tired.'],
+    e: ['你很累吧？|Kamu capek, kan?|You’re tired, right?', '他是學生吧？|Dia pelajar, ya?|He’s a student, right?'],
+    q: ['Seberapa yakin si penanya?', 'How sure is the speaker?', ['Sudah cukup yakin', 'Tidak tahu sama sekali'], ['Fairly sure', 'No idea at all'], 0],
+    a: ['嗎 = aku tidak tahu. 吧 = aku sudah menebak, tinggal minta kepastian, seperti “…, kan?”', '嗎 = I don’t know. 吧 = I’ve guessed, just confirm: “…, right?”'],
+    x: ['你很累嗎吧？', '你很累吧？', 'Pilih satu saja: 嗎 atau 吧.', 'Pick one: 嗎 or 吧.'],
+    m: ['吧 = “…, kan?”', '吧 = “…, right?”'], y: ['Tebak: temanmu lapar.', 'Guess that your friend is hungry.', '你很餓吧？', '吧'] },
+  '8.3': { s: ['Di toko baju ada jaket keren. Kamu mau mencobanya dulu.', 'There’s a cool jacket. You want to try it on.'],
+    e: ['穿穿看|coba dipakai|try it on', '吃吃看|coba dimakan|have a taste', '聽聽看|coba didengar|have a listen'],
+    q: ['看 di belakang artinya…', '看 at the end means…', ['Lihat hasilnya', 'Menonton', 'Membaca'], ['See how it is', 'Watch', 'Read'], 0],
+    a: ['Lakukan sebentar, lalu lihat hasilnya: 吃吃看 = coba makan, lihat enak atau tidak.', 'Do it briefly and see: 吃吃看 = have a bite and see.'],
+    x: ['你看吃吃。', '你吃吃看。', '看 di belakang, karena hasilnya terlihat sesudah dicoba.', '看 goes last: you see the result after trying.'],
+    r: ['Di toko baju: 可以穿穿看嗎？ atau 可以試穿嗎 (kě yǐ shì chuān ma)？', 'In a shop: 可以穿穿看嗎？ or 可以試穿嗎 (kě yǐ shì chuān ma)？'],
+    m: ['Kerja dua kali + 看 = coba dulu.', 'Verb twice + 看 = give it a try.'], y: ['Di toko baju, tanya boleh coba dipakai atau tidak.', 'Ask if you can try it on.', '我可以穿穿看嗎？', '看 嗎'] },
+  '8.4': { s: ['Kelas mulai lima menit lagi, temanmu masih main HP.', 'Class starts in five minutes and your friend is on their phone.'],
+    e: ['我們快要上課了。|Sebentar lagi kita masuk kelas.|Class is about to start.', '火車快來了。|Keretanya hampir datang.|The train is almost here.'],
+    q: ['Kejadiannya…', 'The event…', ['Sebentar lagi', 'Sudah lewat', 'Sedang berlangsung'], ['Is about to happen', 'Is over', 'Is happening'], 0],
+    a: ['Roti lapis lagi: 快要 di depan, 了 di belakang. Keadaannya sebentar lagi berubah.', 'Another sandwich: 快要 before, 了 after. A change is coming.'],
+    v: ['tl', 'soon', 'sekarang', 'masuk kelas', 'now', 'class starts'],
+    x: ['我們快要上課。', '我們快要上課了。', 'Penutupnya 了 jangan lupa.', 'Don’t forget the closing 了.'],
+    m: ['快要 … 了 = sebentar lagi.', '快要 … 了 = any moment now.'], y: ['Ingatkan temanmu: busnya hampir datang.', 'Warn a friend: the bus is almost here.', '公車快要來了。', '快 了'] },
+  '9.0': { s: ['Chat masuk: “Lagi apa?”', 'A text: “What are you doing?”'],
+    e: ['我在寫功課。|Aku lagi mengerjakan PR.|I’m doing homework.', '他們在打球。|Mereka sedang main bola.|They’re playing ball.'],
+    q: ['在 + kata kerja artinya…', '在 + verb means…', ['sedang', 'di', 'sudah'], ['in the middle of', 'at', 'already'], 0],
+    a: ['在 punya dua tugas. Diikuti tempat = “di”. Diikuti kata kerja = “sedang”. Lihat kata sesudahnya.', '在 has two jobs. Before a place = “at”. Before a verb = “-ing”. Look at what follows.'],
+    b: ['Aku1|sedang2|mengerjakan PR3', '我1|在2|寫功課3', 'I1|am2|doing homework3'],
+    x: ['我寫功課在。', '我在寫功課。', '在 selalu tepat di depan kata kerjanya, tidak pernah di akhir.', '在 always sits right before the verb, never at the end.'],
+    r: ['Versi santai di chat: 你在幹嘛？ (nǐ zài gàn ma) = lagi ngapain?', 'Casual chat: 你在幹嘛？ (nǐ zài gàn ma) = what’s up?'],
+    m: ['在 + kerja = sedang.', '在 + verb = -ing.'], y: ['Kamu sedang apa?', 'What are you doing?', '我在寫功課。', '在'] },
+  '9.1': { s: ['Teman mau ketemu. Kamu harus menyebut jam sibukmu.', 'A friend wants to meet. Tell them your busy hours.'],
+    e: ['我從九點到十二點上課。|Aku ada kelas dari jam 9 sampai 12.|I have class from 9 to 12.', '他從星期一到星期五上班。|Dia kerja dari Senin sampai Jumat.|He works Monday to Friday.'],
+    q: ['Rentang waktunya diletakkan…', 'The time span goes…', ['Sebelum kegiatannya', 'Sesudah kegiatannya'], ['Before the activity', 'After the activity'], 0],
+    a: ['從…到… = “dari … sampai …”, untuk tempat maupun waktu. Karena ini waktu, letaknya sebelum kata kerja.', '從…到… works for places and times. As a time phrase it goes before the verb.'],
+    b: ['Aku1|ada kelas3|dari jam 9 sampai 12*2', '我1|從九點到十二點*2|上課3', 'I1|have class3|from 9 to 12*2'],
+    x: ['我上課從九點到十二點。', '我從九點到十二點上課。', 'Kapan dulu, baru ngapain.', 'When first, then what.'],
+    m: ['從 mulai, 到 selesai.', '從 start, 到 finish.'], y: ['Hari ini kamu ada kelas dari jam berapa sampai jam berapa?', 'From when to when is your class today?', '我今天從九點到十二點有課。', '從 到'] },
+  '9.2': { s: ['Ibu bertanya rencanamu sepulang kuliah.', 'Mom asks your plans after class.'],
+    e: ['我先吃飯，再寫功課。|Aku makan dulu, baru mengerjakan PR.|I’ll eat first, then do homework.', '你先坐捷運，再坐公車。|Naik MRT dulu, lalu bus.|Take the MRT first, then the bus.'],
+    q: ['先 menempel di depan…', '先 goes right before…', ['Kata kerjanya', 'Orangnya'], ['The verb', 'The person'], 0],
+    a: ['先 = dulu, 再 = baru kemudian. Dua-duanya menempel di depan KATA KERJA, bukan di depan orangnya.', '先 = first, 再 = then. Both go right before the VERB, not the person.'],
+    b: ['Aku1|makan3|dulu*2', '我1|先*2|吃飯3', 'I1|eat3|first*2'],
+    x: ['先我吃飯，再寫功課。', '我先吃飯，再寫功課。', 'Orangnya dulu, baru 先.', 'Person first, then 先.'],
+    m: ['先 satu, 再 dua.', '先 one, 再 two.'], y: ['Sepulang kelas kamu ngapain dulu, lalu apa?', 'After class, what first and what next?', '我先吃飯，再寫功課。', '先 再'] },
+  '9.3': { s: ['Kamu jago lari, tapi hari ini terlalu capek.', 'You’re a good runner, but too tired today.'],
+    e: ['鳥能飛，人不能飛。|Burung bisa terbang, manusia tidak.|Birds can fly, people can’t.', '我太累了，不能跑步。|Aku terlalu capek, tidak sanggup lari.|I’m too tired to run.'],
+    q: ['能 di sini soal…', '能 here is about…', ['Kesanggupan tubuh', 'Keahlian hasil belajar', 'Sopan santun'], ['Physical ability', 'A learned skill', 'Politeness'], 0],
+    a: ['會 = keahlian. 能 = sanggup sekarang. Kamu tetap 會 lari, tapi hari ini 不能 karena capek.', '會 = skill. 能 = able right now. You still 會 run, but today you 不能.'],
+    x: ['我太累了，不會跑步。', '我太累了，不能跑步。', '不會 berarti belum pernah belajar lari.', '不會 would mean you never learned to run.', 'Kamu bisa lari, tapi sekarang terlalu capek. Mana yang pas?', 'You can run, but you’re too tired now. Which fits?'],
+    m: ['Tubuh menolak = 不能.', 'Body says no = 不能.'], y: ['Kamu capek sekali. Bilang tidak sanggup lari.', 'You’re exhausted. Say you can’t run.', '我很累，不能跑步。', '不能'] },
+  '9.4': { s: ['Kamu haus di MRT dan ragu boleh minum atau tidak.', 'You’re thirsty on the MRT. Is drinking allowed?'],
+    e: ['這裡能吃東西嗎？|Di sini boleh makan?|May I eat here?', '上課不能看手機。|Di kelas tidak boleh main HP.|No phones in class.'],
+    q: ['不能 di sini artinya…', '不能 here means…', ['Dilarang', 'Tidak sanggup', 'Tidak mau'], ['Not allowed', 'Not able', 'Not willing'], 0],
+    a: ['Untuk bertanya dan melarang, 能 hampir sama dengan 可以. Tapi kalau menjawab “boleh”, pakai 可以.', 'For asking and forbidding, 能 ≈ 可以. To answer “yes, you may”, use 可以.'],
+    x: ['能。', '可以。', 'Mengizinkan orang: jawab 可以.', 'To give permission, answer 可以.', 'Temanmu bertanya boleh atau tidak. Jawab “boleh”.', 'A friend asks for permission. Say yes.'],
+    r: ['Di MRT Taiwan makan dan minum memang dilarang, dan bisa didenda.', 'Eating and drinking on Taiwan’s MRT really is banned, with fines.'],
+    m: ['Tanya 能嗎, jawab 可以.', 'Ask 能嗎, answer 可以.'], y: ['Tanya: di MRT boleh minum air atau tidak?', 'Ask if you can drink water on the MRT.', '在捷運上能喝水嗎？', '能 嗎'] },
+  '9.5': { s: ['Temanmu mengajak main, tapi besok ada ujian.', 'A friend invites you out, but you have an exam tomorrow.'],
+    e: ['我明天有考試，不能去玩。|Besok ada ujian, aku tidak bisa main.|I have an exam, so I can’t go.', '九點能到嗎？|Jam sembilan bisa sampai?|Can we get there by nine?'],
+    q: ['Kenapa memakai 能?', 'Why 能?', ['Keadaan yang menentukan', 'Karena keahlian', 'Karena suka'], ['Circumstances decide', 'Because of skill', 'Because of liking'], 0],
+    a: ['Jadwal, waktu, jarak, uang: kalau KEADAAN yang membuat bisa atau tidak, pakai 能.', 'Schedule, time, distance, money: when CIRCUMSTANCES decide, use 能.'],
+    x: ['我不能明天去。', '我明天不能去。', 'Waktu tetap di depan: 明天 dulu, baru 不能.', 'Time still comes first: 明天, then 不能.'],
+    m: ['Terhalang keadaan = 不能.', 'Blocked by circumstances = 不能.'], y: ['Tolak ajakan besok karena ada ujian.', 'Turn down tomorrow’s plan because of an exam.', '我明天有考試，不能去。', '不能'] },
+  '9.6': { s: ['Teman bertanya: kopi atau teh?', 'A friend asks: coffee or tea?'],
+    e: ['今天比較熱。|Hari ini lebih panas.|Today is hotter.', '我比較喜歡喝茶。|Aku lebih suka teh.|I prefer tea.'],
+    q: ['Dibanding apa? Kenapa tidak disebut?', 'Compared with what? Why not said?', ['Sudah jelas dari pembicaraan', 'Lupa disebut', 'Harus disebut di akhir'], ['It’s clear from context', 'Forgotten', 'It must come at the end'], 0],
+    a: ['比較 = “lebih”, pembandingnya sudah sama-sama tahu. Di Taiwan sering jadi pelembut: “agak …”.', '比較 = “more”, with the comparison understood. In Taiwan it also softens: “kind of …”.'],
+    x: ['今天比較很熱。', '今天比較熱。', '比較 sudah mengisi tempat 很.', '比較 already fills 很’s slot.'],
+    m: ['比較 + sifat, tanpa 很.', '比較 + adjective, no 很.'], y: ['Kopi atau teh, kamu lebih suka yang mana?', 'Coffee or tea: which do you prefer?', '我比較喜歡喝茶。', '比較'] },
+  '10.0': { s: ['Senin pagi, teman bertanya akhir pekanmu dengan siapa.', 'Monday morning: who did you spend the weekend with?'],
+    e: ['我跟朋友去看電影。|Aku nonton film dengan teman.|I went to a movie with friends.', '我跟老師說了。|Aku sudah bilang ke guru.|I told the teacher.'],
+    q: ['“Dengan teman” ditaruh di mana?', 'Where does “with a friend” go?', ['Sebelum kegiatannya', 'Sesudah kegiatannya'], ['Before the activity', 'After the activity'], 0],
+    a: ['Teman juga bagian dari latar, jadi ikut maju ke depan aksi. 跟 juga dipakai untuk “bilang ke”: 跟他說.', 'Company is part of the setup, so it goes before the action. 跟 also means “tell”: 跟他說.'],
+    b: ['Aku1|makan3|dengan teman*2', '我1|跟朋友*2|吃飯3', 'I1|eat3|with friends*2'],
+    x: ['我吃飯跟朋友。', '我跟朋友吃飯。', 'Dengan siapa dulu, baru ngapain.', 'With whom first, then what.'],
+    m: ['跟 siapa, baru aksi.', '跟 who, then the action.'], y: ['Akhir pekan kamu biasanya dengan siapa?', 'Who do you spend weekends with?', '我跟朋友去看電影。', '跟'] },
+  '10.1': { s: ['Kamu memamerkan apel yang dibeli Mama.', 'You show off the apples Mom bought.'],
+    e: ['媽媽買的蘋果|apel yang Mama beli|the apples Mom bought', '我寫的字|huruf yang aku tulis|the characters I wrote'],
+    q: ['Benda utamanya ada di mana?', 'Where is the main noun?', ['Paling belakang', 'Paling depan'], ['At the very end', 'At the very front'], 0],
+    a: ['Baca dari belakang! Bendanya di ujung, ceritanya menumpuk di depan. 的 = “yang”.', 'Read it backwards! The noun is last and the story piles up before it.'],
+    b: ['apel3|yang2|Mama beli*1', '媽媽買*1|的2|蘋果3', 'apples3|that2|Mom bought*1'],
+    x: ['蘋果的媽媽買', '媽媽買的蘋果', 'Cerita dulu, 的, baru bendanya.', 'Story, 的, then the noun.'],
+    m: ['Cerita + 的 + benda.', 'Story + 的 + noun.'], y: ['Ceritakan baju atau buku yang kamu beli.', 'Describe clothes or a book you bought.', '我買的衣服很便宜。', '的'] },
+  '10.2': { s: ['Kamu bercerita tipe orang yang kamu suka.', 'You describe the kind of person you like.'],
+    e: ['感冒的人|orang yang flu|people with a cold', '會做飯的人|orang yang bisa masak|people who can cook'],
+    q: ['會做飯的人 berarti…', '會做飯的人 means…', ['Orang yang bisa masak', 'Orang itu bisa masak', 'Bisa memasak orang'], ['A person who can cook', 'That person can cook', 'Can cook a person'], 0],
+    a: ['Sama seperti tadi, hanya tanpa pelaku. Kegiatannya dulu, 的, lalu orangnya.', 'Same as before, minus the doer. Activity, 的, then the person.'],
+    b: ['orang3|yang2|bisa masak*1', '會做飯*1|的2|人3', 'people3|who2|can cook*1'],
+    x: ['人的會做飯', '會做飯的人', 'Orangnya selalu di ujung.', 'The person always comes last.'],
+    m: ['Kegiatan + 的人.', 'Activity + 的人.'], y: ['Kamu suka orang yang seperti apa?', 'What kind of person do you like?', '我喜歡會做飯的人。', '的人'] },
+  '10.3': { s: ['Kamu menunjuk satu baju tertentu: yang kemarin dibeli itu.', 'You mean one specific shirt: the one bought yesterday.'],
+    e: ['我買的那件衣服|baju yang kubeli itu|that shirt I bought', '你問的這兩個問題|dua pertanyaanmu ini|these two questions you asked'],
+    q: ['那件 diselipkan di mana?', 'Where is 那件 slotted?', ['Setelah 的, sebelum benda', 'Paling depan', 'Paling belakang'], ['After 的, before the noun', 'At the front', 'At the end'], 0],
+    a: ['Tinggal selipkan “itu” sesudah 的: cerita + 的 + 那件 + benda.', 'Just slot “that” after 的: story + 的 + 那件 + noun.'],
+    b: ['baju4|yang2|kubeli*1|itu3', '我買*1|的2|那件3|衣服4', 'that3|shirt4|I bought*1'],
+    x: ['我買的衣服那件', '我買的那件衣服', '那件 tetap di depan bendanya.', '那件 stays before the noun.'],
+    m: ['Cerita, 的, 那個, benda.', 'Story, 的, 那個, noun.'], y: ['Ceritakan baju yang kamu beli kemarin.', 'Tell about that shirt you bought yesterday.', '我昨天買的那件衣服很好看。', '的那'] },
+  '10.4': { s: ['Temanmu flu. Kamu mau memberi nasihat khas orang Taiwan.', 'Your friend has a cold. Give the classic Taiwanese advice.'],
+    e: ['多喝水。|Banyak minum air.|Drink more water.', '少看手機。|Kurangi main HP.|Look at your phone less.'],
+    q: ['“Banyak” ditaruh di mana?', 'Where does “more” go?', ['Sebelum kata kerja', 'Sesudah kata kerja'], ['Before the verb', 'After the verb'], 0],
+    a: ['Kita bilang “minum air yang banyak”. Mandarin: “banyak minum air”. 多 dan 少 maju ke depan kata kerja.', 'English: “drink more water”. Chinese: “more drink water”. 多/少 go before the verb.'],
+    b: ['minum2|air3|yang banyak*1', '多*1|喝2|水3', 'drink2|more*1|water3'],
+    x: ['喝多水。', '多喝水。', '多 di depan kata kerja.', '多 goes before the verb.'],
+    r: ['多喝熱水 (duō hē rè shuǐ) sampai jadi bahan candaan: obat segala penyakit.', '多喝熱水 (duō hē rè shuǐ) is a running joke: the cure for everything.'],
+    m: ['多 atau 少, baru kerja.', '多 or 少, then the verb.'], y: ['Beri nasihat ke teman yang flu.', 'Give advice to a friend with a cold.', '你要多喝水，多休息。', '多'] },
+  '10.5': { s: ['Teman takut kamu tidak datang besok. Yakinkan dia.', 'A friend worries you won’t come tomorrow. Reassure them.'],
+    e: ['我明天會來。|Besok aku akan datang.|I will come tomorrow.', '他不會忘記。|Dia tidak akan lupa.|He won’t forget.'],
+    q: ['會 di sini berarti…', '會 here means…', ['akan', 'bisa karena belajar', 'boleh'], ['will', 'can (skill)', 'may'], 0],
+    a: ['會 punya makna kedua: “akan”. Petunjuknya kata waktu (明天) atau hal yang bukan keahlian.', '會 has a second meaning: “will”. The clue is a time word or something that isn’t a skill.'],
+    v: ['tl', 'will', 'sekarang', 'datang', 'now', 'come'],
+    x: ['我明天會不來。', '我明天不會來。', '不 di depan 會.', '不 goes before 會.'],
+    r: ['Setelah 謝謝, orang Taiwan menjawab 不會 = sama-sama.', 'After 謝謝, Taiwanese people reply 不會 = no problem.'],
+    m: ['會 + besok = akan.', '會 + tomorrow = will.'], y: ['Janjikan kamu akan datang besok.', 'Promise you’ll come tomorrow.', '我明天會來。', '會'] },
+  '10.6': { s: ['Rencana besok tergantung cuaca.', 'Tomorrow’s plan depends on the weather.'],
+    e: ['如果你有空，我們就去看電影。|Kalau kamu senggang, kita nonton.|If you’re free, we’ll see a movie.', '要是太貴，我就不買。|Kalau kemahalan, aku tidak beli.|If it’s too expensive, I won’t buy it.'],
+    q: ['就 ada di mana?', 'Where is 就?', ['Setelah orang kedua, sebelum kerja', 'Di depan 我們'], ['After the second subject, before the verb', 'Before 我們'], 0],
+    a: ['如果 (atau 要是) = kalau. 就 = “maka”, tapi letaknya SESUDAH orangnya: 我們就….', '如果 (or 要是) = if. 就 = “then”, but AFTER the person: 我們就….'],
+    b: ['Kalau senggang1|maka*3|kita2|nonton4', '如果有空1|我們2|就*3|看電影4', 'If free1|then*3|we2|see a movie4'],
+    x: ['如果有空，就我們去看電影。', '如果有空，我們就去看電影。', '就 tidak pernah di depan orangnya.', '就 never goes before the person.'],
+    r: ['Versi santai: …的話 (de huà): 有空的話，我們就去.', 'Casual version: …的話 (de huà): 有空的話，我們就去.'],
+    m: ['Orangnya dulu, baru 就.', 'Person first, then 就.'], y: ['Kalau besok cuaca bagus, kamu mau apa?', 'If tomorrow is sunny, what will you do?', '如果明天天氣好，我就去海邊。', '就'] }
+});
+
+/* ajar-hacimi bagian 3: Bab 11–15 (format di 118) */
+Object.assign(HC_AJ, {
+  '11.0': { s: ['Mama menelepon: sudah makan belum?', 'Mom calls: have you eaten?'],
+    e: ['我吃飯了。|Aku sudah makan.|I’ve eaten.', '他已經去上課了。|Dia sudah pergi ke kelas.|He has already gone to class.'],
+    q: ['了 di sini memberi tahu bahwa…', '了 here tells you…', ['Aksinya sudah terjadi', 'Aksinya sering dilakukan', 'Aksinya akan dilakukan'], ['The action has happened', 'It happens often', 'It will happen'], 0],
+    a: ['Di Bab 7, 了 = keadaan berubah. Di sini sama saja: garis “belum” sudah dilewati, jadi “sudah”.', 'In Chapter 7 了 meant a change. Same idea: you crossed from “not yet” to “done”.'],
+    v: ['tl', 'done', 'makan', 'sekarang', 'eat', 'now'],
+    x: ['我每天吃早飯了。', '我每天吃早飯。', 'Kebiasaan tidak pakai 了, karena tidak ada yang selesai.', 'Habits don’t take 了; nothing is completed.', 'Ini kebiasaanmu tiap hari. Mana yang pas?', 'This is your daily habit. Which fits?'],
+    r: ['Sapaan khas Taiwan: 吃飽沒？ (chī bǎo méi) = sudah makan?', 'A Taiwanese hello: 吃飽沒？ (chī bǎo méi) = have you eaten?'],
+    m: ['Sudah lewat garisnya? 了.', 'Crossed the line? 了.'], y: ['Kamu sudah makan?', 'Have you eaten?', '我已經吃飯了。', '了'] },
+  '11.1': { s: ['Kamu mengaku ke teman: kemarin minum kopi dua cangkir.', 'You confess: two cups of coffee yesterday.'],
+    e: ['我昨天喝了兩杯咖啡。|Kemarin aku minum dua cangkir kopi.|I drank two cups of coffee yesterday.', '他買了三本書。|Dia membeli tiga buku.|He bought three books.'],
+    q: ['Ada jumlahnya. 了 pindah ke mana?', 'There’s a quantity. Where did 了 go?', ['Menempel di kata kerja', 'Tetap di akhir', 'Hilang'], ['Right after the verb', 'Still at the end', 'It vanished'], 0],
+    a: ['Begitu ada JUMLAH, 了 melompat ke belakang kata kerja: 喝了兩杯. Selesai, dihitung, cerita ditutup.', 'Once there’s a QUANTITY, 了 jumps right behind the verb: 喝了兩杯. Done, counted, closed.'],
+    b: ['Aku1|minum2|dua cangkir kopi3', '我1|喝2|了*4|兩杯咖啡3', 'I1|drank2|two cups of coffee3'],
+    x: ['我昨天喝兩杯咖啡了。', '我昨天喝了兩杯咖啡。', 'Ada angka, jadi 了 menempel di 喝.', 'There’s a number, so 了 sticks to 喝.'],
+    m: ['Ada jumlah? Kerja + 了 + jumlah.', 'A quantity? Verb + 了 + quantity.'], y: ['Kemarin kamu beli apa, dan berapa?', 'What did you buy yesterday, and how many?', '我昨天買了兩本書。', '了'] },
+  '11.2': { s: ['Guru bertanya kenapa kursimu kosong kemarin.', 'The teacher asks why your seat was empty yesterday.'],
+    e: ['我昨天沒去上課。|Kemarin aku tidak masuk kelas.|I didn’t go to class yesterday.', '他沒來。|Dia tidak datang.|He didn’t come.'],
+    q: ['Di mana 了-nya?', 'Where is 了?', ['Tidak ada', 'Di akhir', 'Setelah 沒'], ['There is none', 'At the end', 'After 沒'], 0],
+    a: ['Tidak terjadi berarti tidak ada yang selesai. Jadi 沒 datang, 了 pergi.', 'It didn’t happen, so nothing was completed. When 沒 comes, 了 leaves.'],
+    x: ['我昨天沒去了。', '我昨天沒去。', '沒 dan 了 tidak bertemu di sini.', '沒 and 了 don’t meet here.'],
+    m: ['沒 datang, 了 pergi.', '沒 in, 了 out.'], y: ['Sebut satu hal yang TIDAK kamu lakukan kemarin.', 'One thing you did NOT do yesterday.', '我昨天沒去學校。', '沒'] },
+  '11.3': { s: ['Temanmu bertanya PR-mu sudah selesai atau belum.', 'A friend asks if your homework is done.'],
+    e: ['我還沒吃飯。|Aku belum makan.|I haven’t eaten yet.', '他還沒來。|Dia belum datang.|He hasn’t come yet.'],
+    q: ['還沒 sama dengan kata Indonesia…', '還沒 means…', ['belum', 'tidak', 'jangan'], ['not yet', 'not', 'don’t'], 0],
+    a: ['沒 = tidak (selesai perkara). 還沒 = belum, masih mungkin nanti. Beda satu huruf, beda harapan.', '沒 = didn’t (case closed). 還沒 = not yet, still possible.'],
+    v: ['tl', 'yet', 'sekarang', 'mungkin nanti', 'now', 'maybe later'],
+    x: ['我還不吃飯。', '我還沒吃飯。', '“Belum” selalu 還沒, bukan 還不.', '“Not yet” is 還沒 here, not 還不.'],
+    m: ['Belum = 還沒.', 'Not yet = 還沒.'], y: ['PR-mu sudah? Jawab: belum.', 'Homework done? Say: not yet.', '我還沒寫功課。', '還沒'] },
+  '11.4': { s: ['Semua sudah tahu kamu di Taiwan. Sekarang mereka penasaran: sejak kapan, naik apa?', 'Everyone knows you’re in Taiwan. Now they’re curious: since when, how?'],
+    e: ['你是怎麼來的？|Kamu ke sini naik apa?|How did you get here?', '我是坐捷運來的。|Aku datang naik MRT.|I came by MRT.', '我是九月來臺灣的。|Aku datang ke Taiwan bulan September.|I came to Taiwan in September.'],
+    q: ['Yang baru dari kalimat itu adalah…', 'The new information is…', ['Caranya atau waktunya', 'Bahwa dia datang', 'Siapa dia'], ['How or when', 'That he came', 'Who he is'], 0],
+    a: ['Kejadiannya sudah pasti. Yang dibahas cuma DETAIL-nya. 是…的 itu stabilo untuk detail: kapan, di mana, dengan siapa, naik apa.', 'The event is settled; only the DETAIL matters. 是…的 is a highlighter for when, where, who with, how.'],
+    b: ['Aku1|datang3|naik MRT*2', '我1|是4|坐捷運*2|來3|的4', 'I1|came3|by MRT*2'],
+    x: ['我是坐捷運來了。', '我是坐捷運來的。', '是 berpasangan dengan 的, bukan 了.', '是 pairs with 的, not 了.'],
+    m: ['是 detail, tutup dengan 的.', '是 the detail, close with 的.'], y: ['Kapan kamu datang ke Taiwan?', 'When did you come to Taiwan?', '我是九月來臺灣的。', '是 的'] },
+  '11.5': { s: ['Teman mengajak makan, tapi sekarang kamu sibuk. Bukan menolak, cuma menunda.', 'A friend invites you to eat but you’re busy. Not no, just later.'],
+    e: ['我明天再告訴你。|Besok saja aku kasih tahu.|I’ll tell you tomorrow.', '我們以後再去吧。|Lain kali saja kita pergi.|Let’s go another time.'],
+    q: ['再 di sini terasa seperti…', '再 here feels like…', ['“baru nanti”', '“lagi” (diulang)', '“tidak jadi”'], ['“not until then”', '“again”', '“cancelled”'], 0],
+    a: ['Waktu + 再 + kerja = ditunda sampai waktu itu. Kamu tetap akan melakukannya.', 'Time + 再 + verb = put off until then. You still plan to do it.'],
+    b: ['Aku1|kasih tahu kamu3|besok saja*2', '我1|明天再*2|告訴你3', 'I1|will tell you3|tomorrow*2'],
+    x: ['我再明天告訴你。', '我明天再告訴你。', 'Waktunya dulu, baru 再.', 'Time first, then 再.'],
+    r: ['下次再說 dan 再看看 sering berarti “tidak” dengan halus.', '下次再說 and 再看看 are often a gentle “no”.'],
+    m: ['Kapan + 再 = baru nanti.', 'When + 再 = not until then.'], y: ['Diajak makan, tapi kamu sibuk. Tunda ke besok.', 'Invited to eat but busy: move it to tomorrow.', '我現在很忙，明天再去吧。', '再'] },
+  '11.6': { s: ['Semua sudah di restoran kecuali satu teman.', 'Everyone’s at the restaurant except one friend.'],
+    e: ['等他來了，我們再點菜。|Tunggu dia datang, baru kita pesan.|Once he’s here, we’ll order.', '等下課了再去吧。|Nanti saja sesudah kelas selesai.|Let’s go after class.'],
+    q: ['了 sesudah 他來 menandai…', 'The 了 after 他來 marks…', ['Syaratnya sudah terpenuhi', 'Kejadiannya kemarin', 'Kalimat selesai'], ['The condition is met', 'It was yesterday', 'The sentence ends'], 0],
+    a: ['等 = tunggu sampai terjadi (ditandai 了). 再 = baru setelah itu.', '等 = wait until it happens (marked by 了). 再 = only then.'],
+    x: ['等他來了，再我們點菜。', '等他來了，我們再點菜。', 'Orangnya dulu, baru 再.', 'Person first, then 再.'],
+    m: ['等 … 了, 再 ….', '等 … 了, 再 ….'], y: ['Ajak makan, tapi tunggu kelas selesai.', 'Invite to eat, after class ends.', '等下課了，我們再去吃飯。', '等 再'] },
+  '11.7': { s: ['Kamu mengatur jadwal bertiga: kerjakan PR, tunggu teman, lalu makan.', 'You plan: homework, wait for a friend, then eat.'],
+    e: ['我先寫功課，等你來了，我們再吃飯。|Aku kerjakan PR dulu, tunggu kamu datang, baru kita makan.|I’ll do homework first; when you come, we’ll eat.', '等我下課了，我們再去買。|Tunggu aku selesai kelas, baru kita beli.|Once I finish class, we’ll go buy it.'],
+    q: ['Berapa langkah di kalimat ini?', 'How many steps?', ['Tiga', 'Dua', 'Satu'], ['Three', 'Two', 'One'], 0],
+    a: ['Tidak ada yang baru. Ini cuma dua pola yang sudah kamu bisa, disambung: 先 dulu, 等 tunggu, 再 baru.', 'Nothing new, just two patterns you know chained: 先 first, 等 wait, 再 then.'],
+    v: ['steps', '先', '寫功課', '等', '你來了', '再', '吃飯'],
+    x: ['先我寫功課，等你來了，再吃飯。', '我先寫功課，等你來了，再吃飯。', '先 setelah orangnya.', '先 goes after the person.'],
+    m: ['先 satu, 等 dua, 再 tiga.', '先 one, 等 two, 再 three.'], y: ['Buat rencana tiga langkah dengan temanmu.', 'Make a three-step plan with a friend.', '我先寫功課，等你來了，我們再吃飯。', '先 等 再'] },
+  '11.8': { s: ['Kamu mau menelepon Mama malam ini.', 'You want to call Mom tonight.'],
+    e: ['我給媽媽打電話。|Aku menelepon Mama.|I call Mom.', '我想給她寫信。|Aku mau menulis surat untuknya.|I want to write to her.'],
+    q: ['給媽媽 diletakkan…', '給媽媽 goes…', ['Sebelum kegiatannya', 'Setelah kegiatannya'], ['Before the activity', 'After the activity'], 0],
+    a: ['Penerimanya ikut maju ke depan: 給 + orang + kegiatan. Di sini 給 = “kepada/untuk”.', 'The receiver moves up front: 給 + person + activity. Here 給 = “to/for”.'],
+    b: ['Aku1|menelepon3|Mama*2', '我1|給媽媽*2|打電話3', 'I1|call3|Mom*2'],
+    x: ['我打電話媽媽。', '我給媽媽打電話。', 'Tanpa 給, tidak jelas untuk siapa.', 'Without 給 the receiver is unmarked.'],
+    r: ['Di Taiwan lebih sering 我打電話給媽媽. Dua-duanya benar.', 'In Taiwan 我打電話給媽媽 is more common. Both are right.'],
+    m: ['給 siapa, baru ngapain.', '給 whom, then the action.'], y: ['Kamu mau menelepon siapa?', 'Who do you want to call?', '我想給朋友打電話。', '給'] },
+  '12.0': { s: ['Kamu menulis kartu ucapan pakai bahasa Mandarin.', 'You write a card in Chinese.'],
+    e: ['我用中文寫信。|Aku menulis surat pakai bahasa Mandarin.|I write letters in Chinese.', '他用手機看書。|Dia membaca buku pakai HP.|He reads on his phone.'],
+    q: ['Alat atau bahasanya disebut…', 'The tool or language comes…', ['Sebelum kegiatannya', 'Sesudah kegiatannya'], ['Before the activity', 'After the activity'], 0],
+    a: ['Ambil dulu alatnya, baru bekerja. Logikanya sama dengan waktu, tempat, dan kendaraan.', 'Grab the tool first, then work. Same logic as time, place and transport.'],
+    b: ['Aku1|menulis surat3|pakai Mandarin*2', '我1|用中文*2|寫信3', 'I1|write letters3|in Chinese*2'],
+    x: ['我寫信用中文。', '我用中文寫信。', '用 + alat selalu di depan aksinya.', '用 + tool goes before the action.'],
+    m: ['Alatnya dulu, baru kerja.', 'Tool first, then work.'], y: ['Kamu mengobrol dengan teman Taiwan pakai bahasa apa?', 'What language do you use with Taiwanese friends?', '我用中文跟他們說話。', '用'] },
+  '12.1': { s: ['Kamu menunjukkan foto lamamu.', 'You show an old photo of yourself.'],
+    e: ['我以前很胖。|Dulu aku gemuk.|I used to be chubby.', '以後我想當老師。|Nanti aku mau jadi guru.|I want to be a teacher in the future.'],
+    q: ['Kalau berdiri sendiri, 以前 = ?', 'On its own, 以前 = ?', ['dulu', 'sebelum', 'kemarin'], ['in the past', 'before', 'yesterday'], 0],
+    a: ['Berdiri sendiri: 以前 = dulu, 以後 = nanti. Diperlakukan sebagai kata waktu, jadi letaknya sebelum kata kerja.', 'Alone: 以前 = in the past, 以後 = in the future. They are time words, so before the verb.'],
+    v: ['tl', 'ba', '以前', '以後', '以前', '以後'],
+    x: ['我很胖以前。', '我以前很胖。', 'Kata waktu tidak di akhir.', 'Time words don’t go last.'],
+    m: ['以前 dulu, 以後 nanti.', '以前 then, 以後 later.'], y: ['Dulu kamu bagaimana, sekarang bagaimana?', 'How were you before, and now?', '我以前不會說中文，現在會了。', '以前'] },
+  '12.2': { s: ['Pintu dorm ditutup jam sebelas malam.', 'The dorm locks at 11 p.m.'],
+    e: ['十一點以前|sebelum jam sebelas|before eleven', '三天以後|tiga hari lagi|in three days', '兩年以前|dua tahun lalu|two years ago'],
+    q: ['“Sebelum” ada di mana?', 'Where is “before”?', ['Sesudah waktunya', 'Sebelum waktunya, seperti Indonesia'], ['After the time', 'Before the time, like English'], 0],
+    a: ['Terbalik dari Indonesia: waktunya dulu, baru 以前 atau 以後. Lama waktu + 以前 = “… yang lalu”.', 'Reverse of English: time first, then 以前/以後. A length + 以前 = “… ago”.'],
+    b: ['sebelum*2|jam sebelas1', '十一點1|以前*2', 'before*2|eleven1'],
+    x: ['以前三點', '三點以前', 'Waktunya disebut dulu.', 'The time comes first.'],
+    m: ['Jam dulu, 以前 belakangan.', 'Time first, 以前 after.'], y: ['Sebelum jam berapa kamu harus pulang?', 'By what time must you be back?', '我十一點以前要回家。', '以前'] },
+  '12.3': { s: ['Kamu bercerita kebiasaanmu sebelum tidur.', 'You describe what you do before bed.'],
+    e: ['睡覺以前，我看書。|Sebelum tidur aku membaca.|I read before bed.', '下課以後，我去打球。|Sesudah kelas aku main bola.|After class I play ball.'],
+    q: ['Sebelum/sesudah APA? Itu disebut…', 'Before/after WHAT? That is said…', ['Dulu, baru 以前/以後', 'Belakangan'], ['First, then 以前/以後', 'Later'], 0],
+    a: ['Pola yang sama dengan jam, cuma sekarang kegiatan: 睡覺 + 以前. Setelah koma, baru cerita utamanya.', 'Same as with clock times, now with an activity: 睡覺 + 以前. The main story follows the comma.'],
+    b: ['Sebelum*2|tidur1|aku membaca3', '睡覺1|以前*2|我看書3', 'Before*2|bed1|I read3'],
+    x: ['以前睡覺，我看書。', '睡覺以前，我看書。', 'Kegiatannya di depan 以前.', 'The activity goes before 以前.'],
+    m: ['Kegiatan + 以前, cerita.', 'Activity + 以前, story.'], y: ['Apa yang kamu lakukan sebelum tidur?', 'What do you do before bed?', '睡覺以前，我看手機。', '以前'] },
+  '12.4': { s: ['Kamu mengutip nasihat yang selalu ibumu ulang.', 'You quote advice your mom repeats.'],
+    e: ['他常對我說：「多喝水。」|Dia sering bilang padaku: “Banyak minum air.”|He often tells me: “Drink more water.”', '老師對我們很好。|Guru baik kepada kami.|The teacher is good to us.'],
+    q: ['對我 diletakkan…', '對我 goes…', ['Sebelum 說', 'Sesudah 說'], ['Before 說', 'After 說'], 0],
+    a: ['對 = “menghadap ke”. 對我說 = bicara menghadapku, satu arah. Kalau mengobrol dua arah, pakai 跟.', '對 = “facing”. 對我說 = speaking at me, one way. For a two-way chat use 跟.'],
+    b: ['Dia1|bilang3|padaku*2', '他1|對我*2|說3', 'He1|says3|to me*2'],
+    x: ['他說對我：「多喝水。」', '他對我說：「多喝水。」', 'Ke siapa dulu, baru 說.', 'To whom first, then 說.'],
+    m: ['對 siapa, baru 說.', '對 whom, then 說.'], y: ['Apa yang sering dikatakan ibumu padamu?', 'What does your mom often tell you?', '媽媽常對我說要多吃飯。', '對 說'] },
+  '12.5': { s: ['Kamu menasihati teman yang main HP sampai jam tiga pagi.', 'You advise a friend who’s on their phone until 3 a.m.'],
+    e: ['運動對身體很好。|Olahraga baik untuk badan.|Exercise is good for you.', '常看手機對眼睛不好。|Sering lihat HP tidak baik untuk mata.|Phones are bad for your eyes.'],
+    q: ['對 di sini paling mirip…', '對 here is closest to…', ['“untuk/bagi”', '“benar”', '“bilang ke”'], ['“for”', '“correct”', '“say to”'], 0],
+    a: ['A 對 B 好 = A baik untuk B. “Untuk siapa”-nya maju ke depan penilaian.', 'A 對 B 好 = A is good for B. The “for whom” moves before the verdict.'],
+    b: ['Olahraga1|baik3|untuk badan*2', '運動1|對身體*2|很好3', 'Exercise1|is good3|for the body*2'],
+    x: ['運動很好對身體。', '運動對身體很好。', 'Untuk siapa dulu, baru nilainya.', 'For whom first, then the verdict.'],
+    m: ['A 對 B 好.', 'A 對 B 好.'], y: ['Apa yang baik untuk kesehatan?', 'What is good for your health?', '多喝水對身體很好。', '對'] },
+  '12.6': { s: ['Kamu bercerita tentang orang yang selalu membantumu.', 'You talk about someone who always helps you.'],
+    e: ['老師對我很好。|Guru baik padaku.|The teacher is nice to me.', '他對朋友很好。|Dia baik pada teman-temannya.|He’s good to his friends.'],
+    q: ['Kalimat ini soal…', 'This is about…', ['Sikap terhadap seseorang', 'Manfaat untuk kesehatan', 'Isi pembicaraan'], ['How someone treats others', 'A health benefit', 'What was said'], 0],
+    a: ['Arah sikapnya: A 對 B 很好 = A baik kepada B. Satu 對, tiga tugas: bicara, manfaat, sikap. Semuanya “mengarah ke”.', 'Direction of attitude: A is nice to B. One 對, three jobs, all meaning “directed at”.'],
+    b: ['Guru1|baik3|padaku*2', '老師1|對我*2|很好3', 'The teacher1|is nice3|to me*2'],
+    x: ['老師很好對我。', '老師對我很好。', 'Kepada siapa dulu, baru sikapnya.', 'To whom first, then how.'],
+    m: ['對 = mengarah ke.', '對 = directed at.'], y: ['Siapa yang baik padamu di sini?', 'Who is kind to you here?', '我的同學對我很好。', '對'] },
+  '12.7': { s: ['Teman Taiwan bertanya kamu sudah pernah coba makanan apa saja.', 'A Taiwanese friend asks which foods you’ve tried.'],
+    e: ['我去過日本。|Aku pernah ke Jepang.|I’ve been to Japan.', '我沒吃過牛肉麵。|Aku belum pernah makan mi sapi.|I’ve never had beef noodles.'],
+    q: ['過 menekankan…', '過 stresses…', ['Pernah mengalami', 'Baru saja selesai', 'Sedang berlangsung'], ['Having experienced it', 'Just finished', 'In progress'], 0],
+    a: ['過 = “pernah”. Kapannya tidak penting, yang penting pengalamannya ada di riwayat hidupmu.', '過 = “have ever”. When doesn’t matter; it’s on your life record.'],
+    b: ['Aku1|pernah*3|ke2|Jepang4', '我1|去2|過*3|日本4', 'I1|have been to2|Japan4'], v: ['tl', 'guo', 'entah kapan', 'sekarang', 'some time', 'now'],
+    x: ['我沒去日本過。', '我沒去過日本。', '過 menempel di kata kerja, bukan di akhir.', '過 sticks to the verb.'],
+    r: ['Di Taiwan sering: 你有去過日本嗎？ Di ujian tulis: 你去過日本嗎？', 'In Taiwan you hear 你有去過日本嗎？ On a written test: 你去過日本嗎？'],
+    m: ['Kerja + 過 = pernah.', 'Verb + 過 = have ever.'], y: ['Makanan Taiwan apa yang pernah kamu coba?', 'Which Taiwanese food have you tried?', '我吃過牛肉麵。', '過'] },
+  '12.8': { s: ['Teman mengajak makan siang, tapi kamu baru saja makan.', 'A friend invites you to lunch, but you’ve just eaten.'],
+    e: ['我吃過了，謝謝。|Aku sudah makan, terima kasih.|I’ve already eaten, thanks.', '這本書我看過了。|Buku ini sudah kubaca.|I’ve already read this book.'],
+    q: ['Maksud tersiratnya…', 'The hidden message is…', ['Tidak perlu lagi', 'Mau lagi', 'Belum pernah'], ['No need to do it again', 'I want more', 'Never did it'], 0],
+    a: ['過了 = “sudah kok”, untuk hal yang memang biasa dilakukan. Artinya: tidak perlu lagi.', '過了 = “already done”, for routine things. Meaning: no need again.'],
+    x: ['我沒吃過了。', '我還沒吃。', 'Untuk “belum”, pakai 還沒 tanpa 過了.', 'For “not yet”, use 還沒 without 過了.'],
+    m: ['Sudah kok = 過了.', 'Already did = 過了.'], y: ['Tolak ajakan makan karena sudah makan.', 'Decline lunch: you’ve eaten.', '我吃過了，謝謝。', '過了'] },
+  '12.9': { s: ['Kamu bercerita kebiasaanmu saat ada waktu luang.', 'You describe what you do when you’re free.'],
+    e: ['吃飯的時候，不要看手機。|Waktu makan, jangan main HP.|Don’t use your phone while eating.', '我小的時候很胖。|Waktu kecil aku gemuk.|I was chubby as a child.'],
+    q: ['“Waktu …” diletakkan…', '“When …” is placed…', ['Sesudah kegiatannya', 'Sebelum kegiatannya'], ['After the activity', 'Before the activity'], 0],
+    a: ['Pola yang sudah kamu kenal: keterangan di depan, 的時候 di belakangnya. Lalu koma, baru cerita utamanya.', 'A familiar shape: activity first, 的時候 after it, comma, main story.'],
+    b: ['Waktu*2|makan1|jangan lihat HP3', '吃飯1|的時候*2|不要看手機3', 'When*2|eating1|don’t look at your phone3'],
+    x: ['的時候吃飯，不要看手機。', '吃飯的時候，不要看手機。', '的時候 mengekor kegiatannya.', '的時候 follows the activity.'],
+    m: ['Kegiatan + 的時候.', 'Activity + 的時候.'], y: ['Waktu senggang kamu suka apa?', 'What do you like to do when free?', '有空的時候，我喜歡聽音樂。', '的時候'] },
+  '13.0': { s: ['Akhir pekanmu santai: baca-baca, dengar-dengar musik.', 'A lazy weekend: a little reading, some music.'],
+    e: ['看看書、聽聽音樂|baca-baca, dengar-dengar musik|read a bit, listen to some music', '你看看。|Coba lihat deh.|Take a look.'],
+    q: ['Diulang supaya terasa…', 'Doubling makes it feel…', ['Santai dan sebentar', 'Sangat serius', 'Berkali-kali'], ['Casual and short', 'Very serious', 'Many times'], 0],
+    a: ['Mirip kata ulang Indonesia: lihat-lihat, jalan-jalan. Untuk menyuruh, ini membuatnya lebih halus.', 'Doubling a verb makes it light: “have a look”. It also softens requests.'],
+    x: ['我在看看書。', '我在看書。', 'Kalau sedang berlangsung, jangan diulang.', 'If it’s in progress, don’t double it.'],
+    r: ['看看 dan 看一下 (kàn yí xià) sama-sama sering dipakai di Taiwan.', '看看 and 看一下 (kàn yí xià) are both everywhere in Taiwan.'],
+    m: ['Diulang = santai.', 'Doubled = casual.'], y: ['Akhir pekan santaimu biasanya apa?', 'What’s your lazy weekend like?', '我週末喜歡看看書、聽聽音樂。', ''] },
+  '13.1': { s: ['Turis bertanya arah ke stasiun.', 'A tourist asks the way to the station.'],
+    e: ['從這裡往前走。|Dari sini jalan ke depan.|Go straight from here.', '往右邊走。|Jalan ke kanan.|Go right.'],
+    q: ['Kata 走 ada di mana?', 'Where is 走?', ['Di akhir', 'Di awal'], ['At the end', 'At the start'], 0],
+    a: ['從 = titik mulai, 往 = arah. Arahnya dulu, baru jalan.', '從 = start, 往 = direction. Direction first, then move.'],
+    b: ['jalan3|ke kanan*2', '往右*2|走3', 'go3|right*2'], v: ['map', '這裡', '往右邊'],
+    x: ['走往右邊。', '往右邊走。', 'Arah dulu, gerak belakangan.', 'Direction first, move after.'],
+    r: ['Petunjuk jalan: 直走 (zhí zǒu) lurus, 右轉 belok kanan, 左轉 belok kiri.', 'Directions: 直走 (zhí zǒu) straight, 右轉 right, 左轉 left.'],
+    m: ['往 mana, baru 走.', '往 where, then 走.'], y: ['Suruh turis itu jalan ke kiri.', 'Tell the tourist to go left.', '往左邊走。', '往 走'] },
+  '13.2': { s: ['Kelas jam sembilan, tapi kamu sudah datang jam delapan.', 'Class is at nine, but you arrived at eight.'],
+    e: ['我六點就起床了。|Jam enam aku sudah bangun.|I was up by six.', '他八點就到了。|Jam delapan dia sudah sampai.|He got here by eight.'],
+    q: ['就 menyampaikan rasa…', '就 conveys…', ['Lebih cepat dari dugaan', 'Terlambat', 'Tepat waktu'], ['Earlier than expected', 'Late', 'Exactly on time'], 0],
+    a: ['就 = lebih awal dari dugaan (“jam enam SUDAH bangun”). Kebalikannya 才 = baru, kelamaan.', '就 = sooner than expected. Its opposite 才 = later than expected.'],
+    v: ['jc'], x: ['六點就我起床了。', '我六點就起床了。', '就 tepat di depan kata kerja.', '就 goes right before the verb.'],
+    m: ['Cepat 就, lambat 才.', 'Early 就, late 才.'], y: ['Kamu datang jauh lebih awal. Sebut jamnya.', 'You came much earlier. Say when.', '我八點就到學校了。', '就'] },
+  '13.3': { s: ['Bulan depan kamu pulang ke Indonesia.', 'You’re flying home next month.'],
+    e: ['我下個月就要回國了。|Bulan depan aku pulang ke negaraku.|I’m going home next month.', '明天就要考試了。|Besok sudah ujian.|The exam is tomorrow already.'],
+    q: ['Bedanya dengan 快要…了?', 'How is it unlike 快要…了?', ['Boleh pakai waktu yang pasti', 'Lebih sopan', 'Tidak ada bedanya'], ['It can take an exact time', 'It’s more polite', 'No difference'], 0],
+    a: ['Dua-duanya “sebentar lagi”. Tapi kalau waktunya disebut (明天, 下個月), pakai 就要…了. 快要 tidak bisa.', 'Both mean “soon”. If you name the time (明天, 下個月) use 就要…了; 快要 can’t.'],
+    v: ['tl', 'soon', 'sekarang', '下個月', 'now', '下個月'],
+    x: ['我明天快要考試了。', '我明天就要考試了。', 'Ada 明天, jadi 就要.', 'With 明天 you need 就要.'],
+    m: ['Ada tanggalnya? 就要 … 了.', 'A set date? 就要 … 了.'], y: ['Ujianmu minggu depan. Bilang!', 'Your exam is next week. Say it!', '我下個禮拜就要考試了。', '就要 了'] },
+  '13.4': { s: ['Dokter bertanya kamu tidur berapa jam.', 'The doctor asks how long you sleep.'],
+    e: ['我睡七個小時。|Aku tidur tujuh jam.|I sleep seven hours.', '他每天運動三十分鐘。|Dia olahraga 30 menit tiap hari.|He exercises 30 minutes a day.'],
+    q: ['“Berapa lama” diletakkan…', '“How long” goes…', ['Sesudah kata kerja', 'Sebelum kata kerja'], ['After the verb', 'Before the verb'], 0],
+    a: ['Jangan tertukar. JAM BERAPA (titik) di depan kata kerja. BERAPA LAMA (panjang) di belakang.', 'Don’t mix them up. WHAT TIME (a point) goes before the verb. HOW LONG (a length) goes after.'],
+    b: ['Aku1|tidur2|tujuh jam3', '我1|睡2|七個小時3', 'I1|sleep2|seven hours3'], v: ['ptlen'],
+    x: ['我七個小時睡。', '我睡七個小時。', 'Panjang waktu di belakang.', 'Length goes after.'],
+    m: ['Titik di depan, panjang di belakang.', 'Point before, length after.'], y: ['Kamu biasanya tidur berapa jam?', 'How many hours do you sleep?', '我睡七個小時。', '睡'] },
+  '13.5': { s: ['Teman bertanya tiap hari kamu belajar Mandarin berapa lama.', 'A friend asks how long you study Chinese daily.'],
+    e: ['我看書看兩個小時。|Aku membaca dua jam.|I read for two hours.', '我看兩個小時的書。|Aku membaca dua jam.|I read for two hours.'],
+    q: ['Ada objek (書). Apa yang dilakukan?', 'There’s an object (書). What happens?', ['Kata kerja diulang, atau durasi + 的', 'Durasi ditaruh di depan', 'Objeknya dibuang'], ['Repeat the verb, or duration + 的', 'Duration goes first', 'Drop the object'], 0],
+    a: ['Dua jalan, arti sama. Ulangi kata kerjanya: 看書看…. Atau selipkan durasi + 的: 看兩個小時的書.', 'Two routes, same meaning. Repeat the verb: 看書看…. Or slot in duration + 的: 看兩個小時的書.'],
+    v: ['grow', '我看書', '我看書看兩個小時', '我看兩個小時的書'],
+    x: ['我看書兩個小時。', '我看書看兩個小時。', 'Durasi harus menempel di kata kerja, bukan di objek.', 'Duration attaches to the verb, not the object.'],
+    m: ['Ulangi kerjanya, atau durasi + 的.', 'Repeat the verb, or duration + 的.'], y: ['Tiap hari kamu belajar Mandarin berapa lama?', 'How long do you study Chinese each day?', '我每天學一個小時的中文。', '學'] },
+  '14.0': { s: ['Kamu baru bangun dan menghitung jam tidurmu.', 'You just woke up and count your hours.'],
+    e: ['我昨天睡了八個小時。|Semalam aku tidur delapan jam.|I slept eight hours last night.', '他在日本住了半年。|Dia pernah tinggal di Jepang setengah tahun.|He lived in Japan for half a year.'],
+    q: ['Kegiatannya sekarang…', 'The activity is now…', ['Sudah selesai', 'Masih berjalan', 'Belum mulai'], ['Finished', 'Still going', 'Not started'], 0],
+    a: ['SATU 了 = sudah selesai, ceritanya ditutup. Setengah tahun itu sudah lewat.', 'ONE 了 = finished, story closed.'],
+    v: ['tl', 'dur1', 'tidur 8 jam', 'sekarang', 'slept 8 h', 'now'],
+    x: ['我昨天睡八個小時了。', '我昨天睡了八個小時。', '了 menempel di kata kerja, sebelum durasinya.', '了 sticks to the verb, before the length.'],
+    m: ['Satu 了 = selesai.', 'One 了 = finished.'], y: ['Semalam kamu tidur berapa jam?', 'How long did you sleep last night?', '我昨天睡了六個小時。', '了'] },
+  '14.1': { s: ['Besok ujian, jadi semalam kamu belajar lama.', 'Exam tomorrow, so you studied for ages.'],
+    e: ['我昨天看書看了兩個小時。|Kemarin aku belajar dua jam.|I studied for two hours yesterday.', '他上課上了五個小時。|Dia kuliah lima jam.|He had class for five hours.'],
+    q: ['了 menempel di kata kerja yang…', '了 attaches to which verb?', ['Kedua', 'Pertama'], ['The second', 'The first'], 0],
+    a: ['Resep Bab 13 ditambah 了: ulangi kata kerjanya, lalu 了 menempel di yang KEDUA.', 'Chapter 13’s recipe plus 了: repeat the verb and attach 了 to the SECOND one.'],
+    v: ['grow', '我看書', '我看書看了', '我看書看了兩個小時'],
+    x: ['我看了書看兩個小時。', '我看書看了兩個小時。', '看書 yang pertama cuma menyebut kegiatannya.', 'The first 看書 just names the activity.'],
+    m: ['Yang kedua yang dapat 了.', 'The second one gets 了.'], y: ['Kemarin kelasmu berapa jam?', 'How many hours of class yesterday?', '我昨天上課上了三個小時。', '了'] },
+  '14.2': { s: ['Versi singkatnya, untuk cerita habis olahraga.', 'The short version, after a workout.'],
+    e: ['我昨天打了兩個小時的球。|Kemarin aku main bola dua jam.|I played ball for two hours yesterday.', '我們唱了三個小時的歌。|Kami bernyanyi tiga jam.|We sang for three hours.'],
+    q: ['Bendanya (球, 歌) ada di mana?', 'Where is the object (球, 歌)?', ['Paling belakang', 'Tepat setelah kata kerja'], ['At the end', 'Right after the verb'], 0],
+    a: ['Bayangkan “main dua-jam-nya bola”. Durasi + 的 duduk di depan bendanya, jadi kata kerja tidak perlu diulang.', 'Think “played two-hours’ ball”. Duration + 的 sits before the object; no repeated verb.'],
+    b: ['Aku1|main2|bola*4|dua jam3', '我1|打了2|兩個小時的3|球*4', 'I1|played2|ball*4|for two hours3'],
+    x: ['我打了球兩個小時。', '我打了兩個小時的球。', 'Durasi dulu, 的, baru bendanya.', 'Duration, 的, then the object.'],
+    m: ['Kerja了 + durasi的 + benda.', 'Verb了 + duration的 + object.'], y: ['Kemarin kamu olahraga atau belajar apa, berapa lama?', 'What did you do yesterday, for how long?', '我昨天打了一個小時的球。', '了 的'] },
+  '14.3': { s: ['Kamu menunggu bus. Sudah dua puluh menit, belum datang juga.', 'You’re waiting for a bus. Twenty minutes and counting.'],
+    e: ['我等了二十分鐘了。|Aku sudah menunggu 20 menit (masih menunggu).|I’ve been waiting 20 minutes.', '他睡了八個小時了。|Dia sudah tidur 8 jam (masih tidur).|He has been asleep for 8 hours.'],
+    q: ['了 kedua menambahkan…', 'The second 了 adds…', ['“sampai sekarang”', '“kemarin”', '“sangat lama”'], ['“up to now”', '“yesterday”', '“very long”'], 0],
+    a: ['DUA 了 = sampai detik ini, dan masih berjalan. Satu 了 menutup cerita, dua 了 membiarkannya terbuka.', 'TWO 了 = up to this moment and still going. One 了 closes the story, two keep it open.'],
+    v: ['tl', 'dur2', 'menunggu 20 menit', 'sekarang', 'waiting 20 min', 'now'],
+    x: ['我等了二十分鐘。', '我等了二十分鐘了。', 'Tanpa 了 kedua, artinya kamu sudah berhenti menunggu.', 'Without the second 了, you have stopped waiting.', 'Busnya belum datang, kamu masih menunggu. Mana yang pas?', 'You are still waiting. Which fits?'],
+    m: ['Dua 了 = masih jalan.', 'Two 了 = still going.'], y: ['Sudah berapa lama kamu tinggal di Taiwan?', 'How long have you lived in Taiwan?', '我在臺灣住了三個月了。', '了'] },
+  '14.4': { s: ['Orang Taiwan selalu bertanya: sudah berapa lama belajar Mandarin?', 'Every Taiwanese asks: how long have you studied Chinese?'],
+    e: ['我學中文學了三個月了。|Aku sudah belajar Mandarin tiga bulan.|I’ve been studying Chinese for three months.', '我已經看書看了兩個小時了。|Aku sudah membaca dua jam.|I’ve been reading for two hours.'],
+    q: ['Kalau 了 terakhir dibuang, artinya…', 'Drop the final 了 and it means…', ['Sudah berhenti belajar', 'Masih belajar', 'Belum mulai'], ['You’ve stopped', 'You’re still studying', 'You haven’t started'], 0],
+    a: ['Ada objek (中文), jadi kata kerjanya diulang. 了 pertama di kata kerja kedua, 了 terakhir = “sampai sekarang”.', 'There’s an object, so the verb repeats. First 了 on the second verb, last 了 = “until now”.'],
+    v: ['grow', '我學中文', '我學中文學了三個月', '我學中文學了三個月了'],
+    x: ['我學中文了三個月。', '我學中文學了三個月了。', '了 tidak menempel di 中文.', '了 does not attach to 中文.'],
+    m: ['Masih belajar? Jangan lupa 了 terakhir.', 'Still at it? Keep the final 了.'], y: ['Sudah berapa lama kamu belajar Mandarin?', 'How long have you studied Chinese?', '我學中文學了三個月了。', '學 了'] },
+  '14.5': { s: ['Pertanyaan yang sama, jawaban versi ringkas.', 'Same question, shorter answer.'],
+    e: ['我學了三個月的中文了。|Aku sudah belajar Mandarin tiga bulan.|I’ve studied Chinese for three months.', '我們打了一個小時的球了。|Kita sudah main bola satu jam.|We’ve been playing for an hour.'],
+    q: ['的 menghubungkan…', '的 links…', ['Durasi dan bendanya', 'Orang dan bendanya', 'Dua kata kerja'], ['The duration and the object', 'The person and the object', 'Two verbs'], 0],
+    a: ['Durasi + 的 + benda seperti tadi, lalu tutup dengan 了 karena masih berlanjut.', 'Duration + 的 + object as before, then a final 了 because it goes on.'],
+    x: ['我學了中文三個月的了。', '我學了三個月的中文了。', 'Durasi + 的 di depan bendanya.', 'Duration + 的 goes before the object.'],
+    m: ['Kerja了 durasi的 benda了.', 'Verb了 duration的 object了.'], y: ['Jawab lagi versi ringkas: berapa lama belajar Mandarin?', 'Short version: how long have you studied Chinese?', '我學了三個月的中文了。', '的 了'] },
+  '14.6': { s: ['Kamu membandingkan tinggi badan dengan teman sekamar.', 'You compare heights with a roommate.'],
+    e: ['他比我高。|Dia lebih tinggi dari aku.|He is taller than me.', '今天比昨天冷一點。|Hari ini sedikit lebih dingin dari kemarin.|Today is a bit colder than yesterday.'],
+    q: ['Kata “lebih” ada di mana?', 'Where is the word “more”?', ['Tidak ada, sudah terkandung di 比', 'Di depan 高', 'Di akhir'], ['Nowhere; 比 already says it', 'Before 高', 'At the end'], 0],
+    a: ['Sebut dulu LAWANNYA, baru hasilnya: dia, dibanding aku, tinggi. Tidak ada “lebih”, dan jangan pakai 很.', 'Name the RIVAL first, then the result: he, versus me, tall. No “more”, and no 很.'],
+    b: ['Dia1|lebih tinggi3|dari aku*2', '他1|比我*2|高3', 'He1|is taller3|than me*2'], v: ['bar', '他', 90, '我', 70],
+    x: ['他比我很高。', '他比我高。', '很 dibuang. Selisih ditaruh di belakang: 高一點, 高多了.', 'Drop 很. The gap goes after: 高一點, 高多了.'],
+    r: ['Selisih jauh di Taiwan: 高很多, 貴很多.', 'A big gap in Taiwan: 高很多, 貴很多.'],
+    m: ['Lawan dulu, hasil belakangan.', 'Rival first, result after.'], y: ['Bandingkan cuaca hari ini dengan kemarin.', 'Compare today’s weather with yesterday’s.', '今天比昨天冷。', '比'] },
+  '14.7': { s: ['Kamu dan temanmu lomba lari. Dia menang.', 'You race a friend. They win.'],
+    e: ['他跑得比我快。|Larinya lebih cepat dari aku.|He runs faster than me.', '姐姐唱得比我好。|Kakak menyanyi lebih bagus dariku.|My sister sings better than me.'],
+    q: ['Pola apa yang digabung?', 'Which patterns are combined?', ['得 (menilai) dan 比 (membandingkan)', '了 dan 過', '在 dan 有'], ['得 (rating) and 比 (comparing)', '了 and 過', '在 and 有'], 0],
+    a: ['Gabungan dua pola: 跑得 (larinya) + 比我快 (lebih cepat dari aku).', 'Two patterns joined: 跑得 (his running) + 比我快 (faster than me).'],
+    b: ['Dia1|larinya2|lebih cepat4|dari aku*3', '他1|跑得2|比我*3|快4', 'He1|runs2|faster4|than me*3'],
+    x: ['他比我跑很快。', '他跑得比我快。', 'Butuh 得, dan 很 dibuang.', 'You need 得, and no 很.'],
+    m: ['Kerja得 + 比 siapa + nilai.', 'Verb得 + 比 who + rating.'], y: ['Siapa yang bicara Mandarin lebih bagus darimu?', 'Who speaks Chinese better than you?', '他說得比我好。', '得 比'] },
+  '15.0': { s: ['Kamu dan temanmu ternyata sama tingginya.', 'You and your friend turn out the same height.'],
+    e: ['我跟他一樣高。|Aku sama tingginya dengan dia.|I’m as tall as he is.', '臺灣的天氣跟印尼不一樣。|Cuaca Taiwan beda dengan Indonesia.|Taiwan’s weather is different from Indonesia’s.'],
+    q: ['一樣 diletakkan…', '一樣 goes…', ['Setelah orang yang dibandingkan', 'Di depan 跟'], ['After the person compared', 'Before 跟'], 0],
+    a: ['Dengan siapa dulu, baru “sama”. Bedanya dengan 比: di sini tidak ada yang menang.', 'With whom first, then “same”. Unlike 比, nobody wins here.'],
+    b: ['Aku1|sama tinggi*3|dengan dia2', '我1|跟他2|一樣高*3', 'I1|am as tall*3|as he is2'], v: ['bar', '我', 80, '他', 80],
+    x: ['我一樣高跟他。', '我跟他一樣高。', '跟 siapa dulu, baru 一樣.', '跟 whom first, then 一樣.'],
+    m: ['A 跟 B 一樣.', 'A 跟 B 一樣.'], y: ['Bandingkan cuaca Taiwan dan Indonesia.', 'Compare the weather in Taiwan and Indonesia.', '臺灣的天氣跟印尼不一樣。', '跟 一樣'] },
+  '15.1': { s: ['Temanmu menyanyi sebagus penyanyi aslinya.', 'Your friend sings as well as the real singer.'],
+    e: ['他唱得跟你一樣好。|Dia menyanyi sebagus kamu.|He sings as well as you.', '我跑得跟他一樣快。|Lariku secepat dia.|I run as fast as he does.'],
+    q: ['Kalau 他唱得比你好 = lebih bagus, maka 跟你一樣好 = ?', 'If 比你好 is “better than you”, 跟你一樣好 is…', ['Sama bagusnya', 'Lebih jelek', 'Paling bagus'], ['Just as good', 'Worse', 'The best'], 0],
+    a: ['Tinggal tukar 比我 dengan 跟…一樣. Kerangka 得-nya tetap.', 'Just swap 比 for 跟…一樣. The 得 frame stays.'],
+    b: ['Dia1|nyanyinya2|sebagus*4|kamu3', '他1|唱得2|跟你3|一樣好*4', 'He1|sings2|as well*4|as you3'],
+    x: ['他唱跟你一樣好。', '他唱得跟你一樣好。', '得 jangan hilang.', 'Don’t lose 得.'],
+    m: ['Kerja得 + 跟 siapa + 一樣 + nilai.', 'Verb得 + 跟 who + 一樣 + rating.'], y: ['Puji: larinya secepat temanmu.', 'Say someone runs as fast as your friend.', '他跑得跟你一樣快。', '得 一樣'] },
+  '15.2': { s: ['Begitu buka buku, kamu langsung ngantuk.', 'You open a book and instantly get sleepy.'],
+    e: ['我一看書就想睡覺。|Begitu baca buku aku langsung ngantuk.|As soon as I read, I get sleepy.', '他一下課就回家。|Begitu kelas selesai dia langsung pulang.|He goes home right after class.'],
+    q: ['一 dan 就 berhubungan seperti…', '一 and 就 work like…', ['Pemicu dan reaksi', 'Satu dan dua', 'Sebab dan alasan'], ['Trigger and reaction', 'One and two', 'Cause and excuse'], 0],
+    a: ['一 = pemicu, 就 = reaksinya. Jaraknya hampir nol. Dua-duanya tepat di depan kata kerja.', '一 = trigger, 就 = reaction, almost no gap. Both sit right before a verb.'],
+    v: ['steps', '一', '看書', '就', '想睡覺'],
+    x: ['一我下課就回家。', '我一下課就回家。', 'Orangnya dulu, baru 一.', 'Person first, then 一.'],
+    m: ['一 pemicu, 就 reaksi.', '一 trigger, 就 reaction.'], y: ['Begitu pulang, kamu langsung apa?', 'What do you do the moment you get home?', '我一回家就睡覺。', '一 就'] },
+  '15.3': { s: ['Kamu mengerjakan PR sambil mendengarkan musik.', 'You do homework with music on.'],
+    e: ['我聽著音樂寫功課。|Aku mengerjakan PR sambil mendengarkan musik.|I do homework listening to music.', '他看著窗戶外面。|Dia memandangi luar jendela.|He is gazing out of the window.'],
+    q: ['著 menggambarkan…', '著 describes…', ['Keadaan yang bertahan', 'Aksi yang selesai', 'Pengalaman'], ['A state that holds', 'A finished action', 'An experience'], 0],
+    a: ['Dua pola mirip: 在 = kegiatannya sedang berjalan. 著 = keadaannya bertahan, seperti foto. Cocok jadi latar: “sambil …”.', '在 = an activity in progress. 著 = a state that holds, like a photo. Great as a background: “while …”.'],
+    v: ['tl', 'zhe', 'terus bertahan', 'sekarang', 'keeps holding', 'now'],
+    x: ['他看窗戶外面著。', '他看著窗戶外面。', '著 menempel di kata kerja.', '著 sticks to the verb.'],
+    m: ['Kerja + 著 = terus begitu.', 'Verb + 著 = stays that way.'], y: ['Kamu suka belajar sambil apa?', 'What do you do while studying?', '我喜歡聽著音樂看書。', '著'] },
+  '15.4': { s: ['Kamu meminta temanmu tetap menunggu di depan 7-11.', 'You ask a friend to keep waiting outside the 7-11.'],
+    e: ['你在這裡等著。|Kamu tunggu saja di sini.|Wait here.', '大家聽著！|Semuanya, dengarkan!|Listen up, everyone!'],
+    q: ['Menyuruh orang untuk…', 'You’re telling someone to…', ['Tetap melakukan itu', 'Berhenti', 'Mencoba sebentar'], ['Keep doing it', 'Stop', 'Try it briefly'], 0],
+    a: ['Perintah + 著 = pertahankan. 坐著 tetap duduk, 看著我 tetap lihat aku.', 'Command + 著 = keep it that way. 坐著 stay seated, 看著我 keep looking at me.'],
+    x: ['你著等。', '你等著。', '著 selalu sesudah kata kerja.', '著 always follows the verb.'],
+    r: ['Hati-hati: 你等著！ bisa terdengar mengancam. Lebih ramah: 你等我一下 (nǐ děng wǒ yí xià).', 'Careful: 你等著！ can sound like a threat. Friendlier: 你等我一下 (nǐ děng wǒ yí xià).'],
+    m: ['Tetap begitu = 著.', 'Stay like that = 著.'], y: ['Suruh temanmu duduk saja di sini.', 'Tell a friend to stay seated here.', '你在這裡坐著。', '著'] }
+});
+
+/* ajar-hacimi bagian 4: pola sesudah Bab 15 (Bab 16 dan pola kelas menuju A2), pasangan kata mirip, tips lafal.
+   Format sama dengan 118, ditambah t: judul [id, en] dan f: rumus. */
+const HC_AJX = [
+  { t: ['離: jarak dua tempat', '離: distance between places'], f: 'A 離 B 很遠／很近', s: ['Teman bertanya rumahmu jauh dari kampus atau tidak.', 'A friend asks if you live far from campus.'],
+    e: ['我家離學校很近。|Rumahku dekat dari sekolah.|My home is close to school.', '車站離這裡不遠。|Stasiun tidak jauh dari sini.|The station isn’t far from here.'],
+    q: ['離 menghubungkan…', '離 connects…', ['Dua tempat, lalu jaraknya', 'Dua orang', 'Dua waktu'], ['Two places, then the distance', 'Two people', 'Two times'], 0],
+    a: ['Sebut dua titiknya dulu, jaraknya di akhir. 從 = titik mulai bergerak, 離 = jarak di antara dua titik.', 'Name both points first, distance last. 從 = starting point of a move, 離 = the gap between two points.'],
+    b: ['Rumahku1|dekat3|dari sekolah*2', '我家1|離學校*2|很近3', 'My home1|is close3|to school*2'],
+    x: ['我家很近離學校。', '我家離學校很近。', 'Jaraknya di akhir.', 'The distance goes last.'], m: ['A 離 B, baru jauh atau dekat.', 'A 離 B, then far or near.'], y: ['Tempat tinggalmu jauh dari kampus?', 'Do you live far from campus?', '我家離學校不遠。', '離'] },
+  { t: ['沒有…那麼: tidak se-…', '沒有…那麼: not as … as'], f: 'A 沒有 B 那麼 Vs', s: ['Hari ini masih panas, tapi tidak sepanas kemarin.', 'Still hot today, but not as hot as yesterday.'],
+    e: ['今天沒有昨天那麼熱。|Hari ini tidak sepanas kemarin.|Today isn’t as hot as yesterday.', '我沒有他那麼高。|Aku tidak setinggi dia.|I’m not as tall as he is.'],
+    q: ['Siapa yang “menang” (lebih panas)?', 'Which one is hotter?', ['昨天', '今天', 'Sama saja'], ['昨天', '今天', 'The same'], 0],
+    a: ['Kebalikan dari 比. A 沒有 B 那麼… = A kalah dari B. 沒有 di sini bukan “tidak punya”, tapi “tidak sampai”.', 'The reverse of 比: A falls short of B. Here 沒有 means “doesn’t reach”.'],
+    b: ['Hari ini1|tidak2|sepanas*4|kemarin3', '今天1|沒有2|昨天3|那麼熱*4', 'Today1|isn’t2|as hot*4|as yesterday3'], v: ['bar', '今天', 62, '昨天', 88],
+    x: ['今天沒有昨天很熱。', '今天沒有昨天那麼熱。', 'Pasangannya 那麼, bukan 很.', 'It pairs with 那麼, not 很.'], m: ['沒有 lawan 那麼 sifat.', '沒有 rival 那麼 adjective.'], y: ['Bandingkan Taiwan dan Indonesia: mana yang tidak sepanas?', 'Compare Taiwan and Indonesia: which isn’t as hot?', '臺灣沒有印尼那麼熱。', '沒有 那麼'] },
+  { t: ['更: lebih lagi', '更: even more'], f: 'A 比 B 更 Vs', s: ['Kakakmu tinggi. Tapi adikmu lebih tinggi lagi!', 'Your sister is tall. Your brother is even taller!'],
+    e: ['咖啡好喝，奶茶更好喝。|Kopi enak, teh susu lebih enak lagi.|Coffee is good, milk tea is even better.', '今天比昨天更冷。|Hari ini lebih dingin lagi dari kemarin.|Today is even colder than yesterday.'],
+    q: ['Dengan 更, yang kalah itu…', 'With 更, the “loser” is…', ['Tetap sudah begitu juga', 'Kebalikannya', 'Tidak dibahas'], ['Already like that too', 'The opposite', 'Not mentioned'], 0],
+    a: ['比較 = lebih. 更 = lebih LAGI, artinya dua-duanya memang sudah begitu. 最 = paling.', '比較 = more. 更 = even more (both already are). 最 = the most.'],
+    v: ['steps', '1', '比較冷', '2', '更冷', '3', '最冷'], x: ['今天更冷比昨天。', '今天比昨天更冷。', 'Lawannya tetap disebut dulu.', 'The rival still comes first.'], m: ['比較, 更, 最: naik tangga.', '比較, 更, 最: a staircase.'], y: ['Sebut dua makanan enak: yang kedua lebih enak lagi.', 'Two tasty foods: the second even better.', '咖啡好喝，茶更好喝。', '更'] },
+  { t: ['本來…後來: awalnya…, lalu…', '本來…後來: at first…, then…'], f: 'S 本來…，後來…', s: ['Rencana akhir pekanmu berubah total.', 'Your weekend plan changed completely.'],
+    e: ['我本來想去看電影，後來在家睡覺。|Awalnya mau nonton, akhirnya tidur di rumah.|I meant to see a movie, but slept at home.', '他本來是老師，後來當記者。|Dulunya dia guru, kemudian jadi wartawan.|He was a teacher, then became a reporter.'],
+    q: ['Kedua kejadiannya…', 'Both events are…', ['Sudah lewat', 'Akan datang', 'Sedang terjadi'], ['In the past', 'In the future', 'Happening now'], 0],
+    a: ['本來 = awalnya, 後來 = lalu ternyata. 後來 hanya untuk masa lalu. Untuk masa depan pakai 以後.', '本來 = originally, 後來 = then it turned out. 後來 is past only; the future is 以後.'],
+    x: ['我後來想當老師。', '我以後想當老師。', 'Cita-cita itu masa depan, jadi 以後.', 'A dream job is in the future, so 以後.', 'Ini cita-citamu nanti. Mana yang pas?', 'This is your future dream. Which fits?'],
+    m: ['Lalu (dulu) = 後來. Nanti = 以後.', 'Then (past) = 後來. Later (future) = 以後.'], y: ['Ceritakan rencana yang berubah.', 'Tell about a plan that changed.', '我本來想去游泳，後來去看電影。', '本來 後來'] },
+  { t: ['V了…就…: habis…, langsung…', 'V了…就…: after…, then right away…'], f: 'S V 了 O，就…', s: ['Kelas selesai, kamu tidak mampir ke mana-mana.', 'Class ends and you go straight home.'],
+    e: ['我下了課就回家。|Selesai kelas aku langsung pulang.|I go home right after class.', '他吃了飯就去上班。|Habis makan dia langsung kerja.|He goes to work right after eating.'],
+    q: ['了 menempel ke…', '了 attaches to…', ['Aksi pertama', 'Aksi kedua', 'Akhir kalimat'], ['The first action', 'The second action', 'The end'], 0],
+    a: ['了 menandai aksi pertama selesai, 就 = langsung lanjut. Tentang kapan, lihat kata waktunya, bukan 了-nya.', '了 marks the first action as done; 就 = straight on to the next. The time word tells you when, not 了.'],
+    v: ['steps', '了', '下課', '就', '回家'], x: ['我下課就了回家。', '我下了課就回家。', '了 di aksi pertama.', '了 goes with the first action.'], m: ['Satu 了, dua 就.', 'First 了, second 就.'], y: ['Habis makan, kamu langsung apa?', 'What do you do right after eating?', '我吃了飯就去上課。', '了 就'] },
+  { t: ['被: di-… oleh', '被: passive'], f: 'Korban 被 pelaku V 了', s: ['Kue yang kamu simpan di kulkas hilang. Ada pelakunya!', 'Your cake is gone from the fridge. Someone did it!'],
+    e: ['我的蛋糕被他吃了。|Kueku dimakan dia.|My cake was eaten by him.', '咖啡被我喝了。|Kopinya kuminum.|The coffee was drunk by me.'],
+    q: ['Yang disebut pertama adalah…', 'What comes first?', ['Yang kena akibatnya', 'Pelakunya', 'Kata kerjanya'], ['The one affected', 'The doer', 'The verb'], 0],
+    a: ['Seperti “dimakan oleh”. Yang kena akibat di depan, 被 + pelaku di tengah. Sering untuk kejadian yang tidak diinginkan.', 'Like “was eaten by”. The one affected first, then 被 + doer. Often for unwanted events.'],
+    b: ['Kueku1|dimakan3|olehnya*2', '我的蛋糕1|被他*2|吃了3', 'My cake1|was eaten3|by him*2'], x: ['我的蛋糕吃了被他。', '我的蛋糕被他吃了。', 'Pelaku sebelum kata kerja.', 'The doer goes before the verb.'], m: ['Korban, 被 pelaku, kejadian.', 'Victim, 被 doer, event.'], y: ['Lapor: minumanmu diminum teman.', 'Report: a friend drank your drink.', '我的咖啡被他喝了。', '被'] },
+  { t: ['把: apa yang kamu lakukan padanya', '把: what you did to it'], f: 'S 把 O V + hasil', s: ['Mama bertanya: nasinya sudah dihabiskan belum?', 'Mom asks: did you finish the rice?'],
+    e: ['我把飯吃完了。|Nasinya sudah kuhabiskan.|I finished the rice.', '請把門關上。|Tolong tutup pintunya.|Please close the door.'],
+    q: ['Sesudah kata kerjanya selalu ada…', 'After the verb there is always…', ['Hasil atau tambahan', 'Tidak ada apa-apa', 'Orangnya'], ['A result or an extra', 'Nothing', 'The person'], 0],
+    a: ['把 menarik bendanya ke depan, lalu bercerita apa yang TERJADI padanya. Karena itu kata kerjanya tidak boleh sendirian.', '把 pulls the object forward, then says what HAPPENED to it. So the verb can’t stand alone.'],
+    b: ['Aku1|menghabiskan3|nasinya*2', '我1|把飯*2|吃完了3', 'I1|finished3|the rice*2'], x: ['我把飯吃。', '我把飯吃完了。', 'Jadi apa nasinya? Hasilnya harus disebut.', 'What became of the rice? Say the result.'],
+    r: ['Di pengumuman dan tulisan resmi dipakai 將 (jiāng) dengan arti yang sama.', 'Announcements use 將 (jiāng) with the same meaning.'], m: ['把 benda + kerja + hasil.', '把 thing + verb + result.'], y: ['Minta temanmu menutup pintu.', 'Ask a friend to close the door.', '請把門關上。', '把'] },
+  { t: ['…得…: sampai-sampai', '…得…: so … that'], f: 'V／Vs 得 akibat', s: ['Anjing tetangga ribut semalaman.', 'The neighbor’s dog barked all night.'],
+    e: ['我累得不想說話。|Aku capek sampai tidak mau bicara.|I’m so tired I don’t want to talk.', '他忙得沒時間吃飯。|Dia sibuk sampai tidak sempat makan.|He’s so busy he has no time to eat.'],
+    q: ['得 di sini mirip…', '得 here is like…', ['“sampai-sampai”', '“milik”', '“harus”'], ['“so … that”', '“of”', '“must”'], 0],
+    a: ['Di Bab 6, 得 diikuti nilai (很快). Sekarang diikuti AKIBAT: capek sampai tidak mau bicara.', 'In Chapter 6 a rating followed 得. Now a RESULT follows: so tired that ….'],
+    x: ['我累不想說話。', '我累得不想說話。', 'Penghubung “sampai” adalah 得.', '得 is the “so … that”.'], m: ['Keadaan + 得 + akibat.', 'State + 得 + result.'], y: ['Kamu sibuk sampai apa?', 'You’re so busy that…?', '我忙得沒時間睡覺。', '得'] },
+  { t: ['只要…就…: asalkan…', '只要…就…: as long as…'], f: '只要…，S 就…', s: ['Temanmu bertanya apa syaratnya supaya kamu ikut.', 'A friend asks what it takes for you to come.'],
+    e: ['只要你來，我就很開心。|Asal kamu datang, aku senang.|As long as you come, I’m happy.', '只要有空，我就去運動。|Asal ada waktu, aku olahraga.|Whenever I’m free, I exercise.'],
+    q: ['Syaratnya ada berapa?', 'How many conditions?', ['Satu saja cukup', 'Banyak', 'Tidak ada'], ['Just one is enough', 'Many', 'None'], 0],
+    a: ['只要 = asalkan. Cukup satu syarat ini, hasilnya pasti. 就 tetap sesudah orangnya.', '只要 = as long as. One condition is enough. 就 still goes after the person.'],
+    x: ['只要你來，就我很開心。', '只要你來，我就很開心。', 'Orangnya dulu, baru 就.', 'Person first, then 就.'], m: ['只要 satu syarat, 就 beres.', '只要 one condition, 就 done.'], y: ['Lengkapi: asal ada waktu, kamu…', 'As long as you have time, you…', '只要有空，我就看書。', '只要 就'] },
+  { t: ['越來越: makin lama makin', '越來越: more and more'], f: 'S 越來越 Vs', s: ['Desember di Kaohsiung: tiap hari makin dingin.', 'December: colder every day.'],
+    e: ['天氣越來越冷。|Cuaca makin lama makin dingin.|It’s getting colder and colder.', '我的中文越來越好。|Mandarinku makin bagus.|My Chinese keeps improving.'],
+    q: ['Perubahannya…', 'The change is…', ['Terus bertambah', 'Tiba-tiba', 'Sudah berhenti'], ['Gradual and growing', 'Sudden', 'Over'], 0],
+    a: ['Langsung ditempel di depan sifat. Karena sudah berisi tingkat, 很 tidak ikut.', 'Attach it right before the adjective. It already shows degree, so no 很.'],
+    x: ['天氣越來越很冷。', '天氣越來越冷。', '很 dibuang.', 'Drop 很.'], m: ['越來越 + sifat.', '越來越 + adjective.'], y: ['Apa yang makin bagus dalam hidupmu?', 'What keeps getting better for you?', '我的中文越來越好。', '越來越'] },
+  { t: ['什麼就什麼: apa saja yang…', '什麼就什麼: whatever'], f: '你想 V 什麼 就 V 什麼', s: ['Kamu mentraktir teman. Bebas pilih!', 'Your treat. They can pick anything!'],
+    e: ['你想吃什麼就吃什麼。|Mau makan apa saja, silakan.|Eat whatever you like.', '你想去哪裡就去哪裡。|Mau ke mana saja, silakan.|Go wherever you want.'],
+    q: ['Kata tanya disebut dua kali. Artinya…', 'The question word appears twice, meaning…', ['Apa pun itu', 'Bertanya dua kali', 'Tidak tahu'], ['Whatever it is', 'Asking twice', 'Not knowing'], 0],
+    a: ['Yang pertama membuka semua pilihan, yang kedua menunjuk pilihan yang sama. 就 di tengah wajib ada.', 'The first opens all options, the second points to the same one. 就 is required.'],
+    x: ['你想吃什麼吃什麼。', '你想吃什麼就吃什麼。', '就 penghubungnya, jangan hilang.', '就 is the link; keep it.'], m: ['Kata tanya, 就, kata tanya yang sama.', 'Question word, 就, same word again.'], y: ['Bebaskan temanmu memilih minuman.', 'Let a friend pick any drink.', '你想喝什麼就喝什麼。', '就'] },
+  { t: ['為了: demi, supaya', '為了: in order to'], f: '為了 tujuan，S…', s: ['Orang bertanya kenapa kamu rajin sekali.', 'People ask why you work so hard.'],
+    e: ['為了考試，我每天看書。|Demi ujian aku belajar tiap hari.|For the exam I study every day.', '為了健康，他每天運動。|Demi kesehatan dia olahraga tiap hari.|He exercises daily for his health.'],
+    q: ['為了 diikuti…', '為了 is followed by…', ['Tujuan', 'Alasan yang sudah terjadi', 'Akibat'], ['A goal', 'A past reason', 'A result'], 0],
+    a: ['為了 melihat ke depan (tujuan). 因為 melihat ke belakang (alasan).', '為了 looks forward (goal). 因為 looks back (reason).'],
+    x: ['因為健康，他每天運動。', '為了健康，他每天運動。', 'Sehat itu tujuannya, bukan sebab yang sudah terjadi.', 'Health is the goal, not a past cause.', 'Sehat adalah tujuannya. Mana yang pas?', 'Health is the goal. Which fits?'], m: ['Tujuan 為了, alasan 因為.', 'Goal 為了, reason 因為.'], y: ['Kamu belajar demi apa?', 'What do you study for?', '為了考試，我每天看書。', '為了'] },
+  { t: ['V起來: kelihatannya, rasanya', 'V起來: looks, tastes, sounds'], f: 'V 起來 + 很 Vs', s: ['Temanmu datang dengan mata panda.', 'Your friend shows up with dark circles.'],
+    e: ['你看起來很累。|Kamu kelihatan capek.|You look tired.', '這個吃起來很甜。|Ini rasanya manis.|This tastes sweet.', '聽起來不錯。|Kedengarannya bagus.|Sounds good.'],
+    q: ['V起來 menyampaikan…', 'V起來 gives…', ['Kesan', 'Fakta pasti', 'Perintah'], ['An impression', 'A certain fact', 'An order'], 0],
+    a: ['Pakai indranya, lalu sebut kesannya: 看起來 kelihatan, 聽起來 kedengaran, 吃起來 untuk makanan, 喝起來 untuk minuman.', 'Use the sense, then give the impression: 看起來 looks, 聽起來 sounds, 吃起來 food, 喝起來 drinks.'],
+    x: ['你很累看起來。', '你看起來很累。', 'Indranya dulu, baru kesannya.', 'Sense first, then impression.'], m: ['Indra + 起來 + kesan.', 'Sense + 起來 + impression.'], y: ['Komentari wajah temanmu hari ini.', 'Comment on how your friend looks.', '你看起來很開心。', '起來'] },
+  { t: ['讓: biar, membuat', '讓: let, make'], f: '讓 orang V', s: ['Temanmu bingung dengan tugasnya. Kamu menawarkan diri.', 'A friend is stuck. You offer to look.'],
+    e: ['讓我看看。|Biar aku lihat.|Let me see.', '他讓我很開心。|Dia membuatku senang.|He makes me happy.'],
+    q: ['Yang melakukan 看 adalah…', 'Who does the 看?', ['我', '讓', 'Lawan bicara'], ['我', '讓', 'The listener'], 0],
+    a: ['讓 + orang + kerja. Orang di tengah itulah yang melakukannya. Artinya “biarkan” atau “membuat”.', '讓 + person + verb. The person in the middle does it. It means “let” or “make”.'],
+    x: ['讓看我。', '讓我看。', 'Orangnya langsung sesudah 讓.', 'The person comes right after 讓.'], m: ['讓 siapa, baru apa.', '讓 who, then what.'], y: ['Minta waktu untuk berpikir.', 'Ask for time to think.', '讓我想一想。', '讓'] },
+  { t: ['除了…以外: selain, kecuali', '除了…以外: besides, except'], f: '除了…以外，都／也…', s: ['Teman bertanya makanan yang tidak kamu suka.', 'A friend asks what you don’t like.'],
+    e: ['除了咖啡以外，我都喜歡。|Kecuali kopi, aku suka semua.|I like everything except coffee.', '除了中文以外，我也會說英文。|Selain Mandarin, aku juga bisa bahasa Inggris.|Besides Chinese, I also speak English.'],
+    q: ['Apa yang menentukan “kecuali” atau “selain juga”?', 'What decides “except” or “besides”?', ['Kata sesudahnya: 都 atau 也', 'Panjang kalimatnya', 'Kata 以外'], ['The word after: 都 or 也', 'Sentence length', 'The word 以外'], 0],
+    a: ['Diikuti 都 = kecuali yang itu, semuanya. Diikuti 也 atau 還 = itu iya, yang lain juga.', 'With 都 = all except that. With 也 or 還 = that, and others too.'],
+    x: ['除了咖啡以外，我也喜歡。', '除了咖啡以外，我都喜歡。', 'Untuk “kecuali”, pasangannya 都.', 'For “except”, pair it with 都.', 'Kamu suka semua, KECUALI kopi. Mana yang pas?', 'You like everything EXCEPT coffee. Which fits?'], m: ['都 = kecuali, 也 = selain itu juga.', '都 = except, 也 = besides.'], y: ['Selain Mandarin, kamu bisa bahasa apa lagi?', 'Besides Chinese, what else do you speak?', '除了中文以外，我也會說英文。', '除了'] },
+  { t: ['再不…就…: kalau tidak segera…', '再不…就…: if not soon…'], f: '再不 V，就…了', s: ['Bus berangkat dua menit lagi, temanmu masih santai.', 'The bus leaves in two minutes and your friend is relaxing.'],
+    e: ['再不走就遲到了。|Kalau tidak berangkat sekarang, bakal telat.|If we don’t leave now, we’ll be late.', '再不吃就冷了。|Kalau tidak dimakan sekarang, keburu dingin.|Eat now or it’ll get cold.'],
+    q: ['Nadanya…', 'The tone is…', ['Memperingatkan', 'Memuji', 'Bertanya'], ['A warning', 'Praise', 'A question'], 0],
+    a: ['再不 = masih juga tidak. Akibatnya disebut sesudah 就 dan ditutup 了 karena keadaannya akan berubah.', '再不 = still not. The consequence follows 就 and closes with 了, since things will change.'],
+    x: ['不再走就遲到了。', '再不走就遲到了。', '不再 = tidak lagi. Untuk peringatan: 再不.', '不再 = no longer. The warning is 再不.'], m: ['再不 …, 就 … 了!', '再不 …, 就 … 了!'], y: ['Peringatkan temanmu yang belum mengerjakan PR.', 'Warn a friend who hasn’t done homework.', '再不寫功課就沒時間了。', '再不 就'] },
+  { t: ['得 (děi): harus', '得 (děi): must'], f: 'S 得 V', s: ['Asyik mengobrol, tapi kelasmu mulai sebentar lagi.', 'Nice chat, but your class starts soon.'],
+    e: ['我得走了。|Aku harus pergi nih.|I have to go now.', '我得去上課了。|Aku harus masuk kelas.|I have to go to class.'],
+    q: ['Huruf 得 ini dibaca…', 'This 得 is read…', ['děi', 'de', 'dé'], ['děi', 'de', 'dé'], 0],
+    a: ['Huruf sama, bunyi beda. Kalau langsung diikuti kata kerja dan artinya “harus”, 得 dibaca děi.', 'Same character, new sound. Right before a verb and meaning “must”, 得 is read děi.'],
+    x: ['我走得了。', '我得走了。', '得 (děi) di depan kata kerja.', '得 (děi) goes before the verb.'], r: ['Bahasa sehari-hari. Dalam tulisan lebih sering 應該 atau 需要.', 'It’s spoken style. Writing prefers 應該 or 需要.'], m: ['得 + kerja = harus (děi).', '得 + verb = must (děi).'], y: ['Pamit: kamu harus pulang.', 'Say you have to go home.', '我得回家了。', '得'] },
+  { t: ['一直: terus-menerus', '一直: keep on'], f: 'S 一直 V', s: ['Kamu kurang tidur karena suara di luar tidak berhenti.', 'You slept badly because the noise never stopped.'],
+    e: ['狗一直叫。|Anjingnya menggonggong terus.|The dog kept barking.', '我昨天一直在寫功課。|Kemarin aku mengerjakan PR terus.|I was doing homework all day yesterday.'],
+    q: ['一直 diletakkan…', '一直 goes…', ['Sebelum kata kerja', 'Di akhir'], ['Before the verb', 'At the end'], 0],
+    a: ['“Terus” di Indonesia boleh di akhir. 一直 harus di depan kata kerjanya.', '一直 = continuously. It must sit before the verb.'],
+    b: ['Anjing1|menggonggong3|terus*2', '狗1|一直*2|叫3', 'The dog1|kept*2|barking3'], x: ['他說話一直。', '他一直說話。', 'Terus-menerusnya dulu, baru kegiatannya.', '一直 first, then the action.'],
+    r: ['Petunjuk jalan: 一直走 = lurus terus.', 'Directions: 一直走 = go straight on.'], m: ['一直 + kerja.', '一直 + verb.'], y: ['Kemarin kamu seharian ngapain?', 'What were you doing all day yesterday?', '我昨天一直在看書。', '一直'] }
+];
+/* kata yang mirip: [kata-kata, inti id, en, contoh…[hanzi, '' = pinyin otomatis, id, en]] */
+HC_VS.push(
+  [['覺得', '認為', '以為'], '覺得 = merasa atau menurutku, santai. 認為 = berpendapat, lebih formal dan yakin. 以為 = kukira, TERNYATA SALAH.', '覺得 = feel, casual. 認為 = hold the view, more formal. 以為 = I thought, but I WAS WRONG.', ['我覺得這個很好吃。', '', 'Menurutku ini enak.', 'I think this is tasty.'], ['我以為今天沒有課。', '', 'Kukira hari ini tidak ada kelas (ternyata ada).', 'I thought there was no class today (there was).']],
+  [['方法', '辦法'], '方法 = metode, caranya melakukan sesuatu. 辦法 = jalan keluar dari masalah. Karena itu “mau bagaimana lagi” = 沒辦法.', '方法 = a method. 辦法 = a way out of a problem, hence 沒辦法 = nothing to be done.', ['這個方法很好。', '', 'Metode ini bagus.', 'This method is good.'], ['我沒辦法睡覺。', '', 'Aku tidak bisa tidur.', 'I can’t get to sleep.']],
+  [['以後', '後來'], '以後 = nanti, untuk masa depan (atau sesudah sesuatu). 後來 = kemudian, hanya untuk cerita masa lalu.', '以後 = later, in the future (or after something). 後來 = later on, only in past stories.', ['我以後想當老師。', '', 'Nanti aku mau jadi guru.', 'I want to be a teacher someday.'], ['他後來沒來。', '', 'Akhirnya dia tidak datang.', 'In the end he didn’t come.']],
+  [['比較', '更', '最'], 'Naik tangga: 比較 = lebih, 更 = lebih lagi (dua-duanya memang sudah begitu), 最 = paling.', 'A staircase: 比較 = more, 更 = even more, 最 = the most.', ['今天比較冷。', '', 'Hari ini lebih dingin.', 'Today is colder.'], ['明天更冷。', '', 'Besok lebih dingin lagi.', 'Tomorrow is even colder.'], ['一月最冷。', '', 'Januari paling dingin.', 'January is the coldest.']],
+  [['老', '舊'], '老 = tua, untuk orang (dan teman lama: 老朋友). 舊 = lama atau bekas, untuk barang.', '老 = old, for people (and old friends: 老朋友). 舊 = old or used, for things.', ['他是我的老朋友。', '', 'Dia teman lamaku.', 'He is an old friend.'], ['這本書很舊。', '', 'Buku ini sudah tua.', 'This book is old.']],
+  [['換', '替'], '換 = mengganti yang lama dengan yang baru. 替 = menggantikan orang, mengerjakan atas namanya.', '換 = swap old for new. 替 = stand in for a person.', ['我想換手機。', '', 'Aku mau ganti HP.', 'I want to change my phone.'], ['請你替我說。', '', 'Tolong katakan untukku.', 'Please say it on my behalf.']],
+  [['沒關係', '沒事'], '沒關係 menjawab “maaf”: tidak masalah. 沒事 = aku baik-baik saja, atau tidak ada urusan.', '沒關係 answers “sorry”. 沒事 = I’m fine, or nothing is going on.', ['對不起！沒關係。', '', 'Maaf! Tidak apa-apa.', 'Sorry! No problem.'], ['我沒事，謝謝。', '', 'Aku baik-baik saja, terima kasih.', 'I’m fine, thanks.']],
+  [['感冒', '發燒'], '感冒 = pilek atau flu. 發燒 = demam, badan panas. Bisa 感冒 tanpa 發燒.', '感冒 = a cold. 發燒 = a fever. You can have one without the other.', ['我感冒了。', '', 'Aku kena flu.', 'I caught a cold.'], ['他發燒了。', '', 'Dia demam.', 'He has a fever.']],
+  [['把', '將'], 'Artinya sama: menarik benda ke depan. 把 untuk bicara, 將 untuk tulisan resmi dan pengumuman. 將 juga bisa berarti “akan”.', 'Same job: pull the object forward. 把 is spoken, 將 is for formal writing. 將 can also mean “will”.', ['請把門關上。', '', 'Tolong tutup pintunya.', 'Please close the door.']],
+  [['沒辦法', '無法'], 'Sama-sama “tidak bisa karena terhalang”. 沒辦法 untuk bicara, 無法 untuk tulisan dan pengumuman.', 'Both mean “unable to”. 沒辦法 is spoken, 無法 is written.', ['我今天沒辦法去。', '', 'Hari ini aku tidak bisa pergi.', 'I can’t go today.']],
+  [['這次', '本次'], 'Artinya “kali ini”. 這次 untuk bicara, 本次 untuk pengumuman. Begitu juga 本週 (minggu ini) dan 本月 (bulan ini).', 'Both mean “this time”. 這次 is spoken, 本次 is for notices, like 本週 and 本月.', ['這次考試很難。', '', 'Ujian kali ini susah.', 'This exam was hard.']],
+  [['怎麼', '為什麼'], '怎麼 = bagaimana, tapi juga “kok bisa?” kalau heran. 為什麼 = kenapa, bertanya alasan dengan netral.', '怎麼 = how, but also “how come?” in surprise. 為什麼 = why, asked neutrally.', ['你怎麼來的？', '', 'Kamu ke sini naik apa?', 'How did you get here?'], ['你怎麼還沒睡？', '', 'Kok kamu belum tidur?', 'How come you’re still up?']],
+  [['在', '著'], '在 + kerja = kegiatannya sedang berjalan. Kerja + 著 = keadaannya bertahan, sering jadi latar “sambil”.', '在 + verb = in progress. Verb + 著 = a state that holds, often “while”.', ['他在看書。', '', 'Dia sedang membaca.', 'He is reading.'], ['他聽著音樂看書。', '', 'Dia membaca sambil mendengarkan musik.', 'He reads while listening to music.']]
+);
+/* tips lafal menurut huruf awal/akhir suku kata: [uji pinyin tanpa nada, id, en] */
+const HC_LAFAL = [
+  [/^(zh|ch|sh|r)/, 'zh, ch, sh, r: ujung lidah ditekuk ke atas.', 'zh, ch, sh, r: curl the tip of your tongue up.'],
+  [/^(z|c|s)(?!h)/, 'z, c, s: lidah rata di belakang gigi, bibir seperti tersenyum.', 'z, c, s: tongue flat behind the teeth, lips in a smile.'],
+  [/^(j|q|x)i/, 'j, q, x: lidah rendah, bibir melebar. Jangan sampai jadi zh, ch, sh.', 'j, q, x: tongue low, lips spread. Not zh, ch, sh.'],
+  [/^(j|q|x|y)u/, 'u sesudah j, q, x, y sebenarnya ü: bibir monyong, tapi ucapkan “i”.', 'u after j, q, x, y is really ü: round your lips but say “ee”.'],
+  [/^(zi|ci|si|zhi|chi|shi|ri)$/, 'Huruf i di sini tidak dibaca “i”. Bunyinya cuma dengung pendek.', 'The i here is not “ee”, just a short buzz.'],
+  [/[^aeo]ui$/, 'Akhiran -ui dibaca seperti “uei”.', '-ui is really “uei”.'],
+  [/iu$/, 'Akhiran -iu dibaca seperti “iou”.', '-iu is really “iou”.'],
+  [/^feng$/, 'Di Taiwan 風 terdengar seperti “fong”.', 'In Taiwan 風 sounds like “fong”.']
+];
+/* aturan tambahan untuk pemeriksa kalimat: kesalahan urutan yang khas pada murid Indonesia.
+   Tiap aturan harus tetap 0 salah tuduh pada semua kalimat buku dan paket (diuji di tes.js). */
+const HC_WHO = '我們|你們|妳們|他們|她們|大家|我|你|妳|他|她';
+HC_ERR.push(
+  [new RegExp('(^|，|。)(' + HC_WHO + ')是(姓|叫)(?![^，。]*(的|還是))'), '姓 dan 叫 sudah kata kerja (“bermarga”, “bernama”), jadi 是 dibuang.', '姓 and 叫 are already verbs, so drop 是.', s => s.replace(new RegExp('(^|，|。)(' + HC_WHO + ')是(姓|叫)'), '$1$2$3')],
+  [new RegExp('(^|，)(都|也|先|就|再|一)(' + HC_WHO + ')(?!的|人|一個|兩|自己|最)'), 'Sebut orangnya dulu, baru 都 / 也 / 先 / 就 / 再 / 一, tepat sebelum kata kerjanya.', 'Name the person first; 都 / 也 / 先 / 就 / 再 / 一 sit right before the verb.', s => s.replace(new RegExp('(^|，)(都|也|先|就|再|一)(' + HC_WHO + ')(?!的|人|一個|兩|自己|最)'), '$1$3$2')],
+  [/(吃飯|喝咖啡|喝茶|看電影|看書|去玩|逛街|打球|運動|上課|聊天|說話)跟(朋友|同學|家人|媽媽|爸爸|老師|哥哥|姐姐|弟弟|妹妹|他|她|你|我|他們|室友)[。！!]?$/, '“Dengan siapa” ditaruh SEBELUM kegiatannya: 跟 + orang + kegiatan.', '“With whom” goes BEFORE the activity: 跟 + person + activity.', s => s.replace(/(吃飯|喝咖啡|喝茶|看電影|看書|去玩|逛街|打球|運動|上課|聊天|說話)(跟[一-鿿]{1,3})([。！!]?)$/, '$2$1$3')],
+  [/(去|來|回)(?![一-鿿]{0,3}(?:站|場|裡|邊|面))([一-鿿]{1,3})(坐(?:公車|捷運|火車|飛機|計程車|高鐵))[。！!]?$/, 'Naik apa disebut SEBELUM perginya: 坐公車 + 去 + tempat.', 'How you travel goes BEFORE going: 坐公車 + 去 + place.', s => s.replace(/(去|來|回)([一-鿿]{1,3})(坐(?:公車|捷運|火車|飛機|計程車|高鐵))([。！!]?)$/, '$3$1$2$4')],
+  [/(寫信|寫功課|說話|聊天|看書|寫字)(用[一-鿿]{1,3})[。！!]?$/, 'Alat atau bahasanya disebut SEBELUM kegiatannya: 用 + alat + kegiatan.', 'The tool or language goes BEFORE the activity: 用 + tool + activity.', s => s.replace(/(寫信|寫功課|說話|聊天|看書|寫字)(用[一-鿿]{1,3})([。！!]?)$/, '$2$1$3')],
+  [/(上課|工作|上班|睡覺|讀書|打工)(從[一-鿿]+到[一-鿿]+)[。！!]?$/, 'Rentang waktu disebut SEBELUM kegiatannya: 從 … 到 … + kegiatan.', 'The time span goes BEFORE the activity: 從 … 到 … + activity.', s => s.replace(/(上課|工作|上班|睡覺|讀書|打工)(從[一-鿿]+到[一-鿿]+)([。！!]?)$/, '$2$1$3')],
+  [/一樣([一-鿿]{1,2})(跟[一-鿿]{1,3})[。！!]?$/, 'Dengan siapa dulu, baru 一樣: 跟 + orang + 一樣 + sifat.', 'With whom first, then 一樣: 跟 + person + 一樣 + adjective.', s => s.replace(/一樣([一-鿿]{1,2})(跟[一-鿿]{1,3})([。！!]?)$/, '$2一樣$1$3')],
+  [/(比較|越來越|更|最)很/, '比較, 越來越, 更, dan 最 sudah menunjukkan tingkat, jadi 很 dibuang.', '比較, 越來越, 更 and 最 already show degree, so drop 很.', s => s.replace(/(比較|越來越|更|最)很/, '$1')],
+  [/(喝|吃|看|做|穿|睡)(多|少)(水|飯|書|衣服|覺|菜|水果)[。！!]?$/, '“Banyak” dan “sedikit” sebagai saran ditaruh di DEPAN kata kerja: 多喝水.', 'As advice, 多/少 go BEFORE the verb: 多喝水.', s => s.replace(/(喝|吃|看|做|穿|睡)(多|少)(水|飯|書|衣服|覺|菜|水果)([。！!]?)$/, '$2$1$3$4')],
+  [/把[一-鿿]{1,3}(吃|喝|看|買|賣|做|寫|洗|關|開|拿)[。！!]?$/, 'Sesudah 把, kata kerjanya tidak boleh sendirian. Sebut hasilnya: 吃完了, 關上.', 'After 把 the verb can’t stand alone. Add a result: 吃完了, 關上.', null],
+  [/是(坐|騎|開|走路|跟)[一-鿿]*(來|去)了[。！!]?$/, '是 berpasangan dengan 的: 是 … 來的.', '是 pairs with 的: 是 … 來的.', s => s.replace(/(來|去)了([。！!]?)$/, '$1的$2')],
+  [/沒[一-鿿]{1,3}過[一-鿿]{0,4}了[。！!]?$/, '“Belum pernah” = 沒 … 過, tanpa 了.', '“Never” = 沒 … 過, without 了.', s => s.replace(/了([。！!]?)$/, '$1')],
+  [/沒有[一-鿿]{1,4}很(?!多)[一-鿿]/, 'Untuk “tidak se-…”, pasangannya 那麼, bukan 很.', 'For “not as …”, use 那麼, not 很.', s => s.replace(/(沒有[一-鿿]{1,4})很/, '$1那麼')],
+  [/還不(吃飯|來|寫功課|睡覺|去|看)[。！!]?$/, '“Belum” = 還沒.', '“Not yet” = 還沒.', s => s.replace(/還不/, '還沒')],
+  [/(很好|不好|很重要|不難|很難)對(?!嗎|吧|不對|啊|呀)([一-鿿]{1,3})[。！!]?$/, '“Untuk siapa / kepada siapa” disebut dulu: 對 + orang + penilaian.', '“For/to whom” goes first: 對 + person + verdict.', s => s.replace(/(很好|不好|很重要|不難|很難)(對[一-鿿]{1,3})([。！!]?)$/, '$2$1$3')],
+  [new RegExp('^(' + HC_WHO + ')(吃|喝|買|看|唱|聽|學)(?!了)([一-鿿]{0,3}?)不(茶|飯|水|咖啡|書)'), '不 ditaruh tepat di depan kata kerja.', '不 goes right before the verb.', null],
+  [/(快要|就要)(上課|下課|來|到|考試|回國|開始|結束)[。！!]?$/, '快要 dan 就要 ditutup dengan 了.', '快要 and 就要 close with 了.', s => s.replace(/([。！!]?)$/, '了$1')],
+  [/(今天|明天|後天|昨天|下個月|下個禮拜)快要/, 'Kalau waktunya disebut, pakai 就要…了, bukan 快要.', 'With a stated time use 就要…了, not 快要.', s => s.replace('快要', '就要')],
+  [/(上面|下面|裡面|外面|旁邊|前面|後面)(桌子|椅子|房間|學校|家|門|車子|商店|冰箱)[。！!]?$/, 'Bendanya dulu, baru sisinya: 桌子上面.', 'Object first, then the side: 桌子上面.', s => s.replace(/(上面|下面|裡面|外面|旁邊|前面|後面)(桌子|椅子|房間|學校|家|門|車子|商店|冰箱)([。！!]?)$/, '$2$1$3')]
+);
+
+/* ========== V2.4 bentuk-hanzi — cerita pengingat bentuk untuk semua huruf Bab 1–15 ==========
+   huruf|bagian+bagian|cerita. Bagian: 'komponen artinya'. Tanda ~ di depan = petunjuk BUNYI (bunyinya mirip huruf utuhnya).
+   Ceritanya untuk mengingat bentuk, belum tentu asal-usul sejarahnya. Kata berhuruf besar = arti hurufnya. */
+const HC_HZ = {}; `
+新|立 berdiri+木 pohon+斤 kapak|Kapak (斤) menebang pohon (木) yang tadinya berdiri (立). Kayunya masih BARU.
+同|冂 bingkai+一 satu+口 mulut|Di dalam satu bingkai, semua mulut (口) mengucapkan satu (一) hal yang SAMA.
+學|臼 dua tangan+爻 coretan+冖 atap+子 anak|Dua tangan menyodorkan coretan ilmu kepada anak (子) di bawah atap. Anak itu BELAJAR.
+她|女 perempuan+也 juga|Perempuan (女) di kiri memberi tahu: DIA yang ini perempuan.
+誰|訁 ucapan+~隹 burung|“SIAPA itu?” kamu bertanya (訁) sambil menunjuk burung (隹) di dahan.
+叫|口 mulut+丩 tali melilit|Mulut (口) berteriak sampai pita suara melilit (丩): MEMANGGIL.
+姓|女 perempuan+~生 lahir|Dari perempuan (女) kamu lahir (生), dan sejak lahir kamu membawa MARGA.
+很|彳 langkah+~艮 keras|Langkah (彳) yang keras (艮) terdengar SANGAT jelas.
+可|丁 paku+口 mulut|Mulut (口) di bawah gantungan (丁) bilang “oke”: BOLEH, bisa.
+愛|爫 tangan+冖 pelukan+心 hati+夂 kaki|Tangan (爫) memeluk hati (心), lalu kaki (夂) datang menghampiri. Itulah CINTA.
+哪|口 mulut+~那 itu|Mulut (口) bertanya “itu (那) yang MANA?”
+國|囗 tembok+戈 tombak+口 rakyat+一 tanah|Tembok (囗) mengelilingi rakyat (口) dan tanah (一), dijaga tombak (戈): sebuah NEGARA.
+妳|女 perempuan+尔 kamu|Sama seperti 你, tapi orangnya perempuan (女): KAMU untuk cewek.
+知|矢 panah+口 mulut|Jawaban dari mulut (口) melesat seperti panah (矢), tepat sasaran. Dia TAHU.
+道|首 kepala+辶 berjalan|Kepala (首) menentukan arah, kaki berjalan (辶): JALAN.
+嗎|口 mulut+~馬 kuda|Mulut (口) memberi arti “kata ucapan”, kuda (馬 mǎ) memberi bunyi MA. Partikel TANYA.
+日|日 gambar|Gambar matahari yang dikotakkan, garis tengahnya sinar. MATAHARI, hari.
+本|木 pohon+一 tanda|Pohon (木) diberi tanda (一) di pangkalnya: AKAR, asal. Buku juga berasal dari pohon.
+臺|士 puncak+口 jendela+冖 atap+至 sampai|Bangunan bertingkat: puncak, jendela, atap, dan tangga sampai (至) ke atas. PANGGUNG tinggi, dan huruf pertama Taiwan.
+灣|氵 air+~彎 melengkung|Air (氵) yang pantainya melengkung (彎): TELUK.
+中|口 sasaran+丨 garis|Satu garis (丨) menembus tepat di TENGAH kotak.
+美|羊 domba+大 besar|Domba (羊) yang besar (大) dan gemuk, dulu dianggap INDAH.
+英|艹 bunga+~央 tengah|Bunga (艹) terbaik ditaruh di tengah (央): unggul. Dipakai untuk INGGRIS.
+漂|氵 air+~票 tiket|Tiket (票) jatuh ke air (氵) lalu MENGAPUNG. Di 漂亮 artinya cantik.
+亮|亠 atap+口 jendela+冖 lantai+几 meja|Rumah tinggi, jendela (口) terbuka, lampu di atas meja: TERANG.
+什|亻 orang+十 sepuluh|Orang (亻) dengan sepuluh (十) barang di tangan. “Itu APA saja?”
+麼|~麻 rami+幺 kecil|Serat rami (麻) yang kecil (幺) halus. Dipakai di 什麼 (APA).
+名|夕 malam+口 mulut|Malam (夕) gelap, wajah tidak terlihat. Mulut (口) harus menyebut NAMA.
+字|宀 atap+~子 anak|Anak (子) di bawah atap (宀) rumah, belajar menulis HURUF.
+呢|口 mulut+~尼 biksuni|Mulut (口) tanda partikel ucapan, bunyinya mirip 尼. “KALAU kamu?”
+印|爪 tangan+卩 orang berlutut|Tangan menekan orang berlutut (卩), seperti menekan stempel: MENCETAK.
+尼|尸 tubuh+匕 sendok|Tubuh (尸) duduk tenang memegang sendok (匕): BIKSUNI. Dipakai untuk bunyi “ni”.
+喜|壴 genderang+口 mulut|Genderang (壴) ditabuh, mulut (口) bersorak: SENANG.
+歡|雚 burung+欠 mulut terbuka|Burung (雚) berkicau dan orang membuka mulut (欠) lebar tertawa: GEMBIRA.
+你|亻 orang+尔 kamu|Orang (亻) di depanmu yang kamu tunjuk: KAMU.
+好|女 perempuan+子 anak|Ibu (女) memeluk anak (子). Semuanya BAIK-baik saja.
+請|訁 ucapan+~青 hijau|Ucapan (訁) yang sejuk seperti warna hijau (青 qīng): “SILAKAN, tolong.”
+問|~門 pintu+口 mulut|Mulut (口) muncul di celah pintu (門): “Permisi, mau BERTANYA.”
+大|人 orang+一 rentangan|Orang (人) merentangkan tangan (一): “Segini BESARnya!”
+家|宀 atap+豕 babi|Di bawah atap (宀) ada ternak (豕). Dulu itulah tanda sebuah RUMAH.
+朋|月 bulan+月 bulan|Dua bulan (月) berdiri berdampingan, selalu bersama: TEMAN.
+友|𠂇 tangan+又 tangan|Dua tangan saling menggenggam: SAHABAT.
+吃|口 mulut+~乞 meminta|Mulut (口) meminta (乞) nasi terus: MAKAN.
+水|水 gambar|Arus sungai di tengah dengan percikan di kiri dan kanan: AIR.
+果|田 buah+木 pohon|Buah bulat (田) bertengger di atas pohon (木): BUAH.
+喝|口 mulut+~曷 meneguk|Mulut (口) terbuka, isi gelas ditenggak: MINUM.
+茶|艹 daun+人 orang+木 pohon|Orang (人) berdiri di antara daun (艹) dan pohon (木), memetik daun TEH.
+謝|訁 ucapan+~射 memanah|Ucapan (訁) melesat seperti panah (射), langsung ke hati: TERIMA KASIH.
+不|一 langit+小 burung|Burung ingin terbang, tertahan garis langit (一): TIDAK bisa.
+客|宀 atap+~各 masing-masing|Masing-masing (各) orang yang datang ke bawah atapmu (宀) adalah TAMU.
+氣|~气 uap+米 beras|Uap (气) naik dari beras (米) yang ditanak: UDARA, napas.
+自|自 gambar|Gambar hidung. Orang menunjuk hidungnya saat bilang “aku”: DIRI sendiri.
+我|手 tangan+戈 tombak|Tangan (手) memegang tombak (戈): “AKU yang jaga!”
+介|人 orang+儿 dua sisi|Orang (人) berdiri di antara dua pihak: PERANTARA.
+紹|糹 benang+~召 memanggil|Memanggil (召) dua orang lalu mengikat mereka dengan benang (糹): MEMPERKENALKAN.
+幾|幺 benang kecil+戈 tombak+人 orang|Benang-benang kecil (幺幺) dihitung satu-satu oleh penjaga (戈): ada BERAPA?
+點|黑 hitam+~占 menempati|Noda hitam (黑) menempati (占) satu TITIK. Jarum jam menunjuk titik, jadi juga “jam”.
+鐘|金 logam+~童 anak|Lonceng logam (金) yang bunyinya dipukul anak-anak (童): LONCENG, jam.
+現|王 batu giok+~見 melihat|Giok (王) yang dulu terkubur, SEKARANG terlihat (見).
+在|𠂇 tangan+丨 tongkat+土 tanah|Tongkat ditancapkan ke tanah (土): “Aku ADA DI sini.”
+去|土 tanah+厶 jejak|Meninggalkan tanah (土), yang tersisa cuma jejak (厶): PERGI.
+校|木 kayu+~交 bertemu|Gedung kayu (木) tempat murid bertemu (交): SEKOLAH.
+媽|女 perempuan+~馬 kuda|Perempuan (女) memberi arti, kuda (馬 mǎ) memberi bunyi MA: MAMA.
+爸|父 ayah+~巴 ba|Ayah (父) memberi arti, 巴 memberi bunyi BA: PAPA.
+孩|子 anak+~亥 babi|Anak (子) kecil gempal seperti anak babi (亥): ANAK.
+子|子 gambar|Bayi dibedong, tangannya terentang: ANAK.
+今|人 orang+一 garis+㇇ kait|Orang (人) berhenti dan menunjuk momen ini: SEKARANG, hari ini.
+天|一 langit+大 orang besar|Di atas orang yang merentangkan tangan (大) ada satu garis: LANGIT. Langit berganti, jadi juga “hari”.
+星|日 matahari+~生 lahir|Matahari kecil (日) yang baru lahir (生) di malam hari: BINTANG.
+期|~其 itu+月 bulan|Bulan (月) bulat lalu sabit lagi, begitu terus: PERIODE.
+月|月 gambar|Gambar bulan sabit dengan dua goresan awan: BULAN.
+號|号 berseru+虎 harimau|Berseru (号) sekeras harimau (虎): “NOMOR berapa?”
+早|日 matahari+十 rumput|Matahari (日) baru muncul di atas rumput (十): PAGI, awal.
+上|卜 tanda+一 tanah|Tandanya ada di ATAS garis tanah (一).
+有|𠂇 tangan+月 daging|Tangan (𠂇) memegang sepotong daging (月): aku PUNYA.
+沒|氵 air+殳 tangan tenggelam|Tangan perlahan tenggelam di air (氵). Hilang: TIDAK ADA.
+課|訁 ucapan+~果 buah|Ucapan guru (訁) yang membuahkan hasil (果): PELAJARAN.
+圖|囗 bingkai+啚 daerah|Daerah digambar di dalam bingkai (囗): GAMBAR, peta.
+書|聿 tangan memegang kuas+曰 berkata|Kuas (聿) menuliskan apa yang dikatakan (曰): BUKU.
+館|飠 makanan+~官 pejabat|Tempat pejabat (官) singgah dan makan (飠): GEDUNG umum.
+午|午 gambar|Tongkat tegak, bayangannya paling pendek: TENGAH HARI.
+回|囗 putaran luar+口 putaran dalam|Berputar dari luar ke dalam seperti pusaran: KEMBALI.
+人|人 gambar|Dua kaki yang sedang melangkah: ORANG.
+下|一 tanah+卜 tanda|Tandanya ada di BAWAH garis tanah (一). Pasangan 上.
+分|八 terbelah+刀 pisau|Pisau (刀) membelah sesuatu jadi dua (八): MEMBAGI. Satu jam dibagi, jadi “menit”.
+明|日 matahari+月 bulan|Matahari (日) dan bulan (月) menyala bersama: TERANG. 明天 = saat terang berikutnya, besok.
+昨|日 hari+~乍 tiba-tiba|Hari (日) yang tiba-tiba (乍) sudah lewat: KEMARIN.
+週|辶 berjalan+~周 keliling|Berjalan (辶) satu keliling penuh (周) tujuh hari: MINGGU.
+末|木 pohon+一 tanda panjang|Pohon (木) ditandai garis panjang di pucuknya: UJUNG, akhir.
+要|覀 pinggang+女 perempuan|Perempuan (女) berkacak pinggang: “Aku MAU itu!”
+來|木 pohon+人 dua orang|Dua orang (人人) DATANG berteduh di bawah pohon (木).
+啊|口 mulut+~阿 a|Mulut (口) terbuka lebar: “AAA!”
+的|白 putih+~勺 sendok|Sendok (勺) putih (白) ini MILIK-ku.
+生|土 tanah+屮 tunas|Tunas menembus tanah (土): LAHIR, hidup.
+快|忄 hati+~夬 terlepas|Hati (忄) lepas dari beban (夬): ringan, CEPAT, dan senang.
+樂|幺 senar+白 gendang+木 kayu|Senar (幺) dan gendang (白) di atas penyangga kayu (木): MUSIK, jadi GEMBIRA.
+晚|日 matahari+~免 menghilang|Matahari (日) menghilang (免): MALAM, terlambat.
+題|~是 adalah+頁 kepala|Bagian kepala (頁) halaman menjelaskan “ini adalah (是) …”: JUDUL, soal.
+見|目 mata+儿 kaki|Mata (目) besar berjalan dengan dua kaki (儿): MELIHAT, bertemu.
+再|一 satu+冉 tumpukan|Tumpukan ditambah satu (一) di atasnya: sekali LAGI.
+做|亻 orang+~故 sebab|Orang (亻) bergerak karena ada sebab (故): MELAKUKAN.
+歲|止 berhenti+戌 kapak+少 langkah|Setahun sekali berhenti (止) untuk panen dengan kapak (戌): TAHUN, umur.
+起|走 berjalan+~己 diri|Diri sendiri (己) mulai berjalan (走): BANGUN.
+床|广 rumah+木 kayu|Perabot kayu (木) di dalam rumah (广): tempat TIDUR.
+飯|飠 makanan+~反 membalik|Makanan (飠) yang dibolak-balik (反) di wajan: NASI goreng pun jadi!
+睡|目 mata+~垂 turun|Kelopak mata (目) turun (垂): TIDUR.
+覺|𦥯 belajar+見 melihat|Belajar lalu melihat (見): baru SADAR, merasa. Di 睡覺 dibaca jiào.
+忙|忄 hati+~亡 hilang|Saking SIBUKnya, hati (忄) ikut hilang (亡).
+累|田 sawah+糸 tali|Seharian menarik tali (糸) di sawah (田): CAPEK.
+買|罒 jaring+貝 uang|Jaring (罒) di atas uang (貝): kamu menukar uang untuk menangkap barang. MEMBELI.
+禮|礻 dewa+~豊 sesaji|Sesaji (豊) untuk dewa (礻): tata krama, HADIAH.
+物|牛 sapi+~勿 jangan|Dulu sapi (牛) harta paling berharga: BARANG.
+想|~相 saling melihat+心 hati|Wajahnya terus terlihat (相) di hati (心): MEMIKIRKAN, kangen, ingin.
+送|关 dua tangan+辶 berjalan|Dua tangan membawa sesuatu sambil berjalan (辶): MENGANTAR, memberi.
+個|亻 orang+~固 kokoh|Satu orang (亻) berdiri kokoh (固): satu BUAH. Kata bantu paling umum.
+看|手 tangan+目 mata|Tangan (手) di atas mata (目) menahan silau: MELIHAT.
+兩|一 palang+入 dua beban|Satu palang memikul beban kiri dan kanan: DUA.
+文|亠 kepala+乂 corak silang|Orang dengan corak di dada: tulisan, BAHASA.
+一|一 gambar|Satu garis, SATU jari.
+些|~此 ini+二 dua|Ini (此), lebih dari dua (二): BEBERAPA.
+花|艹 rumput+~化 berubah|Rumput (艹) yang berubah (化) jadi cantik: BUNGA.
+朵|几 kuncup+木 pohon|Kuncup menggantung di atas pohon (木): kata bantu untuk BUNGA dan awan.
+和|禾 padi+口 mulut|Ada padi (禾) untuk setiap mulut (口): rukun. DAN.
+小|小 gambar|Garis tengah dengan dua butir di sisi: KECIL.
+大|人 orang+一 rentangan|Orang (人) merentangkan tangan (一): “Segini BESARnya!”
+蛋|疋 kaki+虫 hewan kecil|Hewan kecil (虫) keluar dengan kakinya (疋) dari TELUR.
+糕|米 beras+~羔 anak domba|Tepung beras (米) selembut anak domba (羔): KUE.
+這|言 ucapan+辶 berjalan|Yang sedang dibicarakan (言) berjalan (辶) mendekat: INI.
+那|冄 rambut+阝 kota|Di kota (阝) yang jauh di sana: ITU.
+種|禾 padi+~重 berat|Bulir padi (禾) yang berat (重) disimpan jadi benih, macam-macam JENIS.
+鉛|金 logam+㕣 cekungan|Logam (金) lunak yang mudah dilelehkan ke cetakan: TIMBAL. 鉛筆 = pensil.
+筆|⺮ bambu+聿 tangan memegang kuas|Tangan memegang kuas (聿) bergagang bambu (⺮): PENA.
+怎|~乍 tiba-tiba+心 hati|Tiba-tiba (乍) hati (心) bingung: “BAGAIMANA ini?”
+樣|木 pohon+~羕 panjang|Pohon (木) punya banyak bentuk: MACAM, rupa.
+東|日 matahari+木 pohon|Matahari (日) terbit di balik pohon (木): TIMUR.
+西|西 gambar|Burung masuk ke sarang saat matahari terbenam: BARAT.
+枝|木 pohon+~支 cabang|Cabang (支) dari pohon (木): RANTING. Kata bantu untuk pena.
+塊|土 tanah+~鬼 hantu|Gumpalan tanah (土) menyeramkan seperti hantu (鬼): BONGKAH, potong, dan “dolar”.
+錢|金 logam+~戔 kecil-kecil|Kepingan logam (金) kecil-kecil (戔): UANG.
+元|二 dua garis+儿 kaki|Bagian paling atas dari orang (儿): kepala, AWAL. Juga satuan uang.
+便|亻 orang+更 mengubah|Orang (亻) mengubah (更) sesuatu supaya lebih PRAKTIS.
+宜|宀 atap+且 bertumpuk|Di bawah atap (宀) barang tertata bertumpuk (且): COCOK. 便宜 = murah.
+貴|中 tengah+一 alas+貝 uang|Uang (貝) ditaruh di tengah alas kehormatan: MAHAL.
+顏|~彥 tampan+頁 kepala|Bagian kepala (頁) yang tampan (彥): wajah. 顏色 = WARNA.
+色|⺈ orang+巴 orang jongkok|Dua orang berdekatan, wajahnya memerah: WARNA.
+紅|糹 benang+~工 kerja|Benang (糹) dikerjakan (工) sampai jadi MERAH.
+白|丿 sinar+日 matahari|Matahari (日) memancarkan satu sinar (丿): PUTIH terang.
+都|~者 orang-orang+阝 kota|Orang-orang (者) SEMUA berkumpul di kota (阝).
+常|~尚 tinggi+巾 kain|Kain (巾) bendera yang selalu berkibar tinggi (尚): SERING.
+穿|穴 lubang+牙 gigi|Gigi (牙) menembus lubang (穴): menembus, MEMAKAI baju (kepala menembus kerah!).
+衣|亠 kerah+𧘇 lengan|Kerah di atas, lengan dan ujung kain di bawah: BAJU.
+服|月 badan+𠬝 tangan|Tangan memasangkan sesuatu di badan (月): PAKAIAN.
+件|亻 orang+牛 sapi|Orang (亻) menghitung sapi (牛) satu per satu: kata bantu untuk BAJU dan urusan.
+玩|王 giok+~元 awal|Batu giok (王) diputar-putar di tangan: BERMAIN.
+心|心 gambar|Jantung dengan tetes darah: HATI.
+甜|舌 lidah+甘 manis|Lidah (舌) mengecap yang manis (甘): MANIS.
+開|門 pintu+开 mengangkat palang|Dua tangan mengangkat palang pintu (門): MEMBUKA.
+咖|口 mulut+~加 menambah|Mulut (口) minta tambah (加): KOPI.
+啡|口 mulut+~非 bukan|Pasangan 咖. Mulut (口) + bunyi 非 (fēi): KOPI.
+還|辶 berjalan+睘 berputar|Berjalan (辶) memutar (睘) lalu balik lagi: MASIH, dan juga mengembalikan.
+是|日 matahari+疋 kaki tegak|Matahari (日) tegak lurus di atas: jelas dan benar. ADALAH.
+熱|埶 menanam+灬 api|Ada api (灬) di bawahnya: PANAS.
+冷|冫 es+~令 perintah|Es (冫) memberi perintah (令): semua membeku! DINGIN.
+飲|飠 makanan+欠 mulut terbuka|Mulut terbuka (欠) di depan sajian (飠): MINUM.
+料|米 beras+斗 takaran|Beras (米) ditakar (斗): BAHAN.
+也|也 gambar|Ular melingkar mengikuti dari belakang: JUGA.
+餓|飠 makanan+~我 aku|“Makanan (飠) buat aku (我)!” LAPAR.
+渴|氵 air+~曷 kapan|“Air (氵)! Kapan (曷) datangnya?” HAUS.
+兒|臼 kepala besar+儿 kaki|Kepala besar di atas dua kaki kecil (儿): ANAK kecil.
+餐|歺 sisa+又 tangan+食 makan|Tangan (又) mengambil makanan (食): waktu MAKAN.
+廳|广 gedung+~聽 mendengar|Ruang besar (广) tempat orang berkumpul dan mendengar (聽): AULA, ruang.
+太|大 besar+丶 titik|Sudah besar (大), masih ditambah satu titik: TERLALU.
+多|夕 malam+夕 malam|Malam (夕) ditumpuk malam (夕), hari demi hari: BANYAK.
+少|小 kecil+丿 potongan|Sudah kecil (小), dipotong lagi (丿): SEDIKIT.
+麵|麥 gandum+~面 wajah|Gandum (麥) memberi arti, 面 memberi bunyi MIÀN: MI.
+了|了 gambar|Seperti anak (子) tanpa lengan. Selesai, SUDAH.
+最|曰 tutup+取 mengambil|Mengambil (取) yang paling atas: PALING.
+賣|士 keluar+買 membeli|Mirip 買 (membeli), tapi ada 士 di atas: barangnya keluar. MENJUAL.
+碗|石 batu+~宛 melengkung|Batu (石) yang dibuat melengkung (宛): MANGKUK.
+杯|木 kayu+~不 tidak|Dari kayu (木), tapi tidak (不) untuk dibakar: GELAS.
+子|子 gambar|Bayi dibedong, tangannya terentang: ANAK.
+瓶|~并 bergabung+瓦 tembikar|Tembikar (瓦) yang dirapatkan (并): BOTOL.
+女|女 gambar|Perempuan berlutut dengan tangan bersilang: PEREMPUAN.
+男|田 sawah+力 tenaga|Tenaga (力) di sawah (田): LAKI-LAKI.
+位|亻 orang+立 berdiri|Orang (亻) berdiri (立) di tempatnya: POSISI, dan kata bantu sopan untuk orang.
+紅|糹 benang+~工 kerja|Benang (糹) dikerjakan (工) sampai jadi MERAH.
+綠|糹 benang+~彔 ukiran|Benang (糹) dicelup warna daun: HIJAU.
+給|糹 benang+合 menyatukan|Benang (糹) disambung (合) dari tanganku ke tanganmu: MEMBERI.
+共|廿 benda+八 dua tangan|Dua tangan mengangkat bersama: BERSAMA, total.
+百|一 satu+~白 putih|Satu (一) ditambah bunyi 白 (bái): SERATUS.
+千|~人 orang+十 sepuluh|Orang berjalan dengan tanda angka: SERIBU.
+萬|艹 capit+田 badan+禸 ekor|Gambar kalajengking: capit, badan, ekor. Jumlahnya PULUHAN RIBU.
+零|雨 hujan+~令 perintah|Tetes hujan (雨) terakhir jatuh, lalu tidak ada lagi: NOL.
+找|扌 tangan+戈 tombak|Tangan (扌) meraba-raba tombak (戈) dalam gelap: MENCARI.
+您|你 kamu+心 hati|Kamu (你) yang kutaruh di atas hati (心): ANDA.
+夏|頁 kepala+夂 kaki|Dari kepala sampai kaki (夂) berkeringat: MUSIM PANAS.
+春|三 tiga+人 orang+日 matahari|Tiga (三) orang (人) keluar menikmati matahari (日): MUSIM SEMI.
+秋|禾 padi+火 api|Padi (禾) menguning seperti api (火): MUSIM GUGUR.
+冬|夂 kaki+冫 es|Kaki (夂) menginjak es (冫): MUSIM DINGIN.
+店|广 bangunan+~占 menempati|Dagangan menempati (占) sebuah bangunan (广): TOKO.
+商|亠 atap+丷 pintu+口 mulut|Di depan toko, mulut (口) sibuk menawar: DAGANG.
+汁|氵 cairan+~十 sepuluh|Cairan (氵) hasil perasan sepuluh (十) jari: SARI buah.
+牛|牛 gambar|Kepala sapi dengan satu tanduk miring: SAPI.
+奶|女 ibu+~乃 lekuk|Dari ibu (女), bentuk 乃 melengkung: SUSU.
+每|𠂉 hiasan rambut+母 ibu|Ibu (母) menata rambut SETIAP hari.
+包|勹 membungkus+巳 janin|Lengan (勹) membungkus bayi (巳): MEMBUNGKUS, tas.
+裡|衤 baju+~里 kampung|Yang tersembunyi di dalam baju (衤): DALAM.
+聽|耳 telinga+王 raja+十目 sepuluh mata+心 hati|Telinga (耳), mata, dan satu hati (心) dipakai semua: MENDENGAR.
+音|立 berdiri+日 mulut bersuara|Berdiri (立) lalu mengeluarkan suara: BUNYI.
+空|穴 lubang+~工 kerja|Lubang (穴) hasil kerja (工) menggali: KOSONG.
+錯|金 logam+~昔 dahulu|Logam (金) lama (昔) yang salah tempa: SALAH.
+冰|冫 beku+水 air|Air (水) yang membeku (冫): ES.
+淇|氵 air+~其 itu|Air (氵) + bunyi 其 (qí). Huruf bunyi di 冰淇淋 (es krim).
+淋|氵 air+~林 hutan|Air (氵) mengguyur hutan (林): BASAH KUYUP. Bunyi “lin” di 冰淇淋.
+巧|工 kerja+~丂 lekuk|Kerja (工) tangan yang rapi melekuk: TERAMPIL, kebetulan pas.
+克|古 tua+儿 kaki|Yang tua (古) masih kuat berdiri (儿): MENGATASI. Bunyi “ke” di 巧克力.
+力|力 gambar|Lengan menekuk, ototnya menonjol: TENAGA.
+半|八 terbagi+牛 sapi|Sapi (牛) dibagi (八) dua: SETENGAH.
+吧|口 mulut+~巴 ba|Mulut (口) + bunyi 巴 (bā): “…YUK, saja.”
+跟|⻊ kaki+~艮 tumit|Kaki (⻊) melangkah tepat di belakang tumit (艮) orang: MENGIKUTI, bersama.
+房|戶 pintu+~方 persegi|Di balik pintu (戶) ada ruang persegi (方): KAMAR, rumah.
+間|門 pintu+日 matahari|Sinar matahari (日) masuk lewat celah di ANTARA daun pintu (門).
+棟|木 kayu+~東 timur|Balok kayu (木) penyangga atap. Kata bantu untuk GEDUNG.
+面|丆 dahi+囬 wajah|Garis dahi dan wajah di dalam bingkai: WAJAH, permukaan.
+外|夕 malam+卜 ramalan|Malam (夕) begini masih mencari peramal (卜) di LUAR rumah.
+桌|卓 tinggi+木 kayu|Papan tinggi (卓) dari kayu (木): MEJA.
+椅|木 kayu+~奇 aneh|Kayu (木) dengan bentuk aneh (奇) untuk bersandar: KURSI.
+張|弓 busur+~長 panjang|Busur (弓) ditarik panjang (長): MEMBENTANG. Kata bantu benda datar.
+哥|可 oke+可 oke|Yang selalu bilang “oke, oke” (可可) ke adiknya: KAKAK laki-laki.
+姐|女 perempuan+~且 bertumpuk|Perempuan (女) yang lahir lebih dulu di tumpukan (且): KAKAK perempuan.
+姊|女 perempuan+𠂔 berhenti|Bentuk lain 姐 yang sering ditulis di Taiwan: KAKAK perempuan.
+弟|弓 lilitan+丨 tongkat|Tali melilit tongkat berurutan, yang belakangan: ADIK laki-laki.
+妹|女 perempuan+~未 belum|Perempuan (女) yang belum (未) dewasa: ADIK perempuan.
+沙|氵 air+少 sedikit|Air (氵) sedikit (少), yang terlihat PASIR.
+發|癶 dua kaki+弓 busur+殳 tangan|Kaki memasang kuda-kuda, busur (弓) dilepas: MENEMBAK, mengeluarkan.
+旁|亠 atas+~方 arah|Arah (方) kiri dan kanan: di SAMPING.
+邊|辶 berjalan+臱 pinggir|Berjalan (辶) sampai ke PINGGIR.
+前|䒑 kaki+月 perahu+刂 pisau|Haluan perahu membelah air seperti pisau (刂), maju ke DEPAN.
+後|彳 langkah+幺 tali kecil+夂 kaki|Kaki (夂) terikat tali (幺), langkahnya (彳) tertinggal di BELAKANG.
+幫|~封 menutup+帛 kain|Menutup (封) luka teman dengan kain (帛): MEMBANTU.
+廚|广 rumah+~尌 menata|Bagian rumah (广) tempat menata masakan: DAPUR.
+具|目 wadah+一 alas+八 dua tangan|Dua tangan mengangkat wadah: ALAT.
+電|雨 hujan+~申 kilat|Kilat menyambar dari awan hujan (雨): LISTRIK.
+視|~礻 altar+見 melihat|Melihat (見) altar (礻) dengan saksama: MEMANDANG.
+機|木 kayu+~幾 benang halus|Alat tenun kayu (木) dengan benang halus (幾): MESIN.
+窗|穴 lubang+囱 cerobong|Lubang (穴) di dinding untuk udara: JENDELA.
+戶|戶 gambar|Pintu berdaun satu: PINTU, keluarga.
+門|門 gambar|Pintu berdaun dua: PINTU.
+貓|豸 binatang+~苗 bibit|Binatang (豸) kecil yang bunyinya miao (苗): KUCING.
+狗|犭 binatang+~句 kalimat|Binatang (犭) yang “berkalimat” (句) guk-guk: ANJING.
+鳥|鳥 gambar|Kepala, mata, sayap, dan empat titik kaki: BURUNG.
+隻|隹 burung+又 tangan|Satu burung (隹) di tangan (又): kata bantu SEEKOR.
+曬|日 matahari+~麗 indah|Di bawah matahari (日) kulit jadi indah (麗): BERJEMUR.
+晒|日 matahari+西 barat|Matahari (日) sampai condong ke barat (西): BERJEMUR. Bentuk singkat 曬.
+太|大 besar+丶 titik|Sudah besar (大), masih ditambah satu titik: TERLALU.
+陽|阝 bukit+~昜 sinar|Sisi bukit (阝) yang kena sinar (昜): MATAHARI.
+打|扌 tangan+丁 paku|Tangan (扌) menghantam paku (丁): MEMUKUL, bermain bola.
+網|糹 benang+~罔 jaring|Benang (糹) dianyam jadi jala (罔): JARING.
+球|王 batu bulat+~求 mencari|Batu giok (王) bulat yang dicari (求) semua pemain: BOLA.
+籃|⺮ bambu+~監 mengawasi|Wadah anyaman bambu (⺮): KERANJANG.
+棒|木 kayu+~奉 memegang|Kayu (木) yang dipegang (奉) dua tangan: TONGKAT, dan “hebat!”
+足|口 lutut+止 telapak|Lutut di atas, telapak di bawah: KAKI, cukup.
+踢|⻊ kaki+~易 mudah|Kaki (⻊) dengan mudah (易) MENENDANG.
+海|氵 air+~每 setiap|Setiap (每) sungai airnya (氵) bermuara ke LAUT.
+山|山 gambar|Tiga puncak: GUNUNG.
+風|几 layar+虫 serangga|Layar mengembang, serangga (虫) terbawa ANGIN.
+景|日 matahari+~京 ibu kota|Matahari (日) di atas ibu kota (京): PEMANDANGAN.
+游|氵 air+~斿 bendera berkibar|Bergerak di air (氵) seperti bendera berkibar: BERENANG.
+泳|氵 air+~永 selamanya|Di air (氵) selamanya (永), tidak mau naik: BERENANG.
+會|亼 atap+日 mulut|Semua berkumpul di bawah satu atap dan berbicara: BERTEMU, bisa.
+得|彳 langkah+旦 benda+寸 tangan|Melangkah (彳) lalu tangan (寸) mengambil benda: MENDAPAT.
+跑|⻊ kaki+~包 membungkus|Kaki (⻊) membawa bungkusan (包), kabur: LARI.
+步|止 kaki+少 kaki|Kaki kanan, kaki kiri: satu LANGKAH.
+慢|忄 hati+~曼 berlarut|Hati (忄) santai berlarut-larut (曼): LAMBAT.
+說|訁 ucapan+兌 menukar|Menukar (兌) ucapan (訁) dengan orang lain: BERBICARA.
+話|訁 ucapan+舌 lidah|Ucapan (訁) yang keluar dari lidah (舌): PERKATAAN.
+影|~景 pemandangan+彡 garis bayang|Pemandangan (景) dengan garis-garis bayang (彡): BAYANGAN. 電影 = bayangan listrik, film.
+部|~咅 bagian+阝 kota|Kota (阝) dibagi-bagi: BAGIAN. Kata bantu untuk film.
+院|阝 tembok+~完 lengkap|Tembok (阝) mengelilingi bangunan yang lengkap (完): HALAMAN, lembaga.
+趣|走 berlari+~取 mengambil|Berlari (走) untuk mengambilnya (取), karena MENARIK.
+休|亻 orang+木 pohon|Orang (亻) bersandar di pohon (木): ISTIRAHAT.
+息|自 hidung+心 hati|Udara lewat hidung (自) ke dada (心): NAPAS, istirahat.
+腦|月 badan+巛 rambut+囟 tengkorak|Bagian badan (月) di bawah rambut (巛) dan tengkorak: OTAK.
+手|手 gambar|Telapak dengan jari-jari: TANGAN.
+支|十 ranting+又 tangan|Tangan (又) memegang ranting (十): MENOPANG. Kata bantu untuk pena dan HP.
+應|广 rumah+隹 burung+心 hati|Burung (隹) di rumah menjawab panggilan dari hati (心): MENJAWAB, seharusnya.
+該|訁 ucapan+~亥 babi|Ucapan (訁) yang menuntut: “SEHARUSNYA begini!”
+運|辶 berjalan+~軍 pasukan|Pasukan (軍) berjalan (辶) membawa barang: MENGANGKUT, bergerak.
+動|~重 berat+力 tenaga|Benda berat (重) didorong tenaga (力): BERGERAK.
+以|㠯 alat+人 orang|Orang (人) memakai alat: DENGAN, memakai.
+騎|馬 kuda+~奇 aneh|Duduk mengangkang di atas kuda (馬): MENUNGGANG, naik motor.
+腳|月 badan+~卻 mundur|Bagian badan (月) yang dipakai mundur (卻): KAKI.
+踏|⻊ kaki+~沓 bertumpuk|Kaki (⻊) turun berulang-ulang (沓): MENGINJAK, mengayuh.
+車|車 gambar|Kereta dari atas: dua roda dan porosnya. KENDARAAN.
+行|彳 kaki kiri+亍 kaki kanan|Kaki kiri dan kanan bergantian: BERJALAN.
+輛|車 kendaraan+~兩 dua|Kendaraan (車) beroda dua (兩) sisi: kata bantu KENDARAAN.
+只|口 mulut+八 terpisah|Yang keluar dari mulut (口) HANYA sedikit.
+興|𦥑 empat tangan+同 sama|Banyak tangan mengangkat bersama (同): BANGKIT. 高興 = senang.
+習|羽 sayap+白 putih|Anak burung mengepakkan sayap (羽) berulang-ulang: BERLATIH.
+唱|口 mulut+~昌 gemilang|Mulut (口) mengeluarkan suara gemilang (昌): BERNYANYI.
+歌|~哥 kakak+欠 mulut terbuka|Kakak (哥) membuka mulut (欠) lebar-lebar: LAGU.
+首|䒑 rambut+自 kepala|Rambut di atas kepala: KEPALA, pertama. Kata bantu untuk lagu.
+跳|⻊ kaki+~兆 retakan|Kaki (⻊) menghentak sampai lantai retak (兆): MELOMPAT.
+舞|無 penari+舛 dua kaki|Penari memegang pita, dua kakinya (舛) menyilang: MENARI.
+畫|聿 kuas+田 sawah+一 batas|Kuas (聿) menggambar sawah (田) dan batasnya (一): MENGGAMBAR.
+平|干 tiang+八 dua sisi|Timbangan dengan dua sisi seimbang: DATAR, biasa.
+時|日 matahari+~寺 kuil|Kuil (寺) memukul lonceng mengikuti matahari (日): WAKTU.
+候|亻 orang+侯 pemanah|Pemanah (侯) diam memperhatikan sasaran: MENUNGGU. 時候 = saat.
+比|匕 orang+匕 orang|Dua orang berdiri berjajar dibandingkan tingginya: MEMBANDINGKAN.
+賽|宀 arena+貝 hadiah uang|Di dalam arena, hadiahnya uang (貝): LOMBA.
+真|十 sepuluh+目 mata+八 alas|Dilihat sepuluh (十) mata (目): pasti BENAR.
+高|亠 atap+口 jendela+冋 gerbang|Atap, jendela, gerbang: menara TINGGI.
+到|至 tiba+~刂 pisau|Panah tiba (至) menancap di sasaran: SAMPAI.
+店|广 bangunan+~占 menempati|Dagangan menempati (占) sebuah bangunan (广): TOKO.
+旅|方 bendera+氏 orang banyak|Orang-orang berjalan mengikuti bendera (方) pemandu: BEPERGIAN.
+韓|𠦝 matahari terbit+韋 kulit|Matahari terbit di atas pagar kota: KOREA.
+等|⺮ bambu+~寺 kuil|Duduk di rumpun bambu (⺮) dekat kuil (寺): MENUNGGU.
+坐|人 dua orang+土 tanah|Dua orang (人人) DUDUK di atas tanah (土).
+捷|扌 tangan+~疌 gesit|Tangan (扌) yang gesit: CEPAT. 捷運 = angkutan cepat, MRT.
+地|土 tanah+~也 ular|Tanah (土) tempat ular (也) merayap: BUMI, tempat.
+鐵|金 logam+戜 tombak|Logam (金) untuk membuat tombak: BESI.
+公|八 membagi+厶 milik pribadi|Milik pribadi (厶) dibagi (八) ke semua: UMUM.
+汽|氵 air+~气 uap|Air (氵) yang jadi uap (气): UAP. 汽車 = mobil.
+計|訁 ucapan+十 sepuluh|Mengucapkan (訁) satu sampai sepuluh (十): MENGHITUNG.
+程|禾 padi+~呈 menyerahkan|Padi (禾) diserahkan (呈) tahap demi tahap: PROSES, jarak.
+火|火 gambar|Nyala di tengah dengan dua percikan: API.
+遠|辶 berjalan+~袁 jubah panjang|Berjalan (辶) memakai jubah panjang (袁) karena perjalanan JAUH.
+近|辶 berjalan+~斤 kapak|Berjalan (辶) sebentar membawa kapak (斤), hutannya DEKAT.
+從|彳 langkah+~从 dua orang+止 kaki|Orang kedua mengikuti (从) langkah orang pertama: MENGIKUTI, dari.
+走|土 orang mengayun tangan+龰 kaki|Badan condong, kaki (龰) melangkah lebar: BERJALAN.
+路|⻊ kaki+各 masing-masing|Masing-masing (各) kaki (⻊) punya JALANnya.
+先|⺧ kaki maju+儿 orang|Kakinya sudah di depan orang (儿) lain: LEBIH DULU.
+圖|囗 bingkai+啚 daerah|Daerah digambar di dalam bingkai (囗): GAMBAR, peta.
+錶|金 logam+~表 permukaan|Benda logam (金) dengan permukaan (表) angka: JAM TANGAN.
+馬|馬 gambar|Surai di atas, empat titik kaki berlari: KUDA.
+條|亻 orang+丨 garis+木 kayu|Ranting kayu (木) yang panjang: kata bantu benda PANJANG (jalan, celana).
+街|行 jalan+圭 tanah bertumpuk|Tanah yang dipadatkan (圭) di tengah jalan (行): JALAN kota.
+方|方 gambar|Orang membentangkan tangan menunjuk ARAH; persegi.
+附|阝 bukit+~付 memberi|Menempel di sisi bukit (阝): DEKAT, melampirkan.
+郵|垂 menggantung+阝 kota|Tas surat menggantung (垂), dibawa ke kota (阝): POS.
+局|尸 bangunan+口 loket|Di bangunan (尸) ada loket (口): KANTOR.
+寄|宀 atap+~奇 aneh|Menitipkan barang di bawah atap (宀) orang: MENGIRIM, menitipkan.
+信|亻 orang+言 ucapan|Ucapan (言) orang (亻) bisa dipegang: PERCAYA. Juga “surat”.
+封|圭 tanah+寸 tangan|Tangan (寸) menimbun tanah (圭) sampai rapat: MENUTUP, menyegel.
+超|走 berlari+~召 memanggil|Berlari (走) sampai yang memanggil (召) tertinggal: MELAMPAUI, super.
+級|糹 benang+~及 mencapai|Benang (糹) diukur sampai mencapai (及) TINGKAT tertentu.
+市|亠 atap+巾 kain|Tenda kain (巾) dengan atap: PASAR, kota.
+場|土 tanah+~昜 terbuka terang|Tanah (土) terbuka yang terang (昜): LAPANGAN.
+定|宀 atap+疋 kaki tegak|Kaki berdiri tegak di bawah atap (宀): TETAP, pasti.
+又|又 gambar|Gambar tangan kanan yang bekerja LAGI dan lagi.
+舒|舍 rumah+予 memberi|Rumah (舍) memberi (予) rasa NYAMAN.
+線|糹 benang+泉 mata air|Benang (糹) mengalir panjang seperti mata air (泉): GARIS, benang.
+藍|艹 tanaman+~監 mengawasi|Dari tanaman (艹) nila dibuat warna BIRU.
+飛|飛 gambar|Dua sayap mengepak ke atas: TERBANG.
+司|𠃌 orang membungkuk+口 mulut|Mulut (口) memberi perintah: MENGURUS.
+站|立 berdiri+~占 menempati|Berdiri (立) menempati (占) satu titik: BERDIRI, halte.
+架|~加 menambah+木 kayu|Kayu (木) ditambah (加) jadi RAK. Kata bantu pesawat.
+裙|衤 baju+~君 bangsawan|Pakaian (衤) nyonya bangsawan (君): ROK.
+年|禾 padi+人 orang|Orang memanggul hasil panen, setahun sekali: TAHUN.
+牌|片 papan+~卑 rendah|Papan (片) kecil bertulisan: PAPAN nama, merek.
+因|囗 kotak+大 orang|Orang (大) terkurung dalam kotak (囗). KARENA apa?
+為|爪 tangan+象 gajah|Tangan menuntun gajah untuk bekerja: MELAKUKAN, demi.
+褲|衤 baju+~庫 gudang|Pakaian (衤) dengan saku seluas gudang (庫 kù): CELANA.
+所|戶 pintu+斤 kapak|Suara kapak (斤) di balik pintu (戶): TEMPAT kerja.
+貨|~化 berubah+貝 uang|Bisa berubah (化) jadi uang (貝): BARANG dagangan.
+難|𦰩 lumpur+隹 burung|Burung (隹) terjebak lumpur, SULIT keluar.
+容|宀 atap+谷 lembah|Rumah (宀) seluas lembah (谷): MENAMPUNG, wajah.
+易|日 matahari+勿 sinar|Matahari (日) dan sinarnya datang sendiri: MUDAH.
+近|辶 berjalan+~斤 kapak|Berjalan (辶) sebentar membawa kapak (斤), hutannya DEKAT.
+胖|月 badan+~半 setengah|Badan (月) bertambah setengah (半) lagi: GEMUK.
+瘦|疒 sakit+~叟 kakek|Kakek yang sakit (疒): KURUS.
+矮|矢 panah+委 menunduk|Cuma setinggi panah (矢) dan menunduk (委): PENDEK.
+斤|斤 gambar|Gambar kapak. Dulu juga pemberat timbangan: KATI (di Taiwan 600 gram).
+怕|忄 hati+~白 putih|Hati (忄) ciut, wajah putih (白) pucat: TAKUT.
+黃|艹 hiasan+由 sawah+八 kaki|Sawah yang siap panen: KUNING.
+流|氵 air+㐬 bayi lahir|Air (氵) MENGALIR deras membawa sesuatu keluar.
+短|矢 panah+豆 kacang|Panah (矢) sependek kacang (豆): PENDEK.
+長|長 gambar|Orang tua dengan rambut terurai PANJANG.
+鞋|革 kulit+圭 tanah|Kulit (革) yang menginjak tanah (圭): SEPATU.
+襪|衤 kain+~蔑 kecil|Kain (衤) kecil untuk kaki: KAUS KAKI.
+雙|隹 dua burung+又 tangan|Dua burung (隹隹) di satu tangan (又): SEPASANG.
+黑|囗 cerobong+土 tanah+灬 api|Api (灬) membuat cerobong penuh jelaga: HITAM.
+樓|木 kayu+~婁 bertumpuk|Kayu (木) disusun bertumpuk (婁): GEDUNG bertingkat.
+關|門 pintu+𢇁 palang bertali|Pintu (門) dipalang dan diikat: MENUTUP.
+梯|木 kayu+~弟 berurutan|Kayu (木) disusun berurutan (弟): TANGGA.
+係|亻 orang+~系 mengikat|Orang (亻) yang saling terikat (系): HUBUNGAN.
+對|丵 hiasan+寸 tangan|Tangan (寸) memasangkan dua sisi sampai cocok: BENAR, berhadapan.
+輕|車 kereta+~巠 lurus|Kereta (車) kosong melaju lurus (巠): RINGAN.
+老|耂 orang berambut panjang+匕 tongkat|Orang berambut panjang memegang tongkat (匕): TUA.
+皮|𠂆 kulit+又 tangan|Tangan (又) menguliti: KULIT.
+雜|衣 baju+木 pohon+隹 burung|Baju, pohon (木), burung (隹) jadi satu: CAMPUR ADUK.
+誌|訁 ucapan+~志 niat|Ucapan (訁) dan niat (志) dicatat: CATATAN. 雜誌 = majalah.
+舊|艹 rumput+隹 burung+~臼 lesung|Burung (隹) bersarang di lesung (臼) tak terpakai: barang LAMA.
+句|勹 lengkung+口 mulut|Lengkung (勹) membungkus ucapan mulut (口): satu KALIMAT.
+意|音 suara+心 hati|Suara (音) dari hati (心): MAKSUD.
+思|田 sawah+心 hati|Hati (心) menggarap pikiran seperti sawah (田): BERPIKIR.
+懂|忄 hati+~董 mengurus|Hati (忄) sudah bisa mengurusnya (董): PAHAM.
+教|孝 hormat+攵 tangan memegang tongkat|Guru memegang tongkat (攵) membimbing anak (子): MENGAJAR.
+的|白 putih+~勺 sendok|Sendok (勺) putih (白) ini MILIK-ku.
+非|非 gambar|Dua sayap saling membelakangi: BUKAN.
+聰|耳 telinga+囪 jendela+心 hati|Telinga (耳) terbuka seperti jendela dan hati (心) menangkap: PINTAR.
+法|氵 air+去 pergi|Air (氵) pergi (去) selalu menurut aturan, ke bawah: HUKUM, cara.
+毛|毛 gambar|Helai BULU dengan ujung melengkung.
+宿|宀 atap+亻 orang+百 tikar|Orang (亻) tidur di tikar di bawah atap (宀): MENGINAP.
+舍|人 atap+干 tiang+口 alas|Atap, tiang, dan alas: RUMAH sederhana. 宿舍 = asrama.
+功|~工 kerja+力 tenaga|Kerja (工) dengan tenaga (力): HASIL, jasa.
+作|亻 orang+~乍 tiba-tiba|Orang (亻) tiba-tiba (乍) mulai bergerak: MENGERJAKAN.
+業|丵 hiasan+木 kayu|Rak kayu besar hasil kerja: PEKERJAAN, usaha.
+室|宀 atap+~至 tiba|Tempat kamu tiba (至) di bawah atap (宀): RUANGAN.
+能|厶 kepala+月 badan+匕 cakar|Beruang: kepala, badan (月), dan dua cakar. Kuat, jadi MAMPU.
+用|用 gambar|Ember kayu berpalang yang tiap hari DIPAKAI.
+班|王 giok+刂 pisau+王 giok|Pisau memisahkan dua giok (王王): dibagi jadi KELAS atau regu.
+拜|手 tangan+手 tangan|Dua tangan (手) disatukan: MENYEMBAH, memberi hormat.
+語|訁 ucapan+~吾 aku|Ucapan (訁) milikku (吾): BAHASA.
+言|亠 suara+二 gelombang+口 mulut|Gelombang suara keluar dari mulut (口): UCAPAN.
+別|另 lain+刂 pisau|Pisau (刂) memisahkan yang lain (另): LAIN, jangan!
+較|車 kereta+~交 bersilang|Dua kereta (車) bersilangan (交), dibandingkan: MEMBANDINGKAN.
+許|訁 ucapan+~午 siang|Ucapan (訁) “ya, boleh”: MENGIZINKAN. 也許 = mungkin.
+希|㐅 anyaman+巾 kain|Kain (巾) tenun yang jarang dan langka, jadi diHARAPkan.
+望|~亡 hilang+月 bulan+王 orang berdiri|Orang berdiri menatap bulan (月) yang jauh: MEMANDANG, berharap.
+考|耂 orang tua+~丂 lekuk|Orang tua (耂) menguji yang muda: UJIAN.
+交|亠 kepala+父 kaki bersilang|Orang dengan kaki bersilang: BERTUKAR, bertemu.
+換|扌 tangan+~奐 bertukar|Tangan (扌) kiri dan kanan MENUKAR barang.
+始|女 perempuan+~台 rahim|Dari perempuan (女) kehidupan DIMULAI.
+華|艹 bunga+垂 menjuntai|Bunga (艹) mekar menjuntai: MEGAH, Tionghoa.
+寫|宀 atap+舄 burung|Di bawah atap (宀), coretan rapi seperti burung berbaris: MENULIS.
+練|糹 benang+~柬 memilih|Benang (糹) direbus berulang sampai putih: BERLATIH.
+讀|訁 ucapan+~賣 menjual|Ucapan (訁) seperti penjual (賣) meneriakkan tulisannya: MEMBACA.
+進|隹 burung+辶 berjalan|Burung (隹) hanya bisa berjalan (辶) MAJU.
+緊|臤 kokoh+糸 benang|Benang (糸) ditarik kokoh: KENCANG, tegang.
+張|弓 busur+~長 panjang|Busur (弓) ditarik panjang (長): MEMBENTANG. Kata bantu benda datar.
+試|訁 ucapan+~式 pola|Ucapan (訁) diuji dengan pola (式): MENCOBA, tes.
+感|~咸 semua+心 hati|Semua (咸) masuk ke hati (心): MERASA.
+冒|冃 topi+目 mata|Topi (冃) ditarik sampai mata (目), tapi angin tetap masuk: MENEROBOS. 感冒 = flu.
+假|亻 orang+~叚 pinjaman|Orang (亻) memakai identitas pinjaman (叚): PALSU. Dibaca jià = libur.
+燒|火 api+~堯 menjulang|Api (火) menjulang tinggi (堯): MEMBAKAR, demam.
+醫|医 panah dalam kotak+殳 tangan+酉 arak obat|Panah dicabut, luka dibersihkan arak (酉): DOKTER.
+生|土 tanah+屮 tunas|Tunas menembus tanah (土): LAHIR, hidup.
+戴|𢦏 tombak+異 orang bertopeng|Orang mengangkat topeng ke kepalanya: MEMAKAI (di kepala, wajah, tangan).
+口|口 gambar|Mulut yang terbuka: MULUT.
+罩|罒 jaring+~卓 tinggi|Jaring (罒) dijatuhkan dari tempat tinggi (卓): MENUTUPI. 口罩 = masker.
+洗|氵 air+~先 lebih dulu|Sebelum makan, air (氵) lebih dulu (先): MENCUCI.
+指|扌 tangan+~旨 maksud|Bagian tangan (扌) yang menunjukkan maksud (旨): JARI.
+健|亻 orang+~建 tegak|Orang (亻) berdiri tegak kokoh (建): SEHAT.
+康|广 rumah+隶 tangan bekerja|Rumah (广) yang penghuninya aktif bekerja: SEHAT, sejahtera.
+病|疒 ranjang sakit+~丙 bing|Terbaring di ranjang (疒): SAKIT.
+注|氵 air+~主 utama|Air (氵) dituang ke satu titik utama (主): MEMUSATKAN perhatian.
+身|身 gambar|Orang dari samping dengan perut membuncit: BADAN.
+體|骨 tulang+~豊 penuh|Tulang (骨) yang terisi penuh (豊) daging: TUBUH.
+帶|卅 hiasan+冖 lilitan+巾 kain|Kain (巾) dililit di pinggang dengan hiasan: SABUK, membawa.
+蘋|艹 tanaman+~頻 sering|Buah tanaman (艹) yang sering (頻) dimakan: APEL.
+香|禾 padi+日 mulut|Nasi dari padi (禾) baru matang sampai di mulut: HARUM.
+蕉|艹 tanaman+~焦 hangus|Tanaman (艹) yang daunnya cepat menguning seperti hangus (焦): PISANG.
+咳|口 mulut+~亥 hai|Mulut (口) berbunyi “khe khe”: BATUK.
+嗽|口 mulut+欶 menyedot|Mulut (口) menyedot napas lalu meledak: BATUK.
+頭|~豆 kacang+頁 kepala|Kepala (頁) bulat seperti kacang (豆): KEPALA.
+髮|髟 rambut panjang+犮 berlari|Rambut panjang (髟) berkibar saat berlari: RAMBUT.
+痛|疒 sakit+~甬 terowongan|Rasa sakit (疒) menembus seperti terowongan (甬): NYERI.
+鼻|自 hidung+田 rongga+丌 alas|Hidung (自) dengan rongganya: HIDUNG.
+嘴|口 mulut+~觜 paruh|Mulut (口) monyong seperti paruh: MULUT.
+巴|巴 gambar|Ular besar menempel di tanah: MENEMPEL. Di 嘴巴 cuma pelengkap bunyi.
+臉|月 badan+~僉 semua|Bagian badan (月) yang dilihat semua (僉) orang: WAJAH.
+耳|耳 gambar|Daun TELINGA dengan lubangnya.
+眼|目 mata+~艮 menoleh|Mata (目) yang menoleh tajam: MATA.
+睛|目 mata+~青 jernih|Bagian mata (目) yang jernih (青): BOLA MATA.
+鏡|金 logam+~竟 akhirnya|Logam (金) digosok, akhirnya (竟) memantulkan wajah: CERMIN, lensa.
+肚|月 badan+~土 tanah|Bagian badan (月) tempat makanan ditimbun seperti di tanah (土): PERUT.
+乾|𠦝 matahari terbit+乞 uap|Matahari menjemur sampai uapnya habis: KERING.
+淨|氵 air+~爭 berebut|Air (氵) berebut (爭) mengusir kotoran: BERSIH.
+需|雨 hujan+而 jenggot|Orang berjenggot (而) menunggu hujan (雨) karena MEMBUTUHKANNYA.
+藥|艹 tanaman+~樂 gembira|Tanaman (艹) yang membuatmu gembira (樂) lagi: OBAT.
+記|訁 ucapan+~己 diri|Ucapan (訁) disimpan di dalam diri (己): MENGINGAT, mencatat.
+如|~女 perempuan+口 mulut|Perempuan (女) menirukan ucapan (口): SEPERTI.
+就|京 ibu kota+尤 luar biasa|Sampai di ibu kota (京), LANGSUNG luar biasa (尤).
+接|扌 tangan+~妾 menyambut|Tangan (扌) terulur menyambut: MENERIMA, menjemput.
+號|号 berseru+虎 harimau|Berseru (号) sekeras harimau (虎): “NOMOR berapa?”
+碼|石 batu+~馬 kuda|Batu (石) bertanda angka di jalan kuda (馬): KODE, nomor.
+擔|扌 tangan+~詹 berat|Tangan (扌) memikul beban: MEMIKUL. 擔心 = memikul di hati, khawatir.
+告|牛 sapi+口 mulut|Sapi (牛) dikurbankan sambil mulut (口) menyampaikan doa: MEMBERI TAHU.
+訴|訁 ucapan+斥 menolak|Ucapan (訁) keberatan dikeluarkan: MENYAMPAIKAN, mengadu.
+忘|~亡 hilang+心 hati|Hilang (亡) dari hati (心): LUPA.
+認|訁 ucapan+~忍 menahan|Sebelum berucap (訁), tahan (忍) dan pastikan: MENGENALI.
+識|訁 ucapan+戠 tanda|Ucapan (訁) memakai tanda yang dihafal: MENGENAL, tahu.
+已|已 gambar|Mirip 己, tapi mulutnya setengah tertutup: SUDAH hampir selesai.
+經|糹 benang+~巠 alur|Benang (糹) lewat di alur tenun (巠): MELEWATI.
+卡|上 atas+下 bawah|Terjepit di antara atas (上) dan bawah (下): TERSANGKUT, kartu.
+片|片 gambar|Pohon dibelah, tinggal separuh: KEPING, lembar.
+文|亠 kepala+乂 corak silang|Orang dengan corak di dada: tulisan, BAHASA.
+章|立 berdiri+早 pagi|Berdiri (立) pagi-pagi (早) menulis satu BAB, karangan.
+然|月 daging+犬 anjing+灬 api|Daging di atas api (灬), TENTU matang. Akhiran “begitulah”.
+留|卯 pintu+田 sawah|Pintu ditutup, sawah (田) dijaga: TINGGAL.
+答|⺮ bambu+合 cocok|Bilah bambu (⺮) yang cocok (合) dengan pasangannya: MENJAWAB.
+聊|耳 telinga+卯 pasangan|Telinga (耳) bertemu pasangannya: MENGOBROL.
+差|羊 domba+工 kerja|Mengurus domba (羊) sambil kerja (工), hasilnya KURANG.
+決|氵 air+~夬 terlepas|Bendungan jebol, air (氵) lepas (夬), tidak bisa mundur: MEMUTUSKAN.
+驗|馬 kuda+~僉 semua|Semua (僉) gigi kuda (馬) diperiksa sebelum dibeli: MENGUJI.
+樣|木 pohon+~羕 panjang|Pohon (木) punya banyak bentuk: MACAM, rupa.
+奇|大 besar+~可 bisa|“Kok bisa (可) sebesar (大) itu?” ANEH.
+怪|忄 hati+圣 tangan di tanah|Hati (忄) janggal melihat tangan muncul dari tanah: ANEH.
+辦|辛 pedas+力 tenaga|Tenaga (力) di antara dua kesulitan (辛): MENGURUS.
+算|⺮ bambu+目 bilah+廾 dua tangan|Dua tangan menggeser bilah bambu (⺮): MENGHITUNG.
+約|糹 benang+~勺 sendok|Diikat benang (糹) supaya tidak ingkar: JANJI.
+但|亻 orang+~旦 fajar|Orang (亻) sudah bangun saat fajar (旦), TETAPI masih mengantuk.
+菜|艹 tanaman+~采 memetik|Tanaman (艹) yang dipetik (采) tangan: SAYUR, lauk.
+單|口 dua mata+甲 gagang|Alat berburu bercabang dua: SENDIRI, daftar. 菜單 = menu.
+特|牛 sapi+~寺 kuil|Sapi (牛) pilihan untuk kuil (寺): ISTIMEWA.
+盤|~般 perahu+皿 wadah|Wadah (皿) lebar seperti perahu (般): PIRING.
+照|~昭 terang+灬 api|Terang (昭) ditambah api (灬): MENERANGI, memotret.
+相|木 pohon+目 mata|Mata (目) meneliti pohon (木): SALING memandang, rupa.
+情|忄 hati+~青 jernih|Isi hati (忄) yang jernih (青): PERASAAN.
+出|山 tunas+山 pot|Tunas menembus KELUAR dari pot.
+工|工 gambar|Alat ukur tukang: KERJA.
+參|厽 bintang+人 orang+彡 sinar|Tiga bintang bersinar di atas orang (人) yang IKUT SERTA.
+加|力 tenaga+口 mulut|Tenaga (力) ditambah semangat dari mulut (口): MENAMBAH.
+當|~尚 tinggi+田 sawah|Orang yang bertanggung jawab atas sawah (田): MENJADI, saat.
+護|訁 ucapan+~蒦 memegang|Ucapan (訁) menenangkan sambil memegang erat: MELINDUNGI.
+理|王 giok+~里 urat|Giok (王) dipotong mengikuti uratnya (里): MENATA, alasan.
+師|𠂤 bukit+帀 kain keliling|Pemimpin dengan bendera di depan pasukan: GURU, ahli.
+士|十 sepuluh+一 satu|Dari satu (一) sampai sepuluh (十) dia kuasai: orang TERPELAJAR.
+者|耂 orang tua+日 berkata|Orang tua (耂) berkata (日): ORANG yang ….
+銀|金 logam+~艮 yin|Logam (金) nomor dua sesudah emas: PERAK. 銀行 = bank.
+畢|田 sawah+十 alat|Sawah (田) sudah disisir jala sampai SELESAI. 畢業 = lulus.
+闆|門 pintu+品 tiga mulut|Tiga mulut (品) memanggil di pintu (門): “BOS!”
+板|木 kayu+~反 membalik|Kayu (木) dibelah, dibolak-balik (反): PAPAN.
+事|口 mulut+彐 tangan+亅 tongkat|Tangan memegang tongkat tugas: URUSAN.
+準|氵 air+~隼 elang|Rata seperti air (氵), tajam seperti elang (隼): TEPAT.
+辛|立 berdiri+十 sepuluh|Berdiri (立) sepuluh (十) jam: SUSAH PAYAH, pedas.
+苦|艹 rumput+~古 tua|Rumput (艹) tua (古) rasanya PAHIT, berat.
+而|而 gambar|Jenggot yang menjuntai menyambung dagu: DAN, tapi.
+且|且 gambar|Rak yang ditumpuk-tumpuk: LAGI PULA. 而且 = dan juga.
+成|戊 kapak+~丁 paku|Kapak dan paku bekerja sampai JADI.
+績|糹 benang+~責 tugas|Benang (糹) dipintal sebagai tugas (責): PRESTASI.
+過|辶 berjalan+~咼 lubang|Berjalan (辶) melewati lubang: MELEWATI, pernah.
+夠|~句 kalimat+多 banyak|Sudah banyak (多)! CUKUP.
+遲|辶 berjalan+犀 badak|Berjalan (辶) selambat badak (犀): TERLAMBAT.
+備|亻 orang+𤰇 tabung panah|Orang (亻) dengan tabung penuh panah: SIAP.
+節|⺮ bambu+~即 segera|Ruas demi ruas bambu (⺮): RUAS, acara, hari raya.
+目|目 gambar|Mata yang ditegakkan: MATA, daftar.
+父|父 gambar|Tangan memegang kapak batu: AYAH.
+母|母 gambar|Perempuan dengan dua titik tanda menyusui: IBU.
+親|立 berdiri+木 pohon+見 melihat|Berdiri (立) di atas pohon (木) menatap (見) menunggu anak pulang: ORANG TUA.
+談|訁 ucapan+~炎 api|Ucapan (訁) sehangat dua api (炎): BERBINCANG.
+己|己 gambar|Tali yang ujungnya kembali ke dalam: DIRI SENDIRI.
+結|糹 benang+~吉 beruntung|Benang (糹) merah pembawa untung (吉) diikat: MENGIKAT.
+婚|女 perempuan+~昏 senja|Dulu mempelai perempuan (女) dijemput saat senja (昏): MENIKAH.
+重|千 seribu+里 li|Memikul beban sejauh seribu (千) li (里): BERAT.
+冷|冫 es+~令 perintah|Es (冫) memberi perintah (令): semua membeku! DINGIN.
+廠|广 bangunan+~敞 luas|Bangunan (广) yang luas dan lapang (敞): PABRIK.
+喂|口 mulut+~畏 takut|Mulut (口) ragu-ragu saat angkat telepon: “HALO?”
+剛|~岡 punggung gunung+刂 pisau|Gunung batu dibelah pisau (刂): keras. Juga BARU SAJA.
+博|十 semua arah+尃 menyebar|Menyebar ke segala arah (十): LUAS. 博物館 = museum.
+址|土 tanah+~止 berhenti|Tanah (土) tempat kamu berhenti (止): LOKASI, alamat.
+觀|~雚 burung hantu+見 melihat|Burung hantu bermata besar melihat (見): MENGAMATI.
+往|彳 langkah+主 tuan|Melangkah (彳) ke tempat tuan rumah (主): MENUJU.
+右|𠂇 tangan+口 mulut|Tangan yang menyuapi mulut (口): KANAN.
+左|𠂇 tangan+工 alat|Tangan yang memegang alat bantu (工): KIRI.
+轉|車 roda+~專 berputar|Roda (車) yang BERPUTAR (專), berbelok.
+排|扌 tangan+~非 berjajar|Tangan (扌) menyusun berjajar kiri kanan (非): BERBARIS.
+隊|阝 bukit+㒸 rombongan|Rombongan turun dari bukit (阝): BARISAN, tim.
+票|覀 atas+示 menunjukkan|Ditunjukkan (示) di pintu masuk: TIKET.
+安|宀 atap+女 perempuan|Perempuan (女) tenang di bawah atap (宀): AMAN.
+靜|~青 jernih+爭 berebut|Yang berebut (爭) sudah reda, suasana jernih (青): TENANG.
+聲|声 batu lonceng+殳 pemukul+耳 telinga|Lonceng dipukul (殳), sampai ke telinga (耳): SUARA.
+歷|厂 tebing+秝 padi berjajar+止 kaki|Kaki (止) melewati padi berjajar di bawah tebing: MELALUI. 歷史 = sejarah.
+史|口 catatan+又 tangan|Tangan memegang catatan: SEJARAH.
+故|~古 kuno+攵 tangan|Tangan mencatat hal kuno (古): masa lalu. 故事 = CERITA.
+數|婁 bertumpuk+攵 tangan|Tangan (攵) menghitung yang bertumpuk (婁): ANGKA, menghitung.
+科|禾 padi+斗 takaran|Padi (禾) ditakar (斗) lalu dikelompokkan: CABANG ilmu.
+展|尸 tubuh+㠭 barang tertata+𧘇 kain|Kain dibuka, barang tertata: MEMAMERKAN.
+向|丿 atap+冋 rumah+口 jendela|Jendela (口) rumah MENGHADAP ke satu arah.
+第|⺮ bambu+~弟 berurutan|Bilah bambu (⺮) disusun berurutan (弟): URUTAN KE-.
+十|十 gambar|Dua garis menyilang, lengkap ke semua arah: SEPULUH.
+壞|土 tanah+~褱 memeluk|Dinding tanah (土) runtuh menimpa yang di dalam: RUSAK.
+世|卅 tiga puluh+一 garis|Tiga puluh (卅) tahun = satu GENERASI, dunia.
+界|田 sawah+~介 perantara|Garis di antara (介) sawah (田): BATAS.
+活|氵 air+舌 lidah|Lidah (舌) masih basah oleh air (氵): masih HIDUP.
+跨|⻊ kaki+~夸 lebar|Kaki (⻊) dilangkahkan lebar-lebar (夸): MELANGKAHI. 跨年 = melewati tahun.
+住|亻 orang+~主 tuan|Orang (亻) yang jadi tuan rumah (主): TINGGAL.
+次|冫 dua kali+欠 menguap|Menguap (欠) dua kali: hitungan KALI, berikutnya.
+城|土 tanah+~成 jadi|Tanah (土) ditumpuk jadi (成) tembok: KOTA.
+演|氵 air+~寅 yin|Air (氵) mengalir terus seperti cerita: TAMPIL, berakting.
+表|主 bulu+衣 baju|Baju (衣) dengan bulu di luar: PERMUKAAN, menyatakan.
+鬧|鬥 dua orang berkelahi+市 pasar|Orang ribut (鬥) di pasar (市): RAMAI.
+久|久 gambar|Orang berjalan pelan, ditahan dari belakang: LAMA.
+迎|辶 berjalan+~卬 menengadah|Berjalan (辶) dengan wajah menengadah: MENYAMBUT.
+園|囗 pagar+~袁 yuan|Pagar (囗) mengelilingi pepohonan: TAMAN.
+樹|木 kayu+~尌 menegakkan|Kayu (木) yang ditegakkan: POHON.
+棵|木 pohon+~果 buah|Pohon (木) dengan buahnya (果): kata bantu POHON.
+環|王 giok+~睘 melingkar|Giok (王) yang melingkar (睘): CINCIN, lingkungan.
+境|土 tanah+~竟 ujung|Tanah (土) sampai ujungnya (竟): WILAYAH, keadaan.
+酒|氵 cairan+~酉 guci|Cairan (氵) dari guci (酉): ARAK.
+餃|飠 makanan+~交 dilipat silang|Makanan (飠) yang tepinya dilipat silang (交): PANGSIT.
+肉|冂 potongan+人 serat|Sepotong daging dengan seratnya: DAGING.
+魚|⺈ kepala+田 sisik+灬 ekor|Kepala, badan bersisik (田), ekor (灬): IKAN.
+湯|氵 air+~昜 matahari|Air (氵) sepanas matahari (昜): SUP.
+拿|合 menyatukan+手 tangan|Jari-jari menyatu (合) di tangan (手): MENGAMBIL, memegang.
+堂|~尚 tinggi+土 tanah|Bangunan tinggi (尚) di atas tanah (土): AULA.
+慶|鹿 rusa+心 hati+夂 kaki|Datang (夂) dengan hati (心) gembira membawa rusa: MERAYAKAN.
+祝|礻 altar+兄 orang berlutut|Orang berlutut di depan altar (礻): MENDOAKAN.
+通|辶 berjalan+~甬 terowongan|Berjalan (辶) lewat terowongan (甬) yang tembus: LANCAR, terhubung.
+警|~敬 hormat+言 ucapan|Ucapan (言) tegas yang dihormati (敬): PERINGATAN, polisi.
+察|宀 atap+祭 upacara|Di bawah atap (宀) persiapan upacara diperiksa teliti: MEMERIKSA.
+受|爫 tangan+冖 barang+又 tangan|Tangan atas (爫) memberi, tangan bawah (又) MENERIMA.
+傷|亻 orang+昜 panas|Orang (亻) terkena panas menyengat: LUKA.
+肖|小 kecil+月 daging|Versi kecil (小) dari daging sendiri (月): MIRIP. 生肖 = shio.
+才|才 gambar|Tunas BARU SAJA menembus tanah.
+原|厂 tebing+白 mata air+小 air|Mata air di kaki tebing (厂): ASAL mula.
+代|亻 orang+弋 tiang|Orang (亻) berganti giliran menjaga tiang: MENGGANTIKAN, generasi.
+越|走 berlari+~戉 kapak|Berlari (走) MELEWATI batas. Juga Vietnam (越南).
+南|十 tanda+冂 tenda+𢆉 tanaman|Tenda menghadap sisi hangat tempat tanaman tumbuh: SELATAN.
+屬|尸 tubuh+~蜀 ulat|Ekor menyambung dengan tubuh (尸): TERMASUK. 我屬龍 = shioku naga.
+簡|⺮ bambu+~間 celah|Bilah bambu (⺮), ditulis singkat: SEDERHANA.
+查|木 pohon+旦 fajar|Pagi-pagi (旦) memeriksa pohon (木): MEMERIKSA.
+羊|羊 gambar|Kepala KAMBING dengan dua tanduk di atas.
+兔|兔 gambar|Telinga panjang, badan, dan ekor kecil (titik): KELINCI.
+龍|立 mahkota+月 badan+㔾 tubuh meliuk|Mahkota, badan (月), dan tubuh yang meliuk: NAGA.
+著|艹 rumput+~者 orang|Rumput (艹) menempel di badan orang (者): MENEMPEL, terus begitu.
+燈|火 api+~登 naik|Api (火) ditaruh naik (登) di tempat tinggi: LAMPU.
+籠|⺮ bambu+~龍 naga|Anyaman bambu (⺮) memanjang seperti naga (龍): KURUNGAN. 燈籠 = lampion.
+講|訁 ucapan+~冓 tersusun|Ucapan (訁) yang tersusun rapi (冓): MENJELASKAN, bicara.
+虎|虍 corak loreng+儿 kaki|Loreng di badan dan kaki yang kokoh: HARIMAU.
+`.trim().split('\n').forEach(l => { const [c, p, s] = l.split('|'); if (!HC_HZ[c]) HC_HZ[c] = [p, s]; });
+/* huruf yang bentuknya mudah tertukar: [huruf-huruf, cara membedakan id, en] */
+const HC_KEMBAR = [
+  ['買賣', '賣 (menjual) punya 士 di atas, seperti barang yang KELUAR dari toko. 買 (membeli) tidak.', '賣 (sell) has 士 on top: goods going OUT. 買 (buy) does not.'],
+  ['大太天', '太 dapat titik tambahan (terlalu). 天 dapat garis di atas kepala (langit). 大 polos.', '太 adds a dot, 天 adds a line on top (sky), 大 is plain.'],
+  ['人入八', '人 kakinya bertemu di atas. 八 kakinya terpisah.', '人 meets at the top; 八 stays apart.'],
+  ['日目', '日 punya satu garis dalam (matahari). 目 punya dua (mata).', '日 has one inner line; 目 has two.'],
+  ['日白', '白 = matahari (日) dengan satu sinar di atasnya.', '白 is 日 with a ray on top.'],
+  ['哪那', '哪 punya mulut (口), karena BERTANYA. 那 tidak.', '哪 has a mouth (口) because it ASKS; 那 doesn’t.'],
+  ['喝渴', 'MINUM pakai mulut (口): 喝. HAUS butuh air (氵): 渴.', 'Drink uses the mouth (口): 喝. Thirsty needs water (氵): 渴.'],
+  ['她他妳你', 'Yang ada 女 untuk perempuan: 她, 妳.', 'With 女 it’s female: 她, 妳.'],
+  ['己已', '己 mulutnya terbuka (diri). 已 setengah tertutup (sudah).', '己 is open (self); 已 is half closed (already).'],
+  ['末未', '末 garis atasnya lebih panjang (ujung). 未 garis atasnya lebih pendek (belum).', '末 has a longer top line (end); 未 a shorter one (not yet).'],
+  ['姐姊', 'Artinya sama. 姊 bentuk yang diajarkan di sekolah Taiwan.', 'Same meaning. 姊 is the form taught in Taiwan’s schools.'],
+  ['快慢', 'Dua-duanya punya hati (忄). 快 ringan sedikit goresan, 慢 panjang dan berat.', 'Both have a heart (忄): 快 is light, 慢 is long and heavy.'],
+  ['左右', '右 (kanan) menyuapi mulut (口). 左 (kiri) memegang alat (工).', '右 (right) feeds the mouth (口); 左 (left) holds a tool (工).'],
+  ['說話', '說 = kata kerja, bicara. 話 = bendanya, ucapan, ada lidahnya (舌).', '說 is the verb; 話 is the thing said, with a tongue (舌).'],
+  ['門問間開關', 'Lihat isi pintunya: mulut 口 = bertanya 問, matahari 日 = celah 間, palang diangkat = 開, diikat = 關.', 'Look inside the door: 口 = ask, 日 = between, bar lifted = open, tied = close.'],
+  ['請情睛', 'Semua berbunyi mirip qīng karena 青. Pembedanya di kiri: ucapan 訁, hati 忄, mata 目.', 'All sound like qīng because of 青. The left side decides: speech, heart, eye.'],
+  ['媽嗎馬', '馬 memberi bunyi ma. Kiri menentukan arti: perempuan 女 = mama, mulut 口 = partikel tanya.', '馬 gives the sound ma. Left decides: 女 = mom, 口 = question word.'],
+  ['晚睡', '晚 punya matahari (日) yang pergi. 睡 punya mata (目) yang menutup.', '晚 has the sun (日); 睡 has an eye (目).'],
+  ['坐座', '坐 = duduk (kata kerja). 座 pakai atap 广 = tempat duduknya.', '坐 = to sit. 座 with 广 = the seat.'],
+  ['午牛', '牛 (sapi) kepalanya menembus ke atas, itu tanduknya. 午 (siang) tidak menembus.', '牛 (cow) pokes through the top like a horn; 午 (noon) doesn’t.'],
+  ['木本末', '木 polos. 本 tandanya di akar (asal). 末 tandanya di pucuk (ujung).', '木 is plain. 本 is marked at the root; 末 at the tip.'],
+  ['我找', '找 = tangan (扌) + tombak, ada celah di tengah. 我 menyatu.', '找 has a gap (扌 + 戈); 我 is joined.'],
+  ['老考', '老 bagian bawahnya sendok (匕). 考 bawahnya melengkung (丂).', '老 ends in 匕; 考 ends in 丂.'],
+  ['千十干', '千 garis atasnya miring. 十 cuma silang.', '千 has a slanted top stroke; 十 is just a cross.'],
+  ['鳥隻', '鳥 burung lengkap dengan empat titik. 隻 burung (隹) di tangan (又), untuk menghitung.', '鳥 is the bird with four dots; 隻 is a bird in the hand, for counting.']
+];
+/* huruf dari kosakata pelengkap */
+`
+菲|艹 rumput+~非 bukan|Rumput (艹) + bunyi 非 (fēi). Dipakai untuk bunyi “FEI” di 菲律賓 (Filipina).
+律|彳 langkah+聿 kuas|Langkah (彳) diatur dengan tulisan kuas (聿): ATURAN.
+賓|宀 atap+貝 hadiah|Orang datang ke rumah (宀) membawa hadiah (貝): TAMU terhormat.
+刷|尸 tubuh+巾 kain+刂 pisau|Kain (巾) digosokkan seperti mengerok (刂): MENYIKAT, menggesek.
+牙|牙 gambar|Dua geraham saling menggigit: GIGI.
+澡|氵 air+~喿 kicau ramai|Air (氵) gemericik ramai seperti kicau burung: MANDI.
+放|~方 arah+攵 tangan|Tangan (攵) melepas ke segala arah (方): MELEPASKAN.
+熬|~敖 berlama-lama+灬 api|Di atas api (灬) berlama-lama: MEREBUS lama, begadang.
+夜|亠 atap+亻 orang+夕 malam|Orang (亻) di bawah atap saat bulan (夕) keluar: MALAM.
+底|广 rumah+~氐 dasar|Bagian paling DASAR dari rumah (广).
+利|禾 padi+刂 sabit|Padi (禾) dipanen dengan sabit tajam (刂): TAJAM, untung.
+折|扌 tangan+斤 kapak|Tangan (扌) memegang kapak (斤), dahannya PATAH. 打折 = harga dipotong.
+帳|巾 kain+~長 panjang|Kain (巾) panjang (長) berisi catatan: TAGIHAN.
+袋|~代 menggantikan+衣 baju|Kain baju (衣) dijahit menggantikan tangan: KANTONG.
+金|人 atap+王 logam|Butiran berkilau tersimpan di bawah tanah: EMAS, logam.
+裝|~壯 kuat+衣 baju|Baju (衣) yang membuat tampak kuat (壯): BERDANDAN, membungkus.
+適|辶 berjalan+~啇 tepat|Berjalan (辶) sampai ke tempat yang tepat: COCOK.
+合|人 tutup+口 wadah|Tutup dan wadahnya pas: COCOK, bersatu.
+驚|~敬 hormat+馬 kuda|Kuda (馬) mendadak berdiri: KAGET.
+內|冂 ruangan+人 orang|Orang (人) masuk ke dalam ruangan (冂): DALAM.
+微|彳 langkah+攵 tangan|Melangkah (彳) pelan, sentuhannya HALUS dan kecil.
+糖|米 beras+~唐 tang|Beras (米) dimasak jadi manis, bunyinya 唐 (táng): GULA.
+珍|王 giok+㐱 helai halus|Batu giok (王) yang indah: BERHARGA.
+珠|王 giok+~朱 merah|Giok (王) kecil bulat: MUTIARA.
+雞|~奚 xi+隹 burung|Burung (隹) yang dipelihara di rumah: AYAM.
+豬|豕 ternak+~者 orang|Ternak (豕) yang dipelihara orang (者): BABI.
+辣|辛 pedas+束 ikatan|Seikat (束) yang pedas (辛): PEDAS.
+飽|飠 makanan+~包 membungkus|Perut terisi makanan (飠) sampai seperti bungkusan (包): KENYANG.
+鑰|金 logam+~龠 seruling|Logam (金) yang dimasukkan ke lubang seperti seruling: KUNCI.
+匙|~是 adalah+匕 sendok|Bentuk pipih seperti sendok (匕): SENDOK. Di 鑰匙 = kunci.
+鄰|~粦 berjajar+阝 kampung|Rumah berjajar di satu kampung (阝): TETANGGA.
+居|尸 tubuh+~古 lama|Tubuh (尸) menetap lama (古): TINGGAL.
+租|禾 padi+~且 bertumpuk|Dulu sewa sawah dibayar tumpukan (且) padi (禾): MENYEWA.
+箱|⺮ bambu+~相 saling|Wadah anyaman bambu (⺮): KOTAK.
+浴|氵 air+谷 lembah|Berendam di air (氵) lembah (谷): MANDI.
+扇|戶 pintu+羽 bulu|Bulu (羽) dikibaskan seperti daun pintu (戶): KIPAS.
+插|扌 tangan+臿 tusukan|Tangan (扌) menusukkan sesuatu: MENCOLOKKAN.
+座|广 ruangan+~坐 duduk|Di dalam ruangan (广) tempat orang duduk (坐): TEMPAT DUDUK.
+搬|扌 tangan+~般 perahu|Tangan (扌) memuat barang ke perahu (般): MEMINDAHKAN.
+爬|爪 cakar+~巴 menempel|Cakar (爪) menempel (巴) di tebing: MEMANJAT.
+羽|羽 gambar|Dua sayap berjajar: BULU.
+追|辶 berjalan+𠂤 rombongan|Berjalan (辶) di belakang rombongan: MENGEJAR. 追劇 = mengejar serial.
+劇|豦 pergulatan+刂 pisau|Pergulatan dengan pisau (刂) di panggung: DRAMA.
+拍|扌 tangan+~白 putih|Tangan (扌) MENEPUK, lalu lampu putih (白) berkedip: memotret.
+鬆|髟 rambut+~松 pinus|Rambut (髟) terurai lepas: LONGGAR, santai.
+贏|亡 habis+口 mulut+貝 uang|Lawan habis uangnya (貝), aku MENANG.
+輸|車 kereta+~俞 mengangkut|Uang diangkut kereta (車) ke rumah lawan: KALAH.
+全|入 atap+王 giok|Giok (王) utuh tanpa cacat: LENGKAP, seluruh.
+帽|巾 kain+~冒 menutup kepala|Kain (巾) penutup kepala (冒): TOPI.
+悠|攸 mengalir+心 hati|Hati (心) mengalir tenang: SANTAI.
+遊|辶 berjalan+~斿 bendera berkibar|Berjalan (辶) bebas seperti bendera berkibar: JALAN-JALAN.
+塞|宀 lubang+土 tanah|Lubang ditimbun tanah (土): TERSUMBAT. 塞車 = macet.
+油|氵 cairan+~由 berasal|Cairan (氵) yang berasal (由) dari biji: MINYAK.
+迷|辶 berjalan+~米 butiran|Berjalan (辶), jalannya bercabang ke segala arah seperti 米: TERSESAT.
+台|厶 kepala+口 mulut|Bentuk singkat 臺: PANGGUNG, dan Taiwan.
+套|大 besar+長 panjang|Sesuatu yang besar (大) dan panjang menyelubungi: SARUNG, set.
+仔|亻 orang+~子 anak|Orang (亻) kecil (子): ANAK. 牛仔褲 = celana koboi, jeans.
+尺|尸 tubuh+乀 bentangan|Jarak yang diukur dengan tubuh: UKURAN panjang.
+寸|十 tangan+丶 titik|Titik di pergelangan tangan, satu ruas jari: INCI kecil.
+退|辶 berjalan+艮 menoleh|Menoleh (艮) lalu berjalan (辶) balik: MUNDUR, mengembalikan.
+購|貝 uang+~冓 tersusun|Uang (貝) keluar, barang tersusun: MEMBELI.
+款|士 orang+示 menunjukkan+欠 mulut terbuka|Menunjukkan barang sampai orang ternganga (欠): MODEL, dana.
+式|工 kerja+弋 patokan|Kerja (工) memakai patokan: GAYA, pola.
+調|訁 ucapan+~周 merata|Ucapan (訁) diatur sampai merata (周): NADA, menyetel.
+預|~予 memberi+頁 kepala|Kepala (頁) sudah memikirkannya lebih dulu: SEBELUMNYA.
+複|衤 baju+~复 berulang|Baju (衤) berlapis, berulang: RANGKAP, mengulang.
+翻|~番 giliran+羽 sayap|Sayap (羽) membalik: MEMBALIK. 翻譯 = membalik bahasa.
+譯|訁 ucapan+~睪 memilih|Ucapan (訁) dipilih padanannya: MENERJEMAHKAN.
+及|人 orang+又 tangan|Tangan (又) berhasil menyentuh orang (人) di depan: MENCAPAI.
+格|木 kayu+~各 masing-masing|Kayu (木) disusun, tiap (各) kotak sama: PETAK, standar.
+報|幸 borgol+𠬝 tangan|Menangkap lalu MELAPORKAN. Juga “koran”.
+診|訁 ucapan+㐱 helai halus|Ucapan (訁) dokter yang teliti: MEMERIKSA penyakit.
+掛|扌 tangan+~卦 papan|Tangan (扌) menggantung papan (卦): MENGGANTUNG. 掛號 = mendaftar.
+保|亻 orang+呆 bayi|Orang (亻) menggendong bayi: MELINDUNGI.
+喉|口 mulut+~侯 pemanah|Bagian di balik mulut (口): TENGGOROKAN.
+嚨|口 mulut+~龍 naga|Mulut (口) dan leher panjang seperti naga (龍): TENGGOROKAN.
+拉|扌 tangan+~立 berdiri|Tangan (扌) menarik orang sampai berdiri (立): MENARIK.
+敏|~每 setiap+攵 tangan|Setiap (每) sentuhan (攵) langsung terasa: PEKA.
+溫|氵 air+昷 hangat|Air (氵) di mangkuk yang HANGAT.
+急|刍 tangan+心 hati|Tangan mencengkeram hati (心): TERBURU-BURU, darurat.
+訊|訁 ucapan+卂 cepat|Ucapan (訁) yang cepat sampai: PESAN, kabar.
+群|~君 pemimpin+羊 domba|Pemimpin (君) dengan kawanan domba (羊): KELOMPOK.
+組|糹 benang+~且 bertumpuk|Benang (糹) disatukan bertumpuk (且): REGU, merakit.
+貼|貝 uang+~占 menempati|Kertas menempati (占) permukaan: MENEMPEL.
+密|宓 tersembunyi+山 gunung|Tersembunyi di balik gunung (山): RAHASIA, rapat.
+充|亠 kepala+儿 kaki|Terisi dari kaki sampai kepala: PENUH, mengisi.
+取|耳 telinga+又 tangan|Tangan (又) memegang telinga (耳): MENGAMBIL.
+消|氵 air+~肖 mengecil|Air (氵) yang makin mengecil (肖): MENGHILANG.
+享|亠 atap+口 meja+子 anak|Anak (子) menikmati sajian di rumah: MENIKMATI.
+履|尸 tubuh+復 bolak-balik|Tubuh (尸) berjalan bolak-balik: SEPATU, melaksanakan. 履歷 = jejak langkah, CV.
+薪|艹 rumput+~新 baru|Kayu bakar baru (新), dulu dipakai sebagai upah: GAJI.
+實|宀 rumah+貫 untaian uang|Rumah (宀) penuh untaian uang: PENUH, nyata.
+主|丶 api+王 tiang lampu|Api (丶) menyala di atas tiang: yang UTAMA, tuan.
+管|⺮ bambu+~官 pejabat|Pejabat (官) memegang tongkat bambu (⺮): MENGURUS, pipa.
+議|訁 ucapan+~義 kebenaran|Ucapan (訁) mencari yang benar (義): BERUNDING.
+輪|車 kereta+~侖 berurutan|Bagian kereta (車) yang berputar berurutan (侖): RODA, giliran.
+入|入 gambar|Seperti ujung panah yang menembus: MASUK.
+直|十 sepuluh+目 mata|Sepuluh (十) mata (目) mengawasi, garisnya LURUS.
+務|矛 tombak+攵 tangan+力 tenaga|Tombak, tangan, dan tenaga (力) dikerahkan: TUGAS.
+免|免 gambar|Kelinci (兔) tanpa titik ekor: lolos! BEBAS dari.
+費|~弗 tidak+貝 uang|Uang (貝) tidak (弗) tinggal lama: BIAYA.
+煙|火 api+垔 tersumbat|Api (火) yang tersumbat mengeluarkan ASAP.
+倒|亻 orang+~到 tiba|Orang (亻) tiba-tiba JATUH, terbalik.
+願|~原 asal+頁 kepala|Keinginan asli (原) di kepala (頁): HARAPAN.
+颱|風 angin+~台 tai|Angin (風) dengan bunyi 台 (tái): TOPAN.
+震|雨 hujan+~辰 guncangan|Hujan (雨) petir mengguncang: BERGETAR.
+雨|雨 gambar|Awan dengan empat tetes air: HUJAN.
+傘|人 atap+人 orang|Satu atap besar menaungi banyak orang (人): PAYUNG.
+擠|扌 tangan+~齊 sejajar|Tangan (扌) mendorong orang yang berjajar rapat: BERDESAKAN.
+鼠|臼 gigi+鼠 badan|Gigi besar, kaki, dan ekor panjang: TIKUS.
+猴|犭 binatang+~侯 pemanah|Binatang (犭) lincah, bunyinya 侯 (hóu): MONYET.
+蛇|虫 hewan melata+它 ular|Hewan melata (虫) yang melingkar (它): ULAR.
+農|曲 ladang+辰 alat|Mengolah ladang dengan alat (辰): PERTANIAN.
+曆|厤 berurutan+日 hari|Hari (日) disusun berurutan: KALENDER.
+餅|飠 makanan+~并 pipih rapat|Makanan (飠) pipih yang dirapatkan (并): KUE pipih.
+傳|亻 orang+~專 berputar|Dari orang (亻) ke orang berputar (專): MENERUSKAN.
+統|糹 benang+~充 penuh|Semua benang (糹) disatukan dalam satu ikatan: MENYATUKAN.
+`.trim().split('\n').forEach(l => { const [c, p, s] = l.split('|'); if (!HC_HZ[c]) HC_HZ[c] = [p, s]; });
+
+/* ========== V2.4 kosakata-pelengkap — kata A1–B1 yang setopik dengan tiap bab tapi tidak ada di daftar kata buku ==========
+   kata|arti id|arti en|contoh|id|en. Pinyin dibuat otomatis (hcPyOf). */
+const HC_PLUS = {
+  1: `貴姓|marga Anda (sopan)|your surname (polite)|請問您貴姓？|Permisi, marga Anda siapa?|May I ask your surname?
+學生|pelajar, mahasiswa|student|我是學生。|Aku mahasiswa.|I am a student.
+老師|guru|teacher|她是我的中文老師。|Dia guru Mandarinku.|She is my Chinese teacher.
+大學|universitas|university|我在大學學中文。|Aku belajar Mandarin di universitas.|I study Chinese at university.
+室友|teman sekamar|roommate|他是我的室友。|Dia teman sekamarku.|He is my roommate.
+外國人|orang asing|foreigner|這裡有很多外國人。|Di sini banyak orang asing.|There are many foreigners here.
+菲律賓|Filipina|the Philippines|她是菲律賓人。|Dia orang Filipina.|She is from the Philippines.
+女朋友|pacar perempuan|girlfriend|她是我的女朋友。|Dia pacarku.|She is my girlfriend.
+第一次|pertama kali|the first time|我第一次來臺灣。|Ini pertama kalinya aku ke Taiwan.|It is my first time in Taiwan.
+請多指教|mohon bimbingannya|nice to work with you|我叫宜文，請多指教。|Namaku Yiwen, mohon bimbingannya.|I am Yiwen, pleased to meet you.`,
+  2: `鬧鐘|jam weker, alarm|alarm clock|我的鬧鐘壞了。|Alarmku rusak.|My alarm clock is broken.
+刷牙|sikat gigi|to brush teeth|睡覺以前要刷牙。|Sebelum tidur harus sikat gigi.|Brush your teeth before bed.
+洗澡|mandi|to take a shower|我晚上十點洗澡。|Aku mandi jam sepuluh malam.|I shower at 10 p.m.
+出門|keluar rumah|to leave home|我早上七點出門。|Aku berangkat jam tujuh pagi.|I leave home at 7 a.m.
+放學|pulang sekolah|school is out|他下午四點放學。|Dia pulang sekolah jam empat sore.|He gets out of school at 4.
+打工|kerja paruh waktu|part-time work|我週末要打工。|Akhir pekan aku kerja paruh waktu.|I work part-time on weekends.
+熬夜|begadang|to stay up late|我昨天熬夜寫功課。|Kemarin aku begadang mengerjakan PR.|I stayed up late doing homework.
+假日|hari libur|day off|假日我常常在家睡覺。|Hari libur aku sering tidur di rumah.|On days off I often sleep at home.
+月底|akhir bulan|end of the month|月底我沒有錢了。|Akhir bulan uangku habis.|I am out of money by month-end.
+剛好|pas, kebetulan|exactly, just right|現在剛好十二點。|Sekarang pas jam dua belas.|It is exactly twelve.`,
+  3: `便利商店|minimarket|convenience store|我去便利商店買水。|Aku ke minimarket beli air.|I go to the convenience store for water.
+打折|diskon|on sale|這件衣服今天打折。|Baju ini hari ini diskon.|This is on sale today.
+結帳|bayar di kasir|to check out|我要結帳，謝謝。|Aku mau bayar, terima kasih.|I would like to pay, thanks.
+發票|struk resmi|receipt|請給我發票。|Tolong beri aku struknya.|Please give me the receipt.
+袋子|kantong, tas belanja|bag|你需要袋子嗎？|Perlu kantong?|Do you need a bag?
+現金|uang tunai|cash|我沒有現金。|Aku tidak punya uang tunai.|I have no cash.
+刷卡|bayar pakai kartu|to pay by card|這裡可以刷卡嗎？|Di sini bisa bayar pakai kartu?|Can I pay by card here?
+包裝|bungkus, kemasan|to wrap|可以幫我包裝嗎？|Bisa tolong dibungkus?|Could you wrap it for me?
+適合|cocok|to suit|紅色很適合你。|Merah cocok untukmu.|Red suits you.
+驚喜|kejutan|a surprise|我想給他一個驚喜。|Aku mau memberinya kejutan.|I want to give him a surprise.`,
+  4: `外帶|bawa pulang|takeaway|我要外帶。|Aku mau bawa pulang.|Takeaway, please.
+內用|makan di tempat|eat in|你要內用還是外帶？|Makan di sini atau bawa pulang?|For here or to go?
+微糖|sedikit gula|light sugar|一杯紅茶，微糖。|Satu teh hitam, gula sedikit.|One black tea, light sugar.
+去冰|tanpa es|no ice|我的奶茶要去冰。|Teh susuku tanpa es.|No ice in my milk tea.
+珍珠奶茶|teh susu boba|bubble tea|珍珠奶茶一杯六十塊。|Teh susu boba enam puluh dolar segelas.|Bubble tea is 60 dollars a cup.
+便當|nasi kotak|boxed meal|一個便當多少錢？|Satu nasi kotak berapa?|How much is a boxed meal?
+雞肉|daging ayam|chicken|我喜歡吃雞肉。|Aku suka makan ayam.|I like chicken.
+豬肉|daging babi|pork|這個有豬肉嗎？|Ini ada daging babinya?|Does this have pork?
+辣|pedas|spicy|不要太辣，謝謝。|Jangan terlalu pedas, terima kasih.|Not too spicy, please.
+飽|kenyang|full|我吃飽了。|Aku sudah kenyang.|I am full.`,
+  5: `鑰匙|kunci|key|我的鑰匙在哪裡？|Kunciku di mana?|Where are my keys?
+鄰居|tetangga|neighbor|我的鄰居很好。|Tetanggaku baik.|My neighbor is nice.
+房東|pemilik kos|landlord|房東住在樓上。|Pemilik kos tinggal di lantai atas.|The landlord lives upstairs.
+房租|uang sewa|rent|房租每個月六千塊。|Sewanya enam ribu sebulan.|The rent is 6,000 a month.
+冰箱|kulkas|fridge|冰箱裡面有牛奶。|Di dalam kulkas ada susu.|There is milk in the fridge.
+浴室|kamar mandi|bathroom|浴室在我房間旁邊。|Kamar mandi di sebelah kamarku.|The bathroom is next to my room.
+洗衣機|mesin cuci|washing machine|洗衣機在浴室旁邊。|Mesin cuci di sebelah kamar mandi.|The washer is next to the bathroom.
+電風扇|kipas angin|electric fan|太熱了，開電風扇吧。|Panas sekali, nyalakan kipas.|It is too hot, turn on the fan.
+插座|colokan listrik|power socket|這裡有插座嗎？|Di sini ada colokan?|Is there a socket here?
+搬家|pindah rumah|to move house|我下個月要搬家。|Bulan depan aku pindah rumah.|I am moving next month.`,
+  6: `爬山|naik gunung|to hike|週末我們去爬山吧。|Akhir pekan kita naik gunung yuk.|Let us go hiking this weekend.
+羽毛球|bulu tangkis|badminton|印尼人很會打羽毛球。|Orang Indonesia jago bulu tangkis.|Indonesians are great at badminton.
+健身房|gym|gym|我每天去健身房運動。|Setiap hari aku olahraga di gym.|I work out at the gym daily.
+追劇|nonton serial|to binge a series|我晚上喜歡在家追劇。|Malam aku suka nonton serial di rumah.|I like bingeing shows at night.
+打電動|main game|to play video games|他每天打電動。|Dia main game tiap hari.|He plays video games every day.
+拍照|memotret|to take photos|我們一起拍照吧！|Foto bareng yuk!|Let us take a photo together!
+旅行|jalan-jalan jauh, traveling|to travel|我很喜歡旅行。|Aku suka traveling.|I love to travel.
+放鬆|santai, rileks|to relax|聽音樂可以放鬆。|Mendengarkan musik bisa bikin rileks.|Music helps you relax.
+贏|menang|to win|我們贏了！|Kita menang!|We won!
+輸|kalah|to lose|他們昨天輸了。|Kemarin mereka kalah.|They lost yesterday.`,
+  7: `機車|sepeda motor|scooter|我騎機車去上班。|Aku berangkat kerja naik motor.|I ride a scooter to work.
+安全帽|helm|helmet|騎機車要戴安全帽。|Naik motor harus pakai helm.|Wear a helmet on a scooter.
+悠遊卡|kartu transportasi EasyCard|EasyCard|坐捷運可以用悠遊卡。|Naik MRT bisa pakai EasyCard.|You can use an EasyCard on the MRT.
+轉車|pindah kendaraan, transit|to transfer|我們要在這一站轉車。|Kita harus transit di stasiun ini.|We transfer at this station.
+高鐵|kereta cepat|high-speed rail|坐高鐵很快。|Naik kereta cepat itu cepat.|The high-speed rail is fast.
+紅綠燈|lampu lalu lintas|traffic light|前面有紅綠燈。|Di depan ada lampu merah.|There is a traffic light ahead.
+塞車|macet|traffic jam|現在路上很塞車。|Sekarang jalanan macet.|There is a lot of traffic now.
+加油站|pom bensin|gas station|附近有加油站嗎？|Di dekat sini ada pom bensin?|Is there a gas station nearby?
+迷路|tersesat|to get lost|我迷路了。|Aku tersesat.|I am lost.
+月台|peron|platform|火車在第二月台。|Keretanya di peron dua.|The train is at platform two.`,
+  8: `外套|jaket|jacket|外面很冷，穿外套吧。|Di luar dingin, pakai jaket.|It is cold out, wear a jacket.
+牛仔褲|celana jeans|jeans|我買了一條牛仔褲。|Aku membeli satu celana jeans.|I bought a pair of jeans.
+帽子|topi|hat|他戴帽子很好看。|Dia bagus pakai topi.|He looks good in a hat.
+尺寸|ukuran|size|有大一點的尺寸嗎？|Ada ukuran yang lebih besar?|Do you have a larger size?
+試穿|mencoba pakai|to try on|我可以試穿嗎？|Boleh aku coba?|May I try it on?
+退貨|mengembalikan barang|to return goods|我想退貨。|Aku mau mengembalikan barang.|I want to return this.
+網購|belanja online|online shopping|網購很方便。|Belanja online itu praktis.|Online shopping is convenient.
+週年慶|obral ulang tahun toko|anniversary sale|百貨公司週年慶人很多。|Saat obral ulang tahun, mal ramai.|The anniversary sale is crowded.
+款式|model, gaya|style|我喜歡這個款式。|Aku suka model ini.|I like this style.
+合身|pas di badan|to fit well|這件衣服很合身。|Baju ini pas sekali.|This fits well.`,
+  9: `單字|kosakata|vocabulary word|我每天學十個單字。|Setiap hari aku belajar sepuluh kata.|I learn ten words a day.
+發音|pelafalan|pronunciation|老師，我的發音對嗎？|Guru, pelafalanku benar?|Teacher, is my pronunciation right?
+聲調|nada|tone|中文有四個聲調。|Bahasa Mandarin punya empat nada.|Chinese has four tones.
+筆記|catatan|notes|上課要寫筆記。|Di kelas harus mencatat.|Take notes in class.
+預習|belajar sebelum kelas|to preview|上課以前要預習。|Sebelum kelas pelajari dulu.|Preview before class.
+複習|mengulang pelajaran|to review|下課以後要複習。|Sesudah kelas ulangi lagi.|Review after class.
+翻譯|menerjemahkan|to translate|請幫我翻譯這個句子。|Tolong terjemahkan kalimat ini.|Please translate this sentence.
+及格|lulus (nilai cukup)|to pass|這次考試我及格了！|Ujian kali ini aku lulus!|I passed the exam!
+簡報|presentasi|presentation|我明天要做簡報。|Besok aku presentasi.|I have a presentation tomorrow.
+重點|poin penting|key point|老師說這是重點。|Guru bilang ini poin pentingnya.|The teacher says this is the key point.`,
+  10: `診所|klinik|clinic|附近有診所嗎？|Di dekat sini ada klinik?|Is there a clinic nearby?
+掛號|daftar periksa|to register|你好，我要掛號。|Halo, aku mau daftar periksa.|Hello, I would like to register.
+健保卡|kartu asuransi kesehatan|health insurance card|請給我您的健保卡。|Tolong kartu asuransi Anda.|Your health card, please.
+藥局|apotek|pharmacy|我去藥局買藥。|Aku ke apotek beli obat.|I go to the pharmacy for medicine.
+喉嚨|tenggorokan|throat|我的喉嚨很痛。|Tenggorokanku sakit.|My throat hurts.
+流鼻水|ingusan|runny nose|我一直流鼻水。|Hidungku meler terus.|My nose keeps running.
+拉肚子|diare|diarrhea|他昨天拉肚子。|Kemarin dia diare.|He had diarrhea yesterday.
+過敏|alergi|allergic|我對牛奶過敏。|Aku alergi susu.|I am allergic to milk.
+體溫|suhu badan|body temperature|護士幫我量體溫。|Perawat mengukur suhu badanku.|The nurse takes my temperature.
+急診|unit gawat darurat|emergency room|快帶他去急診！|Cepat bawa dia ke UGD!|Take him to the ER, quick!`,
+  11: `訊息|pesan|message|我晚一點傳訊息給你。|Nanti aku kirim pesan ke kamu.|I will message you later.
+群組|grup chat|group chat|我們班有一個群組。|Kelas kami punya grup chat.|Our class has a group chat.
+貼圖|stiker chat|chat sticker|這個貼圖很可愛。|Stiker ini imut.|This sticker is cute.
+已讀不回|dibaca tapi tidak dibalas|left on read|他又已讀不回了。|Dia baca lagi tanpa balas.|He left me on read again.
+帳號|akun|account|我忘記我的帳號了。|Aku lupa akunku.|I forgot my account name.
+密碼|kata sandi|password|請問網路密碼是什麼？|Permisi, sandi internetnya apa?|What is the Wi-Fi password?
+視訊|panggilan video|video call|我每個禮拜跟家人視訊。|Setiap minggu aku video call keluarga.|I video call my family weekly.
+充電|mengisi daya|to charge|我的手機要充電。|HP-ku perlu dicas.|My phone needs charging.
+取消|membatalkan|to cancel|他取消了今天的約會。|Dia membatalkan kencan hari ini.|He canceled today’s date.
+分享|berbagi|to share|我想跟你分享一首歌。|Aku mau berbagi satu lagu denganmu.|I want to share a song with you.`,
+  12: `面試|wawancara kerja|job interview|我明天有一個面試。|Besok aku ada wawancara.|I have an interview tomorrow.
+履歷|CV, riwayat hidup|resume|你寫好履歷了嗎？|CV-mu sudah jadi?|Have you written your resume?
+薪水|gaji|salary|這個工作的薪水很高。|Gaji pekerjaan ini tinggi.|This job pays well.
+加班|lembur|to work overtime|他今天要加班。|Hari ini dia lembur.|He is working overtime today.
+休假|cuti|to take leave|我下個禮拜休假。|Minggu depan aku cuti.|I am on leave next week.
+實習|magang|internship|我在工廠實習。|Aku magang di pabrik.|I am interning at a factory.
+主管|atasan|supervisor|我的主管對我很好。|Atasanku baik padaku.|My supervisor is nice to me.
+會議|rapat|meeting|會議幾點開始？|Rapatnya mulai jam berapa?|When does the meeting start?
+輪班|kerja shift|to work shifts|工廠的工作要輪班。|Kerja di pabrik pakai shift.|Factory work is in shifts.
+工程師|insinyur, teknisi|engineer|他是設備工程師。|Dia insinyur peralatan.|He is an equipment engineer.`,
+  13: `入口|pintu masuk|entrance|入口在右邊。|Pintu masuk di sebelah kanan.|The entrance is on the right.
+出口|pintu keluar|exit|三號出口在哪裡？|Pintu keluar tiga di mana?|Where is exit three?
+直走|jalan lurus|go straight|往前直走就到了。|Jalan lurus ke depan, langsung sampai.|Go straight and you are there.
+右轉|belok kanan|turn right|在路口右轉。|Belok kanan di persimpangan.|Turn right at the corner.
+左轉|belok kiri|turn left|第二個路口左轉。|Belok kiri di persimpangan kedua.|Turn left at the second corner.
+服務台|meja informasi|information desk|你可以去服務台問。|Kamu bisa tanya di meja informasi.|You can ask at the information desk.
+洗手間|toilet|restroom|請問洗手間在哪裡？|Permisi, toilet di mana?|Excuse me, where is the restroom?
+免費|gratis|free of charge|學生可以免費參觀。|Mahasiswa bisa berkunjung gratis.|Students can visit for free.
+學生票|tiket pelajar|student ticket|我要買兩張學生票。|Aku mau beli dua tiket pelajar.|Two student tickets, please.
+休息時間|waktu istirahat|break time|休息時間是中午。|Waktu istirahatnya siang.|The break is at noon.`,
+  14: `煙火|kembang api|fireworks|跨年的時候可以看煙火。|Malam tahun baru bisa lihat kembang api.|You can see fireworks on New Year’s Eve.
+倒數|hitung mundur|countdown|我們一起倒數吧！|Ayo hitung mundur bareng!|Let us count down together!
+紅包|angpao|red envelope|新年的時候大人給小孩紅包。|Saat tahun baru orang dewasa memberi angpao.|Adults give children red envelopes.
+願望|harapan, keinginan|a wish|你有什麼新年願望？|Apa harapanmu di tahun baru?|What is your New Year’s wish?
+颱風|topan|typhoon|明天有颱風，不用上課。|Besok ada topan, tidak ada kelas.|A typhoon tomorrow, no class.
+地震|gempa bumi|earthquake|昨天晚上有地震。|Tadi malam ada gempa.|There was an earthquake last night.
+下雨|hujan|to rain|外面下雨了。|Di luar hujan.|It is raining outside.
+雨傘|payung|umbrella|記得帶雨傘。|Ingat bawa payung.|Remember your umbrella.
+假期|liburan|holiday|這個假期我想去旅行。|Liburan ini aku mau traveling.|I want to travel this holiday.
+擠|sesak, penuh|crowded|捷運上很擠。|Di MRT penuh sesak.|The MRT is packed.`,
+  15: `老鼠|tikus|rat, mouse|老鼠是第一個生肖。|Tikus adalah shio pertama.|The rat is the first zodiac sign.
+猴子|monyet|monkey|山上有很多猴子。|Di gunung banyak monyet.|There are many monkeys on the mountain.
+蛇|ular|snake|我很怕蛇。|Aku takut ular.|I am scared of snakes.
+雞|ayam|chicken, rooster|他屬雞。|Shionya ayam.|He was born in the Year of the Rooster.
+豬|babi|pig|我妹妹屬豬。|Adikku shio babi.|My sister was born in the Year of the Pig.
+農曆|kalender lunar|lunar calendar|今天是農曆幾號？|Hari ini tanggal berapa kalender lunar?|What is the lunar date today?
+過年|merayakan Imlek|to celebrate New Year|過年的時候大家都回家。|Saat Imlek semua pulang.|Everyone goes home for New Year.
+中秋節|Festival Pertengahan Musim Gugur|Mid-Autumn Festival|中秋節大家一起看月亮。|Saat Zhongqiu semua melihat bulan.|At Mid-Autumn everyone watches the moon.
+月餅|kue bulan|mooncake|這個月餅很好吃。|Kue bulan ini enak.|This mooncake is tasty.
+傳統|tradisi, tradisional|tradition|這是印尼的傳統衣服。|Ini baju tradisional Indonesia.|This is traditional Indonesian clothing.`
+};
+
+/* ========== V2.4 hacimi-mengajar — cara Hacimi mengajar ==========
+   Pola kalimat : dengar situasinya → tebak → inti + gambar → salah vs benar → latihan → kalimat sendiri → bawa pulang
+   Kata         : dengar & arti → ingat bentuk hanzinya → soal campur (arti, cerita bentuk, bagian yang hilang) → 小本本
+   Dialog       : telinga dulu → tangkap intinya → baris demi baris, artinya ditebak dulu → main peran
+   Dasar: tebakan terpandu sebelum aturan, satu langkah kecil per layar, petunjuk sebelum jawaban, urutan Indonesia vs Mandarin
+   dengan warna, dan gaya kelas: suara → bayangan → arti, contoh nyata dulu, bandingkan dengan kata yang mirip.              */
+
+/* ---------- potongan tampilan ---------- */
+const hcKick = (id, en) => `<div class="hc-kick">${hcL(id, en)}</div>`;
+const hcAll = (s, re) => { const o = []; let m; const r = new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g'); while ((m = r.exec(s))) o.push(m); return o; };
+/* tanda warna untuk huruf kunci pola di dalam kalimat berpinyin */
+const hcMark = (h, ks) => (ks ? h.replace(new RegExp('>([' + ks + '])<', 'g'), '><mark class="hc-k">$1</mark><') : h);
+const hcToneSvg = n => `<svg class="hc-ct" viewBox="0 0 24 16" aria-hidden="true">${n === 5 ? '<circle cx="12" cy="9" r="2.4" fill="currentColor"/>' : `<path d="${['', 'M3 4H21', 'M4 13L20 3', 'M3 6C7 15 13 15 21 6', 'M4 3L20 13'][n]}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>`}</svg>`;
+/* contoh 'hanzi|id|en' → objek kalimat */
+const hcEx = e => { const [zh, id, en] = e.split('|'); return { zh, py: hcPyOf(zh), tr: hcL(id, en) }; };
+/* blok urutan berwarna: baris bahasa murid di atas, Mandarin di bawah; * = blok yang pindah tempat */
+function hcLane(b) {
+  const row = s => s.split('|').map(x => { const m = x.match(/^(.*?)(\*?)(\d)$/); return m ? { t: m[1], mv: !!m[2], c: +m[3] } : { t: x, c: 0 }; });
+  const top = row(hcL(b[0], b[2])), zh = row(b[1]); const mv = new Set([...top, ...zh].filter(x => x.mv).map(x => x.c));
+  const cell = (x, z) => `<span class="hc-bk c${x.c}${mv.has(x.c) ? ' mv' : ''}">${z ? `<b class="hz">${esc(x.t)}</b><i>${esc(hcPyOf(x.t))}</i>` : `<b>${esc(x.t)}</b>`}</span>`;
+  return `<div class="hc-lane"><small>${hcL('Indonesia', 'English')}</small><div>${top.map(x => cell(x)).join('')}</div><small>Mandarin</small><div>${zh.map(x => cell(x, 1)).join('')}</div>${mv.size ? `<p>${hcL('Blok bergaris tebal pindah tempat.', 'The block with the thick border moves.')}</p>` : `<p>${hcL('Urutannya sama.', 'Same order.')}</p>`}</div>`;
+}
+const HC_MWT = [['個', 'orang, kue, benda umum', 'people, general'], ['本', 'buku', 'books'], ['張', 'yang datar: meja, tiket', 'flat things'], ['杯', 'minuman segelas', 'cups'], ['件', 'baju, urusan', 'clothes, matters'], ['枝', 'yang panjang: pena', 'long things: pens'], ['隻', 'hewan', 'animals'], ['雙', 'yang berpasangan: sepatu', 'pairs: shoes']];
+/* gambar bantu. Garis waktu memakai SVG supaya tajam di semua layar */
+function hcVis(v) {
+  const k = v[0]; const T = (x, y, s, o = '') => `<text x="${x}" y="${y}" text-anchor="middle" ${o}>${esc(s)}</text>`;
+  if (k === 'grow') { let prev = ''; return `<div class="hc-grow">${v.slice(1).map((z, j) => { let i = 0; const h = [...z].map(c => { if (j && c !== prev[i]) return isHan(c) ? `<mark class="hc-k">${c}</mark>` : c; i++; return esc(c); }).join(''); prev = [...z].join(''); return `<button data-a="hcsay" data-v="${esc(z)}"><span class="hz">${h}</span><i>${esc(hcPyOf(z))}</i></button>`; }).join('')}</div>`; }
+  if (k === 'steps') { const p = []; for (let i = 1; i < v.length; i += 2) p.push([v[i], v[i + 1]]); return `<div class="hc-steps">${p.map(x => `<span><b class="hz">${esc(x[0])}</b><em class="hz">${esc(x[1])}</em><i>${esc(hcPyOf(x[1]))}</i></span>`).join('')}</div>`; }
+  if (k === 'mw') return `<div class="hc-mw">${HC_MWT.map(x => `<span><b class="hz">${x[0]}</b><i>${esc(hcPyOf(x[0]))}</i>${esc(hcL(x[1], x[2]))}</span>`).join('')}</div>`;
+  if (k === 'wan') return `<div class="hc-wan">${[['1', '一萬'], ['10', '十萬'], ['35', '三十五萬'], ['100', '一百萬']].map(x => `<div><span><b>${x[0]}</b><u>0000</u></span><em class="hz">${x[1]}</em><i>${esc(hcPyOf(x[1]))}</i></div>`).join('')}</div>`;
+  if (k === 'map') return `<div class="hc-mp"><span class="hz">${esc(v[1])}</span><svg viewBox="0 0 90 20" aria-hidden="true"><path d="M4 10H80M72 4l8 6-8 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="hz on">${esc(v[2])}</span></div>`;
+  if (k === 'pos') return `<div class="hc-pos">${[['後面', 'belakang', 'behind'], ['上面', 'atas', 'on top'], ['外面', 'luar', 'outside'], ['左邊', 'kiri', 'left'], ['桌子', 'meja', 'table'], ['右邊', 'kanan', 'right'], ['前面', 'depan', 'in front'], ['下面', 'bawah', 'under'], ['裡面', 'dalam', 'inside']].map((x, j) => `<button class="${j === 4 ? 'on' : ''}" data-a="hcsay" data-v="${x[0]}"><b class="hz">${x[0]}</b><i>${esc(hcPyOf(x[0]))}</i>${esc(hcL(x[1], x[2]))}</button>`).join('')}</div>`;
+  if (k === 'bar') { const m = Math.max(v[2], v[4]); return `<div class="hc-cmp">${[[v[1], v[2]], [v[3], v[4]]].map(x => `<div><b class="hz">${esc(x[0])}</b><span><u style="width:${Math.round(x[1] / m * 100)}%"></u></span></div>`).join('')}</div>`; }
+  if (k === 'ptlen') return `<div class="hc-ptl"><div><small>${hcL('Jam berapa? Titik, di DEPAN', 'What time? A point, BEFORE')}</small><p class="hz"><mark class="hc-k">八點</mark>睡覺</p><svg viewBox="0 0 200 18"><path d="M6 9H194"/><circle cx="60" cy="9" r="6"/></svg></div><div><small>${hcL('Berapa lama? Panjang, di BELAKANG', 'How long? A length, AFTER')}</small><p class="hz">睡<mark class="hc-k">八個小時</mark></p><svg viewBox="0 0 200 18"><path d="M6 9H194"/><rect x="50" y="4" width="100" height="10" rx="5"/></svg></div></div>`;
+  let g = '', lab = '';
+  if (k === 'rng') { g = `<rect class="on" x="60" y="36" width="180" height="12" rx="6"/><circle class="dot" cx="60" cy="42" r="6"/><circle class="hol" cx="240" cy="42" r="6"/>`; lab = T(60, 70, v[1]) + T(240, 70, v[3]) + T(150, 24, v[2], 'class="b hz"'); lab = `<path class="ax" d="M20 42H284"/>` + g + lab; lab = lab + ''; return `<svg class="hc-tl" viewBox="0 0 300 82" role="img" aria-label="${esc(v[2])}">${lab}</svg>`; }
+  if (k === 'jc') return `<svg class="hc-tl" viewBox="0 0 300 92" role="img" aria-label="就 / 才"><path class="ax" d="M16 46H284"/><circle class="hol" cx="150" cy="46" r="7"/><circle class="on" cx="70" cy="46" r="8"/><circle class="off" cx="230" cy="46" r="8"/>${T(70, 28, '就', 'class="b hz"')}${T(230, 28, '才', 'class="b hz"')}${T(150, 74, hcL('dugaan', 'expected'))}${T(70, 74, hcL('lebih cepat', 'earlier'))}${T(230, 74, hcL('lebih lambat', 'later'))}</svg>`;
+  if (k === 'tl') {
+    const t = v[1], a = v.length > 4 ? hcL(v[2], v[4]) : v[2], b = v.length > 4 ? hcL(v[3], v[5]) : v[3]; const now = (x, s) => `<path class="now" d="M${x} 22V62"/>${T(x, 80, s)}`; const ax = '<path class="ax" d="M12 44H286"/><path class="ax" d="M280 38l7 6-7 6"/>'; let s = '';
+    if (t === 'chg') s = `<rect class="off" x="24" y="38" width="118" height="12" rx="6"/><rect class="on" x="158" y="38" width="116" height="12" rx="6"/>${T(150, 26, '了', 'class="b hz"')}<path class="now" d="M150 32V56"/>${T(83, 76, a)}${T(216, 76, b)}`;
+    else if (t === 'soon' || t === 'will') s = `${now(t === 'soon' ? 120 : 80, a)}<path class="arc" d="M${t === 'soon' ? 120 : 80} 38Q${t === 'soon' ? 155 : 160} 8 ${t === 'soon' ? 190 : 238} 36"/><circle class="on" cx="${t === 'soon' ? 190 : 238}" cy="44" r="8"/>${T(t === 'soon' ? 200 : 238, 80, b)}`;
+    else if (t === 'done') s = `<circle class="on" cx="105" cy="44" r="9"/>${T(105, 26, '了', 'class="b hz"')}${T(105, 80, a)}${now(225, b)}`;
+    else if (t === 'yet') s = `${now(110, a)}<circle class="hol" cx="225" cy="44" r="9"/>${T(110, 14, '還沒', 'class="b hz"')}${T(225, 80, b)}`;
+    else if (t === 'guo') s = `${[40, 78, 154].map(x => `<circle class="off" cx="${x}" cy="44" r="5"/>`).join('')}<circle class="on" cx="116" cy="44" r="9"/>${T(116, 26, '過', 'class="b hz"')}${T(105, 80, a)}${now(235, b)}`;
+    else if (t === 'ba') s = `<rect class="off" x="24" y="38" width="112" height="12" rx="6"/><rect class="on" x="164" y="38" width="110" height="12" rx="6"/>${now(150, hcL('sekarang', 'now'))}${T(80, 28, a, 'class="b hz"')}${T(219, 28, b, 'class="b hz"')}`;
+    else if (t === 'dur1') s = `<rect class="on" x="40" y="37" width="130" height="14" rx="7"/>${T(186, 28, '了', 'class="b hz"')}${T(105, 80, a)}${now(245, b)}`;
+    else if (t === 'dur2') s = `<rect class="on" x="40" y="37" width="190" height="14" rx="7"/><rect class="soft" x="230" y="37" width="44" height="14" rx="7"/>${T(120, 28, '了 … 了', 'class="b hz"')}${T(115, 80, a)}${now(230, b)}`;
+    else if (t === 'zhe') s = `<path class="wv" d="M30 44q12-16 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0"/>${T(110, 20, '著', 'class="b hz"')}${T(105, 80, a)}${now(200, b)}`;
+    return `<svg class="hc-tl" viewBox="0 0 300 92" role="img" aria-label="${esc(a + ' · ' + b)}">${t === 'zhe' ? '' : ax}${s}</svg>`;
+  }
+  return '';
+}
+
+/* ---------- bentuk hanzi ---------- */
+const hcHzParts = c => { const x = HC_HZ[c]; if (!x) return charParts(c).map(o => ({ p: o.p, m: partMean(o), snd: o.role === 'sound' })); return x[0].split('+').map(s => { const snd = s[0] === '~', q = (snd ? s.slice(1) : s), i = q.indexOf(' '); let p = q.slice(0, i); if (p === '𠂇') p = 'ナ'; else if (p.codePointAt(0) > 0xffff) p = ''; return { p, m: meanLang() === 'id' ? q.slice(i + 1) : (COMP[p] ? partMean({ p }) : '') || charMean(p) || '', snd }; }); };
+const hcHzStory = c => String(meanLang() === 'id' && HC_HZ[c] ? HC_HZ[c][1] : charStory(c) || (HC_HZ[c] ? HC_HZ[c][1] : '')).replace(/ ?[（(]𠂇[)）]/g, '');
+const hcTwin = c => HC_KEMBAR.find(x => x[0].includes(c));
+/* penekanan dalam penjelasan: KATA KAPITAL (4 huruf ke atas) jadi tebal */
+const hcEm = s => hcMix(s).replace(/(^|[^A-Za-zÀ-ÿ])([A-Z]{4,}(?:[ ,/-]+[A-Z]{2,})*)(?![A-Za-z])/g, (m, a, w, i, all) => { if (/^(TOCFL|LINE|KTV)/.test(w)) return m; const st = /(^|[.!?:]\s*)$/.test(all.slice(0, i) + a); const lo = w.toLowerCase(); return a + '<b>' + (st ? lo[0].toUpperCase() + lo.slice(1) : lo) + '</b>'; });
+const hcCaps = s => hcMix(s).replace(/([A-ZÀ-Ý]{2,}(?:[ ,/-]+[A-ZÀ-Ý]{2,})*)/g, '<b>$1</b>');
+function hcShape(c, o = {}) {
+  const ps = hcHzParts(c), pic = ps.length === 1 && /gambar/.test(ps[0].m) || !ps.length; const y = o.y || charPy(c) || hcPyOf(c), tw = o.twin === false ? null : hcTwin(c); const snd = ps.find(x => x.snd), sy = snd ? charPy(snd.p) || (COMP[snd.p] ? COMP[snd.p][0] : '') : '';
+  return `<div class="hc-shape"><div class="hc-sh"><button class="hc-shc hz" data-a="char" data-v="${c}" aria-label="${esc(hcL('Lihat urutan goresan ', 'See stroke order of ') + c)}">${c}</button><div><b class="py t${toneOfPy(y)}">${esc(y)}</b> ${hcSpk(c)}<p>${esc(charMean(c) || '')}</p></div><button class="hc-gor" data-a="char" data-v="${c}">${ICON('write')}<span>${hcL('Goresan', 'Strokes')}</span></button></div>
+  ${pic ? '' : `<div class="hc-pt">${ps.map(x => `<span class="${x.snd ? 'snd' : ''}">${x.p ? `<b class="hz">${esc(x.p)}</b>` : ''}<em>${esc(x.m)}</em>${x.snd ? `<i>${hcL('petunjuk bunyi', 'sound clue')}</i>` : ''}</span>`).join('<u>+</u>')}</div>`}
+  <p class="hc-story">${hcCaps(hcHzStory(c))}</p>
+  ${snd && sy && y ? `<p class="hc-note">${hcL('Bunyinya', 'Sound')}: <span class="hz">${esc(snd.p)}</span> ${esc(sy)} → <span class="hz">${c}</span> ${esc(y)}${stripTone(sy) === stripTone(y) ? hcL(', sama persis, tinggal cek nadanya.', ', the same, just check the tone.') : hcL(', mirip.', ', similar.')}</p>` : ''}
+  ${tw ? `<p class="hc-tw"><b>${hcL('Jangan tertukar', 'Don’t mix up')}</b> <span class="hz">${esc([...tw[0]].filter(isHan).join(' '))}</span>. ${hcEm(hcL(tw[1], tw[2]))}</p>` : ''}${o.fam ? hcFam(c, ps) : ''}</div>`;
+}
+/* huruf lain yang sudah dipelajari dan memakai bagian yang sama: yang diingat jadi keluarga, bukan huruf lepas */
+function hcFam(c, ps) {
+  const sh = hcSeenHz(); let best = null; ps.forEach(x => { if (!x.p || x.p === c) return; const l = Object.keys(sh).filter(k => k !== c && HC_HZ[k] && hcHzParts(k).some(a => a.p === x.p)); if (l.length && (!best || l.length > best[1].length)) best = [x, l]; });
+  return best ? `<p class="hc-fam">${hcL('Kamu sudah kenal', 'You already know')} <b class="hz">${esc(best[0].p)}</b> ${hcL('dari', 'from')} ${best[1].slice(-4).map(k => `<button class="hz" data-a="char" data-v="${k}">${k}</button>`).join('')}</p>` : '';
+}
+/* soal bentuk: cerita → huruf, atau bagian yang hilang. Jawabannya huruf, jadi yang diingat memang bentuknya */
+function hcQShape(n, v, c) {
+  const L = KL(n), ps = hcHzParts(c).filter(x => [...x.p].length === 1), all = [...new Set(L.vocab.flatMap(x => [...x.hz].filter(isHan)))].filter(x => x !== c); const tw = hcTwin(c); const near = [...new Set([...(tw ? [...tw[0]].filter(x => isHan(x) && x !== c) : []), ...shuffle(all.filter(x => hcHzParts(x).some(a => ps.some(b => a.p === b.p)))), ...shuffle(all)])].slice(0, 2);
+  const kc = 'w:' + v.hz, why = () => hcShape(c, { twin: true }); const miss = ps.length >= 2 && Math.random() < 0.45 ? ps[Math.floor(Math.random() * ps.length)] : null;
+  if (miss) { const pool = shuffle([...new Set(all.flatMap(x => hcHzParts(x).map(a => a.p)))].filter(p => [...p].length === 1 && !ps.some(a => a.p === p) && p !== c)).slice(0, 2); if (pool.length === 2) { const o = shuffle([miss.p, ...pool]); return { t: 'q', kc, ty: 'mc_hanzi', col: 0, ask: hcL(`Bagian apa yang hilang dari huruf “${charMean(c)}” (${charPy(c)})?`, `Which part is missing from “${charMean(c)}” (${charPy(c)})?`), big: `<span class="hz hc-miss">${ps.map(x => (x === miss ? '<u>?</u>' : esc(x.p))).join('<small>+</small>')}</span>`, opts: o.map(x => `<span class="hz">${esc(x)}</span>`), a: o.indexOf(miss.p), say: v.hz, why, hint: () => hcL(`Bagian itu melambangkan “${miss.m}”.`, `That part stands for “${miss.m}”.`), diag: () => '' }; } }
+  const o = shuffle([c, ...near]); const st = hcHzStory(c).replace(/[（(][^）)]*[)）]/g, '').replace(new RegExp('[㐀-鿿𠀀-𮯯]', 'gu'), '…').replace(/\s+([,.:!])/g, '$1');
+  return { t: 'q', kc, ty: 'mc_hanzi', ask: hcL('Cerita ini milik huruf yang mana?', 'Which character does this story describe?'), big: `<span class="hc-stq">${esc(st)}</span>`, opts: o.map(x => `<span class="hz">${esc(x)}</span>`), a: o.indexOf(c), say: v.hz, why, hint: k => hcL(`${o[k]} artinya ${charMean(o[k])}. Cari yang ada bagian ${ps.map(x => x.p).slice(0, 2).join(' dan ')}.`, `${o[k]} means ${charMean(o[k])}. Look for ${ps.map(x => x.p).slice(0, 2).join(' and ')}.`), diag: k => hcL(`${o[k]} artinya ${charMean(o[k])}.`, `${o[k]} means ${charMean(o[k])}.`) };
+}
+
+/* ---------- kata ---------- */
+/* tebak arti dari kalimat dan terjemahannya: murid memetakan sendiri kata ke artinya */
+function hcQGuessW(n, v) {
+  if (!v.ex || !v.ex.zh.includes(v.hz) || [...v.ex.zh].filter(isHan).length > 14) return null; const L = KL(n); const tr = hcTr(v.ex);
+  const near = shuffle(L.vocab.filter(x => x.hz !== v.hz && hcTr(x) !== hcTr(v) && !v.ex.zh.includes(x.hz))).filter((x, i, y) => y.findIndex(z => hcTr(z) === hcTr(x)) === i).slice(0, 2); if (near.length < 2) return null; const o = shuffle([v, ...near]);
+  return { t: 'q', guess: 1, kc: 'w:' + v.hz, ask: hcL('Belum diajarkan, tebak saja. Kata yang diwarnai artinya apa?', 'Not taught yet, just guess. What does the coloured word mean?'), bigc: 'hc-exs', big: `<div class="hc-sent">${hcSpk(v.ex.zh)}<div><div class="hc-zh">${hcMark(hcRuby(v.ex.zh, v.ex.py), v.hz)}</div><div class="hc-tr">${esc(tr)}</div></div></div>`, auto: v.ex.zh, opts: o.map(x => esc(hcTr(x))), a: o.indexOf(v), say: v.hz };
+}
+const hcSeenHz = () => { const h = hcS(); return h.hz && typeof h.hz === 'object' ? h.hz : (h.hz = {}); };
+const HC_ASKU = [['聽得懂嗎？', 'tīng de dǒng ma', 'Paham?', 'Did you get that?'], ['有沒有問題？', 'yǒu méi yǒu wèn tí', 'Ada pertanyaan?', 'Any questions?'], ['看好了嗎？', 'kàn hǎo le ma', 'Sudah lihat baik-baik?', 'Had a good look?']];
+const hcAskU = i => { const x = HC_ASKU[i % HC_ASKU.length]; return `<span class="hz">${x[0]}</span> <small>${x[1]}</small> ${hcL(x[2], x[3])}`; };
+/* kata yang tidak punya contoh di buku dicarikan kalimat pendek dari seluruh isi app; yang tetap tidak ada memakai HC_CTH */
+const HC_EXC = {};
+/* contoh buku yang terdiri dari beberapa kalimat dipotong: cukup kalimat yang memuat katanya */
+function hcClip(e, hz) {
+  if (!e || [...e.zh].filter(isHan).length < 10) return e; const cut = x => (String(x || '').match(/[^。？！.?!]+[。？！.?!]*/g) || []).map(z => z.trim()).filter(z => /[^\s。？！.?!”"]/.test(z)); const Z = cut(e.zh), P = cut(e.py), I = cut(e.id), E = cut(e.en); if (Z.length < 2 || P.length !== Z.length || I.length !== Z.length || (E.length !== Z.length && meanLang() !== 'id')) return e;
+  const k = Z.findIndex(z => z.includes(hz) && [...z].filter(isHan).length > 3); return k < 0 ? e : { zh: Z[k], py: P[k], id: I[k], en: E.length === Z.length ? E[k] : e.en };
+}
+function hcWithEx(v) {
+  if (v.ex) { const c = hcClip(v.ex, v.hz); return c === v.ex ? v : Object.assign(Object.create(v), { ex: c }); } if (!(v.hz in HC_EXC)) { const c = HC_CTH[v.hz]; let b = c ? { zh: c[0], py: hcPyOf(c[0]), id: c[1], en: c[2] } : null; if (!b) { let sc = 99; hcIndex().D.forEach(d => { if (d.k !== 's' || !d.py || !d.zh.includes(v.hz) || /[A-Za-z＿]/.test(d.zh)) return; const l = [...d.zh].filter(isHan).length; if (l < 4 || l > 13) return; if (!pbSeg(d.zh).some(x => x.t === v.hz)) return; const z = Math.abs(l - 7) + (/[，、]/.test(d.zh) ? 2 : 0); if (z < sc) { sc = z; b = { zh: d.zh, py: d.py, id: d.id, en: d.en }; } }); } HC_EXC[v.hz] = b; }
+  return HC_EXC[v.hz] ? Object.assign(Object.create(v), { ex: HC_EXC[v.hz] }) : v;
+}
+/* 'hanzi: [contoh, id, en]' untuk kata tanpa contoh yang layak */
+const HC_CTH = {
+  "中國": ["他是中國人。", "Dia orang Tiongkok.", "He is Chinese."],
+  "美國": ["她是美國人。", "Dia orang Amerika.", "She is American."],
+  "姓名": ["請寫你的姓名。", "Tolong tulis namamu.", "Please write your name."],
+  "上午": ["我上午有課。", "Aku ada kelas pagi menjelang siang.", "I have class in the morning."],
+  "再見": ["老師，再見！", "Sampai jumpa, Bu/Pak Guru!", "Goodbye, teacher!"],
+  "午飯": ["你吃午飯了嗎？", "Kamu sudah makan siang?", "Have you had lunch?"],
+  "渴": ["我很渴，想喝水。", "Aku haus, mau minum air.", "I'm thirsty and want some water."],
+  "飯館": ["這家飯館很好吃。", "Rumah makan ini enak.", "This eatery is tasty."],
+  "瓶子": ["瓶子裡有水。", "Di dalam botol ada air.", "There is water in the bottle."],
+  "女": ["她是我的女朋友。", "Dia pacarku.", "She is my girlfriend."],
+  "綠色": ["我喜歡綠色。", "Aku suka warna hijau.", "I like green."],
+  "秋天": ["秋天很舒服。", "Musim gugur itu nyaman.", "Autumn is comfortable."],
+  "太陽": ["今天太陽很大。", "Hari ini mataharinya terik.", "The sun is strong today."],
+  "地鐵": ["我坐地鐵去學校。", "Aku ke kampus naik kereta bawah tanah.", "I take the subway to school."],
+  "車子": ["他的車子很新。", "Mobilnya baru.", "His car is new."],
+  "上車": ["公車來了，我們上車吧！", "Busnya datang, ayo naik!", "The bus is here, let's get on!"],
+  "信封": ["信封上有我的名字。", "Di amplop ada namaku.", "My name is on the envelope."],
+  "藍": ["天很藍。", "Langitnya biru.", "The sky is blue."],
+  "架": ["我看到一架飛機。", "Aku melihat sebuah pesawat.", "I saw a plane."],
+  "高": ["他比我高。", "Dia lebih tinggi dariku.", "He is taller than me."],
+  "襪子": ["這雙襪子多少錢？", "Kaus kaki ini berapa harganya?", "How much are these socks?"],
+  "年輕": ["我們老師很年輕。", "Guru kami masih muda.", "Our teacher is young."],
+  "雜誌": ["他在看雜誌。", "Dia sedang membaca majalah.", "He is reading a magazine."],
+  "嘴巴": ["她的嘴巴很小。", "Mulutnya kecil.", "Her mouth is small."],
+  "耳朵": ["貓的耳朵很可愛。", "Telinga kucing itu lucu.", "Cat ears are cute."],
+  "電話": ["你的電話是多少？", "Nomor teleponmu berapa?", "What is your phone number?"],
+  "照片": ["這張照片很漂亮。", "Foto ini bagus.", "This photo is pretty."],
+  "老板": ["老板，這個多少錢？", "Bos, ini berapa?", "Boss, how much is this?"],
+  "鐘頭": ["我等了一個鐘頭。", "Aku menunggu satu jam.", "I waited for an hour."],
+  "兒子": ["他有一個兒子。", "Dia punya satu anak laki-laki.", "He has a son."],
+  "結婚": ["他們明年要結婚。", "Mereka mau menikah tahun depan.", "They will marry next year."],
+  "冷氣機": ["我的房間沒有冷氣機。", "Kamarku tidak ada AC.", "My room has no air conditioner."],
+  "左邊": ["銀行在學校的左邊。", "Bank ada di sebelah kiri sekolah.", "The bank is to the left of the school."],
+  "第": ["今天是第一天。", "Hari ini hari pertama.", "Today is the first day."],
+  "城市": ["高雄是一個大城市。", "Kaohsiung itu kota besar.", "Kaohsiung is a big city."],
+  "打開": ["請打開書。", "Tolong buka bukunya.", "Please open the book."],
+  "菜": ["媽媽做的菜很好吃。", "Masakan Ibu enak.", "Mum's cooking is delicious."],
+};
+const hcShapeB = i => [hcL('Lihat bagiannya, bayangkan kejadiannya.', 'See the parts, picture the scene.'), hcL('Tulis sekali di telapak tangan sambil sebut bagiannya.', 'Trace it on your palm while naming the parts.'), hcL('Tutup mata, bayangkan hurufnya, lalu buka lagi.', 'Close your eyes, picture it, then look again.')][i % 3];
+function hcTeachWords(n, L, u, out) {
+  const V = (u.plus ? u.plus : u.vi.map(i => L.vocab[i])).map(hcWithEx); const grp = HC.pc === 'pelan' ? 2 : 3; const sh = hcSeenHz(); const done = new Set();
+  out.push(hcSay(`${hcKick(u.plus ? 'Di luar buku, tapi sering dipakai' : 'Bagian ini', u.plus ? 'Beyond the book, but common' : 'This part')}<div class="hc-chips">${V.map(v => `<span class="hz">${esc(v.hz)}</span>`).join('')}</div><p>${hcL('Caranya: dengar, tangkap artinya, lalu ingat bentuk hurufnya lewat cerita.', 'The way: listen, catch the meaning, then remember the shape through a story.')}</p>`, { ex: 'happy', b: hcL(V.length + ' kata, pelan-pelan saja.', V.length + ' words, no rush.') }));
+  let gs = 0;
+  for (let a = 0; a < V.length; a += grp) {
+    const g = V.slice(a, a + grp); const sq = [];
+    g.forEach((v, j) => {
+      const kn = hcKc('w:' + v.hz) > 0.8; if (kn && HC.pc === 'ringkas') return;
+      if (j === 1 && !kn) { const q = hcQGuessW(n, v); if (q) { out.push(q); gs++; } }
+      out.push(hcSay(hcWordHTML(n, v), { w: v, n, say: v.hz, ex: ['happy', 'joy', 'wow'][(a + j) % 3], g: j === 0 ? 'point' : 'nod', b: hcL('Dengar, lalu tirukan: ', 'Listen, then repeat: ') + v.hz, more: () => hcWordHTML(n, v, 1) + hcSoundTip(v.y && v.y.length ? v.y : hcSylls(v.py)) }));
+      const nw = [...new Set([...v.hz].filter(isHan))].filter(c => !done.has(c) && !sh[c] && (HC_HZ[c] || charStory(c))); nw.forEach(c => done.add(c));
+      const ys = v.y && v.y.length ? v.y : hcSylls(v.py), hs = [...v.hz]; nw.forEach((c, m) => { const y = ys.length === hs.length ? ys[hs.indexOf(c)] : ''; out.push(hcSay(() => `${hcKick('Ingat bentuknya', 'Remember the shape')}${hs.length > 1 ? `<div class="hc-inw hz">${hs.map(x => (x === c ? `<b>${x}</b>` : `<span>${x}</span>`)).join('')}</div>` : ''}${hcShape(c, { y, fam: 1 })}`, { ex: 'think', hz: [c], b: hcShapeB(a + j + m) })); }); if (nw.length) sq.push([v, nw[Math.floor(Math.random() * nw.length)]]);
+    });
+    shuffle(g).forEach((v, j) => { const s = sq.find(x => x[0] === v); out.push(s && j < 2 ? hcQShape(n, v, s[1]) : hcQWord(n, v, hcKc('w:' + v.hz) < 0.45 ? (j % 2 && voiceOK() ? 'hear' : 'mean') : undefined)); });
+  }
+  shuffle(V).slice(0, Math.min(HC.pc === 'pelan' ? 4 : 3, V.length)).forEach(v => out.push(hcQWord(n, v, v.ex && v.ex.zh.includes(v.hz) ? 'cloze' : 'hz')));
+  const b = shuffle(V).map(v => v.ex && hcQBuild(n, v.ex.zh, v.ex.py, hcTr(v.ex), 'w:' + v.hz)).find(Boolean); if (b) out.push(b);
+  out.push(hcSay(`${hcKick('Catat di 小本本 (xiǎo běn běn, buku kecil)', 'For your 小本本 (xiǎo běn běn, little notebook)')}<div class="hc-nb">${V.map(v => `<button data-a="hcsay" data-v="${esc(v.hz)}"><b class="hz">${esc(v.hz)}</b><i>${esc(v.py)}</i><span>${esc(hcTr(v))}</span></button>`).join('')}</div>`, { ex: 'joy', g: 'jump', b: hcL('Tutup artinya dengan tangan, lalu baca lagi dari atas.', 'Cover the meanings and read them again.') }));
+}
+function hcSoundTip(ys) { const s = new Set(); const l = []; ys.map(y => stripTone(String(y || '')).toLowerCase()).forEach(b => HC_LAFAL.forEach(t => { if (t[0].test(b) && !s.has(t)) { s.add(t); l.push(t); } })); return l.length ? `<p class="hc-note"><b>${hcL('Lafal', 'Pronunciation')}:</b> ${l.slice(0, 2).map(t => esc(hcL(t[1], t[2]))).join(' ')}</p>` : ''; }
+const hcPlusV = (num, half) => (HC_PLUS[num] || '').split('\n').filter(Boolean).filter((_, i) => !half || (half === 1 ? i < 5 : i >= 5)).map(l => { const [hz, id, en, zh, xi, xe] = l.split('|'); const py = hcPyOf(hz); const wi = pbWi(hz); return { hz, py, y: py.split(' '), id, en, pos: '', g: 'plus', wid: wi >= 0 ? wi : undefined, ex: { zh, py: hcPyOf(zh), id: xi, en: xe } }; });
+
+/* ---------- pola kalimat ---------- */
+const hcAj = (n, gi) => HC_AJ[(KL(n) || {}).num + '.' + gi];
+function hcQTrap(n, gi, A = hcAj(n, gi), kc = 'g:' + n + ':' + gi) {
+  if (!A || !A.x) return null; const X = A.x, o = shuffle([X[1], X[0]]); const hit = A.e.map(hcEx).find(e => e.zh === X[1]);
+  return { t: 'q', kc, ty: 'cloze', col: 1, ask: X[4] ? hcL(X[4], X[5]) : hcL('Mana yang benar?', 'Which one is right?'), big: hit ? `<small class="hc-tr">${esc(hit.tr)}</small>` : '', bigc: 'hc-sub', opts: o.map(x => `<span class="hz">${esc(x)}</span>`), a: o.indexOf(X[1]), say: X[1], why: () => `<p>${hcMix(hcL(X[2], X[3]))}</p>${hcSent(X[1], hcPyOf(X[1]), hit ? hit.tr : '')}`, diag: () => '' };
+}
+function hcKeys(A, form) { const f = [...new Set([...String(form || '').replace(/[（(].*?[)）]/g, '')].filter(isHan))]; const q = !form || hcFormEx(form) || f.length > 5 ? [...(A.y[3] || '')].filter(isHan) : f; if (q.length) return q.join(''); const m = A.b && A.b[1].split('|').find(x => /\*\d$/.test(x)); return m ? m.replace(/\*?\d$/, '') : ''; }
+/* istilah buku yang tidak menolong pemula diganti kata biasa */
+const hcTi = s => String(s).replace(/\bVaux\b/g, hcL('Kata bantu', 'Helper verb')).replace(/ ?\(Vst?\)/g, '').replace(/\bVst\b/g, hcL('kata kerja keadaan', 'state verb'));
+function hcTeachGram(n, L, gi, out, A = hcAj(n, gi), kc = 'g:' + n + ':' + gi) {
+  const g = gi === null ? null : L.grammar[gi]; const E = A.e.map(hcEx); const ks = hcKeys(A, g ? g.form : A.f); const ti = g ? hcTi(hcTr(g.t)) : hcL(...A.t);
+  const row = e => `<div class="hc-sent">${hcSpk(e.zh)}<div><div class="hc-zh">${hcMark(hcRuby(e.zh, e.py), ks)}</div><div class="hc-tr">${esc(e.tr)}</div></div></div>`;
+  /* 1. suara → bayangan → arti */
+  out.push(hcSay(`${hcKick('Bayangkan', 'Picture this')}<p class="hc-task">${hcMix(hcL(...A.s))}</p><p class="hc-note">${hcL('Dengar dulu tanpa membaca. Bayangkan kejadiannya.', 'Listen first without reading. Picture the scene.')}</p><div class="hc-ear">${hcSpk(E[0].zh, 'xl')}</div><details class="hc-det"><summary>${hcL('Lihat kalimatnya', 'Show the sentence')}</summary>${row(E[0])}</details>`, { say: E[0].zh, ex: 'happy', g: 'wave', b: hcL('Telinga dulu, mata belakangan.', 'Ears first, eyes later.') }));
+  /* 2. tebak dari contoh */
+  const Q = A.q, ix = shuffle(Q[2].map((_, i) => i)); const zh = x => (/^[㐀-鿿]+$/.test(x) ? `<span class="hz">${esc(x)}</span>` : hcMix(x));
+  out.push({ t: 'q', guess: 1, kc, ask: hcL('Tebak dulu, tidak dinilai. ', 'Just guess, it is not graded. ') + hcL(Q[0], Q[1]), bigc: 'hc-exs', big: E.map(row).join(''), opts: ix.map(i => zh(hcL(Q[2][i], Q[3][i]))), a: ix.indexOf(Q[4]), col: 1 });
+  /* 3. inti + gambar */
+  const vis1 = A.b ? hcLane(A.b) : A.v ? hcVis(A.v) : ''; const book = () => `${g ? `${hcFormEx(g.form) ? '' : `<p class="hc-note"><b>${hcL('Rumus di buku', 'Formula in the book')}</b></p><div class="hc-form">${hcForm(g.form.replace(/^A\.\s+/, ''))}</div>`}<p>${hcMix(hcTr(g.note))}</p>` : `<p class="hz">${esc(A.f)}</p>`}${hcSent(E[E.length - 1].zh, E[E.length - 1].py, E[E.length - 1].tr, { parse: 1, num: L.num, max: 1 })}`;
+  out.push(hcSay(`<h3>${hcMix(ti)}</h3><p class="hc-core">${hcEm(hcL(...A.a))}</p>${!A.b && A.v && /^(tl|jc|rng|bar|map)$/.test(A.v[0]) ? row(E[0]) : ''}${vis1 || E.slice(0, 2).map(row).join('')}<p class="hc-rule">${hcMix(hcL(...A.m))}</p>`, { ex: 'wow', g: 'point', b: hcAskU((gi || 0) + (L.num || 0)), more: book }));
+  if (A.b && A.v) out.push(hcSay(`${hcKick(A.v[0] === 'grow' ? 'Kalimatnya tumbuh' : 'Lihat gambarnya', A.v[0] === 'grow' ? 'Watch it grow' : 'See it')}${hcVis(A.v)}${A.v[0] === 'grow' ? `<p class="hc-note">${hcL('Ketuk tiap baris, ulangi keras-keras dari atas ke bawah.', 'Tap each line and repeat aloud, top to bottom.')}</p>` : ''}`, { ex: 'joy', say: A.v[0] === 'grow' ? A.v[A.v.length - 1] : '', b: A.v[0] === 'grow' ? hcL('Mulai pendek, tambah satu per satu.', 'Start short, add one piece at a time.') : hcL('Sekarang lihat bedanya.', 'Now see the difference.') }));
+  /* 4. salah vs benar, lalu latihan dari mudah ke sulit */
+  const tr = hcQTrap(n, gi, A, kc); if (tr) out.push(tr);
+  const bs = E.slice().reverse().map(e => hcQBuild(n, e.zh, e.py, e.tr, kc)).filter(Boolean); const qs = g ? hcGramQs(n, gi) : []; const mc = qs.filter(q => q.t === 'q'), bk = qs.filter(q => q.t === 'build'); const need = HC.pc === 'ringkas' ? 1 : HC.pc === 'pelan' ? 4 : 3; const P = []; [bs[0], mc[0], bk[0], bs[1], mc[1]].forEach(q => { if (q && P.length < need) P.push(q); }); out.push(...P);
+  /* 5. kalimat sendiri */
+  out.push({ t: 'free', kc, ty: 'recall', q: { pr: A.y.slice(0, 2), md: A.y[2], need: A.y[3].split(' ').filter(Boolean), m: A.m } });
+  /* 6. bawa pulang */
+  const vs = HC_VS.find(z => z[0].some(q => ks && q.length <= 2 && [...q].every(c => ks.includes(c)) && [...q].length === [...ks].length)); out.push(hcSay(`${hcKick('Bawa pulang', 'Take home')}<p class="hc-rule big">${hcMix(hcL(...A.m))}</p>${row(E[0])}${A.r ? `<p class="hc-tw"><b>${hcL('Di Taiwan', 'In Taiwan')}</b> ${hcMix(hcL(...A.r))}</p>` : ''}`, { ex: 'joy', g: 'jump', say: E[0].zh, b: hcL('Satu kalimat ini saja yang perlu diingat.', 'This one line is all you need to keep.'), more: vs ? () => `<p class="hc-note">${hcL('Sering tertukar', 'Often confused')}:</p>${hcVsHTML(vs)}` : undefined }));
+}
+/* diajarkan ulang: sudut lain (salahnya di mana, gambar lain, contoh lain), bukan mengulang layar yang sama */
+function hcTeachAgain(n, L, gi, out) {
+  const A = hcAj(n, gi), g = L.grammar[gi]; if (!A) return; const E = A.e.map(hcEx), x = E[E.length - 1];
+  out.push(hcSay(`<h3>${hcMix(hcTr(g.t))}</h3><p class="hc-x"><s class="hz">${esc(A.x[0])}</s><b class="hz">${esc(A.x[1])}</b></p><p class="hc-core">${hcEm(hcL(A.x[2], A.x[3]))}</p>${A.v ? hcVis(A.v) : A.b ? hcLane(A.b) : ''}<p class="hc-rule">${hcMix(hcL(...A.m))}</p>`, { say: A.x[1], ex: 'think', g: 'point', b: hcL('Kali ini kita mulai dari salahnya.', 'This time we start from the mistake.'), more: () => hcSent(x.zh, x.py, x.tr, { parse: 1, num: L.num, max: 1 }) }));
+  const ks = [...new Set([...g.form].filter(isHan))], vs = HC_VS.find(z => z[0].some(q => q.length <= 2 && ks.length && ks.length <= 3 && [...q].every(c => ks.includes(c)))); if (vs) out.push(hcSay(hcVsHTML(vs), { ex: 'wow', b: hcL('Ini pasangan yang paling sering tertukar.', 'This is the pair people mix up most.') }));
+  const t = hcQTrap(n, gi); if (t) out.push(t); const b = shuffle([...E.map(e => hcQBuild(n, e.zh, e.py, e.tr, 'g:' + n + ':' + gi)), ...hcGramQs(n, gi)].filter(Boolean))[0]; if (b) out.push(b);
+}
+/* pembuka bab: sasaran nyata + satu tebakan pembuka */
+function hcTeachOpen(n, L, B, out, nm) {
+  out.push(hcSay(`<h3><span class="hz">${esc(L.title.zh)}</span></h3><p class="hc-py2">${esc(L.title.py)} · ${esc(hcTr(L.title))}</p><p class="hc-core">${B ? esc(hcL(...B.hook)) : ''}</p><p><b>${hcL('Sesudah bab ini', 'After this chapter')}:</b> ${esc(hcTr(L.goal).replace(/^(Setelah (pelajaran|lesson) ini,?|After this lesson,?)\s*/i, ''))}</p>`, { ex: 'wave', g: 'wave', b: hcL(`Halo${nm}! Bab ${L.num} kita mulai pelan-pelan ya.`, `Hi${nm}! Let’s start Chapter ${L.num}.`), say: L.title.zh }));
+  const w = hcWarm(n, 3); if (w.length) { out.push(hcSay(`<p>${hcL('Tiga pertanyaan dari bab sebelumnya dulu. Mengingat ulang sebentar membuat pelajaran baru lebih mudah menempel.', 'Three questions from earlier chapters first. A quick recall makes new material stick.')}</p>`, { ex: 'think', b: hcL('Pemanasan dulu!', 'Warm-up first!') })); out.push(...w); }
+  const ls = L.dialog.filter(x => { const l = [...x.zh].filter(isHan).length; return l >= 5 && l <= 14; }).slice(1, 3); if (ls.length) out.push(hcSay(`${hcKick('Di akhir bab kamu bisa bilang ini', 'By the end you can say this')}${ls.map(x => hcSent(x.zh, x.py, hcTr(x))).join('')}`, { ex: 'joy', say: ls[0].zh, b: hcL('Belum paham? Memang belum waktunya. Dengarkan dulu.', 'Not clear yet? That’s fine. Just listen.') }));
+  const gi = Math.floor(Math.random() * L.grammar.length), q = hcQTrap(n, gi); if (q) out.push(Object.assign(q, { guess: 1, ask: hcL('Tes kecil, boleh salah. ', 'A tiny pretest, mistakes are fine. ') + q.ask, after: () => `${hcMix(hcL(L.grammar[gi] && hcAj(n, gi).x[2] || '', hcAj(n, gi).x[3] || ''))}` }));
+  if (B) out.push(hcSay(`<h3>${hcL('Jebakan bab ini', 'Watch out for this')}</h3><p class="hc-core">${hcEm(hcL(...B.trap))}</p><p class="hc-note">${hcL('Kesalahan yang paling sering dibuat orang Indonesia di bab ini.', 'The most common slip in this chapter.')}</p>`, { ex: 'wow', g: 'point', b: hcL('Simpan ini baik-baik.', 'Keep this in mind.') }));
+}
+
+/* ---------- dialog ---------- */
+function hcQGist(n, dk, ls) {
+  const c = ls.filter(x => { const l = [...x.zh].filter(isHan).length; return l >= 4 && l <= 18; }); const r = shuffle(c)[0]; if (!r) return null; const mine = new Set(ls.map(x => hcTr(x))); const oth = shuffle(hcLs().filter(L => L.n !== n).flatMap(L => L.dialog).filter(x => { const l = [...x.zh].filter(isHan).length; return l >= 4 && l <= 18 && !mine.has(hcTr(x)); })).slice(0, 2); const o = shuffle([r, ...oth]);
+  const kw = pbSeg(r.zh).filter(x => x.han && x.wi >= 0 && /^(N|V|Vs|Vst|Vi|V-sep)/.test(W[x.wi].o || '')).sort((a, b) => b.t.length - a.t.length).slice(0, 2);
+  return { t: 'q', kc: 'd:' + n + ':' + dk, ty: 'listen', col: 1, ask: hcL('Yang mana dibicarakan di dialog tadi?', 'Which of these was in the dialogue?'), big: `<button class="btn sec" data-a="hcdlg">${ICON('headphone')} ${hcL('Dengar lagi', 'Listen again')}</button>`, bigc: 'hc-sub', opts: o.map(x => esc(hcTr(x))), a: o.indexOf(r), say: r.zh, hint: () => hcL(`Tangkap kata kuncinya: ${kw.map(x => x.t + ' (' + shortMean(wMean(W[x.wi])) + ')').join(', ')}.`, `Catch the keywords: ${kw.map(x => x.t + ' (' + shortMean(wMean(W[x.wi])) + ')').join(', ')}.`), why: () => `${hcSent(r.zh, r.py, hcTr(r))}<p class="hc-note">${hcL('Saat tes listening, tidak perlu menangkap semua kata. Cukup kata kuncinya, lalu rangkai jadi cerita.', 'In a listening test you don’t need every word. Catch the keywords and build the story.')}</p>`, diag: () => hcL('Itu dari cerita lain.', 'That is from another story.') };
+}
+const hcLine = (x, L, seen) => `<div class="hc-who hz">${esc(x.sp)}</div><div class="hc-sent">${hcSpk(x.zh)}<div class="hc-zh">${hcRuby(x.zh, x.py)}</div></div><details class="hc-det hc-gs"><summary>${hcL('Tebak artinya, lalu buka', 'Guess, then open')}</summary><p class="hc-trb">${esc(hcTr(x))}</p>${hcParse(x.zh, { num: L.num, max: 1, seen })}</details>`;
+
+/* ---------- kalimat sendiri: bank kata untuk yang belum lancar mengetik hanzi ---------- */
+function hcBank(q, on) {
+  if (!on && HC.pc !== 'pelan') return ''; if (!q.bk) { const m = hcSeg(q.md).filter(x => x.han).map(x => x.t); const ex = shuffle(['我', '不', '很', '在', '也', '的', '了', '去', '你', '是'].filter(x => !m.includes(x))).slice(0, 2); q.bk = shuffle([...new Set([...m, ...ex])]); }
+  return `<div class="hc-bank"><small>${hcL('Bank kata: ketuk untuk memasukkan', 'Word bank: tap to insert')}</small><div>${q.bk.map(x => `<button class="hz" type="button" data-a="hcput" data-v="${esc(x)}">${esc(x)}<i>${esc(hcPyOf(x))}</i></button>`).join('')}<button type="button" data-a="hcdel">${hcL('Hapus', 'Clear')}</button></div>${q.m ? `<p class="hc-note">${hcMix(hcL(...q.m))}</p>` : ''}</div>`;
+}
+/* ulang bertahap untuk bicara. Kalimat panjang: per anak kalimat. Satu kalimat: dirangkai dari belakang (同學 → 新同學 → 她是新同學), supaya iramanya tetap utuh. */
+function hcLadder(zh) {
+  const whole = zh.replace(/[。！？!?.，、,\s]+$/, ''), cl = whole.split(/[。！？!?，,；]/).map(x => x.trim()).filter(x => [...x].filter(isHan).length > 1); let u = [];
+  if (cl.length > 1) u = [...cl.slice(0, 3), whole]; else { const w = pbSeg(whole).filter(x => x.t.trim()); if (w.filter(x => x.han).length < 3) return ''; const k = Math.min(3, w.length - 1); for (let i = k; i > 0; i--) u.push(w.slice(Math.round(w.length * i / (k + 1))).map(x => x.t).join('')); u.push(whole); }
+  u = [...new Set(u)].filter(x => [...x].filter(isHan).length > 1); if (u.length < 2) return '';
+  return `<div class="hc-lad"><small>${hcL('Ulangi bertahap, ketuk satu per satu', 'Build it up, tap one by one')}</small>${u.map(x => `<button class="hz" data-a="hcsay" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
+}
+
+/* ---------- jawaban "Tanya Hacimi" memakai naskah yang sama ---------- */
+function hcAjAns(d) {
+  const x = d.x, A = x.xi !== undefined ? HC_AJX[x.xi] : hcAj(x.n, x.gi); const ti = x.xi !== undefined ? hcL(...A.t) : hcTi(hcTr(KL(x.n).grammar[x.gi].t));
+  return `<h3>${hcMix(ti)}</h3><p class="hc-core">${hcEm(hcL(...A.a))}</p>${A.b ? hcLane(A.b) : A.v ? hcVis(A.v) : ''}<p class="hc-x"><s class="hz">${esc(A.x[0])}</s><b class="hz">${esc(A.x[1])}</b></p><p class="hc-note">${hcMix(hcL(A.x[2], A.x[3]))}</p>${A.e.slice(0, 2).map(hcEx).map(e => hcSent(e.zh, e.py, e.tr)).join('')}<p class="hc-rule">${hcMix(hcL(...A.m))}</p><div class="hc-src">${esc(d.src || '')}</div><div class="hc-acts">${hcAct(hcL('Belajar pola ini', 'Study this pattern'), 'hcgo', x.xi !== undefined ? 'x:' + x.xi : 'g:' + x.gi, x.xi !== undefined ? hcLs()[14].n : x.n)}</div>`;
+}
+
+/* ---------- pola lanjutan (Bab 16 dan seterusnya, menuju A2) ---------- */
+const hcXUnit = i => ({ k: 'x:' + i, ti: hcL(...HC_AJX[i].t), ic: 'grammar', min: 5, xi: i });
+const hcXDone = i => { const c = hcS().ch[hcLs()[14].n]; return c && c['x:' + i] !== undefined; };
+const hcXNext = () => { const i = HC_AJX.findIndex((_, k) => !hcXDone(k)); return i < 0 ? null : hcXUnit(i); };
+function hcXCard() {
+  const n = hcLs()[14].n, d = HC_AJX.filter((_, i) => hcXDone(i)).length;
+  return `<section class="card glass hc-c"><div class="hc-hd"><h2>${hcL('Sesudah Bab 15: pola menuju A2', 'After Chapter 15: patterns towards A2')}</h2><b>${d}/${HC_AJX.length}</b></div><p class="small muted">${hcL('Pola Bab 16 dan yang sering muncul di kelas dan tes TOCFL.', 'Chapter 16 patterns and others common in class and TOCFL tests.')}</p><details class="hc-det"><summary>${hcL('Lihat daftarnya', 'Show the list')}</summary><div class="hc-us">${HC_AJX.map((A, i) => `<button class="hc-u${hcXDone(i) ? ' ok' : ''}" data-a="hcgo" data-v="x:${i}" data-n="${n}"><span class="n">${hcXDone(i) ? ICON('check') : i + 1}</span><span class="grow"><b>${hcMix(hcL(...A.t))}</b></span><i>5′</i></button>`).join('')}</div></details></section>`;
+}
 
 /* Cadangan boot — SELALU file terakhir (999-) supaya semua modul sudah terdefinisi sebelum boot().
    Normalnya peak.js (dimuat sesudah app.js) yang memanggil boot(); index.html menyetel XB_DEFER_BOOT.

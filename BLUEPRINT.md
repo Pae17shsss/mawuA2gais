@@ -936,3 +936,15 @@ Tambahkan `content-manifest.json` yang mencatat sumber dan lisensi tiap paket; b
 - **Mesin adaptif.** Penguasaan per kata/pola memakai Bayesian Knowledge Tracing (`S.hc.kc`), tempo (`hcPace`: ringkas/normal/pelan) dari 8 jawaban terakhir, dan `hcPlan` memilih kegiatan yang paling berguna sekarang. Butir yang salah masuk `S.hc.ch[n].re` dan diajarkan ulang dengan cara lain sebelum cek penguasaan.
 - **Tanya Hacimi.** Pencarian di perangkat atas seluruh isi app + aturan. Bukan model bahasa generatif: di luar bahan, jawabannya "tidak tahu".
 - **Aturan pemeriksa kalimat.** Tambahan pada `HC_ERR` wajib tetap 0 salah tuduh pada dialog buku (diuji di `tes.js`).
+
+---
+
+## Lampiran — V2.4 Cara mengajar Hacimi (`src/app/118`–`124`)
+
+- **Urutan satu pola** (`hcTeachGram`): situasi dan suara → tebak dari contoh (tidak dinilai) → inti + gambar/blok warna → jebakan khas penutur Indonesia → latihan → kalimat sendiri dengan bank kata → satu kalimat bawa pulang. Satu layar satu langkah.
+- **Naskah.** `HC_AJ['bab.pola']` untuk 99 pola buku (`118`–`120`) dan `HC_AJX` untuk 18 pola lanjutan menuju A2 (`121`). Kunci: `s` situasi, `e` contoh, `q` tebakan, `a` inti, `b` blok urutan, `v` gambar, `x` jebakan, `r` pemakaian di Taiwan, `m` pengingat, `y` tugas menulis + kata wajib.
+- **Bentuk huruf.** `HC_HZ[huruf] = [bagian, cerita]` (`122`), `~` menandai petunjuk bunyi. Ceritanya alat bantu mengingat, bukan asal-usul huruf. `HC_KEMBAR` = kelompok huruf yang sering tertukar. `hcFam` mengaitkan huruf baru dengan huruf yang sudah dipelajari.
+- **Kosakata pelengkap.** `HC_PLUS[bab]` (`123`): 10 kata A1–B1 per bab di luar buku, dua bagian bonus, tidak dihitung dalam progres bab.
+- **Salah pertama = petunjuk.** `hcPick` memberi petunjuk dan satu kesempatan lagi; penguasaan tetap dihitung dari jawaban pertama.
+- **Dasar pilihan ini.** Contoh dulu baru aturan (Cerezo dkk. 2016), satu langkah per layar dengan umpan balik (Kestin dkk. 2025), urutan salah yang khas penutur Indonesia (Mustika 2011), 了 dimulai dari akhir kalimat.
+- **Syarat perubahan.** Setiap naskah, contoh, dan aturan `HC_ERR` harus lolos uji "Hacimi" di `tes.js`: 0 kalimat benar dituduh salah.
