@@ -159,7 +159,7 @@ function hcTeachWords(n, L, u, out) {
       const nw = [...new Set([...v.hz].filter(isHan))].filter(c => !done.has(c) && !sh[c] && (HC_HZ[c] || charStory(c))); nw.forEach(c => done.add(c));
       const ys = v.y && v.y.length ? v.y : hcSylls(v.py), hs = [...v.hz]; nw.forEach((c, m) => { const y = ys.length === hs.length ? ys[hs.indexOf(c)] : ''; out.push(hcSay(() => `${hcKick('Ingat bentuknya', 'Remember the shape')}${hs.length > 1 ? `<div class="hc-inw hz">${hs.map(x => (x === c ? `<b>${x}</b>` : `<span>${x}</span>`)).join('')}</div>` : ''}${hcShape(c, { y, fam: 1 })}`, { ex: 'think', hz: [c], b: hcShapeB(a + j + m) })); }); if (nw.length) sq.push([v, nw[Math.floor(Math.random() * nw.length)]]);
     });
-    shuffle(g).forEach((v, j) => { const s = sq.find(x => x[0] === v); out.push(s && j < 2 ? hcQShape(n, v, s[1]) : hcQWord(n, v, hcKc('w:' + v.hz) < 0.45 ? (j % 2 && voiceOK() ? 'hear' : 'mean') : undefined)); });
+    shuffle(g).forEach((v, j) => { const s = sq.find(x => x[0] === v); out.push(s && j < 2 ? hcQShape(n, v, s[1]) : hcQWord(n, v, hcKc('w:' + v.hz) < 0.45 ? (j % 2 && hcVOK() ? 'hear' : 'mean') : undefined)); });
   }
   shuffle(V).slice(0, Math.min(HC.pc === 'pelan' ? 4 : 3, V.length)).forEach(v => out.push(hcQWord(n, v, v.ex && v.ex.zh.includes(v.hz) ? 'cloze' : 'hz')));
   const b = shuffle(V).map(v => v.ex && hcQBuild(n, v.ex.zh, v.ex.py, hcTr(v.ex), 'w:' + v.hz)).find(Boolean); if (b) out.push(b);

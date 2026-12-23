@@ -174,8 +174,8 @@ const hcMwOf = v => { const m = hcTr(v).match(/[（(]M\s*[:：]\s*([^)）]+)[)�
 function hcQWord(n, v, mode) {
   const L = KL(n); const kc = 'w:' + v.hz; const p = hcKc(kc); const pool = shuffle([...new Set([...hcSame(L, v), ...L.vocab.filter(x => x !== v)])]).filter(x => hcTr(x) !== hcTr(v) && x.hz !== v.hz);
   const near = [], dup = new Set([hcTr(v)]); [...pool.filter(x => x.hz.length === v.hz.length), ...pool].forEach(x => { if (near.length < 2 && !dup.has(hcTr(x)) && !near.some(y => y.hz === x.hz)) { near.push(x); dup.add(hcTr(x)); } });
-  if (!mode) mode = hcBias(v) || (p < 0.45 ? 'mean' : p < 0.7 ? (voiceOK() && Math.random() < 0.4 ? 'hear' : 'hz') : v.ex && v.ex.zh.includes(v.hz) ? 'cloze' : 'hz');
-  if (mode === 'cloze' && !(v.ex && v.ex.zh.includes(v.hz))) mode = 'hz';
+  if (!mode) mode = hcBias(v) || (p < 0.45 ? 'mean' : p < 0.7 ? (hcVOK() && Math.random() < 0.4 ? 'hear' : 'hz') : v.ex && v.ex.zh.includes(v.hz) ? 'cloze' : 'hz');
+  if (mode === 'cloze' && !(v.ex && v.ex.zh.includes(v.hz))) mode = 'hz'; if (mode === 'hear' && !hcCanSay(v.hz)) mode = 'mean';
   const o = shuffle([v, ...near]); const why = () => `<p><b class="hz">${esc(v.hz)}</b> (${esc(v.py)}) = ${esc(hcMn(v))}.</p>${v.ex ? hcSent(v.ex.zh, v.ex.py, hcTr(v.ex), { parse: 1, num: L.num, max: 1 }) : ''}`;
   const q = { t: 'q', kc, wi: v.wid, ty: { mean: 'mc_mean', hz: 'mc_hanzi', hear: 'listen', cloze: 'cloze' }[mode], a: o.indexOf(v), o, v, n, mode, why, say: v.hz };
   if (mode === 'mean') { q.ask = hcL('Apa arti kata ini?', 'What does this mean?'); q.big = `<span class="hz">${esc(v.hz)}</span>`; q.opts = o.map(x => esc(hcMn(x))); }
@@ -410,7 +410,7 @@ function hcReport() {
 /* ---------- suara, bibir, gerak ---------- */
 const hcSeq = zh => [...String(zh)].filter(isHan).map(c => { const b = finalOf(charBase(c) || 'a'); const v = b.replace(/[^aeiouü]/g, ''); return v.includes('a') ? 'a' : v.includes('o') ? 'o' : v.includes('ü') || v.includes('u') ? 'u' : v.includes('e') ? 'e' : 'i'; });
 function hcSpeak(zh, slow) {
-  const s = String(zh || '').trim(); if (!s) return; const rate = slow ? 0.55 : S.settings.rate || 0.85; const sq = hcSeq(s); const hv = HC.h3 && sq.length && HV.dur(s, rate); if (hv) HV.hook = ms => { if (HC.h3) HC.h3.talk((ms || sq.length * 235 / rate) + 80, sq); }; try { TTS.speak(s, rate); } catch (e) {} clearInterval(HC.tk); if (HC.h3 && sq.length) { if (!hv) HC.h3.talk(sq.length * 235 / rate + 150, sq); let seen = 0, k = 0; HC.tk = setInterval(() => { k++; const on = TTS.ok && speechSynthesis.speaking; if (on) seen = 1; if ((seen && !on) || k > 60) { clearInterval(HC.tk); if (seen && HC.h3) HC.h3.hush(); } }, 200); }
+  const s = String(zh || '').trim(); if (!s) return; const rate = slow ? 0.55 : S.settings.rate || 0.85; const sq = hcSeq(s); const hv = HC.h3 && sq.length && HV.dur(s, rate); if (hv) HV.hook(s, ms => { if (HC.h3) HC.h3.talk((ms || sq.length * 235 / rate) + 80, sq); }); try { TTS.speak(s, rate); } catch (e) {} clearInterval(HC.tk); if (HC.h3 && sq.length) { if (!hv) HC.h3.talk(sq.length * 235 / rate + 150, sq); let seen = 0, k = 0; HC.tk = setInterval(() => { k++; const on = TTS.ok && speechSynthesis.speaking; if (on) seen = 1; if ((seen && !on) || k > 60) { clearInterval(HC.tk); if (seen && HC.h3) HC.h3.hush(); } }, 200); }
 }
 const hcGest = g => { if (HC.h3) HC.h3.gest(g); };
 function hcMount() {

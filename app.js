@@ -9666,7 +9666,7 @@ setTimeout(() => { const f = () => { try { loadCtx(); } catch (e) {} }; if ('req
 /* ========== KELAS · 華語準備級課程(一) L1–6 + 當代中文課程 第一冊 L6–16 — Xiǎobù Kelas V0.2 ==========
    Materi diambil dari PDF kelas: kosakata (inti + tambahan), dialog, grammar, latihan.
    Semua kata lesson memakai mesin yang sama (SRS, suara, arcade), tapi arti & pengecoh diambil dari lesson. */
-const KLS_VER = 'V2.5';
+const KLS_VER = 'V2.5.1';
 ICON_PATHS.class = '<path d="M3 8.2 12 4l9 4.2-9 4.2z"/><path d="M6.6 10v4.6c0 1.6 2.4 3 5.4 3s5.4-1.4 5.4-3V10"/><path d="M21 8.2v5.4"/>';
 ICON_PATHS.cards = '<rect x="3.2" y="6.4" width="12.4" height="14" rx="2.2"/><path d="M8.4 6.4V5a1.8 1.8 0 0 1 1.8-1.8h8.6A1.8 1.8 0 0 1 20.6 5v11.2a1.8 1.8 0 0 1-1.8 1.8h-3.2"/>';
 ICON_PATHS.mic = '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.6 11a6.4 6.4 0 0 0 12.8 0M12 17.4V21M8.6 21h6.8"/>';
@@ -22808,7 +22808,7 @@ if (typeof VOICE !== 'undefined' && typeof VOICE.pitch === 'function') {
 const B1_PITCH = { A: 1, B: 0.82, C: 1.18, D: 0.92 };
 function b1Speak(text, o = {}) {
   const done = () => { CVP.on = 0; if (o.onend) o.onend(); };
-  CVP.on = 1; CVP.pitch = o.pitch || 1;
+  CVP.on = 1; CVP.pitch = o.pitch || 1; CVP.who = o.who || '';
   try {
     if (TTS.cloud && TTS.cloud.enabled() && !TTS.cloud.down()) {
       TTS.stop(); TTS.cloud.play(String(text), o.rate).then(done, () => TTS.speakWith(TTS.voice, text, o.rate, done)); return;
@@ -24352,7 +24352,7 @@ function pbSay(text, o = {}) {
   const done = ok => { if (fin) return; fin = true; clearTimeout(wd); pbTick(Math.min(60, (Date.now() - t0) / 1000)); if (run === PB.run && o.onend) o.onend(ok !== false); };
   const wd = setTimeout(() => done(true), 3000 + txt.length * 480 / (o.rate || 1));
   const voice = o.voice || PB_VOICE.N; const h = pbHash(voice + '|' + txt);
-  const fallback = () => b1Speak(txt, { pitch: o.pitch || 1, rate: (S.settings.rate || 0.85) * (o.rate || 1), onend: () => done(true) });
+  const fallback = () => b1Speak(txt, { pitch: o.pitch || 1, who: o.who, rate: (S.settings.rate || 0.85) * (o.rate || 1), onend: () => done(true) });
   if (window.XB_PAKET_AU && XB_PAKET_AU[h]) {
     try {
       const a = new Audio('audio/pk/' + h + '.mp3'); PB.au = a; a.playbackRate = o.rate || 1;
@@ -24366,7 +24366,7 @@ function pbSay(text, o = {}) {
 const pbHasNeural = () => !!(window.XB_PAKET_AU && Object.keys(XB_PAKET_AU).length);
 function pbSayLine(p, k, o = {}) {
   const l = p.lines[k]; if (!l) return;
-  pbSay(l.zh, Object.assign({ voice: pbVoiceOf(p, l.sp), pitch: B1_PITCH[l.sp] || 1 }, o));
+  pbSay(l.zh, Object.assign({ voice: pbVoiceOf(p, l.sp), pitch: B1_PITCH[l.sp] || 1, who: p.cast && p.cast[l.sp] && p.cast[l.sp].g === 'M' ? 'M' : 'F' }, o));
 }
 /* putar baris berurutan; onLine(k) untuk sorotan, gap = jeda antar-baris (ms) */
 function pbPlaySeq(p, from, opts = {}) {
@@ -26176,8 +26176,8 @@ const hcMwOf = v => { const m = hcTr(v).match(/[（(]M\s*[:：]\s*([^)）]+)[)�
 function hcQWord(n, v, mode) {
   const L = KL(n); const kc = 'w:' + v.hz; const p = hcKc(kc); const pool = shuffle([...new Set([...hcSame(L, v), ...L.vocab.filter(x => x !== v)])]).filter(x => hcTr(x) !== hcTr(v) && x.hz !== v.hz);
   const near = [], dup = new Set([hcTr(v)]); [...pool.filter(x => x.hz.length === v.hz.length), ...pool].forEach(x => { if (near.length < 2 && !dup.has(hcTr(x)) && !near.some(y => y.hz === x.hz)) { near.push(x); dup.add(hcTr(x)); } });
-  if (!mode) mode = hcBias(v) || (p < 0.45 ? 'mean' : p < 0.7 ? (voiceOK() && Math.random() < 0.4 ? 'hear' : 'hz') : v.ex && v.ex.zh.includes(v.hz) ? 'cloze' : 'hz');
-  if (mode === 'cloze' && !(v.ex && v.ex.zh.includes(v.hz))) mode = 'hz';
+  if (!mode) mode = hcBias(v) || (p < 0.45 ? 'mean' : p < 0.7 ? (hcVOK() && Math.random() < 0.4 ? 'hear' : 'hz') : v.ex && v.ex.zh.includes(v.hz) ? 'cloze' : 'hz');
+  if (mode === 'cloze' && !(v.ex && v.ex.zh.includes(v.hz))) mode = 'hz'; if (mode === 'hear' && !hcCanSay(v.hz)) mode = 'mean';
   const o = shuffle([v, ...near]); const why = () => `<p><b class="hz">${esc(v.hz)}</b> (${esc(v.py)}) = ${esc(hcMn(v))}.</p>${v.ex ? hcSent(v.ex.zh, v.ex.py, hcTr(v.ex), { parse: 1, num: L.num, max: 1 }) : ''}`;
   const q = { t: 'q', kc, wi: v.wid, ty: { mean: 'mc_mean', hz: 'mc_hanzi', hear: 'listen', cloze: 'cloze' }[mode], a: o.indexOf(v), o, v, n, mode, why, say: v.hz };
   if (mode === 'mean') { q.ask = hcL('Apa arti kata ini?', 'What does this mean?'); q.big = `<span class="hz">${esc(v.hz)}</span>`; q.opts = o.map(x => esc(hcMn(x))); }
@@ -26412,7 +26412,7 @@ function hcReport() {
 /* ---------- suara, bibir, gerak ---------- */
 const hcSeq = zh => [...String(zh)].filter(isHan).map(c => { const b = finalOf(charBase(c) || 'a'); const v = b.replace(/[^aeiouü]/g, ''); return v.includes('a') ? 'a' : v.includes('o') ? 'o' : v.includes('ü') || v.includes('u') ? 'u' : v.includes('e') ? 'e' : 'i'; });
 function hcSpeak(zh, slow) {
-  const s = String(zh || '').trim(); if (!s) return; const rate = slow ? 0.55 : S.settings.rate || 0.85; const sq = hcSeq(s); const hv = HC.h3 && sq.length && HV.dur(s, rate); if (hv) HV.hook = ms => { if (HC.h3) HC.h3.talk((ms || sq.length * 235 / rate) + 80, sq); }; try { TTS.speak(s, rate); } catch (e) {} clearInterval(HC.tk); if (HC.h3 && sq.length) { if (!hv) HC.h3.talk(sq.length * 235 / rate + 150, sq); let seen = 0, k = 0; HC.tk = setInterval(() => { k++; const on = TTS.ok && speechSynthesis.speaking; if (on) seen = 1; if ((seen && !on) || k > 60) { clearInterval(HC.tk); if (seen && HC.h3) HC.h3.hush(); } }, 200); }
+  const s = String(zh || '').trim(); if (!s) return; const rate = slow ? 0.55 : S.settings.rate || 0.85; const sq = hcSeq(s); const hv = HC.h3 && sq.length && HV.dur(s, rate); if (hv) HV.hook(s, ms => { if (HC.h3) HC.h3.talk((ms || sq.length * 235 / rate) + 80, sq); }); try { TTS.speak(s, rate); } catch (e) {} clearInterval(HC.tk); if (HC.h3 && sq.length) { if (!hv) HC.h3.talk(sq.length * 235 / rate + 150, sq); let seen = 0, k = 0; HC.tk = setInterval(() => { k++; const on = TTS.ok && speechSynthesis.speaking; if (on) seen = 1; if ((seen && !on) || k > 60) { clearInterval(HC.tk); if (seen && HC.h3) HC.h3.hush(); } }, 200); }
 }
 const hcGest = g => { if (HC.h3) HC.h3.gest(g); };
 function hcMount() {
@@ -28461,7 +28461,7 @@ function hcTeachWords(n, L, u, out) {
       const nw = [...new Set([...v.hz].filter(isHan))].filter(c => !done.has(c) && !sh[c] && (HC_HZ[c] || charStory(c))); nw.forEach(c => done.add(c));
       const ys = v.y && v.y.length ? v.y : hcSylls(v.py), hs = [...v.hz]; nw.forEach((c, m) => { const y = ys.length === hs.length ? ys[hs.indexOf(c)] : ''; out.push(hcSay(() => `${hcKick('Ingat bentuknya', 'Remember the shape')}${hs.length > 1 ? `<div class="hc-inw hz">${hs.map(x => (x === c ? `<b>${x}</b>` : `<span>${x}</span>`)).join('')}</div>` : ''}${hcShape(c, { y, fam: 1 })}`, { ex: 'think', hz: [c], b: hcShapeB(a + j + m) })); }); if (nw.length) sq.push([v, nw[Math.floor(Math.random() * nw.length)]]);
     });
-    shuffle(g).forEach((v, j) => { const s = sq.find(x => x[0] === v); out.push(s && j < 2 ? hcQShape(n, v, s[1]) : hcQWord(n, v, hcKc('w:' + v.hz) < 0.45 ? (j % 2 && voiceOK() ? 'hear' : 'mean') : undefined)); });
+    shuffle(g).forEach((v, j) => { const s = sq.find(x => x[0] === v); out.push(s && j < 2 ? hcQShape(n, v, s[1]) : hcQWord(n, v, hcKc('w:' + v.hz) < 0.45 ? (j % 2 && hcVOK() ? 'hear' : 'mean') : undefined)); });
   }
   shuffle(V).slice(0, Math.min(HC.pc === 'pelan' ? 4 : 3, V.length)).forEach(v => out.push(hcQWord(n, v, v.ex && v.ex.zh.includes(v.hz) ? 'cloze' : 'hz')));
   const b = shuffle(V).map(v => v.ex && hcQBuild(n, v.ex.zh, v.ex.py, hcTr(v.ex), 'w:' + v.hz)).find(Boolean); if (b) out.push(b);
@@ -29541,7 +29541,7 @@ function hcTBuild(n, L, u, out) {
     R.q.forEach(q => out.push(hcTQ(n, T, q, 'r')));
     out.push(hcSay(`<h3>${hcL('Bacaan lengkap', 'The full text')}</h3><div class="hc-sent">${hcSpk(R.zh)}<div class="hc-zh">${hcRuby(R.zh, hcPyOf(R.zh))}</div></div><p class="hc-tr2">${esc(hcL(R.id, R.en))}</p><p class="hc-note">${hcL('Kata tema ini yang muncul', 'Theme words used')}: ${L.vocab.filter(v => R.zh.includes(v.hz)).map(v => `<span class="hz">${esc(v.hz)}</span>`).join('、')}</p>`, { ex: 'joy', say: '', b: hcL('Dengarkan sambil menunjuk huruf dengan jari.', 'Listen while pointing at each character.') }));
   } else {
-    const wk = shuffle(L.vocab).sort((a, b) => hcKc('w:' + a.hz) - hcKc('w:' + b.hz)).slice(0, 5).map((v, k) => hcQWord(n, v, k % 2 && v.ex.zh.includes(v.hz) ? 'cloze' : k === 2 && voiceOK() ? 'hear' : 'hz'));
+    const wk = shuffle(L.vocab).sort((a, b) => hcKc('w:' + a.hz) - hcKc('w:' + b.hz)).slice(0, 5).map((v, k) => hcQWord(n, v, k % 2 && v.ex.zh.includes(v.hz) ? 'cloze' : k === 2 && hcVOK() ? 'hear' : 'hz'));
     const gx = T.p !== null && T.p !== undefined ? hcQTrap(0, 0, HC_AJX[T.p], 'x:' + T.p) : null; const bd = shuffle(L.vocab).map(v => hcQBuild(n, v.ex.zh, v.ex.py, hcTr(v.ex), 'w:' + v.hz)).find(Boolean);
     out.push(hcSay(`<p>${hcL('Campuran kata, bacaan, dan percakapan dari tema ini. Nilai 80 ke atas berarti tema ini selesai.', 'A mix of words, reading, and listening. 80 or more completes this theme.')}</p>`, { ex: 'joy', b: hcL('Saatnya buktikan!', 'Time to prove it!') }));
     out.push(...[wk[0], hcTQ(n, T, shuffle(T.r.q)[0], 'r'), wk[1], gx, wk[2], bd, hcTQ(n, T, T.d.q[0], 'd'), wk[3], wk[4]].filter(Boolean));
@@ -29618,7 +29618,7 @@ function hcMakeRev(n, L, u, out) {
   const known = shuffle(Object.keys(S.cards).map(Number).filter(i => W[i] && !ids.includes(i))).slice(0, 24); L.vocab = [...ids, ...known].map(i => hcVW(i)); if (L.vocab.length < 6) L.vocab.push(...hcLs()[0].vocab.slice(0, 12)); const V = L.vocab.slice(0, ids.length).map(hcWithEx);
   if (!V.length) { out.push(hcSay(`<p>${hcL('Belum ada kata yang perlu diulang. Belajar hal baru saja dulu.', 'Nothing to review yet. Learn something new first.')}</p>`, { ex: 'joy' })); return; }
   out.push(hcSay(`${hcKick('Mulai pudar', 'Starting to fade')}<div class="hc-chips">${V.slice(0, 14).map(v => `<span class="hz">${esc(v.hz)}</span>`).join('')}${V.length > 14 ? `<span>+${V.length - 14}</span>` : ''}</div><p>${hcL('Yang paling mendekati lupa kutanyakan duluan. Mengingat sendiri jauh lebih kuat daripada membaca ulang.', 'I’ll start with what you’re closest to forgetting. Recalling beats rereading.')}</p>`, { ex: 'happy', b: hcL('Pemanasan: panggil lagi ingatanmu.', 'Warm-up: call your memory back.') }));
-  V.forEach((v, k) => { const r = recallProb(v.wid, now); const modes = r < 0.6 ? ['mean', 'hear'] : ['hz', 'cloze', 'hear', 'mean']; let m = modes[k % modes.length]; if (m === 'hear' && !voiceOK()) m = 'mean'; out.push(hcQWord(n, v, m)); });
+  V.forEach((v, k) => { const r = recallProb(v.wid, now); const modes = r < 0.6 ? ['mean', 'hear'] : ['hz', 'cloze', 'hear', 'mean']; let m = modes[k % modes.length]; if (m === 'hear' && !hcVOK()) m = 'mean'; out.push(hcQWord(n, v, m)); });
   const b = shuffle(V.filter(v => v.ex)).map(v => hcQBuild(n, v.ex.zh, v.ex.py, hcTr(v.ex), 'w:' + v.hz)).find(Boolean); if (b) out.push(b);
 }
 
@@ -29650,8 +29650,8 @@ function hcStepDone(n, k, est, ms) {
 const HC_TPN = 18;                                                                                  // 1–15 bab, 16 kata A1, 17 kata A2, 18 pola A2
 function hcTpItems(lv) {
   const out = []; const mc = (n, v, mode) => { const q = hcQWord(n, v, mode); return { ask: q.ask, big: q.big, bigc: q.bigc, opts: q.opts, a: q.a, kc: q.kc, auto: q.auto, ty: mode === 'hear' ? 'listen' : 'mc_mean' }; };
-  if (lv <= 15) { const L = hcLs().find(x => x.num === lv); const c = shuffle(L.vocab.filter(v => [...v.hz].length > 1 && !/專有|PN/.test(v.pos || ''))).slice(0, 3); out.push(mc(L.n, c[0], 'mean'), mc(L.n, c[1], voiceOK() ? 'hear' : 'mean'), mc(L.n, c[2], 'hz')); const gi = Math.floor(Math.random() * L.grammar.length), q = hcQTrap(L.n, gi); if (q) out.push({ ask: q.ask, big: q.big, bigc: q.bigc, opts: q.opts, a: q.a, kc: q.kc, col: 1, ty: 'cloze' }); }
-  else if (lv < 18) { const ws = shuffle(HC_TM.flatMap(T => KLM[HC_TN + T.id].vocab.filter(v => (lv === 16 ? W[v.wid].l <= 2 && W[v.wid].l > 0 : W[v.wid].l === 3)).map(v => [HC_TN + T.id, v]))).slice(0, 4); ws.forEach(([n, v], k) => out.push(mc(n, v, k === 1 && voiceOK() ? 'hear' : k === 2 ? 'cloze' : 'mean'))); }
+  if (lv <= 15) { const L = hcLs().find(x => x.num === lv); const c = shuffle(L.vocab.filter(v => [...v.hz].length > 1 && !/專有|PN/.test(v.pos || ''))).slice(0, 3); out.push(mc(L.n, c[0], 'mean'), mc(L.n, c[1], hcVOK() ? 'hear' : 'mean'), mc(L.n, c[2], 'hz')); const gi = Math.floor(Math.random() * L.grammar.length), q = hcQTrap(L.n, gi); if (q) out.push({ ask: q.ask, big: q.big, bigc: q.bigc, opts: q.opts, a: q.a, kc: q.kc, col: 1, ty: 'cloze' }); }
+  else if (lv < 18) { const ws = shuffle(HC_TM.flatMap(T => KLM[HC_TN + T.id].vocab.filter(v => (lv === 16 ? W[v.wid].l <= 2 && W[v.wid].l > 0 : W[v.wid].l === 3)).map(v => [HC_TN + T.id, v]))).slice(0, 4); ws.forEach(([n, v], k) => out.push(mc(n, v, k === 1 && hcVOK() ? 'hear' : k === 2 ? 'cloze' : 'mean'))); }
   else shuffle(HC_AJX.map((A, i) => i)).slice(0, 4).forEach(i => { const q = hcQTrap(0, 0, HC_AJX[i], 'x:' + i); if (q) out.push({ ask: q.ask, big: q.big, bigc: q.bigc, opts: q.opts, a: q.a, kc: q.kc, col: 1, ty: 'cloze' }); });
   return out;
 }
@@ -29742,21 +29742,22 @@ const HC_SK = { dengar: ['Mendengar', 'Listening', 'headphone'], baca: ['Membaca
 const HC_SKT = { listen: 'dengar', lq: 'dengar', lfill: 'dengar', lmean: 'dengar', rd: 'baca', mc_mean: 'arti', hz: 'arti', recall: 'arti', mc_hanzi: 'bentuk', part: 'bentuk', combine: 'bentuk', write: 'bentuk', tone: 'nada', tonepair: 'nada', type: 'nada', build: 'susun', cloze: 'pakai' };
 /* keluarga pola: nomor "bab.urutan" dan x = pola menuju A2 */
 const HC_FAM = {
-  waktu: ['Letak waktu', 'Placing time', 'Waktu selalu disebut sebelum kata kerja, biasanya tepat setelah pelaku.', 'Time always comes before the verb, usually right after the subject.', '2.0 2.1 9.1 12.1 12.2 12.3 12.9 13.4 13.5 14.0 14.1 14.2'],
+  waktu: ['Letak waktu', 'Placing time', 'Kapan (jam, hari, saat) disebut sebelum kata kerja, biasanya tepat setelah pelaku.', 'When (clock time, day, moment) comes before the verb, usually right after the subject.', '2.0 2.1 9.1 12.1 12.2 12.3 12.9'],
+  lama: ['Lama waktu', 'Duration', 'Berapa lama ditaruh SESUDAH kata kerja: 我睡了八個小時. Kebalikannya jam dan hari, yang ditaruh sebelum kata kerja.', 'How long goes AFTER the verb: 我睡了八個小時. Clock times and days go before it.', '13.4 13.5 14.0 14.1 14.2 14.3 14.4 14.5'],
   tempat: ['Letak tempat', 'Placing location', '在 + tempat ditaruh sebelum kegiatannya. Keberadaan memakai 在, ada-tidaknya benda memakai 有.', '在 + place goes before the activity. 在 locates, 有 states existence.', '5.0 5.1 5.3 5.4 7.0 13.1 x0'],
-  tanya: ['Membuat pertanyaan', 'Asking questions', 'Kata tanya ditaruh di tempat jawabannya. Kalau sudah ada kata tanya, 嗎 tidak dipakai.', 'The question word sits where the answer goes. With one, drop 嗎.', '1.2 1.3 2.5 8.2'],
-  dasar: ['Kalimat dasar', 'Basic sentences', 'Benda memakai 是, sifat memakai 很. Keduanya jarang bertemu.', 'Nouns use 是, adjectives use 很. They rarely meet.', '1.0 1.1 1.4 2.2 3.6 4.0 4.1 7.3'],
+  tanya: ['Membuat pertanyaan', 'Asking questions', 'Satu pertanyaan cukup satu penanda: kata tanya, 嗎, atau bentuk A不A. Jangan dipakai bersamaan.', 'One question needs one marker: a question word, 嗎, or A不A. Never combine them.', '1.2 1.3 2.5 8.2'],
+  dasar: ['Kalimat dasar', 'Basic sentences', 'Pelaku + kata kerja + objek. Benda memakai 是, sifat memakai 很, dan keduanya jarang bertemu.', 'Subject + verb + object. Nouns use 是, adjectives use 很, and they rarely meet.', '1.0 1.1 1.4 2.2 3.1 3.6 4.0 4.1 7.3'],
   de: ['Penjelas dengan 的', 'Describing with 的', 'Penjelas ditaruh di depan 的, bendanya di belakang. Kebalikan dari bahasa Indonesia.', 'The description goes before 的 and the noun after it.', '2.3 3.3 3.4 3.5 10.1 10.2 10.3'],
   ukur: ['Kata bantu bilangan', 'Measure words', 'Angka dan 這/那 tidak menempel langsung ke benda. Selalu ada kata bantu di tengah.', 'Numbers and 這/那 never touch the noun; a measure word sits between.', '3.0 3.2 4.3 4.4 4.5'],
   bantu: ['Bisa, boleh, harus', 'Can, may, must', '會 karena belajar, 能 karena keadaan, 可以 karena boleh. Letaknya sebelum kata kerja.', '會 from learning, 能 from circumstances, 可以 from permission. All before the verb.', '2.4 6.0 6.6 6.7 9.3 9.4 9.5 10.5 x16'],
   de2: ['Menilai dengan 得', 'Rating with 得', 'Kata kerja + 得 + penilaian. Kalau ada objek, kata kerjanya disebut dua kali.', 'Verb + 得 + rating. With an object, say the verb twice.', '6.1 6.2 6.3 6.4 x7'],
   banding: ['Membandingkan', 'Comparing', 'A 比 B + sifat. Kata 很 tidak ikut, selisihnya di belakang.', 'A 比 B + adjective. No 很; the difference comes last.', '9.6 14.6 14.7 15.0 15.1 x1 x2 x9'],
-  le: ['Pemakaian 了', 'Using 了', '了 menandai kejadian selesai atau keadaan berubah, bukan sekadar masa lalu.', '了 marks completion or a change, not simply the past.', '7.2 8.4 11.0 11.1 11.2 11.3 12.8 13.3 14.3 14.4 14.5 x4'],
-  depan: ['Kata depan sebelum kerja', 'Phrases before the verb', '跟, 給, 從, 離, 對 + orang/tempat ditaruh sebelum kata kerja.', '跟, 給, 從, 離, 對 + person/place go before the verb.', '3.1 7.1 10.0 11.8 12.0 12.4 12.5 12.6'],
+  le: ['Pemakaian 了', 'Using 了', '了 menandai kejadian selesai atau keadaan berubah, bukan sekadar masa lalu. Kalau pakai 沒, 了 dibuang.', '了 marks completion or a change, not simply the past. With 沒, drop 了.', '7.2 8.4 11.0 11.1 11.2 11.3 12.8 13.3 x4'],
+  depan: ['Kata depan sebelum kerja', 'Phrases before the verb', '跟, 給, 用, 對 + orang atau benda ditaruh sebelum kata kerja, begitu juga cara bepergian: 坐捷運去.', '跟, 給, 用, 對 + person or thing go before the verb, and so does the way you travel: 坐捷運去.', '7.1 10.0 11.8 12.0 12.4 12.5 12.6'],
   hubung: ['Menyambung dua kalimat', 'Linking sentences', 'Pasangan kata sambung dipakai dua-duanya: 因為…所以…, 雖然…但是….', 'Chinese connectors come in pairs: 因為…所以…, 雖然…但是….', '7.4 8.1 9.2 10.6 11.5 11.6 11.7 13.2 15.2 x3 x8 x10 x11 x14 x15'],
-  aspek: ['Sedang, pernah, masih', 'Ongoing, ever, still', '在 sebelum kata kerja = sedang, 過 sesudahnya = pernah, 著 = keadaan bertahan.', '在 before the verb = ongoing, 過 after = ever, 著 = lasting state.', '8.3 9.0 11.4 12.7 13.0 15.3 15.4 x12 x17'],
+  aspek: ['Sedang, pernah, dan penekanan', 'Ongoing, ever, and emphasis', '在 sebelum kata kerja = sedang, 過 sesudahnya = pernah, 著 = keadaan bertahan. Kata kerja diulang = coba sebentar.', '在 before the verb = ongoing, 過 after = ever, 著 = lasting state. A doubled verb = a quick try.', '8.3 9.0 11.4 12.7 13.0 15.3 15.4 x12 x17'],
   babei: ['把, 被, dan hasil', '把, 被, and results', '把 menaruh benda sebelum kata kerja, dan sesudah kata kerja harus ada hasilnya.', '把 moves the object before the verb, and the verb needs a result after it.', 'x5 x6 x13'],
-  nuansa: ['Kata kecil penunjuk sikap', 'Small attitude words', '就, 才, 都, 也, 還 ditaruh tepat sebelum kata kerja.', '就, 才, 都, 也, 還 go right before the verb.', '4.2 5.2 6.5 8.0 10.4']
+  nuansa: ['Terlalu, agak, dan saran', 'Too, a bit, and suggestions', '太…了 = terlalu atau banget, 有一點 = agak (biasanya kurang enak), 吧 = ajakan, 多/少 sebelum kata kerja = saran.', '太…了 = too or really, 有一點 = a bit (usually negative), 吧 = suggestion, 多/少 before the verb = advice.', '4.2 5.2 6.5 8.0 10.4']
 };
 const HC_FAMK = (() => { const m = {}; Object.keys(HC_FAM).forEach(f => HC_FAM[f][4].split(' ').forEach(k => { m[k] = f; })); return m; })();
 const hcFamOf = kc => { const p = String(kc).split(':'); return p[0] === 'x' ? HC_FAMK['x' + p[1]] : p[0] === 'g' && KL(+p[1]) ? HC_FAMK[KL(+p[1]).num + '.' + p[2]] : undefined; };
@@ -29839,7 +29840,7 @@ function hcErTip() { const e = Object.entries(hcS().er || {}).filter(([i, r]) =>
 
 /* ---------- mengubah pelajaran ---------- */
 /* jenis soal kata mengikuti titik lemah: telinga → dengar, bentuk → pilih hanzi */
-function hcBias(v) { const d = hcSkAcc('dengar'), b = hcSkAcc('bentuk'); if (voiceOK() && d !== null && d < 0.74 && Math.random() < 0.5) return 'hear'; if (b !== null && b < 0.74 && Math.random() < 0.4) return 'hz'; return null; }
+function hcBias(v) { const d = hcSkAcc('dengar'), b = hcSkAcc('bentuk'); if (hcVOK() && d !== null && d < 0.74 && Math.random() < 0.5) return 'hear'; if (b !== null && b < 0.74 && Math.random() < 0.4) return 'hz'; return null; }
 const hcKnown = (f, max = 400) => { const o = [], s = new Set(); Object.keys(S.cards).forEach(i => { const w = W[i]; if (w && +i < HC_OFF && !s.has(w.s)) { s.add(w.s); o.push(hcVW(+i)); } }); if (o.length < 40) hcLs().slice(0, 3).forEach(L => L.vocab.forEach(v => { if (!s.has(v.hz)) { s.add(v.hz); o.push(v); } })); return (f ? o.filter(f) : o).slice(-max); };
 const hcTG = (t, on) => `<span class="hc-tg t${t}">${hcToneSvg(t)}<b>${hcL('Nada', 'Tone')} ${t}</b><small>${esc(hcTr(hcTone[t]))}</small></span>`;
 /* dengar satu kata → pilih kontur nadanya */
@@ -29860,7 +29861,7 @@ function hcQPair(a, b) { const x = hcVocOf(a), y = hcVocOf(b); if (!x || !y) ret
 /* satu-dua soal titik lemah diselipkan ke pelajaran biasa, memakai kata pelajaran itu kalau bisa */
 function hcTune(n, u, bs) {
   const L = KL(n); if (L.course === 'x' || u.k === 'cek' || u.k === 're' || u.k === 'buka' || bs.length < 9) return bs; const D = hcDiag().filter(d => !d.cool && d.unit && d.conf > 0).slice(0, 2); if (!D.length) return bs; const lv = u.vi ? u.vi.map(i => hcWithEx(L.vocab[i])) : [], out = [];
-  D.forEach(d => { const [, k, p] = d.unit.split(':'); let q = null; if (k === 'nada' && voiceOK()) { const [a, b] = p.split('-').map(Number), has = v => { const ts = (v.y || []).map(toneOfPy); return ts.includes(a) !== ts.includes(b); }, v = shuffle(lv.filter(has))[0] || shuffle(hcKnown(has))[0]; q = v && hcQTone(v, a, b); } else if (k === 'bunyi' && voiceOK()) { const m = hcMinPairs(x => x.k === 'bunyi' && x.p === p)[0]; q = m && hcQDuo(m[0], m[1], 'dengar', esc(hcL(...HC_BPR[p]))); } else if (k === 'bentuk') { const c = shuffle(hcPairs('bentuk').slice(0, 4))[0]; q = c && hcQPair(...c[0].split('|')); } else if (k === 'dengar' && voiceOK()) { const pool = hcSentPool(), v = shuffle(lv.filter(x => x.ex && [...x.ex.zh].length < 16))[0]; const e = v ? [v, v.ex] : shuffle(pool)[0]; q = e && hcQHearS(e[0], e[1], pool); } else if (k === 'susun') { const e = shuffle(hcSentPool()).slice(0, 12).map(x => hcQBuild(n, x[1].zh, x[1].py, hcTr(x[1]), 'w:' + x[0].hz)).find(Boolean); q = e; } else if (k === 'pola') q = hcFamQs(p, 1)[0]; else if (k === 'arti') { const v = shuffle(hcLeech().slice(0, 6))[0]; q = v && Object.assign(hcQWordX(v), {}); } if (q) out.push(Object.assign(q, { fk: 1 })); });
+  D.forEach(d => { const [, k, p] = d.unit.split(':'); let q = null; if (k === 'nada' && hcVOK()) { const [a, b] = p.split('-').map(Number), has = v => { const ts = (v.y || []).map(toneOfPy); return ts.includes(a) !== ts.includes(b); }, v = shuffle(lv.filter(has))[0] || shuffle(hcKnown(has))[0]; q = v && hcQTone(v, a, b); } else if (k === 'bunyi' && hcVOK()) { const m = hcMinPairs(x => x.k === 'bunyi' && x.p === p)[0]; q = m && hcQDuo(m[0], m[1], 'dengar', esc(hcL(...HC_BPR[p]))); } else if (k === 'bentuk') { const c = shuffle(hcPairs('bentuk').slice(0, 4))[0]; q = c && hcQPair(...c[0].split('|')); } else if (k === 'dengar' && hcVOK()) { const pool = hcSentPool(), v = shuffle(lv.filter(x => x.ex && [...x.ex.zh].length < 16))[0]; const e = v ? [v, v.ex] : shuffle(pool)[0]; q = e && hcQHearS(e[0], e[1], pool); } else if (k === 'susun') { const e = shuffle(hcSentPool()).slice(0, 12).map(x => hcQBuild(n, x[1].zh, x[1].py, hcTr(x[1]), 'w:' + x[0].hz)).find(Boolean); q = e; } else if (k === 'pola') q = hcFamQs(p, 1)[0]; else if (k === 'arti') { const v = shuffle(hcLeech().slice(0, 6))[0]; q = v && Object.assign(hcQWordX(v), {}); } if (q) out.push(Object.assign(q, { fk: 1 })); });
   if (!out.length) return bs; const at = bs.map((b, i) => (b.t !== 'say' && !b.guess && i > 2 ? i : -1)).filter(i => i >= 0 && i < bs.length - 1); if (!at.length) return bs; const r = bs.slice(); out.map((q, i) => [at[Math.floor(at.length * (i + 1) / (out.length + 1))], q]).sort((a, b) => b[0] - a[0]).forEach(([i, q]) => r.splice(i + 1, 0, q)); return r;
 }
 /* soal kata di luar pelajaran yang sedang dibuka: pengecohnya diambil dari kata yang sudah dikenal */
@@ -29883,12 +29884,12 @@ function hcMkTone(p, out) {
   const [a, b] = p.split('-').map(Number), T = HC_TPR[p], prs = hcMinPairs(d => d.k === 'nada' && [d.a, d.b].sort().join('-') === p), w = prs[0];
   out.push(hcSay(`${hcKick('Dua nada ini', 'These two tones')}<div class="hc-tgs">${hcTG(a)}${hcTG(b)}</div><p class="hc-core">${hcEm(hcL(...T))}</p>`, { ex: 'think', g: 'point', b: hcL('Ikuti garisnya dengan jari sambil mendengar.', 'Trace the line with your finger as you listen.') }));
   if (w) out.push(hcSay(`${hcKick('Dengar bedanya', 'Hear the difference')}<div class="hc-two">${w.map(v => `<div class="hc-word"><div class="hc-big hz sm">${esc(v.hz)}</div><div class="hc-wpy"><span class="py t${toneOfPy(v.y[0])}">${esc(v.py)}</span> ${hcSpk(v.hz)}</div><div class="hc-mean">${esc(hcTr(v))}</div></div>`).join('')}</div>`, { ex: 'happy', say: w[0].hz, b: hcL('Ketuk bergantian, tiga kali.', 'Tap back and forth, three times.') }));
-  const V = shuffle(hcKnown(v => { const ts = (v.y || []).map(toneOfPy); return v.y && v.y.length <= 2 && ts.includes(a) !== ts.includes(b); })); const Q = [...prs.slice(0, 4).map(x => hcQDuo(x[0], x[1], 'nada', hcEm(hcL(...T)))), ...V.slice(0, 4).map(v => hcQTone(v, a, b))].filter(Boolean); if (voiceOK()) out.push(...shuffle(Q)); else out.push(hcSay(`<p>${hcL('Suara Mandarin belum ada di perangkat ini, jadi kita latih lewat pinyin dulu.', 'No Mandarin voice on this device, so we practise with pinyin.')}</p>`));
+  const V = shuffle(hcKnown(v => { const ts = (v.y || []).map(toneOfPy); return v.y && v.y.length <= 2 && ts.includes(a) !== ts.includes(b); })); const Q = [...prs.slice(0, 4).map(x => hcQDuo(x[0], x[1], 'nada', hcEm(hcL(...T)))), ...V.slice(0, 4).map(v => hcQTone(v, a, b))].filter(Boolean); if (hcVOK()) out.push(...shuffle(Q)); else out.push(hcSay(`<p>${hcL('Suara Mandarin belum ada di perangkat ini, jadi kita latih lewat pinyin dulu.', 'No Mandarin voice on this device, so we practise with pinyin.')}</p>`));
   prs.slice(0, 2).forEach(x => { const v = x[Math.random() < 0.5 ? 0 : 1]; if (v.ex) out.push({ t: 'speak', zh: v.ex.zh, py: v.ex.py, tr: hcTr(v.ex), kc: 'w:' + v.hz }); });
 }
 function hcMkSound(p, out) {
   const T = HC_BPR[p], prs = hcMinPairs(d => d.k === 'bunyi' && d.p === p); out.push(hcSay(`${hcKick('Letak lidah dan bibir', 'Tongue and lips')}<h3>${esc(p.replace('-', hcL(' dan ', ' and ')))}</h3><p class="hc-core">${esc(hcL(...T))}</p>${prs[0] ? `<div class="hc-two">${prs[0].map(v => `<div class="hc-word"><div class="hc-big hz sm">${esc(v.hz)}</div><div class="hc-wpy">${esc(v.py)} ${hcSpk(v.hz)}</div><div class="hc-mean">${esc(hcTr(v))}</div></div>`).join('')}</div>` : ''}`, { ex: 'think', g: 'point', say: prs[0] ? prs[0][0].hz : '', b: hcL('Rasakan bedanya di mulut dulu, baru di telinga.', 'Feel it in your mouth first, then hear it.') }));
-  if (voiceOK()) prs.slice(0, 7).forEach(x => out.push(hcQDuo(x[0], x[1], 'dengar', esc(hcL(...T))))); prs.slice(0, 2).forEach(x => { const v = hcWithEx(x[0]); if (v.ex) out.push({ t: 'speak', zh: v.ex.zh, py: v.ex.py, tr: hcTr(v.ex), kc: 'w:' + v.hz }); });
+  if (hcVOK()) prs.slice(0, 7).forEach(x => out.push(hcQDuo(x[0], x[1], 'dengar', esc(hcL(...T))))); prs.slice(0, 2).forEach(x => { const v = hcWithEx(x[0]); if (v.ex) out.push({ t: 'speak', zh: v.ex.zh, py: v.ex.py, tr: hcTr(v.ex), kc: 'w:' + v.hz }); });
 }
 function hcMkShape(out) {
   let ps = hcPairs('bentuk').slice(0, 3).map(x => x[0].split('|')); if (!ps.length) ps = [['買', '賣']]; ps.forEach(([a, b]) => { const ca = [...a].filter(c => isHan(c) && !b.includes(c)), cb = [...b].filter(c => isHan(c) && !a.includes(c)); const x = ca[0] || a[0], y = cb[0] || b[0], tw = hcTwinP(a, b); out.push(hcSay(`${hcKick('Jejerkan', 'Side by side')}<div class="hc-vs2"><b class="hz">${esc(a)}</b><i>≠</i><b class="hz">${esc(b)}</b></div>${tw ? `<p class="hc-core">${hcEm(hcL(tw[1], tw[2]))}</p>` : ''}${hcShape(x, { twin: false })}${y !== x ? hcShape(y, { twin: false }) : ''}`, { ex: 'think', g: 'point', b: hcL('Cari bagian yang BERBEDA saja.', 'Look only for the part that differs.') })); const q = hcQPair(a, b); if (q) out.push(q); });
@@ -29976,7 +29977,7 @@ hcMkLesson(HC_NC, 'C', ['Cek mingguan', 'Weekly check', '每週小考', 'měi zh
 function hcCmDue() { const h = hcS(), c = (h.cm || []).slice(-1)[0], ref = c ? c.d : h.tp ? h.tp.d : (h.rd || [])[0] ? h.rd[0].d : null; return !!ref && hcDiff(ref, todayKey()) >= 7 && hcEvid() >= 60; }
 function hcCmStart() {
   hushAll(); const all = [...hcLs(), ...hcTs()], rw = () => { const L = all[Math.floor(Math.random() * all.length)], v = L.vocab.filter(x => x.g !== 'plus' && [...x.hz].filter(isHan).length)[Math.floor(Math.random() * L.vocab.length)] || L.vocab[0]; return [L.n, v]; }; const strip = (q, sec, ty) => (q ? { ask: q.ask, big: q.big, bigc: q.bigc, opts: q.opts, a: q.a, kc: q.kc, auto: q.auto, col: q.col, sec, ty, w: q.v ? q.v.hz : '' } : null); const Q = [], pool = all.flatMap(L => shuffle(L.vocab).slice(0, 3).map(hcWithEx)).filter(v => v.ex && [...v.ex.zh].length < 16).map(v => [v, v.ex]);
-  for (let i = 0; i < 6; i++) { const [n, v] = rw(); Q.push(strip(hcQWord(n, v, i % 2 ? 'hz' : 'mean'), 'R', 'mc_mean')); } if (voiceOK()) { for (let i = 0; i < 2; i++) { const [n, v] = rw(); Q.push(strip(hcQWord(n, v, 'hear'), 'L', 'listen')); } shuffle(pool).slice(0, 5).forEach(([v, e]) => Q.push(strip(hcQHearS(v, e, pool), 'L', 'listen'))); }
+  for (let i = 0; i < 6; i++) { const [n, v] = rw(); Q.push(strip(hcQWord(n, v, i % 2 ? 'hz' : 'mean'), 'R', 'mc_mean')); } if (hcVOK()) { for (let i = 0; i < 2; i++) { const [n, v] = rw(); Q.push(strip(hcQWord(n, v, 'hear'), 'L', 'listen')); } shuffle(pool).slice(0, 5).forEach(([v, e]) => Q.push(strip(hcQHearS(v, e, pool), 'L', 'listen'))); }
   const P = []; hcLs().forEach(L => L.grammar.forEach((_, i) => P.push([L.n, i]))); HC_AJX.forEach((_, i) => P.push([0, i, 1])); shuffle(P).slice(0, 5).forEach(([n, i, x]) => Q.push(strip(x ? hcQTrap(0, 0, HC_AJX[i], 'x:' + i) : hcQTrap(n, i), 'R', 'cloze'))); const T = shuffle(hcTs())[0]; Q.push(strip(hcTQ(T.n, T.T, shuffle(T.T.r.q)[0], 'r'), 'R', 'rd'));
   HC.v = 'tes'; HC.qa = []; HC.tp = { cm: 1, q: Q.filter(Boolean), i: 0, r: { L: [0, 0, 0], R: [0, 0, 0] }, miss: [], t0: Date.now() }; HC.expr = 'happy'; HC.bub = hcL('Soal acak dari seluruh bahan A2, termasuk yang belum kuajarkan. Tekan “Belum tahu” kalau memang belum.', 'Random questions from all A2 material, even untaught ones. Tap “I don’t know” when you don’t.'); if (ROUTE !== 'hacimi') go('hacimi'); else render(); window.scrollTo(0, 0); hcTpSay();
 }
@@ -30049,10 +30050,16 @@ Object.assign(I18N, { 'Cek mingguan': ['Weekly check', 'Lingguhang pagsusuri'] }
    suara.js = daftar isi: sidik jari teks → paket, letak, panjang, lama. Hanya klip yang lolos pemeriksaan pengenal suara
    (bunyi dan nadanya terbaca sama dengan pinyin app) yang masuk; teks lain tetap memakai suara perangkat.
    Pemasangan: membungkus speechSynthesis.speak seperti TTS Server (115), jadi semua menu ikut tanpa diubah.
-   Suara: F = guru dan narator, M = lawan bicara pria. Pengaturan: S.settings.hv (0 = suara HP).            */
+   Suara: F = guru dan narator, M = lawan bicara pria. Pengaturan S.settings.hv: 1 = suara Hacimi,
+   0 = suara HP, belum dipilih = suara HP bila HP punya suara Taiwan, selain itu suara Hacimi. Bila HP cuma punya satu suara,
+   lawan bicara pria di percakapan dan simulasi selalu memakai klip M supaya dua orang benar-benar terdengar beda.      */
 const HV = {
-  st: 0, map: null, packs: [], mem: new Map(), au: null, cur: null, busy: 0, urls: [], hook: null, wait: [],
-  on() { return S.settings.hv !== 0 && !!this.map && this.map.size > 0; },
+  st: 0, map: null, packs: [], mem: new Map(), au: null, cur: null, busy: 0, urls: [], nx: null, wait: [],
+  /* gerak bibir dimulai tepat saat suaranya benar-benar diputar */
+  hook(text, f) { this.nx = { k: this.key(text), f, t: Date.now() }; }, take(text) { const x = this.nx; if (!x || x.k !== this.key(text)) return null; this.nx = null; return Date.now() - x.t < 5000 ? x.f : null; },
+  has() { return !!this.map && this.map.size > 0; },
+  all() { const s = S.settings.hv; return s === 1 || (s !== 0 && !(TTS.voice && TTS.isTW())); },
+  on(who) { return this.has() && (this.all() || (who === 'M' && tfVoices().sameMF)); },
   key(t0) { return [...String(t0)].filter(c => /[㐀-鿿A-Za-z0-9]/.test(c)).join(''); },
   hash(s) { let h = 0x811c9dc5; for (const c of unescape(encodeURIComponent(s))) { h ^= c.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); },
   load(cb) {
@@ -30067,49 +30074,58 @@ const HV = {
     if (!this.map) return null; const t0 = String(text || '').replace(/[()（）＿]/g, ''); if (/[A-Za-z0-9]/.test(t0) || !/[㐀-鿿]/.test(t0)) return null; const a = this.one(this.key(t0), who); if (a) return [a];
     const p = (t0.match(/[^。！？!?\n]+[。！？!?\n]*/g) || []).flatMap(x => x.split(/\s+/)).filter(x => this.key(x)); if (p.length < 2 || p.length > 24) return null; const r = p.map(x => this.one(this.key(x), who)); return r.every(Boolean) ? r : null;
   },
-  dur(text, rate) { const r = this.on() && this.find(text, 'F'); return r ? r.reduce((x, c) => x + c[3], 0) * 1000 / this.pr(rate) + (r.length - 1) * 260 : 0; },
+  dur(text, rate) { const r = this.on('F') && this.find(text, 'F'); return r ? r.reduce((x, c) => x + c[3], 0) * 1000 / this.pr(rate) + (r.length - 1) * 260 : 0; },
   pr(rate) { const r = (+rate || 0.85) / 0.86; return Math.abs(r - 1) < 0.08 ? 1 : clamp(r, 0.6, 1.3); },
   async pack(i) { if (this.mem.has(i)) return this.mem.get(i); const q = fetch('suara/' + this.packs[i] + '.bin').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); }); this.mem.set(i, q); try { const b = await q; if (this.mem.size > 14) this.mem.delete(this.mem.keys().next().value); return b; } catch (e) { this.mem.delete(i); throw e; } },
   el() { if (!this.au) { this.au = new Audio(); this.au.preload = 'auto'; try { this.au.preservesPitch = this.au.webkitPreservesPitch = this.au.mozPreservesPitch = true; } catch (e) {} } return this.au; },
   /* iPhone: elemen audio harus pernah diputar di dalam sentuhan */
-  unlock() { if (this.ul || !this.on()) return; this.ul = 1; try { const a = this.el(); a.muted = true; a.src = xtsWav(); const p = a.play(); const off = () => { if (!this.busy) a.pause(); a.muted = false; }; if (p && p.then) p.then(off, () => { a.muted = false; this.ul = 0; }); else off(); } catch (e) { this.ul = 0; } },
-  halt() { this.cur = null; this.busy = 0; this.hook = null; if (this.au) { this.au.onended = this.au.onerror = null; try { this.au.pause(); } catch (e) {} } },
+  unlock() { if (this.ul || !this.has()) return; this.ul = 1; try { const a = this.el(); a.muted = true; a.src = xtsWav(); const p = a.play(); const off = () => { if (!this.busy) a.pause(); a.muted = false; }; if (p && p.then) p.then(off, () => { a.muted = false; this.ul = 0; }); else off(); } catch (e) { this.ul = 0; } },
+  halt() { this.cur = null; this.busy = 0; if (this.au) { this.au.onended = this.au.onerror = null; try { this.au.pause(); } catch (e) {} } },
   playing() { return !!this.busy; },
   async play(u, r) {
     this.busy = 1; const ab = await Promise.race([Promise.all(r.map(c => this.pack(c[0]))), new Promise((_, no) => setTimeout(() => no(new Error('lambat')), 3500))]); if (this.cur !== u) return; const a = this.el(), pr = this.pr(u.rate); const src = r.map((c, i) => URL.createObjectURL(new Blob([new Uint8Array(ab[i], c[1], c[2])], { type: 'audio/mpeg' })));
-    this.urls.push(...src); while (this.urls.length > 40) URL.revokeObjectURL(this.urls.shift()); const hk = this.hook; this.hook = null; a.muted = false;
+    this.urls.push(...src); while (this.urls.length > 40) URL.revokeObjectURL(this.urls.shift()); const hk = this.take(u.text); a.muted = false;
     for (let i = 0; i < src.length; i++) { if (this.cur !== u) return; await new Promise((ok, no) => { a.onended = ok; a.onerror = () => no(new Error('audio')); a.src = src[i]; a.defaultPlaybackRate = a.playbackRate = pr; const p = a.play(); if (p && p.catch) p.catch(no); if (!i) { try { u.onstart && u.onstart({ type: 'start', utterance: u }); } catch (e) {} if (hk) hk(r.reduce((x, c) => x + c[3], 0) * 1000 / pr + (r.length - 1) * 260); } }); if (i < src.length - 1) await new Promise(z => setTimeout(z, 260)); }
     if (this.cur === u) this.busy = 0;
   },
   /* siapkan paket untuk pelajaran yang akan dibuka, supaya tidak ada jeda */
-  warm(ts) { if (!this.on()) return; const s = new Set(); ts.forEach(x => { const r = x && this.find(x, 'F'); if (r) r.forEach(c => s.add(c[0])); }); [...s].slice(0, 10).reduce((p, i) => p.then(() => this.pack(i).catch(() => {})), Promise.resolve()); }
+  warm(ts) { if (!this.on('F')) return; const s = new Set(); ts.forEach(x => { const r = x && this.find(x, 'F'); if (r) r.forEach(c => s.add(c[0])); }); [...s].slice(0, 10).reduce((p, i) => p.then(() => this.pack(i).catch(() => {})), Promise.resolve()); }
 };
 (function () {
   const ss = window.speechSynthesis; if (!ss || ss._hvWrap) return; const sp0 = ss.speak.bind(ss), cc0 = ss.cancel.bind(ss); let own = Object.getOwnPropertyDescriptor(ss, 'speaking'); if (!own) { const P = Object.getPrototypeOf(ss); own = P && Object.getOwnPropertyDescriptor(P, 'speaking'); }
   ss.speak = function (u) {
-    if (u && u.volume === 0) HV.unlock(); const zh = u && (!u.lang || /^(zh|cmn)/i.test(u.lang)); if (!u || !u.text || u.volume === 0 || !zh || !HV.on() || (XTS.active() && XTS.st === 'ok')) { HV.hook = null; return sp0(u); }
-    const r = HV.find(u.text, u._hv); if (!r) { const h = HV.hook; HV.hook = null; if (h) h(0); return sp0(u); } const hk = HV.hook; HV.halt(); HV.hook = hk; try { cc0(); } catch (e) {} HV.cur = u;
-    HV.play(u, r).then(() => { if (HV.cur !== u) return; HV.cur = null; try { u.onend && u.onend({ type: 'end', utterance: u }); } catch (e) {} }, () => { if (HV.cur !== u) return; HV.cur = null; HV.busy = 0; if (hk && HV.hook) { HV.hook = null; hk(0); } sp0(u); });
+    if (u && u.volume === 0) HV.unlock(); const zh = u && (!u.lang || /^(zh|cmn)/i.test(u.lang)), who = u && (u._hv || (u.pitch && u.pitch < 0.9 ? 'M' : 'F')); const asli = () => { const f = u && u.text && HV.take(u.text); if (f) f(0); return sp0(u); }; if (!u || !u.text || u.volume === 0 || !zh || !HV.on(who) || (XTS.active() && XTS.st === 'ok')) return asli();
+    const r = HV.find(u.text, who); if (!r) return asli(); HV.halt(); try { cc0(); } catch (e) {} HV.cur = u;
+    HV.play(u, r).then(() => { if (HV.cur !== u) return; HV.cur = null; try { u.onend && u.onend({ type: 'end', utterance: u }); } catch (e) {} }, () => { if (HV.cur !== u) return; HV.cur = null; HV.busy = 0; asli(); });
   };
   ss.cancel = function () { HV.halt(); return cc0(); };
   try { Object.defineProperty(ss, 'speaking', { configurable: true, get: () => HV.playing() || !!(own && (own.get ? own.get.call(ss) : own.value)) }); } catch (e) {} ss._hvWrap = 1;
 })();
 const hvStopBase = TTS.stop;
 TTS.stop = function () { HV.halt(); return hvStopBase.apply(this, arguments); };
+/* kalimat yang ada klipnya tidak perlu dipotong-potong seperti untuk suara browser (090) */
+const hvWithBase = TTS.speakWith;
+TTS.speakWith = function (voice, text, rate, onend) {
+  const who = !CVP.on ? 'F' : CVP.who || (CVP.pitch < 0.9 ? 'M' : 'F'); if (!this.ok || (voice && voice !== this.voice) || text === VOICE.sample || !HV.on(who) || (XTS.active() && XTS.st === 'ok') || !HV.find(text, who)) return hvWithBase.apply(this, arguments);
+  this.stop(); const u = new SpeechSynthesisUtterance(String(text).replace(/[()（）]/g, '')); u.lang = 'zh-TW'; if (this.voice) try { u.voice = this.voice; } catch (e) {} u._xb = 1; u._hv = who; u.rate = rate || S.settings.rate || 0.85; let f = 0; u.onend = u.onerror = () => { if (f) return; f = 1; if (this.u === u) this.u = null; if (onend) onend(); }; this.u = u; speechSynthesis.speak(u);
+};
 document.addEventListener('click', () => HV.unlock(), true);
+/* bisa diucapkan di perangkat ini? (HP tanpa suara Mandarin hanya bisa memutar teks yang ada klipnya) */
+const hcVOK = () => TTS.ok && (!!TTS.voice || HV.on('F'));
+const hcCanSay = z => hcVOK() && (!!TTS.voice || !!HV.find(z, 'F'));
 /* satu kalimat dengan suara tertentu: F guru, M lawan bicara */
 function hcSayAs(zh, who, onend) { if (HC.h3) { const q = hcSeq(zh); if (who === 'F' && q.length) HC.h3.talk((HV.dur(zh, S.settings.tfRate || 0.88) || q.length * 265) + 100, q); } tfPlay([{ who, zh, gap: 60 }], onend); }
 
 /* ---------- pilih suara ---------- */
 const HV_CONTOH = '好，我們明天坐捷運去吧！';
-const hcVocRows = () => { const on = S.settings.hv !== 0, dv = TTS.voice ? TTS.voice.name.replace(/\s*\(.*$/, '') : hcL('belum ada suara Mandarin', 'no Mandarin voice yet'); return `<div class="hc-voc">${[[1, hcL('Suara Hacimi', 'Hacimi’s voice'), hcL('Suara AI, sama di semua HP, ada suara pria untuk percakapan. Aksennya standar, bukan logat Taiwan.', 'AI voice, same on every phone, with a male partner for dialogues. Standard accent, not Taiwanese.')], [0, hcL('Suara HP-mu', 'Your phone’s voice'), dv]].map(([v, a, b]) => `<div class="${(v === 1) === on ? 'on' : ''}"><button class="hc-spk" data-a="hvtry" data-v="${v}" aria-label="${esc(hcL('Dengar contoh', 'Play a sample'))}">${ICON('speaker')}</button><div class="grow"><b>${esc(a)}</b><small>${esc(b)}</small></div><button class="btn ${(v === 1) === on ? 'pri' : 'sec'} small" data-a="hvset" data-v="${v}">${(v === 1) === on ? hcL('Dipakai', 'In use') : hcL('Pakai', 'Use')}</button></div>`).join('')}</div>`; };
+const hcVocRows = () => { const on = HV.all(), dv = TTS.voice ? TTS.voice.name.replace(/\s*\(.*$/, '') : hcL('belum ada suara Mandarin', 'no Mandarin voice yet'); return `<div class="hc-voc">${[[1, hcL('Suara Hacimi', 'Hacimi’s voice'), hcL('Suara AI, sama di semua HP. Aksennya standar, bukan logat Taiwan.', 'AI voice, same on every phone. Standard accent, not Taiwanese.')], [0, hcL('Suara HP-mu', 'Your phone’s voice'), dv]].map(([v, a, b]) => `<div class="${(v === 1) === on ? 'on' : ''}"><button class="hc-spk" data-a="hvtry" data-v="${v}" aria-label="${esc(hcL('Dengar contoh', 'Play a sample'))}">${ICON('speaker')}</button><div class="grow"><b>${esc(a)}</b><small>${esc(b)}</small></div><button class="btn ${(v === 1) === on ? 'pri' : 'sec'} small" data-a="hvset" data-v="${v}">${(v === 1) === on ? hcL('Dipakai', 'In use') : hcL('Pakai', 'Use')}</button></div>`).join('')}</div>`; };
 function hcSuaraCard() { if (!HV.map || !HV.map.size || S.settings.hvPick || !Object.keys(S.cards).length) return ''; return `<section class="card glass hc-c"><h2>${hcL('Pilih suara gurumu', 'Choose your teacher’s voice')}</h2><p>${hcL('Dengarkan dua-duanya, lalu pakai yang paling enak di telingamu.', 'Listen to both and use the one you like.')}</p>${hcVocRows()}<button class="btn ghost small" data-a="hvok">${hcL('Selesai memilih', 'Done')}</button></section>`; }
 const hcSuaraRow = () => (HV.map && HV.map.size ? `<h3 class="u2-eyebrow">${hcL('Suara guru', 'Teacher’s voice')}</h3>${hcVocRows()}<div class="hc-acts"><button class="btn sec small" data-a="hvall">${ICON('download')} ${HV.dl ? esc(HV.dl) : hcL('Unduh semua suara untuk dipakai tanpa internet', 'Download all audio for offline use') + ` (±${HV.mb} MB)`}</button></div>` : '');
 Object.assign(ACT, {
-  hvtry: b => { const v = +b.dataset.v, was = S.settings.hv; hushAll(); S.settings.hv = v; HV.unlock(); TTS.speak(HV_CONTOH); setTimeout(() => { S.settings.hv = was; }, 400); }, hvset: b => { S.settings.hv = +b.dataset.v; S.settings.hvPick = 1; save(true); hushAll(); render(); TTS.speak(HV_CONTOH); }, hvok: () => { S.settings.hvPick = 1; save(true); render(); },
+  hvtry: b => { const v = +b.dataset.v, was = S.settings.hv; hushAll(); S.settings.hv = v; HV.unlock(); TTS.speak(HV_CONTOH); setTimeout(() => { S.settings.hv = was; }, 400); }, hvset: b => { S.settings.hv = +b.dataset.v; S.settings.hvPick = 1; save(true); hushAll(); render(); TTS.speak(HV_CONTOH); }, hvok: () => { S.settings.hvPick = 1; S.settings.hv = HV.all() ? 1 : 0; save(true); render(); },
   hvall: async () => { if (HV.dl) return; let n = 0; const up = () => { HV.dl = hcL('Mengunduh ', 'Downloading ') + n + '/' + HV.packs.length; document.querySelectorAll('[data-a=hvall]').forEach(e => { e.textContent = HV.dl; }); }; up(); for (let i = 0; i < HV.packs.length; i++) { try { const r = await fetch('suara/' + HV.packs[i] + '.bin'); if (!r.ok) throw 0; await r.arrayBuffer(); n++; up(); } catch (e) { HV.dl = ''; toast(hcL('Unduhan terputus. Yang sudah masuk tetap tersimpan, coba lagi nanti.', 'Interrupted. What’s downloaded is kept; try again later.'), 3200); return render(); } } HV.dl = hcL('Semua suara tersimpan', 'All audio saved'); render(); }
 });
-setTimeout(() => { if (S.settings.hv !== 0 || !S.settings.hvPick) HV.load(() => { if (ROUTE === 'hacimi' && HC.v === 'home') hcPaint(); }); }, 1800);
+setTimeout(() => { HV.load(() => { if (ROUTE === 'hacimi' && HC.v === 'home') hcPaint(); }); }, 1800);
 
 /* Cadangan boot — SELALU file terakhir (999-) supaya semua modul sudah terdefinisi sebelum boot().
    Normalnya peak.js (dimuat sesudah app.js) yang memanggil boot(); index.html menyetel XB_DEFER_BOOT.

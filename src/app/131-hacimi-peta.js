@@ -57,7 +57,7 @@ function hcMakeRev(n, L, u, out) {
   const known = shuffle(Object.keys(S.cards).map(Number).filter(i => W[i] && !ids.includes(i))).slice(0, 24); L.vocab = [...ids, ...known].map(i => hcVW(i)); if (L.vocab.length < 6) L.vocab.push(...hcLs()[0].vocab.slice(0, 12)); const V = L.vocab.slice(0, ids.length).map(hcWithEx);
   if (!V.length) { out.push(hcSay(`<p>${hcL('Belum ada kata yang perlu diulang. Belajar hal baru saja dulu.', 'Nothing to review yet. Learn something new first.')}</p>`, { ex: 'joy' })); return; }
   out.push(hcSay(`${hcKick('Mulai pudar', 'Starting to fade')}<div class="hc-chips">${V.slice(0, 14).map(v => `<span class="hz">${esc(v.hz)}</span>`).join('')}${V.length > 14 ? `<span>+${V.length - 14}</span>` : ''}</div><p>${hcL('Yang paling mendekati lupa kutanyakan duluan. Mengingat sendiri jauh lebih kuat daripada membaca ulang.', 'I’ll start with what you’re closest to forgetting. Recalling beats rereading.')}</p>`, { ex: 'happy', b: hcL('Pemanasan: panggil lagi ingatanmu.', 'Warm-up: call your memory back.') }));
-  V.forEach((v, k) => { const r = recallProb(v.wid, now); const modes = r < 0.6 ? ['mean', 'hear'] : ['hz', 'cloze', 'hear', 'mean']; let m = modes[k % modes.length]; if (m === 'hear' && !voiceOK()) m = 'mean'; out.push(hcQWord(n, v, m)); });
+  V.forEach((v, k) => { const r = recallProb(v.wid, now); const modes = r < 0.6 ? ['mean', 'hear'] : ['hz', 'cloze', 'hear', 'mean']; let m = modes[k % modes.length]; if (m === 'hear' && !hcVOK()) m = 'mean'; out.push(hcQWord(n, v, m)); });
   const b = shuffle(V.filter(v => v.ex)).map(v => hcQBuild(n, v.ex.zh, v.ex.py, hcTr(v.ex), 'w:' + v.hz)).find(Boolean); if (b) out.push(b);
 }
 
@@ -89,8 +89,8 @@ function hcStepDone(n, k, est, ms) {
 const HC_TPN = 18;                                                                                  // 1–15 bab, 16 kata A1, 17 kata A2, 18 pola A2
 function hcTpItems(lv) {
   const out = []; const mc = (n, v, mode) => { const q = hcQWord(n, v, mode); return { ask: q.ask, big: q.big, bigc: q.bigc, opts: q.opts, a: q.a, kc: q.kc, auto: q.auto, ty: mode === 'hear' ? 'listen' : 'mc_mean' }; };
-  if (lv <= 15) { const L = hcLs().find(x => x.num === lv); const c = shuffle(L.vocab.filter(v => [...v.hz].length > 1 && !/專有|PN/.test(v.pos || ''))).slice(0, 3); out.push(mc(L.n, c[0], 'mean'), mc(L.n, c[1], voiceOK() ? 'hear' : 'mean'), mc(L.n, c[2], 'hz')); const gi = Math.floor(Math.random() * L.grammar.length), q = hcQTrap(L.n, gi); if (q) out.push({ ask: q.ask, big: q.big, bigc: q.bigc, opts: q.opts, a: q.a, kc: q.kc, col: 1, ty: 'cloze' }); }
-  else if (lv < 18) { const ws = shuffle(HC_TM.flatMap(T => KLM[HC_TN + T.id].vocab.filter(v => (lv === 16 ? W[v.wid].l <= 2 && W[v.wid].l > 0 : W[v.wid].l === 3)).map(v => [HC_TN + T.id, v]))).slice(0, 4); ws.forEach(([n, v], k) => out.push(mc(n, v, k === 1 && voiceOK() ? 'hear' : k === 2 ? 'cloze' : 'mean'))); }
+  if (lv <= 15) { const L = hcLs().find(x => x.num === lv); const c = shuffle(L.vocab.filter(v => [...v.hz].length > 1 && !/專有|PN/.test(v.pos || ''))).slice(0, 3); out.push(mc(L.n, c[0], 'mean'), mc(L.n, c[1], hcVOK() ? 'hear' : 'mean'), mc(L.n, c[2], 'hz')); const gi = Math.floor(Math.random() * L.grammar.length), q = hcQTrap(L.n, gi); if (q) out.push({ ask: q.ask, big: q.big, bigc: q.bigc, opts: q.opts, a: q.a, kc: q.kc, col: 1, ty: 'cloze' }); }
+  else if (lv < 18) { const ws = shuffle(HC_TM.flatMap(T => KLM[HC_TN + T.id].vocab.filter(v => (lv === 16 ? W[v.wid].l <= 2 && W[v.wid].l > 0 : W[v.wid].l === 3)).map(v => [HC_TN + T.id, v]))).slice(0, 4); ws.forEach(([n, v], k) => out.push(mc(n, v, k === 1 && hcVOK() ? 'hear' : k === 2 ? 'cloze' : 'mean'))); }
   else shuffle(HC_AJX.map((A, i) => i)).slice(0, 4).forEach(i => { const q = hcQTrap(0, 0, HC_AJX[i], 'x:' + i); if (q) out.push({ ask: q.ask, big: q.big, bigc: q.bigc, opts: q.opts, a: q.a, kc: q.kc, col: 1, ty: 'cloze' }); });
   return out;
 }

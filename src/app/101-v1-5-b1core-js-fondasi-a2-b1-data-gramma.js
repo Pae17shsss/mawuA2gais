@@ -116,7 +116,7 @@ if (typeof VOICE !== 'undefined' && typeof VOICE.pitch === 'function') {
 const B1_PITCH = { A: 1, B: 0.82, C: 1.18, D: 0.92 };
 function b1Speak(text, o = {}) {
   const done = () => { CVP.on = 0; if (o.onend) o.onend(); };
-  CVP.on = 1; CVP.pitch = o.pitch || 1;
+  CVP.on = 1; CVP.pitch = o.pitch || 1; CVP.who = o.who || '';
   try {
     if (TTS.cloud && TTS.cloud.enabled() && !TTS.cloud.down()) {
       TTS.stop(); TTS.cloud.play(String(text), o.rate).then(done, () => TTS.speakWith(TTS.voice, text, o.rate, done)); return;

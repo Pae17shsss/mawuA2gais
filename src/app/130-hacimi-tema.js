@@ -47,7 +47,7 @@ function hcTBuild(n, L, u, out) {
     R.q.forEach(q => out.push(hcTQ(n, T, q, 'r')));
     out.push(hcSay(`<h3>${hcL('Bacaan lengkap', 'The full text')}</h3><div class="hc-sent">${hcSpk(R.zh)}<div class="hc-zh">${hcRuby(R.zh, hcPyOf(R.zh))}</div></div><p class="hc-tr2">${esc(hcL(R.id, R.en))}</p><p class="hc-note">${hcL('Kata tema ini yang muncul', 'Theme words used')}: ${L.vocab.filter(v => R.zh.includes(v.hz)).map(v => `<span class="hz">${esc(v.hz)}</span>`).join('、')}</p>`, { ex: 'joy', say: '', b: hcL('Dengarkan sambil menunjuk huruf dengan jari.', 'Listen while pointing at each character.') }));
   } else {
-    const wk = shuffle(L.vocab).sort((a, b) => hcKc('w:' + a.hz) - hcKc('w:' + b.hz)).slice(0, 5).map((v, k) => hcQWord(n, v, k % 2 && v.ex.zh.includes(v.hz) ? 'cloze' : k === 2 && voiceOK() ? 'hear' : 'hz'));
+    const wk = shuffle(L.vocab).sort((a, b) => hcKc('w:' + a.hz) - hcKc('w:' + b.hz)).slice(0, 5).map((v, k) => hcQWord(n, v, k % 2 && v.ex.zh.includes(v.hz) ? 'cloze' : k === 2 && hcVOK() ? 'hear' : 'hz'));
     const gx = T.p !== null && T.p !== undefined ? hcQTrap(0, 0, HC_AJX[T.p], 'x:' + T.p) : null; const bd = shuffle(L.vocab).map(v => hcQBuild(n, v.ex.zh, v.ex.py, hcTr(v.ex), 'w:' + v.hz)).find(Boolean);
     out.push(hcSay(`<p>${hcL('Campuran kata, bacaan, dan percakapan dari tema ini. Nilai 80 ke atas berarti tema ini selesai.', 'A mix of words, reading, and listening. 80 or more completes this theme.')}</p>`, { ex: 'joy', b: hcL('Saatnya buktikan!', 'Time to prove it!') }));
     out.push(...[wk[0], hcTQ(n, T, shuffle(T.r.q)[0], 'r'), wk[1], gx, wk[2], bd, hcTQ(n, T, T.d.q[0], 'd'), wk[3], wk[4]].filter(Boolean));

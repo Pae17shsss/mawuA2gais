@@ -16,7 +16,7 @@ const R=await p.evaluate(()=>{
  G='w'; for(let i=0;i<1226;i++) if(W[i]) add(W[i].s,W[i].y.join(' '),'F',1,'kata');
  G='sim'; for(let n=1;n<=50;n++){const z='第'+numZh(n)+'題';add(z,hcPyOf(z)||'','F',1,'nomor')}
  TFD.forms.forEach(F=>{G='sim'+F.form;F.L.forEach(P=>P.items.forEach(it=>{ if(P.p===1) it.opts.forEach(o=>{const py=o.py||hcPyOf(o.zh);add(o.zh,py,'F',1,'sim');add(o.zh,py,'M',1,'simM')}); else { it.dlg.forEach(l=>add(l.zh,l.py||hcPyOf(l.zh),l.sp==='M'?'M':'F',1,'sim')); add('問：'+it.q.zh,hcPyOf('問：'+it.q.zh),'F',1,'sim'); } }))});
- G='x'; GRAM2.forEach(g=>(g.ex||[]).forEach(e=>add(e[0],e[1],'F',3,'gram'))); CONV.forEach(c=>c.lines.forEach(l=>add(l.zh,l.py,'F',3,'conv'))); SLANG.forEach(s=>add(s.zh,s.py,'F',3,'slang')); (PBD||[]).forEach(q=>{q.lines.forEach(l=>add(l.zh,l.py,'F',3,'paket'))});
+ G='x'; GRAM2.forEach(g=>(g.ex||[]).forEach(e=>add(e[0],e[1],'F',3,'gram'))); CONV.forEach(c=>c.lines.forEach(l=>add(l.zh,l.py,l.sp==='B'?'M':'F',3,'conv'))); SLANG.forEach(s=>add(s.zh,s.py,'F',3,'slang')); (PBD||[]).forEach(q=>{q.lines.forEach(l=>add(l.zh,l.py,q.cast&&q.cast[l.sp]&&q.cast[l.sp].g==='M'?'M':'F',3,'paket'))});
  return {list:[...M.values()],bad};
 });
 const by={};R.list.forEach(x=>{const k=x.p+' '+x.s;by[k]=by[k]||[0,0];by[k][0]++;by[k][1]+=x.n});console.log(by,'gagal',R.bad.length,JSON.stringify(R.bad.slice(0,30)));fs.writeFileSync(process.argv[2] || 'teks.json',JSON.stringify(R.list));console.log(R.list.length,errs.slice(0,5));await b.close();srv.close();

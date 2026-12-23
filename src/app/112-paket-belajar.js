@@ -106,7 +106,7 @@ function pbSay(text, o = {}) {
   const done = ok => { if (fin) return; fin = true; clearTimeout(wd); pbTick(Math.min(60, (Date.now() - t0) / 1000)); if (run === PB.run && o.onend) o.onend(ok !== false); };
   const wd = setTimeout(() => done(true), 3000 + txt.length * 480 / (o.rate || 1));
   const voice = o.voice || PB_VOICE.N; const h = pbHash(voice + '|' + txt);
-  const fallback = () => b1Speak(txt, { pitch: o.pitch || 1, rate: (S.settings.rate || 0.85) * (o.rate || 1), onend: () => done(true) });
+  const fallback = () => b1Speak(txt, { pitch: o.pitch || 1, who: o.who, rate: (S.settings.rate || 0.85) * (o.rate || 1), onend: () => done(true) });
   if (window.XB_PAKET_AU && XB_PAKET_AU[h]) {
     try {
       const a = new Audio('audio/pk/' + h + '.mp3'); PB.au = a; a.playbackRate = o.rate || 1;
@@ -120,7 +120,7 @@ function pbSay(text, o = {}) {
 const pbHasNeural = () => !!(window.XB_PAKET_AU && Object.keys(XB_PAKET_AU).length);
 function pbSayLine(p, k, o = {}) {
   const l = p.lines[k]; if (!l) return;
-  pbSay(l.zh, Object.assign({ voice: pbVoiceOf(p, l.sp), pitch: B1_PITCH[l.sp] || 1 }, o));
+  pbSay(l.zh, Object.assign({ voice: pbVoiceOf(p, l.sp), pitch: B1_PITCH[l.sp] || 1, who: p.cast && p.cast[l.sp] && p.cast[l.sp].g === 'M' ? 'M' : 'F' }, o));
 }
 /* putar baris berurutan; onLine(k) untuk sorotan, gap = jeda antar-baris (ms) */
 function pbPlaySeq(p, from, opts = {}) {
