@@ -443,3 +443,4 @@ mark.hc-k{background:color-mix(in srgb,var(--acc) 24%,transparent);color:inherit
 [data-theme="dark"] .hc-ph.p-inti{--pc:#8ab8ff}[data-theme="dark"] .hc-ph.p-tebak{--pc:#f4c471}[data-theme="dark"] .hc-ph.p-bicara{--pc:#6fe0b0}[data-theme="dark"] .hc-ph.p-tulis{--pc:#c3a9ff}
 [data-theme="dark"] .hc-c .up{color:#6fe0b0}[data-theme="dark"] .hc-c .dn{color:#ff9db0}
 [data-theme="dark"] .hc-sp path.l{stroke:#8ab8ff}[data-theme="dark"] .hc-sp text.l{fill:#8ab8ff}[data-theme="dark"] .hc-sp path.r{stroke:#ff8fb8}[data-theme="dark"] .hc-sp text.r{fill:#ff8fb8}
+.hc-c .hc-det h3.u2-eyebrow{margin-top:20px}

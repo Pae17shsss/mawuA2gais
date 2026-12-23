@@ -30125,7 +30125,8 @@ Object.assign(ACT, {
   hvtry: b => { const v = +b.dataset.v, was = S.settings.hv; hushAll(); S.settings.hv = v; HV.unlock(); TTS.speak(HV_CONTOH); setTimeout(() => { S.settings.hv = was; }, 400); }, hvset: b => { S.settings.hv = +b.dataset.v; S.settings.hvPick = 1; save(true); hushAll(); render(); TTS.speak(HV_CONTOH); }, hvok: () => { S.settings.hvPick = 1; S.settings.hv = HV.all() ? 1 : 0; save(true); render(); },
   hvall: async () => { if (HV.dl) return; let n = 0; const up = () => { HV.dl = hcL('Mengunduh ', 'Downloading ') + n + '/' + HV.packs.length; document.querySelectorAll('[data-a=hvall]').forEach(e => { e.textContent = HV.dl; }); }; up(); for (let i = 0; i < HV.packs.length; i++) { try { const r = await fetch('suara/' + HV.packs[i] + '.bin'); if (!r.ok) throw 0; await r.arrayBuffer(); n++; up(); } catch (e) { HV.dl = ''; toast(hcL('Unduhan terputus. Yang sudah masuk tetap tersimpan, coba lagi nanti.', 'Interrupted. What’s downloaded is kept; try again later.'), 3200); return render(); } } HV.dl = hcL('Semua suara tersimpan', 'All audio saved'); render(); }
 });
-setTimeout(() => { HV.load(() => { if (ROUTE === 'hacimi' && HC.v === 'home') hcPaint(); }); }, 1800);
+/* beranda hanya digambar ulang bila kartu pilih suara memang perlu muncul dan murid tidak sedang mengetik */
+setTimeout(() => { HV.load(() => { const i = document.getElementById('hcq'); if (ROUTE === 'hacimi' && HC.v === 'home' && hcSuaraCard() && !(i && (i.value || i === document.activeElement))) hcPaint(); }); }, 1200);
 
 /* Cadangan boot — SELALU file terakhir (999-) supaya semua modul sudah terdefinisi sebelum boot().
    Normalnya peak.js (dimuat sesudah app.js) yang memanggil boot(); index.html menyetel XB_DEFER_BOOT.
