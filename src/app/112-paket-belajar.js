@@ -707,6 +707,3 @@ Object.assign(I18N, {
 });
 Object.assign(I18N_VI, { 'Paket Harian': 'Gói học hằng ngày', 'Klip & Scene': 'Clip & Cảnh', 'Kata': 'Từ', 'Adegan': 'Cảnh', 'Latihan': 'Luyện tập', 'Baca': 'Đọc', 'Selesai': 'Xong', 'Putar semua': 'Phát tất cả', 'Lanjut': 'Tiếp', 'Periksa': 'Kiểm tra', 'Benar!': 'Đúng!' });
 
-/* V2.0: baris boot dipindah ke modul terakhir (dulu di 111) supaya pada index.html lama dari cache
-   semua modul sudah terdefinisi sebelum boot. Normalnya peak.js yang memanggil boot(). */
-if (!window.XB_DEFER_BOOT) boot();

@@ -541,4 +541,4 @@ Object.assign(I18N_VI, {
   'Kecepatan 1×': 'Tốc độ 1×', 'Kecepatan 0.75×': 'Tốc độ 0.75×', 'Kecepatan 0.5×': 'Tốc độ 0.5×', 'Putar semua (suara app)': 'Phát tất cả', 'Berhenti': 'Dừng', 'Kembali': 'Quay lại'
 });
 
-/* boot(): lihat akhir 112-paket-belajar.js */
+/* boot(): lihat src/app/999-boot.js */

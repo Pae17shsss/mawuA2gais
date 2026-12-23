@@ -24242,7 +24242,7 @@ Object.assign(I18N_VI, {
   'Kecepatan 1×': 'Tốc độ 1×', 'Kecepatan 0.75×': 'Tốc độ 0.75×', 'Kecepatan 0.5×': 'Tốc độ 0.5×', 'Putar semua (suara app)': 'Phát tất cả', 'Berhenti': 'Dừng', 'Kembali': 'Quay lại'
 });
 
-/* boot(): lihat akhir 112-paket-belajar.js */
+/* boot(): lihat src/app/999-boot.js */
 
 /* ========== V2.0 PAKET HARIAN — belajar kata sehari-hari sampai A2 lewat adegan ==========
    Satu paket = satu adegan nyata di Taiwan (dialog + bacaan + soal), dirancang untuk 9–12 kata target
@@ -24953,9 +24953,6 @@ Object.assign(I18N, {
 });
 Object.assign(I18N_VI, { 'Paket Harian': 'Gói học hằng ngày', 'Klip & Scene': 'Clip & Cảnh', 'Kata': 'Từ', 'Adegan': 'Cảnh', 'Latihan': 'Luyện tập', 'Baca': 'Đọc', 'Selesai': 'Xong', 'Putar semua': 'Phát tất cả', 'Lanjut': 'Tiếp', 'Periksa': 'Kiểm tra', 'Benar!': 'Đúng!' });
 
-/* V2.0: baris boot dipindah ke modul terakhir (dulu di 111) supaya pada index.html lama dari cache
-   semua modul sudah terdefinisi sebelum boot. Normalnya peak.js yang memanggil boot(). */
-if (!window.XB_DEFER_BOOT) boot();
 
 /* ========== V2.0 data-kerja.js — Roleplay Kerja di Taiwan: restoran, hotpot, hotel, supermarket, pabrik ==========
    Tiap tempat kerja: vocab [hanzi, pinyin per suku kata, kelas kata, arti Indonesia, arti Inggris],
@@ -26472,3 +26469,9 @@ Object.assign(I18N, {
 });
 [1, 2].forEach(j => { for (let k = 1; k <= 8; k++) I18N['Kata baru dialog ' + j + ' · ' + k] = [`New words, dialogue ${j} · ${k}`, `Bagong salita, diyalogo ${j} · ${k}`]; I18N['Dialog ' + j + ' dibedah'] = [`Dialogue ${j} explained`, `Diyalogo ${j}, ipinaliwanag`]; }); for (let k = 1; k <= 5; k++) I18N['Kata baru tambahan · ' + k] = [`Extra words · ${k}`, `Dagdag na salita · ${k}`];
 Object.assign(I18N_VI, { 'Hacimi Guru': 'Cô giáo Hacimi', 'Guru pribadi': 'Gia sư riêng', 'Belajar dengan Hacimi': 'Học cùng Hacimi', 'Guru pribadi: Bab 1–15, tanya-jawab, semua menu': 'Gia sư riêng: Bài 1–15, hỏi đáp, mọi menu', 'Pemanasan & tujuan': 'Khởi động & mục tiêu', 'Cek penguasaan': 'Kiểm tra', 'Taiwan sekarang': 'Đài Loan hiện nay', 'Bacaan': 'Bài đọc', 'Ngobrol dengan Hacimi': 'Trò chuyện với Hacimi', 'Perbaiki yang goyah': 'Sửa chỗ còn yếu' });
+
+/* Cadangan boot — SELALU file terakhir (999-) supaya semua modul sudah terdefinisi sebelum boot().
+   Normalnya peak.js (dimuat sesudah app.js) yang memanggil boot(); index.html menyetel XB_DEFER_BOOT.
+   Baris ini hanya jalan pada index.html lama dari cache yang belum punya penanda itu.
+   Modul baru cukup diberi nomor < 999 — tidak perlu memindahkan baris ini lagi. */
+if (!window.XB_DEFER_BOOT) boot();
