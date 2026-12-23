@@ -111,14 +111,21 @@
   const quad = (p0, p1, p2, n = 14) => Array.from({ length: n + 1 }, (_, k) => { const t = k / n; return p0.map((_, i) => (1 - t) ** 2 * p0[i] + 2 * t * (1 - t) * p1[i] + t * t * p2[i]); });
 
   /* ---------- shader: warna depan = warna asli; volume dari setengah-Lambert lembut + kilau tipis di tepi ---------- */
-  const VS = 'attribute vec3 p;attribute vec3 n;attribute vec2 u;uniform mat4 M,V;varying vec3 N,E;varying vec2 q;void main(){vec4 w=M*vec4(p,1.);N=mat3(M[0].xyz,M[1].xyz,M[2].xyz)*n;E=w.xyz;q=u;gl_Position=V*w;}';
-  const FS = `precision mediump float;varying vec3 N,E;varying vec2 q;uniform vec3 C,S,L,K;uniform sampler2D t;uniform float tex,flat_,al;
+  /* GPU HP memakai angka 16-bit untuk mediump (maksimum 65504). Kamera berjarak ±1500, jadi kuadratnya meluap dan warna jadi gosong.
+     Karena itu arah pandang dihitung di vertex shader, lalu dinormalkan sebelum masuk fragment shader. */
+  const VS = 'attribute vec3 p;attribute vec3 n;attribute vec2 u;uniform mat4 M,V;uniform vec3 K;varying vec3 N,E;varying vec2 q;void main(){vec4 w=M*vec4(p,1.);N=normalize(mat3(M[0].xyz,M[1].xyz,M[2].xyz)*n);E=normalize(K-w.xyz);q=u;gl_Position=V*w;}';
+  const FS = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+  precision highp float;
+  #else
+  precision mediump float;
+  #endif
+  varying vec3 N,E;varying vec2 q;uniform vec3 C,S,L;uniform sampler2D t;uniform float tex,flat_,al;
   void main(){vec4 c=vec4(C,1.);if(tex>.5){c=texture2D(t,q);if(c.a<.02)discard;c.rgb/=max(c.a,.001);}
-    vec3 n=normalize(N),v=normalize(K-E);if(!gl_FrontFacing)n=-n;
+    vec3 n=normalize(N),v=normalize(E);if(!gl_FrontFacing)n=-n;
     float d=dot(n,normalize(L))*.5+.5,s=smoothstep(.16,.62,d);vec3 o=mix(c.rgb*S,c.rgb,s);
-    float r=pow(1.-max(dot(n,v),0.),3.);o+=(1.-o)*r*.22*smoothstep(.35,.9,d);
-    float h=pow(max(dot(n,normalize(normalize(L)+v)),0.),42.);o+=(1.-o)*h*.16*(1.-tex);
-    o=mix(o,c.rgb,flat_);gl_FragColor=vec4(o*c.a*al,c.a*al);}`;
+    float r=1.-clamp(dot(n,v),0.,1.);r=r*r*r;o+=(1.-o)*r*.22*smoothstep(.35,.9,d);
+    float h=pow(clamp(dot(n,normalize(normalize(L)+v)),.001,1.),42.);o+=(1.-o)*h*.16*(1.-tex);
+    o=clamp(mix(o,c.rgb,flat_),0.,1.);gl_FragColor=vec4(o*c.a*al,c.a*al);}`;
 
   function mount(cv, opt = {}) {
     const gl = cv.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true, preserveDrawingBuffer: !!opt.keep }) || cv.getContext('experimental-webgl');
@@ -236,6 +243,17 @@
       [[G.pawL, pl], [G.pawR, pr]].forEach(([p, c]) => { const m = mul(bodyM, T(c[0], c[1], c[2])); draw(p.o, m, COL.edge, { flat: 1, rim: 1 }); draw(p.b, m, COL.white, { S: [0.95, 0.87, 0.91] }); p.pads.forEach(q => draw(q, m, COL.blush, pink)); });
       const ft = faceTex(eyes, mouth); draw(G.feat, headM, null, { tex: ft.t ? ft : faceTex(s.expr, s.expr), S: [0.93, 0.84, 0.88] });
       const xt = extraTex(s.expr); if (xt) draw(G.fx, chain(headM, T(0, calm ? 0 : Math.sin(t * 2.4) * 1.6, 27)), null, { tex: xt, flat: 1 });
+      if (chk && now - chk0 > 250 && !s.drag && !s.g && Math.abs(s.yaw) < 0.1) { chk--; if (!colorOk(headM)) { api.dispose(); if (opt.onBad) opt.onBad(); } }
+    }
+    /* periksa warna sekali di awal: tudung yang jauh lebih gelap dari warna aslinya berarti GPU ini salah hitung → pakai gambar SVG asli */
+    let chk = opt.onBad ? 2 : 0; const chk0 = performance.now();
+    function colorOk(H) {
+      const px = new Uint8Array(4), A = mul(V, H);
+      return [[80, 43], [34, 78], [126, 78], [47, 48]].filter(([x, y]) => {
+        const p = [X(x), Y(y), hoodZ(x, y), 1], c = [0, 1, 3].map(k => A[k] * p[0] + A[k + 4] * p[1] + A[k + 8] * p[2] + A[k + 12]);
+        gl.readPixels(Math.round((c[0] / c[2] * 0.5 + 0.5) * cv.width), Math.round((c[1] / c[2] * 0.5 + 0.5) * cv.height), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+        return px[3] >= 250 && COL.hood.some((v, k) => px[k] < v * 255 * 0.55);
+      }).length < 2;                                         // satu titik boleh tertutup hiasan
     }
 
     /* ---------- masukan ---------- */

@@ -9666,7 +9666,7 @@ setTimeout(() => { const f = () => { try { loadCtx(); } catch (e) {} }; if ('req
 /* ========== KELAS · 華語準備級課程(一) L1–6 + 當代中文課程 第一冊 L6–16 — Xiǎobù Kelas V0.2 ==========
    Materi diambil dari PDF kelas: kosakata (inti + tambahan), dialog, grammar, latihan.
    Semua kata lesson memakai mesin yang sama (SRS, suara, arcade), tapi arti & pengecoh diambil dari lesson. */
-const KLS_VER = 'V2.4';
+const KLS_VER = 'V2.4.1';
 ICON_PATHS.class = '<path d="M3 8.2 12 4l9 4.2-9 4.2z"/><path d="M6.6 10v4.6c0 1.6 2.4 3 5.4 3s5.4-1.4 5.4-3V10"/><path d="M21 8.2v5.4"/>';
 ICON_PATHS.cards = '<rect x="3.2" y="6.4" width="12.4" height="14" rx="2.2"/><path d="M8.4 6.4V5a1.8 1.8 0 0 1 1.8-1.8h8.6A1.8 1.8 0 0 1 20.6 5v11.2a1.8 1.8 0 0 1-1.8 1.8h-3.2"/>';
 ICON_PATHS.mic = '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.6 11a6.4 6.4 0 0 0 12.8 0M12 17.4V21M8.6 21h6.8"/>';
@@ -26403,7 +26403,7 @@ const hcGest = g => { if (HC.h3) HC.h3.gest(g); };
 function hcMount() {
   const st = document.getElementById('hc3'); if (!st) return; const flat = () => { st.innerHTML = `<div class="hc-2d">${mascot(HC.expr, 190)}</div>`; };
   if (HC.fail) return flat(); if (HC.h3) { if (HC.cv.parentNode !== st) { st.innerHTML = ''; st.appendChild(HC.cv); } HC.h3.set(HC.expr); return; } flat();
-  if (window.HC3D) { try { const cv = document.createElement('canvas'); cv.className = 'hc-cv'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Hacimi'); st.innerHTML = ''; st.appendChild(cv); const h = HC3D.mount(cv, { mascot, expr: HC.expr, fit: 84, onTap: hcTap, onLost: () => { HC.h3 = null; HC.cv = null; setTimeout(() => { if (ROUTE === 'hacimi') hcMount(); }, 400); } }); if (!h.ok) throw new Error('webgl'); HC.h3 = h; HC.cv = cv; } catch (e) { HC.fail = 1; console.warn('hacimi 3d', e); flat(); } return; }
+  if (window.HC3D) { try { const cv = document.createElement('canvas'); cv.className = 'hc-cv'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Hacimi'); st.innerHTML = ''; st.appendChild(cv); const h = HC3D.mount(cv, { mascot, expr: HC.expr, fit: 84, onTap: hcTap, onBad: () => { HC.h3 = null; HC.cv = null; HC.fail = 1; console.warn('hacimi 3d: warna GPU tidak sesuai, pakai gambar asli'); if (ROUTE === 'hacimi') hcMount(); }, onLost: () => { HC.h3 = null; HC.cv = null; setTimeout(() => { if (ROUTE === 'hacimi') hcMount(); }, 400); } }); if (!h.ok) throw new Error('webgl'); HC.h3 = h; HC.cv = cv; } catch (e) { HC.fail = 1; console.warn('hacimi 3d', e); flat(); } return; }
   if (HC.ld) return; HC.ld = 1; const s = document.createElement('script'); s.src = 'hacimi3d.js?v=k170'; s.onload = () => { HC.ld = 0; if (ROUTE === 'hacimi') hcMount(); }; s.onerror = () => { HC.ld = 0; HC.fail = 1; s.remove(); }; document.head.appendChild(s);
 }
 function hcTap() { FX.play('tap'); hcGest(['jump', 'wave', 'nod', 'spin'][Math.floor(Math.random() * 4)]); HC.bub = esc(t(POKE_LINES[Math.floor(Math.random() * POKE_LINES.length)])); const b = document.querySelector('.hc-bub'); if (b) { b.innerHTML = HC.bub; b.hidden = false; } }

@@ -291,6 +291,11 @@
     [['我是姓王，叫小明', '我姓王，叫小明'], ['我吃飯跟朋友', '我跟朋友吃飯'], ['他比較很高', '他比較高']].forEach(([a, z]) => eq(hcCheck(a).fix, z, a));
     ['我要去車站坐公車', '我去那裡坐捷運', '就我一個人去', '這樣很好對嗎', '你是姓王還是姓李？', '我把飯吃完了', '他沒有我高', '我在寫功課了', '請你幫我把門關上', '我也很喜歡這裡', '我們先去吃飯吧', '我跟朋友去看電影', '因為下雨，所以我沒去', '你昨天去了哪裡？', '我從來沒吃過臭豆腐', '他高高興興地回家了'].forEach(z => ya(!hcCheck(z).errs.length, 'salah tuduh: ' + z + ' → ' + (hcCheck(z).errs[0] || {}).id));
   });
+  await T('Hacimi 3D: warna tetap asli di semua ekspresi dan aman untuk GPU 16-bit', async () => {
+    const src = await (await fetch('hacimi3d.js')).text(); ya(!/normalize\(K-E\)/.test(src), 'arah pandang tidak boleh dihitung di fragment shader'); if (!window.HC3D) await new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'hacimi3d.js'; x.onload = ok; x.onerror = no; document.head.appendChild(x); });
+    if (!document.createElement('canvas').getContext('webgl')) return;
+    for (const e of ['happy', 'joy', 'wow', 'think', 'oops', 'wave', 'sleepy']) { const cv = document.createElement('canvas'); cv.style.cssText = 'position:fixed;left:0;top:0;width:200px;height:220px;z-index:99'; document.body.appendChild(cv); let bad = 0; const h = HC3D.mount(cv, { mascot, expr: e, fit: 84, onBad: () => { bad = 1; } }); await sl(700); h.dispose(); cv.remove(); ya(!bad, 'salah curiga pada ' + e); }
+  });
 
   /* ---------- semua halaman ---------- */
   // Dari baris perintah (uji.mjs → ?cli=1) browser tanpa jendela tidak menggambar frame,
