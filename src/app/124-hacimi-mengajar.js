@@ -52,7 +52,11 @@ function hcVis(v) {
 }
 
 /* ---------- bentuk hanzi ---------- */
-const hcHzParts = c => { const x = HC_HZ[c]; if (!x) return charParts(c).map(o => ({ p: o.p, m: partMean(o), snd: o.role === 'sound' })); return x[0].split('+').map(s => { const snd = s[0] === '~', q = (snd ? s.slice(1) : s), i = q.indexOf(' '); let p = q.slice(0, i); if (p === '𠂇') p = 'ナ'; else if (p.codePointAt(0) > 0xffff) p = ''; return { p, m: meanLang() === 'id' ? q.slice(i + 1) : (COMP[p] ? partMean({ p }) : '') || charMean(p) || '', snd }; }); };
+/* bagian dipakai sebagai petunjuk bunyi hanya kalau rimanya benar-benar mirip bacaan huruf utuhnya */
+const hcRima = y => stripTone(String(y || '')).toLowerCase().replace(/^(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])/, '').replace(/^[iuü](?=[aeo])/, '');
+const hcSndOK = (c, p) => { const a = charPy(c), b = charPy(p); return !!a && !!b && hcRima(a) === hcRima(b); };
+const hcHzParts = c => hcHzParts0(c).map(o => (o.snd && o.p && !hcSndOK(c, o.p) ? Object.assign(o, { snd: false }) : o));
+const hcHzParts0 = c => { const x = HC_HZ[c]; if (!x) return charParts(c).map(o => ({ p: o.p, m: partMean(o), snd: o.role === 'sound' })); return x[0].split('+').map(s => { const snd = s[0] === '~', q = (snd ? s.slice(1) : s), i = q.indexOf(' '); let p = q.slice(0, i); if (p === '𠂇') p = 'ナ'; else if (p.codePointAt(0) > 0xffff) p = ''; return { p, m: meanLang() === 'id' ? q.slice(i + 1) : (COMP[p] ? partMean({ p }) : '') || charMean(p) || '', snd }; }); };
 const hcHzStory = c => String(meanLang() === 'id' && HC_HZ[c] ? HC_HZ[c][1] : charStory(c) || (HC_HZ[c] ? HC_HZ[c][1] : '')).replace(/ ?[（(]𠂇[)）]/g, '');
 const hcTwin = c => HC_KEMBAR.find(x => x[0].includes(c));
 /* penekanan dalam penjelasan: KATA KAPITAL (4 huruf ke atas) jadi tebal */
@@ -89,7 +93,7 @@ function hcQGuessW(n, v) {
 }
 const hcSeenHz = () => { const h = hcS(); return h.hz && typeof h.hz === 'object' ? h.hz : (h.hz = {}); };
 const HC_ASKU = [['聽得懂嗎？', 'tīng de dǒng ma', 'Paham?', 'Did you get that?'], ['有沒有問題？', 'yǒu méi yǒu wèn tí', 'Ada pertanyaan?', 'Any questions?'], ['看好了嗎？', 'kàn hǎo le ma', 'Sudah lihat baik-baik?', 'Had a good look?']];
-const hcAskU = i => { const x = HC_ASKU[i % HC_ASKU.length]; return `<span class="hz">${x[0]}</span> <small>${x[1]}</small> ${hcL(x[2], x[3])}`; };
+const hcAskU = i => { const x = HC_ASKU[(+i || 0) % HC_ASKU.length]; return `<span class="hz">${x[0]}</span> <small>${x[1]}</small> ${hcL(x[2], x[3])}`; };
 /* kata yang tidak punya contoh di buku dicarikan kalimat pendek dari seluruh isi app; yang tetap tidak ada memakai HC_CTH */
 const HC_EXC = {};
 /* contoh buku yang terdiri dari beberapa kalimat dipotong: cukup kalimat yang memuat katanya */
@@ -98,7 +102,7 @@ function hcClip(e, hz) {
   const k = Z.findIndex(z => z.includes(hz) && [...z].filter(isHan).length > 3); return k < 0 ? e : { zh: Z[k], py: P[k], id: I[k], en: E.length === Z.length ? E[k] : e.en };
 }
 function hcWithEx(v) {
-  if (v.ex) { const c = hcClip(v.ex, v.hz); return c === v.ex ? v : Object.assign(Object.create(v), { ex: c }); } if (!(v.hz in HC_EXC)) { const c = HC_CTH[v.hz]; let b = c ? { zh: c[0], py: hcPyOf(c[0]), id: c[1], en: c[2] } : null; if (!b) { let sc = 99; hcIndex().D.forEach(d => { if (d.k !== 's' || !d.py || !d.zh.includes(v.hz) || /[A-Za-z＿]/.test(d.zh)) return; const l = [...d.zh].filter(isHan).length; if (l < 4 || l > 13) return; if (!pbSeg(d.zh).some(x => x.t === v.hz)) return; const z = Math.abs(l - 7) + (/[，、]/.test(d.zh) ? 2 : 0); if (z < sc) { sc = z; b = { zh: d.zh, py: d.py, id: d.id, en: d.en }; } }); } HC_EXC[v.hz] = b; }
+  if (v.ex) { const c = hcClip(v.ex, v.hz); return c === v.ex ? v : Object.assign(Object.create(v), { ex: c }); } if (HC_TEX[v.hz]) return Object.assign(Object.create(v), { ex: HC_TEX[v.hz] }); if (!(v.hz in HC_EXC)) { const c = HC_CTH[v.hz]; let b = c ? { zh: c[0], py: hcPyOf(c[0]), id: c[1], en: c[2] } : null; if (!b) { let sc = 99; hcIndex().D.forEach(d => { if (d.k !== 's' || !d.py || !d.zh.includes(v.hz) || /[A-Za-z＿]/.test(d.zh)) return; const l = [...d.zh].filter(isHan).length; if (l < 4 || l > 13) return; if (!pbSeg(d.zh).some(x => x.t === v.hz)) return; const z = Math.abs(l - 7) + (/[，、]/.test(d.zh) ? 2 : 0); if (z < sc) { sc = z; b = { zh: d.zh, py: d.py, id: d.id, en: d.en }; } }); } HC_EXC[v.hz] = b; }
   return HC_EXC[v.hz] ? Object.assign(Object.create(v), { ex: HC_EXC[v.hz] }) : v;
 }
 /* 'hanzi: [contoh, id, en]' untuk kata tanpa contoh yang layak */

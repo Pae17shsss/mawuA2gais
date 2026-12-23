@@ -8238,7 +8238,7 @@ const ACT = {
   tgl: b => { const k = b.dataset.v; const s = S.settings; if (k.startsWith('lang-')) { const l = k.slice(5); if (l === s.primary) return toast(t('Bahasa arti utama selalu tampil')); s.langsSet = true; s.langs[l] = !s.langs[l]; } else s[k] = !s[k]; save(); render(); },
   set: b => {
     const k = b.dataset.k; let v = b.dataset.v;
-    if (k === 'targetDays') { S.targetDays = +v; S.start = todayKey(); const d = dayRec(); replanDay(); toast(t('🎯 Target {v} hari · {n} kata baru hari ini', { v, n: d.plan.new })); }
+    if (k === 'targetDays') { S.targetDays = +v; S.start = todayKey(); if (S.hc && S.hc.goal) { S.hc.goal.d = targetDate(); delete S.hc.wk; delete S.hc.td; } const d = dayRec(); replanDay(); toast(t('🎯 Target {v} hari · {n} kata baru hari ini', { v, n: d.plan.new })); }
     else { if (k === 'rate') v = +v; S.settings[k] = v; if (k === 'primary') { S.settings.langs[v] = true; S.settings.primarySet = v !== S.settings.ui; } if (k === 'ui' && !S.settings.primarySet) { S.settings.primary = v; S.settings.langs[v] = true; } if (k === 'theme' || k === 'perf' || k === 'ui') applyTheme(); if (k === 'rate') TTS.speak('你好', v); }
     save(); render();
   },
@@ -9666,7 +9666,7 @@ setTimeout(() => { const f = () => { try { loadCtx(); } catch (e) {} }; if ('req
 /* ========== KELAS · 華語準備級課程(一) L1–6 + 當代中文課程 第一冊 L6–16 — Xiǎobù Kelas V0.2 ==========
    Materi diambil dari PDF kelas: kosakata (inti + tambahan), dialog, grammar, latihan.
    Semua kata lesson memakai mesin yang sama (SRS, suara, arcade), tapi arti & pengecoh diambil dari lesson. */
-const KLS_VER = 'V2.4.1';
+const KLS_VER = 'V2.5';
 ICON_PATHS.class = '<path d="M3 8.2 12 4l9 4.2-9 4.2z"/><path d="M6.6 10v4.6c0 1.6 2.4 3 5.4 3s5.4-1.4 5.4-3V10"/><path d="M21 8.2v5.4"/>';
 ICON_PATHS.cards = '<rect x="3.2" y="6.4" width="12.4" height="14" rx="2.2"/><path d="M8.4 6.4V5a1.8 1.8 0 0 1 1.8-1.8h8.6A1.8 1.8 0 0 1 20.6 5v11.2a1.8 1.8 0 0 1-1.8 1.8h-3.2"/>';
 ICON_PATHS.mic = '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.6 11a6.4 6.4 0 0 0 12.8 0M12 17.4V21M8.6 21h6.8"/>';
@@ -10591,7 +10591,7 @@ function tfPlay(seq, onDone, onStep) {
     const u = new SpeechSynthesisUtterance(String(s.zh).replace(/[()（）＿]/g, '').replace(/\n/g, '，'));
     const v = V[s.who] || V.nar; u.lang = v ? v.lang : 'zh-TW'; try { if (v) u.voice = v; } catch (e) {}
     u.rate = s.who === 'N' ? 0.92 : (S.settings.tfRate || 0.88);
-    u.pitch = V.sameMF ? (s.who === 'M' ? 0.72 : s.who === 'F' ? 1.22 : 1) : 1;
+    u.pitch = V.sameMF ? (s.who === 'M' ? 0.72 : s.who === 'F' ? 1.22 : 1) : 1; u._hv = s.who;
     let done = false; const fin = () => { if (done) return; done = true; clearTimeout(dog); if (run === TFA.run) setTimeout(next, s.gap || 420); };
     u.onend = fin; u.onerror = fin; TFA.u = u;
     const dog = setTimeout(fin, 2500 + String(s.zh).length * 420);
@@ -25984,11 +25984,11 @@ const HC_MWRE = new RegExp('(^|[^' + HC_NUM + '第零百千拜期週])([兩二�
 /* huruf sederhana yang paling sering diketik → tradisional (hanya yang padanannya satu) */
 const HC_S2T = (() => { const m = {}; const z = '们們个個这這说說话話学學习習欢歡会會时時间間见見开開关關车車买買卖賣东東国國爱愛吗嗎妈媽师師认認识識谢謝请請问問题題听聽写寫读讀书書给給让讓从從过過还還进進远遠边邊里裡钟鐘钱錢银銀铁鐵饭飯馆館饮飲饿餓鱼魚鸡雞鸟鳥马馬龙龍岁歲号號样樣点點热熱电電脑腦视視机機场場员員业業为為么麼儿兒几幾难難对對动動办辦医醫院院药藥头頭发發长長张張风風气氣云雲阳陽阴陰红紅绿綠蓝藍黄黃颜顏衣衣裤褲双雙条條件件贵貴坏壞快快乐樂忆憶忙忙应應该該经經历歷现現实實觉覺总總结結婚婚离離飞飛运運网網络絡级級练練订訂计計划劃变變换換习習语語词詞汉漢传傳统統节節庆慶礼禮物物贺賀万萬亿億与與两兩单單复複杂雜简簡体體专專价價优優伤傷华華台臺湾灣厂廠厅廳图圖团團园園围圍块塊'; for (let i = 0; i + 1 < z.length; i += 2) if (z[i] !== z[i + 1]) m[z[i]] = z[i + 1]; delete m['台']; delete m['发']; delete m['里']; return m; })();
 const HC_ERR = [
-  [(s, k) => k.some((x, i) => x.t === '是' && k[i + 1] && (/^Vs/.test(k[i + 1].p) || (k[i + 1].t === '很' && k[i + 2] && /^Vs/.test(k[i + 2].p))) && !/^(這樣|那樣|一樣|怎麼樣|對|真的|假的|免費|現代|公平|正常)$/.test(k[i + 1].t) && !/^(的|[一-鿿])/.test((k[i + (k[i + 1].t === '很' ? 3 : 2)] || { t: '' }).t.replace(/^[了嗎吧呢啊]$/, ''))), 'Kata sifat tidak memakai 是. Ganti 是 dengan 很.', 'Adjectives do not take 是; use 很 instead.', s => s.replace(/是很?/, '很')],
+  [(s, k) => k.some((x, i) => x.t === '是' && k[i + 1] && (/^Vs/.test(k[i + 1].p) || (k[i + 1].t === '很' && k[i + 2] && /^Vs/.test(k[i + 2].p))) && !/^(這樣|那樣|一樣|怎麼樣|對|真的|假的|免費|現代|公平|正常|塞車)$/.test(k[i + 1].t) && !/^(的|[一-鿿])/.test((k[i + (k[i + 1].t === '很' ? 3 : 2)] || { t: '' }).t.replace(/^[了嗎吧呢啊]$/, ''))), 'Kata sifat tidak memakai 是. Ganti 是 dengan 很.', 'Adjectives do not take 是; use 很 instead.', s => s.replace(/是很?/, '很')],
   [/(^|[^十第百千萬零一二三四五六七八九月])二(個|本|杯|位|件|張|隻|枝|支|瓶|碗|塊錢|家|台|輛|雙|條|朵|次|天)/, 'Untuk jumlah dua benda pakai 兩, bukan 二.', 'For “two of something” use 兩, not 二.', s => s.replace(/(^|[^十第百千萬零一二三四五六七八九月])二(?=(個|本|杯|位|件|張|隻|枝|支|瓶|碗|塊錢|家|台|輛|雙|條|朵|次|天))/, '$1兩')],
   [/不有/, '有 hanya disangkal dengan 沒: 沒有.', '有 is only negated with 沒: 沒有.', s => s.replace('不有', '沒有')],
   [/比(?!較)[^，。？！]{1,8}(很(?![多少])|非常|真|太)[一-鿿]/, 'Dalam kalimat 比 jangan pakai 很/非常/真. Selisihnya ditaruh sesudah sifat: …多了 atau …一點.', 'No 很/非常/真 in a 比 sentence; put the degree after the adjective.', s => s.replace(/(比(?!較)[^，。？！]{1,8}?)(很|非常|真|太)/, '$1')],
-  [s => /嗎[？?]?$/.test(s) && /(叫什麼|是什麼|是誰|哪國|哪裡|哪兒|怎麼|幾點|幾歲|多少錢|為什麼|什麼時候)/.test(s) && !/(知道|記得|告訴|聽說|懂|了解|教)/.test(s), 'Sudah ada kata tanya, jadi 嗎 tidak perlu.', 'There is already a question word, so drop 嗎.', s => s.replace(/嗎(?=[？?]?$)/, '')],
+  [s => /嗎[？?]?$/.test(s) && /(叫什麼|是什麼|是誰|哪國|哪裡|哪兒|怎麼|幾點|幾歲|多少錢|為什麼|什麼時候)/.test(s.replace(/[？?。！!]+$/, '').split(/[。？！?!，,]/).pop()) && !/(知道|記得|告訴|聽說|懂|了解|教)/.test(s), 'Sudah ada kata tanya, jadi 嗎 tidak perlu.', 'There is already a question word, so drop 嗎.', s => s.replace(/嗎(?=[？?]?$)/, '')],
   [/([一-鿿]{1,2})不\1[^，。]*嗎[？?]?$/, 'Bentuk V不V sudah pertanyaan, jadi 嗎 tidak perlu.', 'V不V is already a question, so drop 嗎.', s => s.replace(/嗎(?=[？?]?$)/, '')],
   [/[去吃喝看買學喜歡來]也[。！!]?$/, '也 ditaruh setelah subjek, sebelum kata kerja, tidak di akhir kalimat.', '也 goes after the subject, before the verb, never at the end.', s => s.replace(/^(我們|你們|他們|她們|我|你|妳|他|她)(.*)也([。！!]?)$/, '$1也$2$3')],
   [/(吃飯|工作|看書|上課|讀書|念書|運動|睡覺|打球|買東西|做功課|看電影|打工|上班|學中文|喝茶|喝咖啡)在[一-鿿]+[。！!]?$/, 'Tempat disebut SEBELUM kata kerja: 在 + tempat + kegiatan.', 'Place comes BEFORE the verb: 在 + place + activity.', s => s.replace(/(吃飯|工作|看書|上課|讀書|念書|運動|睡覺|打球|買東西|做功課|看電影|打工|上班|學中文|喝茶|喝咖啡)(在[一-鿿]+)([。！!]?)$/, '$2$1$3')],
@@ -26031,7 +26031,7 @@ function hcPace() { const w = HC.win; if (w.length < 5) { const r = retention7()
 const hcLs = () => KLS.filter(L => L.course === 'sd').sort((a, b) => a.num - b.num);
 const hcNum = n => (KL(n) ? KL(n).num : 0);
 function hcUnits(n) {
-  const L = KL(n); if (!L) return []; const out = [{ k: 'buka', ti: 'Pemanasan & tujuan', ic: 'sun', min: 3 }];
+  const L = KL(n); if (!L) return []; if (L.units) return L.units(); if (L.T) return hcTUnits(L); const out = [{ k: 'buka', ti: 'Pemanasan & tujuan', ic: 'sun', min: 3 }];
   const size = 6; const add = (g, tag) => { const v = L.vocab.filter(x => x.g === g); for (let a = 0, j = 1; a < v.length; j++) { const left = v.length - a; const c = left <= size + 2 ? left : size; out.push({ k: 'w:' + g + ':' + j, ti: 'Kata baru ' + tag + ' · ' + j, ic: 'seed', min: c + 4, vi: v.slice(a, a + c).map(x => L.vocab.indexOf(x)) }); a += c; } };
   const D = kbBook(n).dialogs;
   D.forEach((d, j) => {
@@ -26050,15 +26050,17 @@ function hcUnits(n) {
 }
 const HC_PASS = 70;
 const hcCh = n => { const c = hcS().ch; return c[n] || (c[n] = {}); };
-const hcUDone = (n, u) => { const v = (hcS().ch[n] || {})[u.k]; return v !== undefined && (u.k !== 'cek' || v >= 80); };
+const hcUScore = (n, u) => (hcS().ch[u.xi !== undefined ? hcLs()[14].n : n] || {})[u.k];
+const hcUDone = (n, u) => { const v = hcUScore(n, u); return v !== undefined && (u.k !== 'cek' || v >= 80); };
 /* daftar goyah: butir yang masih salah dikumpulkan; diajarkan ulang dengan cara lain sebelum dites lagi */
 const hcReList = n => { const c = hcS().ch[n]; return c && Array.isArray(c.re) ? c.re.filter(k => hcKc(k) < 0.8) : []; };
 const hcBare = p => String(p || '').normalize('NFD').replace(/[\u0300-\u0307\u0309-\u036f]/g, '').replace(/[^a-z\u0308]/gi, '').toLowerCase();
 const hcReUnit = () => ({ k: 're', ti: 'Perbaiki yang goyah', ic: 'refresh', min: 5 });
-function hcChStat(n) { const U = hcUnits(n), M = U.filter(u => !u.opt); const d = M.filter(u => hcUDone(n, u)).length; const nx = M.find(u => !hcUDone(n, u)) || null, re = hcReList(n).length; return { U, d, n: M.length, pct: M.length ? d / M.length : 0, next: re && (re >= 6 || (nx && nx.k === 'cek')) ? hcReUnit() : nx, khatam: kbLessonDone(n) }; }
-function hcCur() { const ls = hcLs(); const h = hcS(); const L0 = ls.find(L => L.n === h.last && !kbLessonDone(L.n)); if (L0) return L0.n; const L = ls.find(L => !kbLessonDone(L.n)); return L ? L.n : ls[ls.length - 1].n; }
+function hcChStat(n) { const U = hcUnits(n), M = U.filter(u => !u.opt); const d = M.filter(u => hcUDone(n, u)).length; const nx = M.find(u => !hcUDone(n, u)) || null, re = hcReList(n).length; return { U, d, n: M.length, pct: M.length ? d / M.length : 0, next: re && (re >= 6 || (nx && nx.k === 'cek')) ? hcReUnit() : nx, khatam: KL(n).T ? hcTDone(n) : kbLessonDone(n) }; }
+function hcCur() { const ls = hcLs(); const h = hcS(), sk = h.skip || {}; const L0 = ls.find(L => L.n === h.last && !kbLessonDone(L.n)); if (L0) return L0.n; const L = ls.find(L => !kbLessonDone(L.n) && !sk[L.n]) || ls.find(L => !kbLessonDone(L.n)); return L ? L.n : ls[ls.length - 1].n; }
 /* bagian Hacimi yang tuntas ikut mengisi langkah "Khatam Band A" (kosakata, dialog, grammar, bacaan) */
 function hcSyncKb(n) {
+  if (KL(n).course !== 'sd') return;
   const U = hcUnits(n), c = hcCh(n); const grp = { voc: u => u.k.startsWith('w:'), dlg: u => u.k.startsWith('d:'), gram: u => u.k.startsWith('g:'), read: u => u.k === 'baca', mix: u => u.k === 'cek' };
   kbStages(n).forEach(k => { const f = grp[k]; if (!f) return; const l = U.filter(f); if (!l.length || l.some(u => c[u.k] === undefined) || kbStageDone(n, k)) return; const avg = Math.round(l.reduce((a, u) => a + c[u.k], 0) / l.length); if (avg >= (KB_META[k].pass || 70)) kbMark(n, k, avg); });
 }
@@ -26103,10 +26105,12 @@ function hcRuby(zh, py) {
   let syl = ys; if (ys.length !== hn) { const flat = ys.flatMap(y => hcSplitPy(y)); if (flat.length === hn) syl = flat; else return `<span class="hz">${esc(zh)}</span><span class="hc-py">${esc(py || '')}</span>`; }
   return pbRuby(zh, syl.join(' '));
 }
-function hcSplitPy(w) {                                                                     // "tóngxué" → ["tóng","xué"]
+function hcSplitPy(w) {
+  if (/['’]/.test(w)) return String(w).split(/['’]/).filter(Boolean).flatMap(hcSplitPy);
+                                                                      // "tóngxué" → ["tóng","xué"]
   const b = stripTone(String(w).toLowerCase()).replace(/[^a-zü]/g, ''); const src = [...String(w)].filter(c => /[a-zA-ZāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜĀÁǍÀĒÉĚÈŌÓǑÒ]/.test(c)).join('');
   const re = /^(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(iang|iong|uang|ueng|ang|eng|ing|ong|iao|ian|uai|uan|üan|üe|ue|ai|ei|ao|ou|an|en|in|un|ün|ia|ie|iu|ua|uo|ui|er|a|o|e|i|u|ü)/;
-  const out = []; let p = 0; while (p < b.length) { const m = b.slice(p).match(re); if (!m) return [w]; let L = m[0].length; const rest = b.slice(p + L); if (/[ng]$/.test(m[0]) && /^[aeiouü]/.test(rest) && !/^(er)$/.test(m[0]) && m[0].length > 2) L--; out.push(src.substr(p, L)); p += L; } return out;
+  const out = []; let p = 0; while (p < b.length) { const m = b.slice(p).match(re); if (!m) return [w]; let L = m[0].length; if (m[1] && m[2] === 'er') L--; const rest = b.slice(p + L); if (/[ng]$/.test(m[0]) && /^[aeiouü]/.test(rest) && !/^(er)$/.test(m[0]) && m[0].length > 2) L--; out.push(src.substr(p, L)); p += L; } return out;
 }
 const hcTone = ['', hcL0('datar tinggi, tahan sampai habis', 'high and level'), hcL0('naik, seperti bertanya “hah?”', 'rising, like asking “huh?”'), hcL0('turun lalu rendah; di tengah kalimat cukup rendah saja', 'low and dipping; usually just low'), hcL0('jatuh tegas, seperti memerintah', 'falling sharply, like a command'), hcL0('ringan dan pendek', 'light and short')];
 function hcL0(id, en) { return { id, en }; }
@@ -26117,6 +26121,7 @@ function hcToneTip(y, w) {
 }
 /* bedah kalimat: tiap kata + pola yang dipakai → murid tahu KENAPA kalimatnya begitu */
 function hcPats(zh, num, max = 3) {
+  if (num && !(+num > 0)) num = 16;                                                        // tema A2 tidak bernomor bab
   const used = new Set(); const out = [];
   for (const p of HC_PAT) { if (out.length >= max) break; if (!p[0].test(zh)) continue; const hs = [...p[1]].filter(isHan); if (hs.length && hs.every(c => used.has(c))) continue; hs.forEach(c => used.add(c)); out.push(p); }
   return out.sort((a, b) => Math.abs((num || 99) - b[2]) < Math.abs((num || 99) - a[2]) ? 1 : -1);
@@ -26132,13 +26137,17 @@ function hcSeg(zh) {
   while ((m = HC_NMRE.exec(s))) { if (m.index > p) out.push(...pbSeg(s.slice(p, m.index))); out.push({ t: m[0], wi: -1, han: 1, nm: [...m[0]].length === 1 ? 2 : 1 }); p = m.index + m[0].length; }
   if (p < s.length) out.push(...pbSeg(s.slice(p))); out.forEach((x, i) => { if (i && !x.nm && HC_SUR[x.t] && out[i - 1].t === '姓') out[i] = { t: x.t, wi: -1, han: 1, nm: 2 }; }); return out;
 }
+/* bentuk lain dari sebuah kata (窗戶 di samping 窗子) punya bacaannya sendiri: diambil dari kosakata buku dan pelengkap */
+let HC_BPY = null;
+function hcBookPy(z) { if (!HC_BPY) { HC_BPY = {}; const add = (h, y) => { if (y && y.length === [...h].length && !HC_BPY[h]) HC_BPY[h] = y; }; KLS.forEach(L => L.vocab.forEach(v => add(v.hz, v.y && v.y.length ? v.y : hcSylls(v.py).flatMap(hcSplitPy)))); } return HC_BPY[z] || null; }
 /* pinyin otomatis untuk kalimat yang tidak ada di buku (kalimat murid & hasil perbaikannya), lengkap dengan perubahan nada 不 dan 一 */
 function hcPyOf(zh) {
-  const y = []; hcSeg(zh).filter(x => x.han).forEach(x => { if (x.nm) { let t0 = x.t; if (x.nm === 2) y.push(HC_SUR[t0]); else { const k = Object.keys(HC_NAMES).find(k => t0.endsWith(k)); const a = t0.slice(0, -k.length); if (a) y.push(...(HC_NAMES[a] || [HC_SUR[a]])); y.push(...HC_NAMES[k]); } } else { const w = x.wi >= 0 ? W[x.wi] : null, cs = [...x.t]; if (w && w.y && w.y.length === cs.length) y.push(...w.y); else cs.forEach(c => y.push(charPy(c) || '')); } });
+  const y = []; hcSeg(zh).filter(x => x.han).forEach(x => { if (x.nm) { let t0 = x.t; if (x.nm === 2) y.push(HC_SUR[t0]); else { const k = Object.keys(HC_NAMES).find(k => t0.endsWith(k)); const a = t0.slice(0, -k.length); if (a) y.push(...(HC_NAMES[a] || [HC_SUR[a]])); y.push(...HC_NAMES[k]); } } else { const w = x.wi >= 0 ? W[x.wi] : null, cs = [...x.t]; const a = w && (w.s === x.t || w.w === x.t) ? w.y : hcBookPy(x.t); if (a && a.length === cs.length) y.push(...a); else { const ws = w && w.y && w.y.length === cs.length ? [...w.s] : null; cs.forEach((c, i) => y.push(ws && ws[i] === c ? w.y[i] : charPy(c) || (ws && w.y[i]) || '')); } } });
   const al = [...zh], ix = al.map((c, i) => (isHan(c) ? i : -1)).filter(i => i >= 0), cs = ix.map(i => al[i]); if (y.length !== cs.length || y.some(a => !a)) return '';
   return y.map((a, i) => { if (cs[i] === '得' && (i === 0 || /[我你妳他她們定也就都還]/.test(cs[i - 1])) && !/[很不到]/.test(cs[i + 1] || '')) return 'děi'; const nx = y[i + 1] && ix[i + 1] === ix[i] + 1 ? toneOfSyl(y[i + 1]) : 0; if (cs[i] === '不' && nx === 4) return 'bú'; if (cs[i] === '一' && !/[第期拜週]/.test(cs[i - 1] || '') && !/[一二三四五六七八九十零月號]/.test(cs[i + 1] || '') && !/[十百零]/.test(cs[i - 1] || '')) return nx === 4 || cs[i + 1] === '個' ? 'yí' : nx ? 'yì' : 'yī'; return a; }).join(' ');
 }
 function hcParse(zh, o = {}) {
+  if (o.num && !(+o.num > 0)) o = Object.assign({}, o, { num: 16 });
   const toks = hcSeg(zh).filter(x => x.han).map(x => { const w = x.wi >= 0 ? W[x.wi] : null; const m = x.nm ? (x.nm === 2 ? hcL('marga', 'surname') : hcL('nama orang', 'name')) : w ? shortMean(wMean(w)) : [...x.t].map(c => charMean(c)).filter(Boolean).join(' + '); return `<span class="hc-tk"${x.wi >= 0 ? ` data-a="word" data-v="${x.wi}" role="button" tabindex="0"` : ''}><b class="hz">${esc(x.t)}</b><i>${esc(m || '—')}</i></span>`; }).join('');
   let ps = hcPats(zh, o.num, o.seen ? 9 : o.max || 3); if (o.seen) { ps = ps.filter(p => !o.seen.has(p[1]) && p[2] >= (o.num || 1) - 1).slice(0, o.max || 1); ps.forEach(p => o.seen.add(p[1])); }
   return `<div class="hc-tks">${toks}</div>${ps.length ? `<div class="hc-why"><b>${hcL('Kenapa begini?', 'Why like this?')}</b>${ps.map(p => `<p><span class="hc-pat hz">${esc(hcPt(p[1]))}</span> ${esc(hcL(p[3], p[4]))}</p>`).join('')}</div>` : ''}`;
@@ -26152,7 +26161,7 @@ function hcWordHTML(n, v, deep) {
   const L = KL(n); const cs = [...v.hz].filter(isHan); const ps = hcPos(v.pos); const y = v.y && v.y.length === cs.length ? v.y : hcSylls(v.py);
   const lg = cs.length > 1 ? `<div class="hc-lg">${cs.map((c, k) => `<button class="hc-ch" data-a="char" data-v="${c}"><b class="hz">${c}</b><i class="py t${toneOfPy(y[k])}">${esc(y[k] || '')}</i><small>${esc(charMean(c) || '')}</small></button>`).join('<span class="hc-plus">+</span>')}</div>` : '';
   const cn = HC_CN[v.hz]; const later = deep ? hcLs().filter(x => x.n !== n && kbBook(x.n).dialogs.some(d => d.lines.some(l => l.zh.includes(v.hz)))).map(x => x.num) : [];
-  return `<div class="hc-word"><div class="hc-big hz">${esc(v.hz)}</div><div class="hc-wpy">${y.map(s => `<span class="py t${toneOfPy(s)}">${hcToneSvg(toneOfPy(s))}${esc(s)}</span>`).join(' ')} ${hcSpk(v.hz)}<button class="hc-spk" data-a="hcslow" data-v="${esc(v.hz)}" aria-label="${esc(t('Pelan'))}">${ICON('slow')}</button></div><div class="hc-mean">${esc(hcTr(v))}</div></div>
+  return `<div class="hc-word"><div class="hc-big hz">${esc(v.hz)}</div><div class="hc-wpy">${y.map(s => `<span class="py t${toneOfPy(s)}">${hcToneSvg(toneOfPy(s))}${esc(s)}</span>`).join(' ')} ${hcSpk(v.hz)}<button class="hc-spk" data-a="hcslow" data-v="${esc(v.hz)}" aria-label="${esc(t('Pelan'))}">${ICON('slow')}</button></div><div class="hc-mean">${esc(hcMn(v))}</div>${hcMwOf(v) ? `<p class="hc-note hc-mwn">${hcL('Dihitung dengan', 'Counted with')} <span class="hz">${esc(hcMwOf(v))}</span></p>` : ''}</div>
   ${lg}${v.ex ? hcSent(v.ex.zh, v.ex.py, hcTr(v.ex), deep ? { parse: 1, num: L.num, max: 2 } : {}) : ''}
   ${cn ? `<p class="hc-note"><b>Taiwan:</b> ${hcL('di sini orang bilang', 'people here say')} <span class="hz">${esc(v.hz)}</span>; ${hcL('di Tiongkok', 'in China it is')} <span class="hz">${esc(cn)}</span>.</p>` : ''}
   ${deep ? `${cs.filter(c => HC_HZ[c] || charStory(c)).slice(0, 3).map(c => hcShape(c, { twin: false })).join('')}${ps ? `<p class="hc-use"><b>${esc(hcL(ps[0], ps[1]))}</b> ${esc(hcL(ps[2], ps[3]))}</p>` : ''}<p class="hc-note"><b>${hcL('Nada', 'Tones')}:</b> ${hcToneTip(y, v.hz)}</p>` : ''}
@@ -26161,26 +26170,29 @@ function hcWordHTML(n, v, deep) {
 
 /* ---------- pembuat soal ---------- */
 const hcOpt = (h, v) => ({ h, v });
+/* arti tanpa catatan kata bantu “(M: 家)” dari buku; kata bantunya ditulis terpisah di kartu */
+const hcMn = v => hcTr(v).replace(/\s*[（(]M\s*[:：][^)）]*[)）]/g, '').trim();
+const hcMwOf = v => { const m = hcTr(v).match(/[（(]M\s*[:：]\s*([^)）]+)[)）]/); return m ? m[1].trim() : ''; };
 function hcQWord(n, v, mode) {
   const L = KL(n); const kc = 'w:' + v.hz; const p = hcKc(kc); const pool = shuffle([...new Set([...hcSame(L, v), ...L.vocab.filter(x => x !== v)])]).filter(x => hcTr(x) !== hcTr(v) && x.hz !== v.hz);
   const near = [], dup = new Set([hcTr(v)]); [...pool.filter(x => x.hz.length === v.hz.length), ...pool].forEach(x => { if (near.length < 2 && !dup.has(hcTr(x)) && !near.some(y => y.hz === x.hz)) { near.push(x); dup.add(hcTr(x)); } });
-  if (!mode) mode = p < 0.45 ? 'mean' : p < 0.7 ? (voiceOK() && Math.random() < 0.4 ? 'hear' : 'hz') : v.ex && v.ex.zh.includes(v.hz) ? 'cloze' : 'hz';
+  if (!mode) mode = hcBias(v) || (p < 0.45 ? 'mean' : p < 0.7 ? (voiceOK() && Math.random() < 0.4 ? 'hear' : 'hz') : v.ex && v.ex.zh.includes(v.hz) ? 'cloze' : 'hz');
   if (mode === 'cloze' && !(v.ex && v.ex.zh.includes(v.hz))) mode = 'hz';
-  const o = shuffle([v, ...near]); const why = () => `<p><b class="hz">${esc(v.hz)}</b> (${esc(v.py)}) = ${esc(hcTr(v))}.</p>${v.ex ? hcSent(v.ex.zh, v.ex.py, hcTr(v.ex), { parse: 1, num: L.num, max: 1 }) : ''}`;
+  const o = shuffle([v, ...near]); const why = () => `<p><b class="hz">${esc(v.hz)}</b> (${esc(v.py)}) = ${esc(hcMn(v))}.</p>${v.ex ? hcSent(v.ex.zh, v.ex.py, hcTr(v.ex), { parse: 1, num: L.num, max: 1 }) : ''}`;
   const q = { t: 'q', kc, wi: v.wid, ty: { mean: 'mc_mean', hz: 'mc_hanzi', hear: 'listen', cloze: 'cloze' }[mode], a: o.indexOf(v), o, v, n, mode, why, say: v.hz };
-  if (mode === 'mean') { q.ask = hcL('Apa arti kata ini?', 'What does this mean?'); q.big = `<span class="hz">${esc(v.hz)}</span>`; q.opts = o.map(x => esc(hcTr(x))); }
-  else if (mode === 'hz') { q.ask = hcL('Mana hanzinya?', 'Which characters?'); q.big = esc(hcTr(v)); q.opts = o.map(x => `<span class="hz">${esc(x.hz)}</span>`); }
-  else if (mode === 'hear') { q.ask = hcL('Dengar baik-baik. Apa artinya?', 'Listen. What does it mean?'); q.big = hcSpk(v.hz, 'xl'); q.opts = o.map(x => esc(hcTr(x))); q.auto = v.hz; }
+  if (mode === 'mean') { q.ask = hcL('Apa arti kata ini?', 'What does this mean?'); q.big = `<span class="hz">${esc(v.hz)}</span>`; q.opts = o.map(x => esc(hcMn(x))); }
+  else if (mode === 'hz') { q.ask = hcL('Mana hanzinya?', 'Which characters?'); q.big = esc(hcMn(v)); q.opts = o.map(x => `<span class="hz">${esc(x.hz)}</span>`); }
+  else if (mode === 'hear') { q.ask = hcL('Dengar baik-baik. Apa artinya?', 'Listen. What does it mean?'); q.big = hcSpk(v.hz, 'xl'); q.opts = o.map(x => esc(hcMn(x))); q.auto = v.hz; }
   else { q.ask = hcL('Kata mana yang pas di sini?', 'Which word fits?'); q.big = `<span class="hz hc-cl">${esc(v.ex.zh).replace(esc(v.hz), '<u>&emsp;&emsp;</u>')}</span><small>${esc(hcTr(v.ex))}</small>`; q.opts = o.map(x => `<span class="hz">${esc(x.hz)}</span>`); q.say = v.ex.zh; }
   /* koreksi sesuai jenis salahnya */
   q.diag = k => { const x = o[k]; const share = [...x.hz].filter(c => v.hz.includes(c)); const bx = (x.y || []).map(stripTone).join(''), bv = (v.y || []).map(stripTone).join('');
     if (bx && bx === bv) return hcL(`Bunyinya sama, nadanya beda: ${x.py} dan ${v.py}. Dengarkan ujung suaranya, naik atau turun.`, `Same sound, different tone: ${x.py} vs ${v.py}.`);
-    if (share.length) return hcL(`Wajar tertukar, keduanya punya ${share.join('、')}. Bedanya: ${x.hz} = ${hcTr(x)}, sedangkan ${v.hz} = ${hcTr(v)}.`, `Easy to mix up, both contain ${share.join('、')}. ${x.hz} = ${hcTr(x)}, but ${v.hz} = ${hcTr(v)}.`);
+    if (share.length) return hcL(`Wajar tertukar, keduanya punya ${share.join('、')}. Bedanya: ${x.hz} = ${hcMn(x)}, sedangkan ${v.hz} = ${hcMn(v)}.`, `Easy to mix up, both contain ${share.join('、')}. ${x.hz} = ${hcMn(x)}, but ${v.hz} = ${hcMn(v)}.`);
     if (mode === 'cloze' && x.pos !== v.pos) { const a = hcPos(x.pos), b = hcPos(v.pos); if (a && b) return hcL(`Tempat kosong itu butuh ${b[0]}, sedangkan ${x.hz} adalah ${a[0]}.`, `The gap needs a ${b[1]}, but ${x.hz} is a ${a[1]}.`); }
-    return hcL(`${x.hz} (${x.py}) artinya ${hcTr(x)}.`, `${x.hz} (${x.py}) means ${hcTr(x)}.`); };
+    return hcL(`${x.hz} (${x.py}) artinya ${hcMn(x)}.`, `${x.hz} (${x.py}) means ${hcMn(x)}.`); };
   q.hint = k => { const x = o[k], cs = [...v.hz].filter(isHan), ans = hcTr(v).toLowerCase(); const low = c => (charMean(c) || '').toLowerCase().split(/[,;(/]/).map(z => z.trim()).filter(Boolean), an0 = ans.split(/[,;(/]/)[0].trim(); const open = cs.length > 1 && !cs.some(c => low(c).some(m => ans.includes(m) || m.includes(an0))); const ex = v.ex && v.ex.zh.length <= 22 ? v.ex.zh : '';
     return mode === 'mean' || mode === 'hear' ? hcL(`Itu arti dari ${x.hz}. `, `That is ${x.hz}. `) + (open ? hcL('Coba dari hurufnya: ', 'Try the characters: ') + cs.map(c => c + ' (' + (charMean(c) || '?') + ')').join(' + ') + '.' : ex ? hcL('Ingat kalimat ini: ', 'Remember this sentence: ') + ex : hcL('Yang ini dibaca ', 'This one is read ') + v.py + '.')
-      : mode === 'hz' ? hcL(`${x.hz} artinya ${hcTr(x)}. Yang dicari dibaca ${v.py}.`, `${x.hz} means ${hcTr(x)}. The one you need is read ${v.py}.`) : hcL(`${x.hz} artinya ${hcTr(x)}. Yang dicari artinya “${hcTr(v)}”.`, `${x.hz} means ${hcTr(x)}. You need “${hcTr(v)}”.`); };
+      : mode === 'hz' ? hcL(`${x.hz} artinya ${hcMn(x)}. Yang dicari dibaca ${v.py}.`, `${x.hz} means ${hcMn(x)}. The one you need is read ${v.py}.`) : hcL(`${x.hz} artinya ${hcMn(x)}. Yang dicari artinya “${hcMn(v)}”.`, `${x.hz} means ${hcMn(x)}. You need “${hcMn(v)}”.`); };
   return q;
 }
 function hcQMcq(n, m, kc) {
@@ -26214,7 +26226,7 @@ function hcWarm(n, k) {                                                         
   return pool.map(x => [x, hcKc('w:' + x[1].hz) + (S.cards[x[1].wid] ? recallProb(x[1].wid) : 0) + Math.random() * 0.2]).sort((a, b) => a[1] - b[1]).slice(0, k).map(([x]) => hcQWord(x[0], x[1]));
 }
 function hcBuild(n, u) {
-  const L = KL(n), B = HC_BAB[L.num], out = []; HC.pc = hcPace(); if (u.xi !== undefined) { hcTeachGram(n, L, null, out, HC_AJX[u.xi], 'x:' + u.xi); return out; } if (u.opt) { hcTeachWords(n, L, { plus: hcPlusV(L.num, u.opt) }, out); return out; } const nm = S.name ? ', ' + esc(S.name) : '';
+  const L = KL(n), B = HC_BAB[L.num], out = []; HC.pc = hcPace(); if (u.make) { u.make(n, L, u, out); return out; } if (L.T && u.xi === undefined) { if (u.vi) hcTeachWords(n, L, u, out); else hcTBuild(n, L, u, out); return out; } if (u.xi !== undefined) { hcTeachGram(n, L, null, out, HC_AJX[u.xi], 'x:' + u.xi); return out; } if (u.opt) { hcTeachWords(n, L, { plus: hcPlusV(L.num, u.opt) }, out); return out; } const nm = S.name ? ', ' + esc(S.name) : '';
   if (u.k === 'buka') {
     hcTeachOpen(n, L, B, out, nm);
   } else if (u.vi) {
@@ -26259,23 +26271,23 @@ function hcBuild(n, u) {
 
 /* ---------- jalannya kelas ---------- */
 function hcStart(n, uk) {
-  const u = /^x:\d+$/.test(uk) && HC_AJX[+uk.slice(2)] ? hcXUnit(+uk.slice(2)) : uk === 're' && hcReList(n).length ? hcReUnit() : hcUnits(n).find(x => x.k === uk) || hcChStat(n).next; if (!u) return; hushAll(); hcS().last = n; save();
-  Object.assign(HC, { v: 'kelas', n, u, beats: [], i: 0, ans: null, more: 0, okN: 0, qN: 0, miss: [], fin: null, t0: Date.now(), qa: [] }); HC.beats = hcBuild(n, u); hcEnter();
+  const L = KL(n); if (!L) return; const u = /^x:\d+$/.test(uk) && HC_AJX[+uk.slice(2)] ? hcXUnit(+uk.slice(2)) : /^fk:/.test(uk) ? hcFkUnit(uk) : uk === 're' && hcReList(n).length ? hcReUnit() : hcUnits(n).find(x => x.k === uk) || (L.course === 'x' ? null : hcChStat(n).next); if (!u) return; hushAll(); if (L.course === 'sd' && u.xi === undefined) { hcS().last = n; if (hcS().skip) delete hcS().skip[n]; } save();
+  Object.assign(HC, { v: 'kelas', n, u, beats: [], i: 0, ans: null, more: 0, okN: 0, qN: 0, ms: 0, miss: [], fin: null, t0: Date.now(), ts: Date.now(), pk: -1, qa: [] }); HC.beats = hcTune(n, u, hcBuild(n, u)); if (!HC.beats.length) { HC.v = 'home'; return render(); } HV.warm(HC.beats.flatMap(b => [b.say, b.auto, b.zh, b.w && b.w.hz])); hcEnter();
 }
 const hcBeat = () => HC.beats[HC.i] || null;
 function hcEnter() {
   const b = hcBeat(); HC.ans = null; HC.more = 0; HC.t0 = Date.now();
-  if (b) { if (b.t === 'say') { HC.expr = b.ex || 'happy'; HC.bub = b.b || ''; if (b.w && b.w.wid !== undefined && !S.cards[b.w.wid]) { introduce(b.w.wid); dayRec().new++; } if (b.hz) { const m = hcSeenHz(); b.hz.forEach(c => { m[c] = 1; }); } } else { HC.expr = b.t === 'speak' ? 'joy' : b.t === 'free' ? 'happy' : 'think'; HC.bub = b.t === 'free' && b.q.pr ? hcL('Giliranmu! Tulis kalimat tentang dirimu.', 'Your turn! Write one about yourself.') : b.t === 'free' ? `${HC.react || ''}<span class="hz">${esc(b.q.q)}</span> <small>${esc(b.q.qpy)}</small>` : b.t === 'speak' ? (b.role ? hcL(`Kita main peran. Kamu jadi ${b.role}!`, `Role-play: you are ${b.role}!`) : hcL('Giliranmu bicara!', 'Your turn to speak!')) : b.ask; b.pick = []; b.bad = -1; } }
+  if (b) { if (b.t === 'say') { HC.expr = b.ex || 'happy'; HC.bub = b.b || ''; if (b.w && b.w.wid !== undefined && !S.cards[b.w.wid]) { introduce(b.w.wid); dayRec().new++; } if (b.hz) { const m = hcSeenHz(); b.hz.forEach(c => { m[c] = 1; }); } } else { HC.expr = b.t === 'speak' ? 'joy' : b.t === 'free' ? 'happy' : 'think'; HC.bub = b.t === 'free' && b.q.pr ? hcL('Giliranmu! Tulis kalimat tentang dirimu.', 'Your turn! Write one about yourself.') : b.t === 'free' ? `${HC.react || ''}<span class="hz">${esc(b.q.q)}</span> <small>${esc(b.q.qpy)}</small>` : b.t === 'speak' ? (b.role ? hcL(`Kita main peran. Kamu jadi ${b.role}!`, `Role-play: you are ${b.role}!`) : hcL('Giliranmu bicara!', 'Your turn to speak!')) : hcCoach(b); b.pick = []; b.bad = -1; } }
   hcPaint(); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
   if (b && b.g) hcGest(b.g); const au = b && (b.t === 'say' ? b.say : b.t === 'q' || b.t === 'free' ? b.auto : b.t === 'speak' ? (b.cue && b.cue.zh !== b.zh ? b.cue.zh : b.zh) : ''); if (au && S.settings.autoplay !== false) { clearTimeout(HC.st); HC.st = setTimeout(() => hcSpeak(au), 420); }
 }
 function hcScore(b, ok) {
   const ms = Date.now() - HC.t0; HC.win.push(ok ? 1 : 0); if (HC.win.length > 8) HC.win.shift();
-  if (!b.redo) { HC.qN++; if (ok) HC.okN++; } hcKc(b.kc, ok, b.redo || (b.opts && b.opts.length === 2)); try { recAnswer(b.ty || 'mc_mean', ok, ms); } catch (e) {}
+  if (!b.redo) { HC.qN++; if (ok) HC.okN++; } hcKc(b.kc, ok, b.redo || (b.opts && b.opts.length === 2)); try { hcNoteQ(b, ok, ms, HC.pk); recAnswer(b.ty || 'mc_mean', ok, ms); } catch (e) { console.warn('catatan', e); }
   const day = dayRec(); day[ok ? 'ok' : 'bad']++; if (b.ty === 'listen' && ok) day.listen = (day.listen || 0) + 1; if (b.t === 'build' || b.ty === 'cloze') day.sent = (day.sent || 0) + 1;
   if (b.wi !== undefined && !b.redo) grade(b.wi, ok, ms > 9000 ? 'slow' : 'fast');
   if (ok) { addXP(b.t === 'build' ? 6 : 4); } else { HC.miss.push(b.kc); /* tanya lagi setelah 2–3 langkah, dengan bentuk soal yang berbeda */
-    let r = null; if (b.v) r = hcQWord(b.n, b.v, b.mode === 'mean' ? 'hz' : 'mean'); else if (b.t === 'build') r = Object.assign({}, b, { pool: shuffle(b.pool.slice()), pick: [] }); else if (b.t === 'free') r = null; else if (!b.fix) { const ix = shuffle(b.opts.map((_, j) => j)); r = Object.assign({}, b, { opts: ix.map(j => b.opts[j]), a: ix.indexOf(b.a), diag: j => b.diag(ix[j]), hint: b.hint && (j => b.hint(ix[j])) }); }
+    let r = null; if (b.v) r = b.n === HC_NF ? hcQWordX(b.v, b.mode === 'mean' ? 'hz' : 'mean') : hcQWord(b.n, b.v, b.mode === 'mean' ? 'hz' : 'mean'); else if (b.t === 'build') r = Object.assign({}, b, { pool: shuffle(b.pool.slice()), pick: [] }); else if (b.t === 'free') r = null; else if (!b.fix) { const ix = shuffle(b.opts.map((_, j) => j)); r = Object.assign({}, b, { opts: ix.map(j => b.opts[j]), a: ix.indexOf(b.a), diag: j => b.diag(ix[j]), hint: b.hint && (j => b.hint(ix[j])) }); }
     if (r && (b.rn || 0) < 2) { delete r.try; r.redo = 1; r.rn = (b.rn || 0) + 1; HC.beats.splice(Math.min(HC.beats.length, HC.i + 3), 0, r); } }
   const pc = hcPace(); if (pc !== HC.pc) { HC.pc = pc; HC.note = pc === 'pelan' ? hcL('Aku pelankan temponya dan tambah penjelasan ya.', 'I’ll slow down and explain more.') : pc === 'ringkas' ? hcL('Kamu cepat paham! Penjelasannya kuringkas.', 'You’re quick! I’ll keep it shorter.') : ''; } else HC.note = '';
   /* sudah jelas menguasai → soal mudah berikutnya untuk butir yang sama dilewati */
@@ -26283,7 +26295,7 @@ function hcScore(b, ok) {
 }
 /* pilihan ganda: salah pertama tidak langsung dibocorkan, tapi diberi petunjuk dan satu kesempatan lagi */
 function hcPick(k) {
-  const b = hcBeat(); if (!b || HC.ans || b.try === k) return; const ok = k === b.a;
+  const b = hcBeat(); if (!b || HC.ans || b.try === k) return; const ok = k === b.a; HC.pk = k;
   if (!ok && !b.guess && !b.fix && b.opts.length > 2 && b.try === undefined) { hcScore(b, false); b.try = k; FX.play('bad'); HC.expr = 'think'; HC.bub = hcL('Hampir. Baca petunjuknya, lalu coba sekali lagi.', 'Almost. Read the hint and try once more.'); hcGest('point'); save(); return hcPaint(); }
   hcAnswer(ok, k);
 }
@@ -26304,10 +26316,12 @@ function hcMic() {
   try { const r = new R0(); r.lang = 'zh-TW'; r.interimResults = false; r.maxAlternatives = 1; HC.mic = 1; const m = document.querySelector('.hc-mic'); if (m) m.classList.add('on'); r.onresult = e => { const i = document.getElementById('hcfree'); if (i) i.value = (i.value + e.results[0][0].transcript).trim(); }; r.onend = r.onerror = e => { HC.mic = 0; const m2 = document.querySelector('.hc-mic'); if (m2) m2.classList.remove('on'); if (e && e.error === 'not-allowed') toast(hcL('Izin mikrofon ditolak. Aktifkan di pengaturan browser.', 'Microphone permission was denied.'), 3000); }; r.start(); } catch (e) { toast(hcL('Mikrofon tidak bisa dibuka.', 'Could not open the microphone.'), 2600); }
 }
 function hcPraise() { const z = [['答對了！', 'dá duì le', 'Benar!', 'Correct!'], ['很好！', 'hěn hǎo', 'Bagus!', 'Great!'], ['沒錯！', 'méi cuò', 'Tepat!', 'Exactly!'], ['太棒了！', 'tài bàng le', 'Hebat!', 'Awesome!'], ['厲害喔！', 'lì hài o', 'Jago ya!', 'Impressive!']]; const x = z[Math.floor(Math.random() * z.length)]; return `<span class="hz">${x[0]}</span> <small>${x[1]}</small> ${hcL(x[2], x[3])}`; }
-function hcNext() { if (HC.i + 1 >= HC.beats.length) return hcFinish(); dayRec().ms += Math.min(60000, Date.now() - HC.t0); HC.i++; hcEnter(); }
+function hcNext() { const d = Math.min(60000, Date.now() - HC.t0); dayRec().ms += d; HC.ms = (HC.ms || 0) + d; HC.pk = -1; if (HC.i + 1 >= HC.beats.length) return hcFinish(); HC.i++; hcEnter(); }
 function hcFinish() {
-  const { n, u } = HC; const sc = HC.qN ? Math.round(HC.okN / HC.qN * 100) : 100; const c = hcCh(n); const before = hcChStat(n).d; const re = Array.isArray(c.re) ? c.re : []; if (u.k === 're') c.re = re.filter(k => !(HC.reNow || []).includes(k)); else { c[u.k] = Math.max(c[u.k] || 0, sc); c.re = [...new Set([...re, ...HC.miss.filter(k => /^[wg]:/.test(k) && (k[0] === 'w' ? KL(n).vocab.some(v => v.hz === k.slice(2)) : k.startsWith('g:' + n + ':')))])].filter(k => hcKc(k) < 0.8).slice(-24); } hcSyncKb(n); const st = hcChStat(n); addXP(12); save();
-  const weak = [...new Set(HC.miss)].map(k => { const [a, b, g] = k.split(':'); return a === 'w' ? { zh: b } : a === 'g' && KL(+b) ? { zh: hcTr(KL(+b).grammar[+g].t), g: +g } : null; }).filter(Boolean).slice(0, 6);
+  const { n, u } = HC; const sc = HC.qN ? Math.round(HC.okN / HC.qN * 100) : 100; hcStepDone(n, u.k, u.min, HC.ms || 0);
+  if (KL(n).course === 'x') { if (u.done) u.done(sc); addXP(10); save(); const w = [...new Set(HC.miss)].filter(k => k.startsWith('w:')).map(k => ({ zh: k.slice(2) })).slice(0, 6); HC.fin = { sc, weak: w, st: null }; HC.v = 'usai'; HC.expr = sc >= 80 ? 'joy' : 'happy'; HC.bub = sc >= 80 ? hcL('Sip, ini sudah lebih kuat.', 'Nice, that’s stronger now.') : hcL('Tidak apa-apa. Ini kumunculkan lagi besok.', 'That’s fine. I’ll bring it back tomorrow.'); hcGest('nod'); return hcPaint(); }
+  const c = hcCh(u.xi !== undefined ? hcLs()[14].n : n); const before = hcChStat(n).d; const re = Array.isArray(c.re) ? c.re : []; if (u.k === 're') c.re = re.filter(k => !(HC.reNow || []).includes(k)); else { c[u.k] = Math.max(c[u.k] || 0, sc); c.re = [...new Set([...re, ...HC.miss.filter(k => /^[wg]:/.test(k) && (k[0] === 'w' ? KL(n).vocab.some(v => v.hz === k.slice(2)) : k.startsWith('g:' + n + ':')))])].filter(k => hcKc(k) < 0.8).slice(-24); } hcSyncKb(n); const st = hcChStat(n); addXP(12); save();
+  const weak = [...new Set(HC.miss)].map(k => { const [a, b, g] = k.split(':'); return a === 'w' ? { zh: b } : a === 'g' && KL(+b) ? { zh: hcTr(KL(+b).grammar[+g].t), g: +g } : a === 'x' ? { zh: hcL(...HC_AJX[+b].t), x: +b } : null; }).filter(Boolean).slice(0, 6);
   HC.fin = { sc, weak, st, fresh: st.d > before }; HC.v = 'usai'; HC.expr = sc >= 80 ? 'joy' : 'happy'; HC.bub = sc >= 90 ? hcL('Luar biasa! Kamu benar-benar paham.', 'Amazing! You really got it.') : sc >= HC_PASS ? hcL('Bagus! Bagian ini sudah aman.', 'Good! This part is safe.') : hcL('Sudah maju. Yang goyah kukumpulkan, nanti kujelaskan lagi dengan cara lain.', 'Progress! I’m collecting the shaky bits and will explain them another way.'); hcGest('jump'); if (sc >= 80) { try { confetti(); FX.play('level'); } catch (e) {} } hcPaint();
 }
 
@@ -26336,6 +26350,7 @@ function hcIndex() {
   SLANG.forEach(s => add('sl', s.zh, s.py, s.p.id + '. ' + s.n.id, s.p.en + '. ' + s.n.en, 'Slang')); Object.keys(HC_BAB).forEach(b => HC_BAB[b].tw.forEach(x => add('sl', x[0], x[1], x[2] + '. ' + x[5], x[3] + '. ' + x[6], hcL('Taiwan sekarang', 'Taiwan now'))));
   HC_AJX.forEach((A, i) => { add('g', A.f, '', A.t[0] + '. ' + A.a[0], A.t[1] + '. ' + A.a[1], hcL('Pola menuju A2', 'Patterns to A2'), { xi: i }); A.e.map(e => e.split('|')).forEach(e => add('s', e[0], hcPyOf(e[0]), e[1], e[2], hcL('Pola menuju A2', 'Patterns to A2'))); });
   Object.keys(HC_PLUS).forEach(b => hcPlusV(b).forEach(v => { add('w', v.hz, v.py, v.id, v.en, hcL('Pelengkap Bab ', 'Extra, Ch. ') + b, { wi: v.wid }); add('s', v.ex.zh, v.ex.py, v.ex.id, v.ex.en, hcL('Pelengkap Bab ', 'Extra, Ch. ') + b); }));
+  hcTIndex(add);
   const inv = new Map(); D.forEach((d, i) => { const tk = [...new Set(hcTok(d.zh + ' ' + d.id + ' ' + d.en))]; d.len = tk.length; tk.forEach(x => { let l = inv.get(x); if (!l) inv.set(x, l = []); l.push(i); }); }); return (HC_IX = { D, inv, pb: !!PBD });
 }
 function hcFind(q, kinds, lim = 5, boost) {
@@ -26397,7 +26412,7 @@ function hcReport() {
 /* ---------- suara, bibir, gerak ---------- */
 const hcSeq = zh => [...String(zh)].filter(isHan).map(c => { const b = finalOf(charBase(c) || 'a'); const v = b.replace(/[^aeiouü]/g, ''); return v.includes('a') ? 'a' : v.includes('o') ? 'o' : v.includes('ü') || v.includes('u') ? 'u' : v.includes('e') ? 'e' : 'i'; });
 function hcSpeak(zh, slow) {
-  const s = String(zh || '').trim(); if (!s) return; const rate = slow ? 0.55 : S.settings.rate || 0.85; const sq = hcSeq(s); try { TTS.speak(s, rate); } catch (e) {} clearInterval(HC.tk); if (HC.h3 && sq.length) { HC.h3.talk(sq.length * 235 / rate + 150, sq); let seen = 0, k = 0; HC.tk = setInterval(() => { k++; const on = TTS.ok && speechSynthesis.speaking; if (on) seen = 1; if ((seen && !on) || k > 60) { clearInterval(HC.tk); if (seen && HC.h3) HC.h3.hush(); } }, 200); }
+  const s = String(zh || '').trim(); if (!s) return; const rate = slow ? 0.55 : S.settings.rate || 0.85; const sq = hcSeq(s); const hv = HC.h3 && sq.length && HV.dur(s, rate); if (hv) HV.hook = ms => { if (HC.h3) HC.h3.talk((ms || sq.length * 235 / rate) + 80, sq); }; try { TTS.speak(s, rate); } catch (e) {} clearInterval(HC.tk); if (HC.h3 && sq.length) { if (!hv) HC.h3.talk(sq.length * 235 / rate + 150, sq); let seen = 0, k = 0; HC.tk = setInterval(() => { k++; const on = TTS.ok && speechSynthesis.speaking; if (on) seen = 1; if ((seen && !on) || k > 60) { clearInterval(HC.tk); if (seen && HC.h3) HC.h3.hush(); } }, 200); }
 }
 const hcGest = g => { if (HC.h3) HC.h3.gest(g); };
 function hcMount() {
@@ -26410,29 +26425,24 @@ function hcTap() { FX.play('tap'); hcGest(['jump', 'wave', 'nod', 'spin'][Math.f
 
 /* ---------- tampilan ---------- */
 const hcPlanRow = (p, k) => `<button class="hc-pl${k === 0 ? ' top' : ''}" data-a="${p.a}"${p.v ? ` data-v="${esc(p.v)}"` : ''}${p.n ? ` data-n="${p.n}"` : ''}>${TILE(p.ic, 'tint c' + (k + 1))}<span class="grow"><b>${esc(t(p.ti))}</b>${p.sub ? `<em class="${/[一-鿿]/.test(p.sub) ? 'hz' : ''}">${esc(p.sub)}</em>` : ''}<small>${esc(p.why)}</small></span><i>±${p.min}′</i></button>`;
-function hcHello(P) { const h = new Date().getHours(); const z = h < 11 ? '早安' : h < 18 ? '午安' : '晚安'; const nm = S.name ? ' ' + esc(S.name) : ''; const p = P[0]; const n = Object.keys(S.cards).length; return `<span class="hz">${z}</span>${nm}! ${!n ? hcL('Aku Hacimi, gurumu. Kita mulai dari Bab 1 ya.', 'I’m Hacimi, your teacher. Let’s start with Chapter 1.') : p.k === 'risk' ? hcL('Ada kata yang mulai pudar. Kita selamatkan dulu?', 'Some words are fading. Save them first?') : p.k === 'ujian' ? hcL('Kamu siap ujian bab. Aku yakin!', 'You’re ready for the chapter test!') : p.k === 'bed' ? hcL('Sebelum tidur, ulang sebentar yuk.', 'A quick review before bed?') : hcL('Aku sudah siapkan urutan belajar buatmu.', 'I’ve prepared today’s order for you.')}`; }
 function hcHome() {
-  const P = hcPlan(); const ls = hcLs(); const cur = hcCur(); const kh = ls.filter(L => kbLessonDone(L.n)).length; const tot = ls.reduce((a, L) => a + hcChStat(L.n).pct, 0) / ls.length;
-  return `<section class="card glass hc-c"><h2>${hcL('Untukmu sekarang', 'For you now')}</h2>${P.slice(0, 1).map((p, k) => hcPlanRow(p, k)).join('')}<details class="hc-det"${HC.open === 'plan' ? ' open' : ''}><summary>${hcL('Pilihan lain', 'Other options')} (${Math.min(5, P.length - 1)})</summary>${P.slice(1, 6).map((p, k) => hcPlanRow(p, k + 1)).join('')}</details></section>
-  ${hcAskBox()}
-  <section class="card glass hc-c"><div class="hc-hd"><h2>${hcL('Khatam Bab 1–15', 'Complete Chapters 1–15')}</h2><b>${Math.round(tot * 100)}%</b></div><p class="small muted">${hcL(`${kh} dari 15 bab khatam. Ketuk bab untuk melihat isinya.`, `${kh} of 15 chapters completed. Tap one to open it.`)}</p><div class="hc-map">${ls.map(L => { const s = hcChStat(L.n); return `<button class="hc-b${s.khatam ? ' ok' : ''}${L.n === cur ? ' on' : ''}" data-a="hcbab" data-v="${L.n}" style="--p:${Math.round(s.pct * 360)}deg"><span><b>${L.num}</b></span><i class="hz">${esc(L.title.zh.replace(/[？！?!]/g, ''))}</i></button>`; }).join('')}</div></section>
-  ${hcXCard()}
-  <section class="card glass hc-c"><h2>${hcL('Semua menu', 'All menus')}</h2><p class="small muted">${hcL('Semua fitur app dari satu tempat.', 'Every feature from one place.')}</p>${u2Groups().map(([g, l]) => [g, l.filter(r => !['hacimi', 'home'].includes(r[0]))]).filter(g => g[1].length).map(([g, l]) => `<h3 class="u2-eyebrow">${esc(t(g || 'Belajar'))}</h3><div class="hc-mn">${l.map(([r, ic, lb]) => `<button data-a="goto" data-v="${r}">${TILE(ic, 'tint ' + (ROUTE_COLOR[r] || 'c0'))}<span>${esc(t(TAB_SHORT[r] || lb))}</span></button>`).join('')}</div>`).join('')}</section>`;
+  const g = hcGoal(), nw = !g && !hcS().tp; return `${nw ? hcPetaCard() : ''}${hcSesiCard()}${nw ? '' : hcPetaCard()}${typeof hcSuaraCard === 'function' ? hcSuaraCard() : ''}${hcSiapCard()}${hcCatatCard()}${hcAskBox()}${hcMateri()}${hcMenus()}`;
 }
 const hcAskBox = () => `<section class="card glass hc-c hc-ask"><h2>${hcL('Tanya Hacimi', 'Ask Hacimi')}</h2><form class="hc-f" data-hcf="1"><input class="inp" id="hcq" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="${esc(hcL('Kata, kalimat, atau tata bahasa…', 'A word, sentence or grammar…'))}"><button class="btn pri" type="submit" aria-label="${esc(hcL('Kirim', 'Send'))}">${ICON('chevron')}</button></form>${HC.qa.length ? '' : `<div class="hc-chips q">${hcSugs().slice(0, HC.v === 'home' ? 6 : 2).map(s => `<button data-a="hcq" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div>`}<div class="hc-qa" aria-live="polite">${HC.qa.map(x => `<div class="hc-qx"><p class="me">${esc(x.q)}</p><div class="an">${x.h}</div></div>`).join('')}</div></section>`;
 function hcBabV() {
-  const L = KL(HC.n), s = hcChStat(HC.n), B = HC_BAB[L.num];
-  return `<section class="card glass hc-c"><button class="btn ghost small" data-a="hchome">‹ ${hcL('Semua bab', 'All chapters')}</button><h1><small>${hcL('Bab', 'Chapter')} ${L.num}</small><span class="hz">${esc(L.title.zh)}</span></h1><p class="hc-py2">${esc(L.title.py)} · ${esc(hcTr(L.title))}</p><p>${B ? esc(hcL(...B.hook)) : ''}</p><div class="bar" style="height:8px"><i style="width:${Math.round(s.pct * 100)}%"></i></div><p class="small muted">${s.d}/${s.n} ${hcL('bagian selesai', 'parts done')}${s.khatam ? ' · ' + hcL('sudah khatam', 'completed') : ''}</p>${s.next ? `<button class="btn pri big wide" data-a="hcgo" data-v="${s.next.k}" data-n="${L.n}">${ICON('play')} ${hcL('Lanjut belajar', 'Continue')}</button>` : `<button class="btn pri big wide" data-a="hcexam" data-n="${L.n}">${ICON('crown')} ${hcL('Ujian bab', 'Chapter test')}</button>`}</section>
-  <section class="card glass hc-c">${hcReList(HC.n).length ? `<button class="hc-u on" data-a="hcgo" data-v="re" data-n="${L.n}" style="margin-bottom:8px"><span class="n">${ICON('refresh')}</span><span class="grow"><b>${esc(t('Perbaiki yang goyah'))}</b><small>${hcReList(HC.n).length} ${hcL('hal dijelaskan ulang dengan cara lain', 'items explained another way')}</small></span><i>±5′</i></button>` : ''}<div class="hc-us">${s.U.map((u, k) => { const d = hcUDone(HC.n, u), sc = (hcS().ch[HC.n] || {})[u.k]; return `<button class="hc-u${d ? ' ok' : ''}${s.next && s.next.k === u.k ? ' on' : ''}" data-a="hcgo" data-v="${u.k}" data-n="${L.n}"><span class="n">${d ? ICON('check') : k + 1}</span><span class="grow"><b>${esc(t(u.ti))}</b><small>${u.opt ? hcL('Bonus di luar buku: ', 'Bonus beyond the book: ') + esc(hcPlusV(L.num, u.opt).map(v => v.hz).join('、')) : u.vi ? esc(u.vi.map(i => L.vocab[i].hz).join('、')) : u.gi !== undefined && !hcFormEx(L.grammar[u.gi].form) ? `<span class="hz">${esc(hcFormT(L.grammar[u.gi].form))}</span>` : ''}</small></span><i>${sc !== undefined ? sc + '%' : '±' + u.min + '′'}</i></button>`; }).join('')}</div>${s.next ? `<button class="btn sec wide" data-a="hcexam" data-n="${L.n}">${ICON('crown')} ${hcL('Sudah bisa? Langsung ujian bab', 'Know it already? Take the test')}</button>` : ''}</section>`;
+  const L = KL(HC.n), s = hcChStat(HC.n), B = L.T ? null : HC_BAB[L.num], T = L.T, sk = !T && (hcS().skip || {})[L.n] && !s.khatam; const ujian = T ? '' : `<button class="btn ${s.next ? 'sec wide' : 'pri big wide'}" data-a="hcexam" data-n="${L.n}">${ICON('crown')} ${s.next ? hcL('Sudah bisa? Langsung ujian bab', 'Know it already? Take the test') : hcL('Ujian bab', 'Chapter test')}</button>`;
+  const sub = u => (u.opt ? hcL('Bonus di luar buku: ', 'Bonus beyond the book: ') + esc(hcPlusV(L.num, u.opt).map(v => v.hz).join('、')) : u.vi ? esc(u.vi.map(i => L.vocab[i].hz).join('、')) : u.gi !== undefined && !hcFormEx(L.grammar[u.gi].form) ? `<span class="hz">${esc(hcFormT(L.grammar[u.gi].form))}</span>` : u.xi !== undefined ? `<span class="hz">${esc(HC_AJX[u.xi].f)}</span>` : '');
+  return `<section class="card glass hc-c"><button class="btn ghost small" data-a="hchome">‹ Hacimi</button><h1><small>${T ? hcL('Tema', 'Theme') + ' ' + T.id : hcL('Bab', 'Chapter') + ' ' + L.num}</small><span class="hz">${esc(L.title.zh)}</span></h1><p class="hc-py2">${esc(L.title.py)} · ${esc(hcTr(L.title))}</p><p>${T ? esc(hcL(...T.h)) : B ? esc(hcL(...B.hook)) : ''}</p>${sk ? `<p class="hc-note">${hcL('Menurut tes awal kamu sudah menguasai bab ini. Kalau ragu, buka saja bagian mana pun.', 'The placement test says you know this chapter. Open any part if unsure.')}</p>` : ''}<div class="bar" style="height:8px"><i style="width:${Math.round(s.pct * 100)}%"></i></div><p class="small muted">${s.d}/${s.n} ${hcL('bagian selesai', 'parts done')}${s.khatam ? ' · ' + (T ? hcL('tema selesai', 'theme completed') : hcL('sudah khatam', 'completed')) : ''}</p>${s.next ? `<button class="btn pri big wide" data-a="hcgo" data-v="${s.next.k}" data-n="${L.n}">${ICON('play')} ${s.d ? hcL('Lanjut belajar', 'Continue') : hcL('Mulai', 'Start')}: ${esc(t(s.next.ti))}</button>` : ujian}</section>
+  <section class="card glass hc-c">${hcReList(HC.n).length ? `<button class="hc-u on" data-a="hcgo" data-v="re" data-n="${L.n}" style="margin-bottom:8px"><span class="n">${ICON('refresh')}</span><span class="grow"><b>${esc(t('Perbaiki yang goyah'))}</b><small>${hcReList(HC.n).length} ${hcL('hal dijelaskan ulang dengan cara lain', 'items explained another way')}</small></span><i>±5′</i></button>` : ''}<div class="hc-us">${s.U.map((u, k) => { const d = hcUDone(HC.n, u), sc = hcUScore(HC.n, u); return `<button class="hc-u${d ? ' ok' : ''}${s.next && s.next.k === u.k ? ' on' : ''}" data-a="hcgo" data-v="${u.k}" data-n="${L.n}"><span class="n">${d ? ICON('check') : k + 1}</span><span class="grow"><b>${hcMix(t(u.ti))}</b><small>${sub(u)}</small></span><i>${sc !== undefined ? sc + '%' : '±' + hcMin(u) + '′'}</i></button>`; }).join('')}</div>${s.next ? ujian : ''}</section>`;
 }
 function hcKelas() {
   const b = hcBeat(); if (!b) return ''; const L = KL(HC.n); const pr = Math.round(HC.i / HC.beats.length * 100); const A = HC.ans;
-  const head = `<div class="hc-top"><button class="ibtn" data-a="hcbab" data-v="${HC.n}" aria-label="${esc(t('Tutup'))}">${ICON('close')}</button><div class="pb-bar"><i style="width:${pr}%"></i></div><small>${HC.u.xi !== undefined ? 'A2' : hcL('Bab', 'Ch.') + ' ' + L.num}</small></div>`; let h = '', act = '';
-  if (b.t === 'say') { h = (typeof b.h === 'function' ? b.h() : b.h) + (HC.more && b.more ? `<div class="hc-more">${b.more()}</div>` : '') + (HC.oth && b.other ? `<div class="hc-more">${b.other()}</div>` : ''); act = `<div class="hc-acts">${b.more && !HC.more ? hcAct(hcL('Jelaskan lebih detail', 'Explain more'), 'hcmore') : ''}${b.other && !HC.oth ? hcAct(hcL('Contoh lain', 'Another example'), 'hcoth') : ''}</div><button class="btn pri big wide" data-a="hcnext">${hcL('Lanjut', 'Next')} ${ICON('chevron')}</button>`; }
-  else if (b.t === 'q') { h = `<div class="q-kind">${b.redo ? hcL('Tadi sempat keliru, coba lagi', 'Missed earlier, try again') + ' · ' : ''}${esc(b.ask)}</div>${b.big ? `<div class="${b.bigc || 'hc-qbig'}">${b.big}</div>` : ''}<div class="hc-opts${b.opts.length === 2 && !b.col ? ' two' : ''}">${b.opts.map((o, k) => `<button class="hc-o${A ? (k === b.a ? ' ok' : k === A.k || k === b.try ? ' bad' : ' dim') : b.try === k ? ' bad' : ''}" data-a="hcans" data-v="${k}" ${A || b.try === k ? 'disabled' : ''}>${o}</button>`).join('')}</div>${!A && b.try !== undefined ? `<div class="hc-fb hint"><p><b>${hcL('Petunjuk', 'Hint')}:</b> ${hcMix((b.hint || b.diag)(b.try))}</p></div>` : ''}`; }
+  const head = `<div class="hc-top"><button class="ibtn" data-a="hcout" aria-label="${esc(t('Tutup'))}">${ICON('close')}</button><div class="pb-bar"><i style="width:${pr}%"></i></div><small>${esc(hcLabS(L))}</small></div>${hcPhase(b)}`; let h = '', act = '';
+  if (b.t === 'say') { h = (typeof b.h === 'function' ? b.h() : b.h) + (HC.more && b.more ? `<div class="hc-more">${b.more()}</div>` : '') + (HC.oth && b.other ? `<div class="hc-more">${b.other()}</div>` : ''); act = `<div class="hc-acts">${b.more && !HC.more ? hcAct(b.ml || hcL('Jelaskan lebih detail', 'Explain more'), 'hcmore') : ''}${b.other && !HC.oth ? hcAct(hcL('Contoh lain', 'Another example'), 'hcoth') : ''}</div><button class="btn pri big wide" data-a="hcnext">${hcL('Lanjut', 'Next')} ${ICON('chevron')}</button>`; }
+  else if (b.t === 'q') { h = `<div class="q-kind">${b.fk ? `<span class="hc-fkb">${hcL('Titik lemahmu', 'Your weak spot')}</span> ` : ''}${b.redo ? hcL('Tadi sempat keliru, coba lagi', 'Missed earlier, try again') + ' · ' : ''}${esc(b.ask)}</div>${b.big ? `<div class="${b.bigc || 'hc-qbig'}">${b.big}</div>` : ''}<div class="hc-opts${b.opts.length === 2 && !b.col ? ' two' : ''}${!A && b.try === undefined && hcRush() ? ' wait' : ''}">${b.opts.map((o, k) => `<button class="hc-o${A ? (k === b.a ? ' ok' : k === A.k || k === b.try ? ' bad' : ' dim') : b.try === k ? ' bad' : ''}" data-a="hcans" data-v="${k}" ${A || b.try === k ? 'disabled' : ''}>${o}</button>`).join('')}</div>${!A && b.try !== undefined ? `<div class="hc-fb hint"><p><b>${hcL('Petunjuk', 'Hint')}:</b> ${hcMix((b.hint || b.diag)(b.try))}</p></div>` : ''}`; }
   else if (b.t === 'build') { h = `<div class="q-kind">${esc(b.ask)}</div><div class="hc-qbig sm">${b.big}</div><div class="hc-line${A ? (A.ok ? ' ok' : ' bad') : ''}">${b.pick.length ? b.pick.map((o, j) => `<button class="hz" data-a="hcun" data-v="${j}" ${A ? 'disabled' : ''}>${esc(o.x)}</button>`).join('') : `<span class="muted small">${hcL('Ketuk potongan kata sesuai urutan', 'Tap the pieces in order')}</span>`}</div><div class="hc-pool">${b.pool.map((o, j) => `<button class="hz" data-a="hcpk" data-v="${j}" ${A || b.pick.includes(o) ? 'disabled' : ''}>${esc(o.x)}</button>`).join('')}</div>`; if (!A) act = `<button class="btn pri big wide" data-a="hcchk" ${b.pick.length === b.ch.length ? '' : 'disabled'}>${hcL('Periksa', 'Check')}</button>`; }
   else if (b.t === 'free') { const q = b.q; h = `<div class="q-kind">${q.pr ? hcL('Giliranmu', 'Your turn') : hcL('Jawab dengan kalimatmu sendiri', 'Answer in your own words')}</div>${q.pr ? `<p class="hc-task">${hcMix(hcL(q.pr[0], q.pr[1]))}</p>` : hcSent(q.q, q.qpy, hcTr(q))}`;
-    if (!A) { h += `<form class="hc-f" data-hcfree="1"><input class="inp hz" id="hcfree" maxlength="80" autocomplete="off" autocapitalize="off" enterkeyhint="send" placeholder="${esc(hcL('Tulis jawabanmu…', 'Your answer…'))}"><button class="btn sec hc-mic" type="button" data-a="hcmic" aria-label="${esc(hcL('Bicara', 'Speak'))}">${ICON('mic')}</button><button class="btn pri" type="submit" aria-label="${esc(hcL('Kirim', 'Send'))}">${ICON('chevron')}</button></form>${q.pr ? hcBank(q, HC.more) : ''}${HC.more && q.tpl ? `<p class="hc-note" style="margin-top:10px">${hcL('Rangkanya', 'Frame')}: <span class="hz">${esc(q.tpl)}</span> (${esc(q.tplpy)})</p>` : ''}`; act = `<div class="hc-acts">${HC.more ? '' : hcAct(hcL('Beri petunjuk', 'Give me a hint'), 'hcmore')}${hcAct(hcL('Lewati', 'Skip'), 'hcnext')}</div>`; }
+    if (!A) { h += `<form class="hc-f" data-hcfree="1"><input class="inp hz" id="hcfree" maxlength="80" autocomplete="off" autocapitalize="off" enterkeyhint="send" placeholder="${esc(hcL('Tulis jawabanmu…', 'Your answer…'))}"><button class="btn sec hc-mic" type="button" data-a="hcmic" aria-label="${esc(hcL('Bicara', 'Speak'))}">${ICON('mic')}</button><button class="btn pri" type="submit" aria-label="${esc(hcL('Kirim', 'Send'))}">${ICON('chevron')}</button></form>${q.pr ? hcBank(q, HC.more) : ''}${hcErTip()}${HC.more && q.tpl ? `<p class="hc-note" style="margin-top:10px">${hcL('Rangkanya', 'Frame')}: <span class="hz">${esc(q.tpl)}</span> (${esc(q.tplpy)})</p>` : ''}`; act = `<div class="hc-acts">${HC.more ? '' : hcAct(hcL('Beri petunjuk', 'Give me a hint'), 'hcmore')}${hcAct(hcL('Lewati', 'Skip'), 'hcnext')}</div>`; }
     else { const c = b.said; h += `<div class="hc-me"><b class="hz">${esc(c.zh)}</b></div>${!c.errs.length && hcPyOf(c.zh) ? `<div class="hc-sent">${hcSpk(c.zh)}<div class="hc-zh">${hcRuby(c.zh, hcPyOf(c.zh))}</div></div>` : ''}${hcCheckHTML(c)}<div class="hc-fb ${A.ok ? 'ok' : 'bad'}">${A.ok ? `<p>${hcL('Bagus, polanya terpakai. Aku tidak menemukan kesalahan yang biasa terjadi.', 'Nice, you used the pattern. I found none of the usual mistakes.')}</p>` : !c.errs.length ? (q.pr ? `<p>${hcL('Kalimatnya bisa dimengerti, tapi pola yang kita latih belum muncul:', 'Understandable, but the pattern we practised is missing:')} <span class="hz">${esc((b.lack || []).join('、'))}</span></p>` : `<p>${hcL('Bisa dimengerti, tapi untuk pertanyaan ini lebih pas memakai rangka:', 'Understandable, but this frame fits the question better:')} <span class="hz">${esc(q.tpl)}</span> (${esc(q.tplpy)})</p>`) : ''}${q.md && c.zh !== q.md ? `<p class="hc-note">${hcL('Versi Hacimi', 'Hacimi’s version')}:</p>${hcSent(q.md, hcPyOf(q.md), '')}` : ''}${hcParse(c.fix || c.zh, { num: L.num, max: 2 })}</div>`; act = `<button class="btn pri big wide" data-a="hcnext">${hcL('Lanjut', 'Next')} ${ICON('chevron')}</button>`; } }
   else { h = `<div class="q-kind">${hcL('Ucapkan dengan suara keras', 'Say it out loud')}</div>${b.cue && b.cue.zh !== b.zh ? `<div class="hc-cue"><span class="hc-who hz">${esc(b.cue.sp)}</span>${hcSent(b.cue.zh, b.cue.py, hcTr(b.cue))}</div>` : ''}<div class="hc-spkb">${hcSent(b.zh, b.py, b.tr)}</div>${hcLadder(b.zh)}<p class="small muted">${hcL('Dengar, tirukan dua kali, lalu nilai sendiri dengan jujur.', 'Listen, repeat twice, then rate yourself honestly.')}</p>`; act = `<div class="hc-rate"><button class="btn sec" data-a="hcrate" data-v="0">${hcL('Masih sulit', 'Still hard')}</button><button class="btn pri" data-a="hcrate" data-v="1">${hcL('Sudah lancar', 'Got it')}</button></div>`; }
   if (A && b.guess) { h += `<div class="hc-fb ${A.ok ? 'ok' : 'hint'}"><p>${A.ok ? hcL('Tepat.', 'Right.') : `${hcL('Jawabannya', 'Answer')}: <b>${b.opts[b.a]}</b>.`} ${b.after ? b.after() : ''}</p></div>`; act = `<button class="btn pri big wide" data-a="hcnext">${hcL('Lihat kenapa', 'See why')} ${ICON('chevron')}</button>`; }
@@ -26440,13 +26450,15 @@ function hcKelas() {
   return `<section class="card glass hc-c hc-les">${head}<div class="hc-bd">${h}</div>${act}</section>${hcAskBox()}`;
 }
 function hcUsai() {
-  const X = HC.u.xi !== undefined, F = HC.fin, L = KL(HC.n), nx = X ? hcXNext() : F.st.next; const xd = X ? HC_AJX.filter((_, i) => hcXDone(i)).length : 0;
-  return `<section class="card glass hc-c hc-fin"><h1>${esc(t(HC.u.ti))}</h1><div class="kpis"><div class="kpi"><b>${F.sc}%</b><span>${hcL('benar', 'correct')}</span></div><div class="kpi"><b>${X ? xd + '/' + HC_AJX.length : F.st.d + '/' + F.st.n}</b><span>${X ? hcL('pola menuju A2', 'patterns to A2') : hcL('bagian Bab ', 'parts of Ch. ') + L.num}</span></div></div>${F.weak.length ? `<p><b>${hcL('Yang masih goyah', 'Still shaky')}</b></p><div class="hc-chips">${F.weak.map(w => `<button ${w.g !== undefined ? `data-a="hcgo" data-v="g:${w.g}" data-n="${HC.n}"` : `data-a="hcq" data-v="${esc(w.zh)}"`}>${hcMix(w.zh)}</button>`).join('')}</div><p class="small muted">${hcL('Sudah kucatat. Sebelum cek penguasaan, semuanya kujelaskan lagi dengan cara lain.', 'Noted. Before the mastery check I’ll explain them all again another way.')}</p>` : ''}
-  ${nx ? `<button class="btn pri big wide" data-a="hcgo" data-v="${nx.k}" data-n="${HC.n}">${hcL('Lanjut', 'Next')}: ${esc(t(nx.ti))}</button>` : X ? '' : `<button class="btn pri big wide" data-a="hcexam" data-n="${HC.n}">${ICON('crown')} ${hcL('Ujian Bab ', 'Test Chapter ')}${L.num}</button>`}<button class="btn sec wide" data-a="hchome">${hcL('Istirahat dulu', 'Take a break')}</button></section>${HC.qa.length ? hcAskBox() : ''}`;
+  const F = HC.fin, L = KL(HC.n), X = HC.u.xi !== undefined && !L.T, mx = L.course === 'x'; const k2 = mx ? ['±' + Math.max(1, Math.round((HC.ms || 0) / 6e4)) + '′', hcL('waktu belajar', 'study time')] : X ? [HC_AJX.filter((_, i) => hcXDone(i)).length + '/' + HC_AJX.length, hcL('pola menuju A2', 'patterns to A2')] : [F.st.d + '/' + F.st.n, hcL('bagian ', 'parts of ') + hcLabS(L)]; const nx = HC.ses || mx ? null : X ? hcXNext() : F.st.next;
+  const act = HC.ses || mx ? hcNextBtn() : `${nx ? `<button class="btn pri big wide" data-a="hcgo" data-v="${nx.k}" data-n="${HC.n}">${hcL('Lanjut', 'Next')}: ${esc(t(nx.ti))}</button>` : X || L.T ? '' : `<button class="btn pri big wide" data-a="hcexam" data-n="${HC.n}">${ICON('crown')} ${hcL('Ujian Bab ', 'Test Chapter ')}${L.num}</button>`}<button class="btn sec wide" data-a="hchome">${hcL('Kembali ke Hacimi', 'Back to Hacimi')}</button>`;
+  return `<section class="card glass hc-c hc-fin">${L.T && F.st && F.st.khatam && F.fresh ? `<div class="hc-medal">${ICON('award')}</div><p class="hc-kick">${hcL('Tema selesai', 'Theme completed')}: <span class="hz">${esc(L.title.zh)}</span></p>` : ''}<h1>${hcMix(t(HC.u.ti))}</h1><div class="kpis"><div class="kpi"><b>${F.sc}%</b><span>${hcL('benar', 'correct')}</span></div><div class="kpi"><b>${k2[0]}</b><span>${k2[1]}</span></div></div>${F.weak.length ? `<p><b>${hcL('Yang masih goyah', 'Still shaky')}</b></p><div class="hc-chips">${F.weak.map(w => `<button ${w.g !== undefined ? `data-a="hcgo" data-v="g:${w.g}" data-n="${HC.n}"` : w.x !== undefined ? `data-a="hcgo" data-v="x:${w.x}" data-n="${HC.n}"` : `data-a="hcq" data-v="${esc(w.zh)}"`}>${hcMix(w.zh)}</button>`).join('')}</div><p class="small muted">${mx ? hcL('Sudah kucatat dan akan muncul lagi besok.', 'Noted. They’ll come back tomorrow.') : hcL('Sudah kucatat. Sebelum cek penguasaan, semuanya kujelaskan lagi dengan cara lain.', 'Noted. Before the mastery check I’ll explain them all again another way.')}</p>` : ''}${act}</section>${HC.qa.length ? hcAskBox() : ''}`;
 }
-const hcBody = () => (HC.v === 'kelas' ? hcKelas() : HC.v === 'usai' ? hcUsai() : HC.v === 'bab' ? hcBabV() : hcHome());
+const HC_VW = { kelas: () => hcKelas(), usai: () => hcUsai(), bab: () => hcBabV(), goal: () => hcGoalForm(), tes: () => (HC.tp ? hcTesV() : hcHome()), tesok: () => hcTesOkV(), cmok: () => (HC.cmr ? hcCmV() : hcHome()), catat: () => hcCatatV(), siap: () => hcSiapV() };
+const hcBody = () => (HC_VW[HC.v] || hcHome)();
 function vHacimi() {
-  if (typeof pbLoad === 'function' && !PBD) pbLoad(() => {}); if (HC.v === 'home' || HC.v === 'bab') { const P = hcPlan(); HC.expr = P[0] && P[0].k === 'risk' ? 'think' : new Date().getHours() >= 22 ? 'sleepy' : 'wave'; HC.bub = HC.v === 'bab' ? esc(hcL(...((HC_BAB[hcNum(HC.n)] || {}).trap || ['', '']))) : hcHello(P); }
+  if (typeof pbLoad === 'function' && !PBD) pbLoad(() => {}); if (HC.v === 'home' || HC.v === 'bab') { const L = KL(HC.n); HC.expr = new Date().getHours() >= 22 ? 'sleepy' : 'wave'; HC.bub = HC.v !== 'bab' ? hcHi() : L && L.T ? hcL('Dengar dulu, baru kata-katanya. Nanti percakapannya kita simak lagi.', 'Listen first, then the words. We’ll replay the conversation later.') : esc(hcL(...((HC_BAB[hcNum(HC.n)] || {}).trap || ['', '']))); if (HC.v === 'home') HC.ses = 0; }
+  if (HC.v === 'goal') { HC.expr = 'happy'; HC.bub = hcL('Jujur soal waktumu ya. Rencana yang realistis lebih sering selesai.', 'Be honest about your time. Realistic plans get finished.'); } else if (HC.v === 'catat') { HC.expr = 'think'; HC.bub = hcL('Ini yang kucatat tentang caramu belajar, lengkap dengan buktinya.', 'What I’ve noticed about how you learn, with the evidence.'); } else if (HC.v === 'siap') { HC.expr = 'happy'; HC.bub = hcL('Kuhitung dari yang benar-benar kamu kuasai, bukan dari yang sudah dibuka.', 'Based on what you actually know, not what you’ve opened.'); }
   return `<div class="hc${HC.v === 'kelas' ? ' cls' : ''}"><div class="hc-stage"><div id="hc3"></div><div class="hc-bub" ${HC.bub ? '' : 'hidden'}>${HC.bub || ''}</div></div><div id="hcb">${hcBody()}</div></div>`;
 }
 function hcPaint() { const r = document.querySelector('.hc'), b = document.getElementById('hcb'); if (!r || !b) return render(); r.classList.toggle('cls', HC.v === 'kelas'); b.innerHTML = hcBody(); const u = r.querySelector('.hc-bub'); if (u) { u.innerHTML = HC.bub || ''; u.hidden = !HC.bub; } hcMount(); hcReveal(); }
@@ -26481,7 +26493,7 @@ render = function () { const was = ROUTE; const r = hcRenderBase.apply(this, arg
 const hcHomeBase = vHome;
 vHome = function () {
   const h = hcHomeBase.apply(this, arguments);
-  try { const n = hcCur(), L = KL(n), s = hcChStat(n); return lgInsertAfter(h, 1, `<section class="card glass pb-entry hc-entry" data-a="hacimi" role="button" tabindex="0"><span class="hc-em">${mascot('wave', 62)}</span><div class="grow"><div class="u2-eyebrow">${t('Baru')} · ${t('Guru pribadi')}</div><b>${t('Belajar dengan Hacimi')}</b><div class="small muted">${hcL('Bab', 'Chapter')} ${L.num} · <span class="hz">${esc(L.title.zh)}</span> · ${Math.round(s.pct * 100)}%</div></div>${ICON('chevron')}</section>`); } catch (e) { return h; }
+  try { const Z = hcSesi(), g = hcGoal(), D = g ? hcDiff(todayKey(), g.d) : null; return lgInsertAfter(h, 1, `<section class="card glass pb-entry hc-entry" data-a="hacimi" role="button" tabindex="0"><span class="hc-em">${mascot(Z.next ? 'wave' : 'joy', 62)}</span><div class="grow"><div class="u2-eyebrow">${t('Guru pribadi')}${D > 0 ? ' · ' + D + ' ' + hcL('hari lagi ke tes', 'days to the test') : ''}</div><b>${Z.next ? hcL('Sesi hari ini', 'Today’s session') + ` · ±${Z.min}′` : hcL('Sesi hari ini selesai', 'Today’s session is done')}</b><div class="small muted">${Z.next ? hcMix(hcStepT(Z.next)) + ' · ' + hcMix(hcStepS(Z.next)) : hcL('Sampai besok. Bonus tetap terbuka.', 'See you tomorrow. Bonus parts are open.')}</div></div>${ICON('chevron')}</section>`); } catch (e) { return h; }
 };
 Object.assign(I18N, {
   'Hacimi Guru': ['Hacimi Teacher', 'Gurong Hacimi'], 'Guru pribadi': ['Personal teacher', 'Sariling guro'], 'Belajar dengan Hacimi': ['Learn with Hacimi', 'Mag-aral kasama si Hacimi'], 'Guru pribadi: Bab 1–15, tanya-jawab, semua menu': ['Personal teacher: Chapters 1–15, Q&A, all menus', 'Sariling guro: Kabanata 1–15, tanong-sagot, lahat ng menu'],
@@ -28342,7 +28354,11 @@ function hcVis(v) {
 }
 
 /* ---------- bentuk hanzi ---------- */
-const hcHzParts = c => { const x = HC_HZ[c]; if (!x) return charParts(c).map(o => ({ p: o.p, m: partMean(o), snd: o.role === 'sound' })); return x[0].split('+').map(s => { const snd = s[0] === '~', q = (snd ? s.slice(1) : s), i = q.indexOf(' '); let p = q.slice(0, i); if (p === '𠂇') p = 'ナ'; else if (p.codePointAt(0) > 0xffff) p = ''; return { p, m: meanLang() === 'id' ? q.slice(i + 1) : (COMP[p] ? partMean({ p }) : '') || charMean(p) || '', snd }; }); };
+/* bagian dipakai sebagai petunjuk bunyi hanya kalau rimanya benar-benar mirip bacaan huruf utuhnya */
+const hcRima = y => stripTone(String(y || '')).toLowerCase().replace(/^(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])/, '').replace(/^[iuü](?=[aeo])/, '');
+const hcSndOK = (c, p) => { const a = charPy(c), b = charPy(p); return !!a && !!b && hcRima(a) === hcRima(b); };
+const hcHzParts = c => hcHzParts0(c).map(o => (o.snd && o.p && !hcSndOK(c, o.p) ? Object.assign(o, { snd: false }) : o));
+const hcHzParts0 = c => { const x = HC_HZ[c]; if (!x) return charParts(c).map(o => ({ p: o.p, m: partMean(o), snd: o.role === 'sound' })); return x[0].split('+').map(s => { const snd = s[0] === '~', q = (snd ? s.slice(1) : s), i = q.indexOf(' '); let p = q.slice(0, i); if (p === '𠂇') p = 'ナ'; else if (p.codePointAt(0) > 0xffff) p = ''; return { p, m: meanLang() === 'id' ? q.slice(i + 1) : (COMP[p] ? partMean({ p }) : '') || charMean(p) || '', snd }; }); };
 const hcHzStory = c => String(meanLang() === 'id' && HC_HZ[c] ? HC_HZ[c][1] : charStory(c) || (HC_HZ[c] ? HC_HZ[c][1] : '')).replace(/ ?[（(]𠂇[)）]/g, '');
 const hcTwin = c => HC_KEMBAR.find(x => x[0].includes(c));
 /* penekanan dalam penjelasan: KATA KAPITAL (4 huruf ke atas) jadi tebal */
@@ -28379,7 +28395,7 @@ function hcQGuessW(n, v) {
 }
 const hcSeenHz = () => { const h = hcS(); return h.hz && typeof h.hz === 'object' ? h.hz : (h.hz = {}); };
 const HC_ASKU = [['聽得懂嗎？', 'tīng de dǒng ma', 'Paham?', 'Did you get that?'], ['有沒有問題？', 'yǒu méi yǒu wèn tí', 'Ada pertanyaan?', 'Any questions?'], ['看好了嗎？', 'kàn hǎo le ma', 'Sudah lihat baik-baik?', 'Had a good look?']];
-const hcAskU = i => { const x = HC_ASKU[i % HC_ASKU.length]; return `<span class="hz">${x[0]}</span> <small>${x[1]}</small> ${hcL(x[2], x[3])}`; };
+const hcAskU = i => { const x = HC_ASKU[(+i || 0) % HC_ASKU.length]; return `<span class="hz">${x[0]}</span> <small>${x[1]}</small> ${hcL(x[2], x[3])}`; };
 /* kata yang tidak punya contoh di buku dicarikan kalimat pendek dari seluruh isi app; yang tetap tidak ada memakai HC_CTH */
 const HC_EXC = {};
 /* contoh buku yang terdiri dari beberapa kalimat dipotong: cukup kalimat yang memuat katanya */
@@ -28388,7 +28404,7 @@ function hcClip(e, hz) {
   const k = Z.findIndex(z => z.includes(hz) && [...z].filter(isHan).length > 3); return k < 0 ? e : { zh: Z[k], py: P[k], id: I[k], en: E.length === Z.length ? E[k] : e.en };
 }
 function hcWithEx(v) {
-  if (v.ex) { const c = hcClip(v.ex, v.hz); return c === v.ex ? v : Object.assign(Object.create(v), { ex: c }); } if (!(v.hz in HC_EXC)) { const c = HC_CTH[v.hz]; let b = c ? { zh: c[0], py: hcPyOf(c[0]), id: c[1], en: c[2] } : null; if (!b) { let sc = 99; hcIndex().D.forEach(d => { if (d.k !== 's' || !d.py || !d.zh.includes(v.hz) || /[A-Za-z＿]/.test(d.zh)) return; const l = [...d.zh].filter(isHan).length; if (l < 4 || l > 13) return; if (!pbSeg(d.zh).some(x => x.t === v.hz)) return; const z = Math.abs(l - 7) + (/[，、]/.test(d.zh) ? 2 : 0); if (z < sc) { sc = z; b = { zh: d.zh, py: d.py, id: d.id, en: d.en }; } }); } HC_EXC[v.hz] = b; }
+  if (v.ex) { const c = hcClip(v.ex, v.hz); return c === v.ex ? v : Object.assign(Object.create(v), { ex: c }); } if (HC_TEX[v.hz]) return Object.assign(Object.create(v), { ex: HC_TEX[v.hz] }); if (!(v.hz in HC_EXC)) { const c = HC_CTH[v.hz]; let b = c ? { zh: c[0], py: hcPyOf(c[0]), id: c[1], en: c[2] } : null; if (!b) { let sc = 99; hcIndex().D.forEach(d => { if (d.k !== 's' || !d.py || !d.zh.includes(v.hz) || /[A-Za-z＿]/.test(d.zh)) return; const l = [...d.zh].filter(isHan).length; if (l < 4 || l > 13) return; if (!pbSeg(d.zh).some(x => x.t === v.hz)) return; const z = Math.abs(l - 7) + (/[，、]/.test(d.zh) ? 2 : 0); if (z < sc) { sc = z; b = { zh: d.zh, py: d.py, id: d.id, en: d.en }; } }); } HC_EXC[v.hz] = b; }
   return HC_EXC[v.hz] ? Object.assign(Object.create(v), { ex: HC_EXC[v.hz] }) : v;
 }
 /* 'hanzi: [contoh, id, en]' untuk kata tanpa contoh yang layak */
@@ -28534,6 +28550,1566 @@ function hcXCard() {
   const n = hcLs()[14].n, d = HC_AJX.filter((_, i) => hcXDone(i)).length;
   return `<section class="card glass hc-c"><div class="hc-hd"><h2>${hcL('Sesudah Bab 15: pola menuju A2', 'After Chapter 15: patterns towards A2')}</h2><b>${d}/${HC_AJX.length}</b></div><p class="small muted">${hcL('Pola Bab 16 dan yang sering muncul di kelas dan tes TOCFL.', 'Chapter 16 patterns and others common in class and TOCFL tests.')}</p><details class="hc-det"><summary>${hcL('Lihat daftarnya', 'Show the list')}</summary><div class="hc-us">${HC_AJX.map((A, i) => `<button class="hc-u${hcXDone(i) ? ' ok' : ''}" data-a="hcgo" data-v="x:${i}" data-n="${n}"><span class="n">${hcXDone(i) ? ICON('check') : i + 1}</span><span class="grow"><b>${hcMix(hcL(...A.t))}</b></span><i>5′</i></button>`).join('')}</div></details></section>`;
 }
+
+/* ========== V2.5 tema-a2 — kata resmi TOCFL sampai A2 yang tidak ada di buku, disusun jadi tema ==========
+   Tiap tema: w = 'kata|contoh|id|en' (kata#indeks bila bacaannya ganda), p = nomor pola HC_AJX, r = bacaan, d = percakapan.
+   q = [pertanyaan, jawaban benar, pengecoh, pengecoh, penjelasan id, penjelasan en]. Semua kalimat orisinal. */
+const HC_TM = [];
+HC_TM.push(
+{ id: 1, zh: '基本字', t: ['Kata paling dasar', 'The most basic words'], h: ['Kata yang muncul hampir di setiap kalimat. Kita pastikan tidak ada yang bolong.', 'Words in almost every sentence. Let’s make sure none are missing.'], p: null, w: `
+我|我是印尼人。|Aku orang Indonesia.|I am Indonesian.
+你|你好嗎？|Apa kabar?|How are you?
+他|他是我的老師。|Dia guruku.|He is my teacher.
+我們|我們一起去吧！|Ayo kita pergi bareng!|Let’s go together!
+你們|你們要喝什麼？|Kalian mau minum apa?|What would you all like to drink?
+他們|他們都是學生。|Mereka semua murid.|They are all students.
+人|這裡人很多。|Di sini orangnya banyak.|There are many people here.
+是|這是我的書。|Ini bukuku.|This is my book.
+不|我不喝咖啡。|Aku tidak minum kopi.|I don’t drink coffee.
+沒有|我沒有車。|Aku tidak punya mobil.|I don’t have a car.
+台灣|我住在台灣。|Aku tinggal di Taiwan.|I live in Taiwan.
+時候|你什麼時候回家？|Kamu pulang kapan?|When are you going home?
+公共汽車|他坐公共汽車上班。|Dia berangkat kerja naik bus.|He takes the bus to work.
+一|我要一杯茶。|Aku mau secangkir teh.|I’d like a cup of tea.
+二|今天是二月二號。|Hari ini tanggal 2 Februari.|Today is February 2nd.
+三|我有三個朋友。|Aku punya tiga teman.|I have three friends.
+四|現在四點。|Sekarang jam empat.|It’s four o’clock.
+五|這個五塊錢。|Ini lima dolar.|This is five dollars.
+六|今天星期六。|Hari ini Sabtu.|Today is Saturday.
+七|一個星期有七天。|Seminggu ada tujuh hari.|A week has seven days.
+八|我八點上課。|Aku masuk kelas jam delapan.|My class starts at eight.
+九|他九點睡覺。|Dia tidur jam sembilan.|He goes to bed at nine.
+十|這裡有十個人。|Di sini ada sepuluh orang.|There are ten people here.`,
+  r: { zh: '你好！我是印尼人，現在住在台灣。我有三個朋友，他們都是學生。我們星期六一起吃飯。', id: 'Halo! Aku orang Indonesia, sekarang tinggal di Taiwan. Aku punya tiga teman, mereka semua mahasiswa. Hari Sabtu kami makan bareng.', en: 'Hi! I’m Indonesian and I live in Taiwan now. I have three friends, all students. We eat together on Saturday.', q: [['他有幾個朋友？', '三個', '六個', '十個', '“我有三個朋友”.', '“我有三個朋友”.'], ['他們什麼時候一起吃飯？', '星期六', '星期三', '每天', '“我們星期六一起吃飯”.', '“我們星期六一起吃飯”.']] },
+  d: { l: ['A：你是台灣人嗎？|Kamu orang Taiwan?|Are you Taiwanese?', 'B：不是，我是印尼人。|Bukan, aku orang Indonesia.|No, I’m Indonesian.', 'A：你幾點上課？|Kamu masuk kelas jam berapa?|What time is your class?', 'B：我八點上課，坐公共汽車去。|Aku masuk jam delapan, naik bus.|At eight. I go by bus.'], q: [['他怎麼去上課？', '坐公共汽車', '開車', '走路', '“坐公共汽車去”.', '“坐公共汽車去”.']] } },
+{ id: 2, zh: '家人', t: ['Keluarga besar', 'The whole family'], h: ['Di Mandarin, paman dan bibi punya sebutan berbeda tergantung dari pihak siapa.', 'Mandarin has different words for uncles and aunts on each side.'], p: null, w: `
+爺爺|我爺爺八十歲了。|Kakekku sudah 80 tahun.|My grandpa is 80.
+奶奶|奶奶做的菜很好吃。|Masakan nenek enak sekali.|Grandma’s cooking is delicious.
+外公|外公每天早上去公園。|Kakek (dari ibu) tiap pagi ke taman.|Grandpa (mum’s side) goes to the park every morning.
+外婆|我週末去看外婆。|Akhir pekan aku menjenguk nenek (dari ibu).|I visit my grandma (mum’s side) at weekends.
+伯伯|伯伯是爸爸的哥哥。|Paman ini kakak laki-laki ayah.|Bóbo is dad’s older brother.
+伯父|伯父，您好！|Halo, Om!|Hello, sir (a friend’s father)!
+伯母|伯母請我們吃水果。|Tante menyuguhi kami buah.|My friend’s mum offered us fruit.
+叔叔|叔叔在銀行工作。|Paman bekerja di bank.|My uncle works at a bank.
+姑姑|姑姑是爸爸的妹妹。|Bibi ini adik perempuan ayah.|Gūgu is dad’s younger sister.
+阿姨|阿姨，這個多少錢？|Bu, ini berapa?|Ma’am, how much is this?
+孫子|他的孫子剛上小學。|Cucu laki-lakinya baru masuk SD.|His grandson just started primary school.
+孫女|奶奶很愛她的孫女。|Nenek sayang sekali pada cucu perempuannya.|Grandma loves her granddaughter.
+兄弟|他們兄弟長得很像。|Kakak beradik itu mirip sekali.|The brothers look alike.
+家庭|他有一個快樂的家庭。|Dia punya keluarga yang bahagia.|He has a happy family.
+先生|她先生是醫生。|Suaminya dokter.|Her husband is a doctor.
+太太|這是我太太。|Ini istriku.|This is my wife.
+小姐|小姐，請問洗手間在哪裡？|Mbak, permisi, toiletnya di mana?|Miss, where is the restroom?
+男人|那個男人是誰？|Laki-laki itu siapa?|Who is that man?
+女人|那個女人在等車。|Perempuan itu sedang menunggu bus.|That woman is waiting for the bus.
+老人|請把位子讓給老人。|Tolong berikan kursi kepada lansia.|Please give your seat to the elderly.
+老太太|那位老太太九十歲了。|Nenek itu sudah 90 tahun.|That old lady is 90.
+小朋友|小朋友在外面玩。|Anak-anak main di luar.|The kids are playing outside.
+年紀|他年紀很小，可是很聰明。|Usianya masih kecil, tapi pintar.|He is young but smart.
+長大|我長大以後想當醫生。|Kalau besar nanti aku mau jadi dokter.|I want to be a doctor when I grow up.
+照顧|媽媽生病了，我要照顧她。|Ibu sakit, aku harus merawatnya.|Mum is ill; I have to look after her.`,
+  r: { zh: '我家有六個人：爺爺、奶奶、爸爸、媽媽、弟弟和我。爺爺年紀大了，奶奶每天照顧他。星期天姑姑和叔叔都會回來，我們一家人一起吃飯，非常熱鬧。', id: 'Keluargaku ada enam orang: kakek, nenek, ayah, ibu, adik laki-laki, dan aku. Kakek sudah tua, nenek merawatnya setiap hari. Hari Minggu bibi dan paman pulang, kami sekeluarga makan bersama, ramai sekali.', en: 'There are six of us: grandpa, grandma, dad, mum, my brother and me. Grandpa is old and grandma looks after him. On Sundays my aunt and uncle come and we all eat together.', q: [['誰照顧爺爺？', '奶奶', '姑姑', '媽媽', '“奶奶每天照顧他”, 他 = 爺爺.', '“奶奶每天照顧他”, 他 = 爺爺.'], ['星期天家裡怎麼樣？', '很熱鬧', '很安靜', '沒有人', '“我們一家人一起吃飯，非常熱鬧”.', '“我們一家人一起吃飯，非常熱鬧”.'], ['姑姑什麼時候回來？', '星期天', '每天', '星期六', '“星期天姑姑和叔叔都會回來”.', '“星期天姑姑和叔叔都會回來”.']] },
+  d: { l: ['A：照片裡的老太太是誰？|Nenek di foto ini siapa?|Who is the old lady in the photo?', 'B：是我外婆，她今年八十五歲。|Nenekku dari ibu, tahun ini 85.|My grandma. She’s 85.', 'A：旁邊這個小朋友呢？|Kalau anak kecil di sebelahnya?|And the child next to her?', 'B：是我姐姐的兒子。|Anak laki-laki kakakku.|My sister’s son.'], q: [['小朋友是誰？', '姐姐的兒子', '外婆的兒子', '他的弟弟', '“是我姐姐的兒子”.', '“是我姐姐的兒子”.'], ['外婆幾歲？', '八十五歲', '八十歲', '五十八歲', '“她今年八十五歲”.', '“她今年八十五歲”.']] } },
+{ id: 3, zh: '心情', t: ['Perasaan', 'Feelings'], h: ['Supaya kamu tidak cuma bisa bilang “senang” dan “capek”.', 'So you can say more than “happy” and “tired”.'], p: 13, w: `
+笑|你笑什麼？|Kamu ketawa kenapa?|What are you laughing at?
+哭|別哭了，沒事。|Jangan nangis lagi, tidak apa-apa.|Don’t cry, it’s fine.
+生氣|他為什麼生氣了？|Kenapa dia marah?|Why is he angry?
+難過|考試考不好，我很難過。|Nilai ujianku jelek, aku sedih.|I’m sad about my bad exam.
+傷心|他的狗死了，他很傷心。|Anjingnya mati, dia sangat sedih.|His dog died and he is heartbroken.
+害怕|我一個人在家會害怕。|Sendirian di rumah aku takut.|I get scared alone at home.
+害羞|他很害羞，不敢說話。|Dia pemalu, tidak berani bicara.|He is shy and afraid to speak.
+幸福|他們過得很幸福。|Mereka hidup bahagia.|They live happily.
+煩|今天事情太多，好煩！|Hari ini urusan banyak banget, bikin kesal!|So much to do today, how annoying!
+急|別急，慢慢來。|Jangan buru-buru, pelan-pelan saja.|Don’t rush, take your time.
+可怕|那部電影好可怕。|Film itu seram sekali.|That movie is so scary.
+無聊|這本書很無聊。|Buku ini membosankan.|This book is boring.
+輕鬆|放假的時候我很輕鬆。|Waktu libur aku santai.|I’m relaxed on holiday.
+心|他的心很好。|Hatinya baik.|He has a kind heart.
+放心|你放心，我會小心。|Tenang saja, aku akan hati-hati.|Don’t worry, I’ll be careful.
+關心|謝謝你的關心。|Terima kasih atas perhatianmu.|Thank you for your concern.
+感覺|你感覺怎麼樣？|Kamu merasa bagaimana?|How do you feel?
+精神|他今天精神很好。|Hari ini dia segar bersemangat.|He is in good spirits today.
+相信|我相信你。|Aku percaya kamu.|I believe you.
+願意|你願意幫我嗎？|Kamu bersedia bantu aku?|Are you willing to help me?
+習慣|我已經習慣了。|Aku sudah terbiasa.|I’m used to it now.
+開玩笑|我是開玩笑的，別生氣。|Aku cuma bercanda, jangan marah.|I was joking, don’t be mad.
+可惜|你沒來，真可惜！|Sayang sekali kamu tidak datang!|What a pity you didn’t come!
+還好|還好我有帶傘。|Untung aku bawa payung.|Luckily I brought an umbrella.
+多麼|這裡的風景多麼美啊！|Betapa indahnya pemandangan di sini!|How beautiful the view is here!`,
+  r: { zh: '小美今天很難過，因為她的手機不見了。她坐在教室裡哭，同學都來關心她。後來老師拿著一支手機走進來，問：「這是誰的？」小美看了以後馬上笑了。', id: 'Hari ini Xiaomei sedih karena ponselnya hilang. Dia duduk di kelas sambil menangis, teman-temannya datang menghibur. Lalu guru masuk membawa sebuah ponsel dan bertanya, “Ini punya siapa?” Begitu melihatnya, Xiaomei langsung tersenyum.', en: 'Xiaomei was sad because her phone was gone. She cried in the classroom and her classmates came to comfort her. Then the teacher walked in with a phone and asked, “Whose is this?” Xiaomei smiled at once.', q: [['小美為什麼難過？', '手機不見了', '考試考不好', '同學生氣了', '“因為她的手機不見了”.', '“因為她的手機不見了”.'], ['手機是誰拿來的？', '老師', '同學', '她自己', '“老師拿著一支手機走進來”.', '“老師拿著一支手機走進來”.'], ['最後小美怎麼了？', '她笑了', '她生氣了', '她回家了', '“小美看了以後馬上笑了”.', '“小美看了以後馬上笑了”.']] },
+  d: { l: ['A：你怎麼了？看起來很累。|Kamu kenapa? Kelihatan capek.|What’s wrong? You look tired.', 'B：明天要考試，我很害怕。|Besok ujian, aku takut.|I have an exam tomorrow, I’m scared.', 'A：別急，我陪你念書。|Jangan panik, aku temani belajar.|Don’t panic, I’ll study with you.', 'B：太好了，謝謝你的關心。|Syukurlah, terima kasih perhatiannya.|Great, thank you for caring.'], q: [['他為什麼害怕？', '明天要考試', '一個人在家', '看了可怕的電影', '“明天要考試，我很害怕”.', '“明天要考試，我很害怕”.']] } },
+{ id: 4, zh: '樣子', t: ['Sifat dan penampilan', 'Looks and character'], h: ['Untuk menceritakan seperti apa seseorang atau sesuatu.', 'To describe what someone or something is like.'], p: 12, w: `
+美|這裡的山很美。|Gunung di sini indah.|The mountains here are beautiful.
+美麗|花蓮是一個美麗的地方。|Hualien tempat yang indah.|Hualien is a beautiful place.
+帥|你今天好帥！|Kamu ganteng banget hari ini!|You look handsome today!
+笨|我不笨，只是忘了。|Aku tidak bodoh, cuma lupa.|I’m not stupid, I just forgot.
+認真|他上課很認真。|Di kelas dia serius.|He is serious in class.
+努力|只要努力，一定會進步。|Asal berusaha, pasti maju.|Work hard and you will improve.
+用功|她很用功，每天念書。|Dia rajin, tiap hari belajar.|She studies hard every day.
+棒|你做得真棒！|Kerjamu hebat!|You did a great job!
+敢|我不敢吃臭豆腐。|Aku tidak berani makan tahu busuk.|I don’t dare eat stinky tofu.
+客氣|別客氣，多吃一點。|Jangan sungkan, makan yang banyak.|Don’t be polite, eat more.
+禮貌|那個孩子很有禮貌。|Anak itu sopan.|That child is polite.
+樣子|他累的樣子很好笑。|Tampangnya waktu capek itu lucu.|He looks funny when he is tired.
+像|她長得像媽媽。|Wajahnya mirip ibunya.|She looks like her mother.
+好像|好像要下雨了。|Sepertinya mau hujan.|It looks like rain.
+看起來|你看起來很高興。|Kamu kelihatan senang.|You look happy.
+身高|你的身高是多少？|Tinggi badanmu berapa?|How tall are you?
+低|這張桌子太低了。|Meja ini terlalu rendah.|This table is too low.
+輕|這個包很輕。|Tas ini ringan.|This bag is light.
+圓|今天的月亮很圓。|Bulan malam ini bulat.|The moon is round tonight.
+一般|這家店的東西很一般。|Barang di toko ini biasa saja.|The things in this shop are ordinary.
+正常|剛開始聽不懂很正常。|Awalnya tidak paham itu wajar.|It’s normal not to understand at first.
+高級|這家飯店很高級。|Hotel ini mewah.|This hotel is high-class.
+變|天氣變冷了。|Cuaca berubah dingin.|The weather has turned cold.
+其實|其實我也不知道。|Sebenarnya aku juga tidak tahu.|Actually, I don’t know either.
+雖然|雖然很累，可是很開心。|Meskipun capek, tapi senang.|Although tired, I’m happy.`,
+  r: { zh: '我的室友叫大明。他很高，看起來有點可怕，其實他很客氣，也很有禮貌。他上課非常認真，雖然功課很多，他還是每天幫我練習中文。我覺得他真棒！', id: 'Teman sekamarku namanya Daming. Dia tinggi dan kelihatannya agak seram, sebenarnya dia ramah dan sopan. Di kelas dia sangat serius. Meskipun tugasnya banyak, dia tetap membantuku latihan Mandarin tiap hari. Menurutku dia hebat!', en: 'My roommate is Daming. He is tall and looks a bit scary, but he is actually polite. He is serious in class. Although he has a lot of homework, he helps me practise Chinese every day. I think he’s great!', q: [['大明其實怎麼樣？', '很客氣', '很可怕', '很笨', '“其實他很客氣”. Kata 其實 menunjukkan kenyataannya.', '“其實他很客氣”. 其實 introduces the truth.'], ['大明每天幫他做什麼？', '練習中文', '寫功課', '做飯', '“每天幫我練習中文”.', '“每天幫我練習中文”.']] },
+  d: { l: ['A：你新買的帽子看起來很高級！|Topi barumu kelihatan mewah!|Your new hat looks fancy!', 'B：其實很便宜，才一百塊。|Sebenarnya murah, cuma seratus.|It was cheap, only a hundred.', 'A：真的嗎？你戴起來很帥。|Serius? Kamu ganteng pakai itu.|Really? You look handsome in it.', 'B：謝謝，你太客氣了。|Makasih, kamu bisa saja.|Thanks, you’re too kind.'], q: [['帽子怎麼樣？', '很便宜', '很貴', '太大了', '“其實很便宜，才一百塊”.', '“其實很便宜，才一百塊”.']] } },
+{ id: 5, zh: '學校', t: ['Sekolah dan kampus', 'School and campus'], h: ['Kata yang kamu lihat dan dengar tiap hari di kampus.', 'Words you see and hear on campus every day.'], p: 11, w: `
+小學|我弟弟上小學三年級。|Adikku kelas 3 SD.|My brother is in third grade.
+國小|這附近有一所國小。|Di dekat sini ada SD.|There’s a primary school nearby.
+中學|他在中學教英文。|Dia mengajar bahasa Inggris di sekolah menengah.|He teaches English at a secondary school.
+高中|我高中的時候很愛打球。|Waktu SMA aku suka main bola.|I loved ball games in high school.
+學院|他是工學院的學生。|Dia mahasiswa fakultas teknik.|He is a student of the engineering college.
+大學生|我是大學生，今年一年級。|Aku mahasiswa, tahun ini tingkat satu.|I’m a first-year university student.
+年級|你幾年級？|Kamu kelas berapa?|What year are you in?
+開學|我們九月開學。|Kami mulai masuk bulan September.|Our term starts in September.
+上學|他每天走路上學。|Tiap hari dia jalan kaki ke sekolah.|He walks to school every day.
+教授|教授說的話我聽不懂。|Aku tidak paham omongan profesor.|I don’t understand the professor.
+教書|我媽媽在小學教書。|Ibuku mengajar di SD.|My mum teaches at a primary school.
+教育|教育很重要。|Pendidikan itu penting.|Education is important.
+黑板|請看黑板。|Tolong lihat papan tulis.|Please look at the board.
+題目|這個題目很難。|Soal ini sulit.|This question is hard.
+題|考試有二十題。|Ujiannya ada dua puluh soal.|The exam has twenty questions.
+答|這題我不會答。|Soal ini aku tidak bisa jawab.|I can’t answer this one.
+答案|答案是三。|Jawabannya tiga.|The answer is three.
+作文|我寫了一篇作文。|Aku menulis satu karangan.|I wrote an essay.
+字典|我用手機查字典。|Aku cari di kamus lewat ponsel.|I look words up on my phone.
+本子|請寫在本子上。|Tolong tulis di buku tulis.|Please write it in your notebook.
+書包|我的書包很重。|Tas sekolahku berat.|My school bag is heavy.
+尺|借我一把尺，好嗎？|Pinjam penggaris, boleh?|Can I borrow a ruler?
+操場|他們在操場跑步。|Mereka lari di lapangan.|They are running on the field.
+校園|我們的校園很大。|Kampus kami luas.|Our campus is big.
+了解|我想多了解台灣。|Aku ingin lebih memahami Taiwan.|I want to understand Taiwan better.`,
+  r: { zh: '我是大學一年級的學生。我們學校九月開學，校園很大，操場旁邊有很多樹。我最喜歡中文課，不過作文很難。為了寫得更好，我每天在本子上寫五個句子，不懂的字就查字典。', id: 'Aku mahasiswa tingkat satu. Kampus kami mulai bulan September, kampusnya luas, di samping lapangan ada banyak pohon. Aku paling suka kelas Mandarin, tapi mengarang itu sulit. Supaya tulisanku lebih baik, tiap hari aku menulis lima kalimat di buku, huruf yang tidak kupahami kucari di kamus.', en: 'I’m a first-year student. Our term starts in September; the campus is big with trees by the field. I like Chinese class best, but essays are hard. To write better I write five sentences a day and look up characters I don’t know.', q: [['操場旁邊有什麼？', '很多樹', '圖書館', '教室', '“操場旁邊有很多樹”.', '“操場旁邊有很多樹”.'], ['他覺得什麼很難？', '作文', '說話', '聽力', '“不過作文很難”.', '“不過作文很難”.'], ['不懂的字，他怎麼辦？', '查字典', '問教授', '不寫', '“不懂的字就查字典”.', '“不懂的字就查字典”.']] },
+  d: { l: ['A：這次考試有幾題？|Ujian kali ini ada berapa soal?|How many questions are on this exam?', 'B：三十題。最後一題是作文。|Tiga puluh. Yang terakhir karangan.|Thirty. The last is an essay.', 'A：可以用字典嗎？|Boleh pakai kamus?|Can we use a dictionary?', 'B：不行，教授說不可以。|Tidak boleh, kata profesor.|No, the professor said no.'], q: [['最後一題是什麼？', '作文', '聽力', '看圖說話', '“最後一題是作文”.', '“最後一題是作文”.'], ['考試可以用字典嗎？', '不可以', '可以', '不知道', '“不行，教授說不可以”.', '“不行，教授說不可以”.']] } },
+{ id: 6, zh: '學語言', t: ['Belajar bahasa', 'Learning a language'], h: ['Kata untuk bertanya soal bahasa dan menyampaikan pendapat di kelas.', 'Words for asking about language and sharing opinions in class.'], p: 9, w: `
+母語|我的母語是印尼語。|Bahasa ibuku bahasa Indonesia.|My mother tongue is Indonesian.
+英語|他的英語說得很好。|Bahasa Inggrisnya bagus.|His English is very good.
+漢字|漢字很難寫，可是很有意思。|Hanzi susah ditulis, tapi menarik.|Characters are hard to write but interesting.
+詞|這個詞是什麼意思？|Kata ini artinya apa?|What does this word mean?
+句|請再說一句。|Tolong ucapkan satu kalimat lagi.|Please say one more sentence.
+文法|中文的文法不太難。|Tata bahasa Mandarin tidak terlalu sulit.|Chinese grammar isn’t too hard.
+念|這個字怎麼念？|Huruf ini dibaca bagaimana?|How do you read this character?
+念書|我在圖書館念書。|Aku belajar di perpustakaan.|I study at the library.
+意見|你有什麼意見？|Kamu punya pendapat apa?|What’s your opinion?
+想法|這個想法很好。|Ide ini bagus.|That’s a good idea.
+看法|每個人的看法不一樣。|Pandangan tiap orang berbeda.|Everyone sees it differently.
+討論|我們一起討論這個問題。|Ayo bahas masalah ini bersama.|Let’s discuss this question together.
+例子|老師，請給我一個例子。|Bu/Pak, tolong beri satu contoh.|Teacher, please give me an example.
+例如|我喜歡運動，例如跑步、游泳。|Aku suka olahraga, misalnya lari dan renang.|I like sports, for example running and swimming.
+比方|我打個比方，你就懂了。|Kuberi perumpamaan, kamu pasti paham.|Let me use an analogy and you’ll get it.
+比方說|我愛吃水果，比方說西瓜。|Aku suka buah, misalnya semangka.|I love fruit, watermelon for instance.
+方法|這個方法很有用。|Cara ini berguna.|This method is useful.
+程度|你的中文程度很好。|Tingkat Mandarinmu bagus.|Your Chinese level is good.
+知識|看書可以學到很多知識。|Membaca buku menambah banyak pengetahuan.|You gain knowledge from reading.
+研究|他在研究台灣歷史。|Dia meneliti sejarah Taiwan.|He researches Taiwanese history.
+文化|我對台灣文化有興趣。|Aku tertarik pada budaya Taiwan.|I’m interested in Taiwanese culture.
+忘|別忘了帶書。|Jangan lupa bawa buku.|Don’t forget your book.
+清楚|你說得很清楚。|Kamu menjelaskannya dengan jelas.|You explained it clearly.
+錯|對不起，我寫錯了。|Maaf, aku salah tulis.|Sorry, I wrote it wrong.
+遍|請再說一遍。|Tolong ulangi sekali lagi.|Please say it once more.`,
+  r: { zh: '我的母語是印尼語，我學中文學了三個月。剛開始我覺得漢字很難，常常寫錯。後來我找到一個好方法：每天學五個詞，每個詞寫一句話，然後念三遍。現在我的中文越來越好，也越來越了解台灣文化了。', id: 'Bahasa ibuku bahasa Indonesia, aku sudah belajar Mandarin tiga bulan. Awalnya hanzi terasa sulit, sering salah tulis. Lalu aku menemukan cara bagus: tiap hari belajar lima kata, tiap kata dibuat satu kalimat, lalu dibaca tiga kali. Sekarang Mandarinku makin bagus dan aku makin paham budaya Taiwan.', en: 'My mother tongue is Indonesian and I’ve studied Chinese for three months. At first characters were hard and I made mistakes. Then I found a good method: five words a day, a sentence for each, read aloud three times. Now my Chinese keeps improving.', q: [['他每天學幾個詞？', '五個', '三個', '十個', '“每天學五個詞”. Angka 三 untuk berapa kali dibaca.', '“每天學五個詞”. 三 is how many times he reads.'], ['剛開始他覺得什麼很難？', '漢字', '文法', '說話', '“剛開始我覺得漢字很難”.', '“剛開始我覺得漢字很難”.'], ['現在他的中文怎麼樣？', '越來越好', '常常寫錯', '沒有進步', '“現在我的中文越來越好”.', '“現在我的中文越來越好”.']] },
+  d: { l: ['A：老師，這個詞我不懂。|Bu, kata ini aku tidak paham.|Teacher, I don’t understand this word.', 'B：我給你一個例子，聽好了。|Kuberi contoh, dengarkan ya.|I’ll give you an example, listen.', 'A：對不起，可以再說一遍嗎？|Maaf, bisa diulang?|Sorry, could you say it again?', 'B：沒問題，我說慢一點。|Tidak masalah, aku pelankan.|Sure, I’ll speak more slowly.'], q: [['學生請老師做什麼？', '再說一遍', '寫在黑板上', '給他字典', '“可以再說一遍嗎？”.', '“可以再說一遍嗎？”.']] } }
+);
+
+/* ========== V2.5 tema-a2 (lanjutan): tema 7–13 ========== */
+HC_TM.push(
+{ id: 7, zh: '房子', t: ['Rumah dan ruangan', 'House and rooms'], h: ['Berguna waktu cari kos, pindahan, atau menunjukkan letak barang.', 'Useful when renting, moving, or saying where things are.'], p: 6, w: `
+房屋|這裡的房屋很舊。|Rumah-rumah di sini tua.|The houses here are old.
+屋子|屋子裡沒有人。|Di dalam rumah tidak ada orang.|There’s no one in the house.
+窗子|請把窗子關起來。|Tolong tutup jendelanya.|Please close the window.
+大門|學校的大門在前面。|Gerbang sekolah ada di depan.|The school gate is ahead.
+臥室|我家有三間臥室。|Rumahku punya tiga kamar tidur.|My home has three bedrooms.
+臥房|他在臥房睡覺。|Dia tidur di kamar.|He is sleeping in the bedroom.
+書房|爸爸在書房工作。|Ayah bekerja di ruang kerja.|Dad is working in the study.
+院子|院子裡有一棵大樹。|Di halaman ada pohon besar.|There’s a big tree in the yard.
+餐桌|晚飯在餐桌上。|Makan malam ada di meja makan.|Dinner is on the table.
+書桌|我的書桌很亂。|Meja belajarku berantakan.|My desk is messy.
+書架|書架上有很多書。|Di rak ada banyak buku.|There are many books on the shelf.
+櫃子|衣服在櫃子裡。|Bajunya ada di lemari.|The clothes are in the wardrobe.
+燈|出門以前請關燈。|Sebelum keluar tolong matikan lampu.|Turn off the light before leaving.
+電|手機快沒電了。|Baterai ponselku hampir habis.|My phone is almost out of battery.
+間|這間教室很大。|Ruang kelas ini besar.|This classroom is big.
+層|我們住在第三層。|Kami tinggal di lantai tiga.|We live on the third floor.
+座|前面有一座山。|Di depan ada sebuah gunung.|There’s a mountain ahead.
+箱|我買了一箱水。|Aku beli satu kardus air.|I bought a case of water.
+鎖|別忘了鎖門。|Jangan lupa kunci pintu.|Don’t forget to lock the door.
+租|我想租一間房間。|Aku mau sewa satu kamar.|I want to rent a room.
+搬|我下個月要搬家。|Bulan depan aku pindahan.|I’m moving next month.
+掛|請把衣服掛起來。|Tolong gantung bajunya.|Please hang up the clothes.
+放|你把書放在桌子上。|Taruh bukunya di atas meja.|Put the book on the table.
+內|房間內不可以抽菸。|Di dalam kamar dilarang merokok.|No smoking inside the room.
+裡|冰箱裡有牛奶。|Di dalam kulkas ada susu.|There’s milk in the fridge.`,
+  r: { zh: '租房子：學校附近，三樓，一間臥室、一間浴室。房間裡有床、書桌、書架和衣櫃，有冷氣。一個月六千塊，水費和電費另外算。不可以養寵物。想看房子，請打電話給林太太。', id: 'Disewakan: dekat kampus, lantai 3, satu kamar tidur, satu kamar mandi. Di kamar ada kasur, meja belajar, rak buku, dan lemari, ber-AC. Sebulan 6.000, air dan listrik dihitung terpisah. Tidak boleh memelihara hewan. Kalau mau lihat, telepon Bu Lin.', en: 'For rent: near school, 3rd floor, one bedroom, one bathroom. Bed, desk, shelf, wardrobe and air-con. 6,000 a month, water and electricity extra. No pets. To see it, call Mrs Lin.', q: [['這間房子在幾樓？', '三樓', '一樓', '六樓', '“學校附近，三樓”.', '“學校附近，三樓”.'], ['六千塊有沒有包括電費？', '沒有', '有', '不知道', '“水費和電費另外算”: 另外算 = dihitung terpisah.', '“水費和電費另外算”: 另外算 = charged separately.'], ['住在這裡不可以做什麼？', '養寵物', '打電話', '用冷氣', '“不可以養寵物”.', '“不可以養寵物”.']] },
+  d: { l: ['A：我的鑰匙在哪裡？|Kunciku di mana?|Where are my keys?', 'B：你不是把它放在書桌上嗎？|Bukannya kamu taruh di meja belajar?|Didn’t you put them on the desk?', 'A：我找過了，沒有。|Sudah kucari, tidak ada.|I looked. They’re not there.', 'B：啊，在門上！你忘了拿下來。|Ah, di pintu! Kamu lupa mencabutnya.|Ah, in the door! You forgot to take them out.'], q: [['鑰匙在哪裡？', '在門上', '在書桌上', '在書架上', 'Tebakan pertama 書桌 salah. Jawabannya di akhir: “在門上”.', 'The first guess (desk) was wrong. The answer comes last: “在門上”.']] } },
+{ id: 8, zh: '每天的生活', t: ['Hidup sehari-hari', 'Daily life'], h: ['Barang mandi, bersih-bersih, dan jam-jam dalam sehari.', 'Bathroom items, cleaning, and times of day.'], p: 7, w: `
+日子|這些日子我很忙。|Hari-hari ini aku sibuk.|I’ve been busy these days.
+白天|我白天上課，晚上打工。|Siang aku kuliah, malam kerja paruh waktu.|I study by day and work at night.
+夜晚|夏天的夜晚很熱。|Malam musim panas itu panas.|Summer nights are hot.
+夜|昨天夜裡下雨了。|Tadi malam hujan.|It rained last night.
+半夜|他半夜才睡覺。|Dia baru tidur tengah malam.|He didn’t sleep until midnight.
+鐘#747|牆上有一個鐘。|Di dinding ada sebuah jam.|There’s a clock on the wall.
+日記|我每天寫日記。|Aku menulis buku harian tiap hari.|I keep a diary every day.
+夢|我昨天做了一個好夢。|Tadi malam aku mimpi indah.|I had a good dream last night.
+枕頭|這個枕頭很舒服。|Bantal ini nyaman.|This pillow is comfortable.
+拖鞋|進門請換拖鞋。|Kalau masuk tolong ganti sandal.|Please change into slippers inside.
+毛巾|我需要一條毛巾。|Aku butuh satu handuk.|I need a towel.
+牙刷|我忘了帶牙刷。|Aku lupa bawa sikat gigi.|I forgot my toothbrush.
+牙膏|牙膏快用完了。|Pasta giginya hampir habis.|The toothpaste is almost gone.
+刷子|用刷子刷鞋子。|Sikat sepatunya pakai sikat.|Clean the shoes with a brush.
+肥皂|洗手要用肥皂。|Cuci tangan harus pakai sabun.|Use soap to wash your hands.
+衛生紙|衛生紙在哪裡買？|Tisu belinya di mana?|Where can I buy tissue paper?
+籃子|把髒衣服放在籃子裡。|Taruh baju kotor di keranjang.|Put dirty clothes in the basket.
+髒|這件衣服髒了。|Baju ini kotor.|This shirt is dirty.
+亂|他的房間很亂。|Kamarnya berantakan.|His room is a mess.
+垃圾|今天輪到我倒垃圾。|Hari ini giliranku buang sampah.|It’s my turn to take out the rubbish.
+丟|這些東西可以丟嗎？|Barang-barang ini boleh dibuang?|Can I throw these away?
+弄|誰把地板弄髒了？|Siapa yang bikin lantainya kotor?|Who made the floor dirty?
+吵|外面好吵，我睡不著。|Di luar berisik, aku tidak bisa tidur.|It’s noisy outside; I can’t sleep.
+早點|明天要早點起床。|Besok harus bangun lebih awal.|I need to get up earlier tomorrow.`,
+  r: { zh: '十二月十日，星期四。今天很累。白天上了六個小時的課，晚上去打工，十點才回宿舍。室友的東西很亂，垃圾也沒倒。我洗了衣服，倒了垃圾，半夜才睡覺。明天早上沒課，可以晚一點起床，真好！', id: '10 Desember, Kamis. Hari ini capek. Siang kuliah enam jam, malam kerja paruh waktu, baru pulang ke asrama jam sepuluh. Barang teman sekamar berantakan, sampah juga belum dibuang. Aku mencuci baju, membuang sampah, dan baru tidur tengah malam. Besok pagi tidak ada kelas, bisa bangun agak siang. Asyik!', en: 'December 10th, Thursday. Tired today. Six hours of class, then work; back at the dorm at ten. My roommate’s things were a mess and the rubbish wasn’t taken out. I did laundry, took out the rubbish and slept at midnight. No class tomorrow morning!', q: [['他幾點回宿舍？', '晚上十點', '半夜', '早上六點', '“十點才回宿舍”. 半夜 adalah waktu dia tidur.', '“十點才回宿舍”. 半夜 is when he slept.'], ['誰倒了垃圾？', '寫日記的人', '他的室友', '沒有人', '“我洗了衣服，倒了垃圾”: 我 = penulis buku harian.', '“我洗了衣服，倒了垃圾”: 我 = the writer.'], ['明天早上他可以做什麼？', '晚一點起床', '早點上課', '去打工', '“明天早上沒課，可以晚一點起床”.', '“明天早上沒課，可以晚一點起床”.']] },
+  d: { l: ['A：你怎麼沒精神？|Kok kamu lesu?|Why do you look so tired?', 'B：昨天半夜外面很吵，我睡不著。|Tadi malam di luar berisik, aku tidak bisa tidur.|It was noisy at midnight; I couldn’t sleep.', 'A：今天早點睡吧。|Malam ini tidur lebih awal saja.|Sleep earlier tonight.', 'B：不行，我還有功課。|Tidak bisa, masih ada tugas.|I can’t, I still have homework.'], q: [['他為什麼沒精神？', '外面很吵，睡不著', '功課太多', '早上太早起床', '“外面很吵，我睡不著”. Tugas adalah alasan tidak bisa tidur awal hari ini.', '“外面很吵，我睡不著”. Homework is about tonight.']] } },
+{ id: 9, zh: '天氣和自然', t: ['Cuaca dan alam', 'Weather and nature'], h: ['Obrolan paling aman dengan siapa pun: cuaca.', 'The safest small talk with anyone: weather.'], p: 2, w: `
+季節|你最喜歡哪個季節？|Kamu paling suka musim apa?|Which season do you like best?
+春季|春季常常下雨。|Musim semi sering hujan.|It often rains in spring.
+晴天|明天是晴天。|Besok cerah.|Tomorrow will be sunny.
+暖和|今天很暖和。|Hari ini hangat.|It’s warm today.
+涼快|秋天的晚上很涼快。|Malam musim gugur sejuk.|Autumn evenings are cool.
+涼|湯涼了，快喝吧。|Supnya sudah dingin, cepat diminum.|The soup is getting cold, drink up.
+乾|衣服還沒乾。|Bajunya belum kering.|The clothes aren’t dry yet.
+濕|我的鞋子都濕了。|Sepatuku basah semua.|My shoes are all wet.
+度|今天三十五度。|Hari ini 35 derajat.|It’s 35 degrees today.
+風|外面風很大。|Di luar anginnya kencang.|It’s windy outside.
+雨|雨越來越大了。|Hujannya makin deras.|The rain is getting heavier.
+下雪|台灣很少下雪。|Taiwan jarang turun salju.|It rarely snows in Taiwan.
+雪|我沒看過雪。|Aku belum pernah lihat salju.|I’ve never seen snow.
+傘|外面下雨，帶傘吧。|Di luar hujan, bawa payung.|It’s raining, take an umbrella.
+雨衣|騎車要穿雨衣。|Naik motor harus pakai jas hujan.|Wear a raincoat when riding.
+空氣|山上的空氣很好。|Udara di gunung segar.|The air in the mountains is good.
+火|小心火！|Hati-hati api!|Be careful with fire!
+月亮|今天的月亮真漂亮。|Bulan malam ini indah.|The moon is beautiful tonight.
+星星|晚上可以看到很多星星。|Malam hari terlihat banyak bintang.|You can see many stars at night.
+自然|我喜歡大自然。|Aku suka alam.|I love nature.
+湖|我們在湖邊散步。|Kami jalan-jalan di tepi danau.|We walked by the lake.
+河|這條河很長。|Sungai ini panjang.|This river is long.
+草|草上有一隻貓。|Di atas rumput ada seekor kucing.|There’s a cat on the grass.
+蚊子|夏天蚊子很多。|Musim panas banyak nyamuk.|There are many mosquitoes in summer.
+深|這裡的水很深。|Air di sini dalam.|The water is deep here.
+淺|小朋友在淺的地方玩水。|Anak-anak main air di tempat dangkal.|Kids play in the shallow part.`,
+  r: { zh: '天氣報告：明天北部會下雨，氣溫十五度到十九度，出門請帶傘。南部是晴天，白天很暖和，二十六度，可是晚上風很大，比白天冷，請多穿一件衣服。星期五開始，全台灣都會變得更冷。', id: 'Prakiraan cuaca: besok wilayah utara hujan, suhu 15 sampai 19 derajat, bawalah payung. Wilayah selatan cerah, siang hangat 26 derajat, tapi malam anginnya kencang dan lebih dingin, pakailah satu lapis baju lagi. Mulai Jumat, seluruh Taiwan makin dingin.', en: 'Forecast: rain in the north tomorrow, 15–19°C, take an umbrella. Sunny in the south, warm at 26°C, but windy and colder at night. From Friday all Taiwan will get colder.', q: [['明天哪裡會下雨？', '北部', '南部', '全台灣', '“明天北部會下雨”.', '“明天北部會下雨”.'], ['南部的晚上怎麼樣？', '風很大，比較冷', '很暖和', '會下雨', '“可是晚上風很大，比白天冷”.', '“可是晚上風很大，比白天冷”.'], ['什麼時候全台灣會更冷？', '星期五開始', '明天', '今天晚上', '“星期五開始，全台灣都會變得更冷”.', '“星期五開始，全台灣都會變得更冷”.']] },
+  d: { l: ['A：外面下雨了，你有帶傘嗎？|Di luar hujan, kamu bawa payung?|It’s raining. Do you have an umbrella?', 'B：沒有，早上還是晴天！|Tidak, tadi pagi masih cerah!|No, it was sunny this morning!', 'A：我有兩把，借你一把。|Aku punya dua, kupinjami satu.|I have two, I’ll lend you one.', 'B：太好了，不然我的書會濕。|Asyik, kalau tidak bukuku basah.|Great, or my books would get wet.'], q: [['他為什麼沒帶傘？', '早上是晴天', '傘不見了', '他喜歡下雨', '“早上還是晴天”.', '“早上還是晴天”.'], ['他們有幾把傘？', '兩把', '一把', '沒有傘', '“我有兩把，借你一把”.', '“我有兩把，借你一把”.']] } },
+{ id: 10, zh: '城市和方向', t: ['Kota dan arah', 'City and directions'], h: ['Supaya kamu bisa bertanya jalan dan mengerti jawabannya.', 'So you can ask the way and understand the answer.'], p: 0, w: `
+市|我住在高雄市。|Aku tinggal di Kota Kaohsiung.|I live in Kaohsiung City.
+市區|市區很熱鬧。|Pusat kota ramai.|Downtown is lively.
+鄉下|爺爺住在鄉下。|Kakek tinggal di desa.|Grandpa lives in the countryside.
+東|往東走五分鐘。|Jalan ke timur lima menit.|Walk east for five minutes.
+南|高雄在台灣的南部。|Kaohsiung ada di Taiwan selatan.|Kaohsiung is in southern Taiwan.
+西|太陽從西邊下山。|Matahari terbenam di barat.|The sun sets in the west.
+北|台北在北部。|Taipei ada di utara.|Taipei is in the north.
+東方|太陽從東方出來。|Matahari terbit dari timur.|The sun rises in the east.
+向|請向右轉。|Silakan belok ke kanan.|Please turn right.
+經過|我每天經過這家店。|Tiap hari aku lewat toko ini.|I pass this shop every day.
+離開|他八點離開家。|Dia meninggalkan rumah jam delapan.|He leaves home at eight.
+離|學校離我家很近。|Sekolah dekat dari rumahku.|School is close to my home.
+邊|銀行在路的右邊。|Bank ada di sisi kanan jalan.|The bank is on the right side of the road.
+中|手中拿著一杯茶。|Di tangannya ada segelas teh.|He holds a cup of tea in his hand.
+當中|我們當中誰最高？|Di antara kita siapa yang paling tinggi?|Who is the tallest among us?
+中心|購物中心在車站旁邊。|Pusat belanja ada di sebelah stasiun.|The shopping centre is next to the station.
+左右|走路要十分鐘左右。|Jalan kaki sekitar sepuluh menit.|It’s about ten minutes on foot.
+外頭|外頭有人找你。|Di luar ada yang mencarimu.|Someone outside is looking for you.
+底|河底有很多石頭。|Di dasar sungai banyak batu.|There are many stones at the bottom of the river.
+底下|貓在桌子底下。|Kucingnya di bawah meja.|The cat is under the table.
+地#525|地上有水，小心！|Ada air di lantai, hati-hati!|There’s water on the floor, careful!
+公路|這條公路很長。|Jalan raya ini panjang.|This highway is long.
+停車場|停車場在大樓後面。|Tempat parkir ada di belakang gedung.|The car park is behind the building.
+環保|自己帶杯子比較環保。|Bawa gelas sendiri lebih ramah lingkungan.|Bringing your own cup is greener.
+汙染|這裡的空氣汙染很嚴重。|Polusi udara di sini parah.|Air pollution here is serious.`,
+  r: { zh: '到我們店裡怎麼走？從火車站出來，先向左轉，經過一家銀行，再往前走五分鐘左右，就會看到購物中心。我們的店就在購物中心的對面，離火車站不遠。開車的客人可以把車停在大樓後面的停車場。', id: 'Cara ke toko kami: keluar dari stasiun, belok kiri dulu, lewati sebuah bank, lalu jalan lurus sekitar lima menit sampai terlihat pusat belanja. Toko kami tepat di seberangnya, tidak jauh dari stasiun. Pelanggan bermobil bisa parkir di belakang gedung.', en: 'How to get to our shop: leave the station, turn left, pass a bank, walk about five more minutes and you’ll see a shopping centre. We are right opposite. Drivers can park behind the building.', q: [['從火車站出來要先做什麼？', '向左轉', '向右轉', '往前走', '“先向左轉”. Kata 先 menandai langkah pertama.', '“先向左轉”. 先 marks the first step.'], ['他們的店在哪裡？', '購物中心對面', '銀行旁邊', '大樓後面', '“我們的店就在購物中心的對面”.', '“我們的店就在購物中心的對面”.'], ['停車場在哪裡？', '大樓後面', '火車站前面', '購物中心裡', '“大樓後面的停車場”.', '“大樓後面的停車場”.']] },
+  d: { l: ['A：請問，圖書館離這裡遠嗎？|Permisi, perpustakaan jauh dari sini?|Excuse me, is the library far?', 'B：不遠，走路十分鐘左右。|Tidak, jalan kaki sekitar sepuluh menit.|No, about ten minutes on foot.', 'A：要往哪邊走？|Ke arah mana?|Which way?', 'B：往北走，經過公園就到了。|Ke utara, lewat taman langsung sampai.|North. Pass the park and you’re there.'], q: [['圖書館在哪裡？', '公園的北邊', '公園的南邊', '很遠的地方', '“往北走，經過公園就到了”: lewat taman, tetap ke utara.', '“往北走，經過公園就到了”: past the park, still north.']] } },
+{ id: 11, zh: '旅行', t: ['Jalan-jalan dan kendaraan', 'Travel and transport'], h: ['Dari halte bus sampai bandara.', 'From the bus stop to the airport.'], p: 15, w: `
+巴士|我們坐巴士去機場。|Kami naik bus ke bandara.|We take a bus to the airport.
+摩托車|他騎摩托車上學。|Dia ke sekolah naik motor.|He rides a motorbike to school.
+船|坐船去要兩個小時。|Naik kapal perlu dua jam.|It takes two hours by boat.
+搭|我搭捷運上班。|Aku berangkat kerja naik MRT.|I take the MRT to work.
+停|公車停在學校前面。|Bus berhenti di depan sekolah.|The bus stops in front of the school.
+動|車子不動了。|Mobilnya tidak bergerak.|The car isn’t moving.
+加油|加油！你可以的！|Semangat! Kamu pasti bisa!|Come on! You can do it!
+油|車子快沒油了。|Bensin mobil hampir habis.|The car is nearly out of petrol.
+速度|這輛火車的速度很快。|Kecepatan kereta ini tinggi.|This train is very fast.
+行李|你的行李重不重？|Kopermu berat tidak?|Is your luggage heavy?
+背包|護照在我的背包裡。|Paspornya ada di ranselku.|The passport is in my backpack.
+簽證|去日本要不要簽證？|Ke Jepang perlu visa tidak?|Do I need a visa for Japan?
+外國|他想去外國念書。|Dia ingin kuliah di luar negeri.|He wants to study abroad.
+大陸|他去大陸出差。|Dia dinas ke Tiongkok daratan.|He went to mainland China on business.
+亞洲|台灣在亞洲。|Taiwan ada di Asia.|Taiwan is in Asia.
+歐洲|我想去歐洲玩。|Aku ingin liburan ke Eropa.|I want to travel to Europe.
+美洲|墨西哥在美洲。|Meksiko ada di benua Amerika.|Mexico is in the Americas.
+非洲|非洲有很多動物。|Afrika punya banyak hewan.|Africa has many animals.
+時差|台灣和雅加達有一個小時的時差。|Taiwan dan Jakarta beda waktu satu jam.|Taiwan and Jakarta are one hour apart.
+溫泉|冬天泡溫泉很舒服。|Berendam air panas di musim dingin itu nyaman.|Hot springs are lovely in winter.
+到處|夜市裡到處都是人。|Di pasar malam orang di mana-mana.|There are people everywhere at the night market.
+地點|見面的地點在哪裡？|Lokasi ketemunya di mana?|Where is the meeting place?
+安全|請注意安全。|Harap perhatikan keselamatan.|Please mind your safety.
+保險|騎車要買保險。|Naik motor harus beli asuransi.|You need insurance to ride.
+接|我去機場接你。|Aku jemput kamu di bandara.|I’ll pick you up at the airport.`,
+  r: { zh: '寒假的時候，我和室友去花蓮玩了三天。我們搭火車去，坐了五個小時。第一天騎摩托車去看海，第二天去泡溫泉，非常舒服。最後一天早上，我們差一點就搭不上火車，因為室友找不到他的背包！', id: 'Waktu libur musim dingin, aku dan teman sekamar liburan ke Hualien tiga hari. Kami naik kereta lima jam. Hari pertama naik motor melihat laut, hari kedua berendam air panas, nyaman sekali. Pagi hari terakhir kami hampir ketinggalan kereta, karena temanku tidak menemukan ranselnya!', en: 'In the winter break my roommate and I went to Hualien for three days. We took a five-hour train. Day one: motorbikes and the sea. Day two: hot springs. On the last morning we almost missed the train because my roommate couldn’t find his backpack!', q: [['他們怎麼去花蓮？', '搭火車', '騎摩托車', '坐巴士', '“我們搭火車去”. Motor dipakai waktu sudah di sana.', '“我們搭火車去”. The motorbike was used there.'], ['第二天他們做了什麼？', '泡溫泉', '看海', '回家', '“第二天去泡溫泉”.', '“第二天去泡溫泉”.'], ['他們有沒有搭上火車？', '有', '沒有', '不知道', '“差一點就搭不上” = hampir tidak dapat, artinya dapat.', '“差一點就搭不上” = nearly missed it, so they caught it.']] },
+  d: { l: ['A：你的行李準備好了嗎？|Kopermu sudah siap?|Is your luggage ready?', 'B：好了，可是我找不到護照。|Sudah, tapi pasporku tidak ketemu.|Yes, but I can’t find my passport.', 'A：再不出門，就來不及了！|Kalau tidak segera berangkat, tidak keburu!|If we don’t leave now we’ll be late!', 'B：找到了！在背包裡。|Ketemu! Di dalam ransel.|Found it! In the backpack.'], q: [['護照在哪裡？', '背包裡', '行李裡', '家裡', '“找到了！在背包裡”.', '“找到了！在背包裡”.']] } },
+{ id: 12, zh: '健康', t: ['Tubuh dan kesehatan', 'Body and health'], h: ['Kata yang penting waktu ke klinik atau apotek.', 'Words that matter at a clinic or pharmacy.'], p: 16, w: `
+病|他的病好了。|Sakitnya sudah sembuh.|He has recovered.
+看病|我下午要去看病。|Nanti sore aku mau berobat.|I’m seeing a doctor this afternoon.
+病人|今天病人很多。|Hari ini pasiennya banyak.|There are many patients today.
+腳|我的腳很痛。|Kakiku sakit.|My foot hurts.
+腿|他跑步的時候腿受傷了。|Kakinya cedera waktu lari.|He hurt his leg while running.
+背|我的背有點痛。|Punggungku agak sakit.|My back hurts a bit.
+脖子|長頸鹿的脖子很長。|Leher jerapah panjang.|A giraffe has a long neck.
+臉色|你的臉色不太好。|Wajahmu pucat.|You don’t look well.
+汗|他全身都是汗。|Badannya penuh keringat.|He is covered in sweat.
+流汗|運動以後會流汗。|Habis olahraga pasti berkeringat.|You sweat after exercise.
+流|河水慢慢地流。|Air sungai mengalir pelan.|The river flows slowly.
+疼|我牙疼，要去看牙醫。|Gigiku sakit, mau ke dokter gigi.|I have a toothache and need a dentist.
+頭痛|我頭痛，想休息一下。|Aku sakit kepala, mau istirahat sebentar.|I have a headache and want to rest.
+藥房|藥房在醫院旁邊。|Apotek ada di sebelah rumah sakit.|The pharmacy is next to the hospital.
+救護車|快叫救護車！|Cepat panggil ambulans!|Call an ambulance, quick!
+救命|救命！有人掉進水裡了！|Tolong! Ada orang jatuh ke air!|Help! Someone fell into the water!
+危險|在這裡游泳很危險。|Berenang di sini berbahaya.|It’s dangerous to swim here.
+嚴重|他的感冒很嚴重。|Flunya parah.|His cold is serious.
+影響|睡太少會影響健康。|Kurang tidur memengaruhi kesehatan.|Too little sleep affects your health.
+死|花沒有水，死了。|Bunganya mati karena tidak ada air.|The flowers died without water.
+發生|這裡發生了什麼事？|Di sini terjadi apa?|What happened here?
+需|這種藥一天需吃三次。|Obat ini perlu diminum tiga kali sehari.|This medicine must be taken three times a day.
+須|上課須準時。|Masuk kelas harus tepat waktu.|You must be on time for class.
+必須|你必須多喝水。|Kamu harus banyak minum air.|You must drink more water.
+好處|運動有很多好處。|Olahraga banyak manfaatnya.|Exercise has many benefits.
+壞處|抽菸只有壞處。|Merokok cuma ada ruginya.|Smoking only does harm.`,
+  r: { zh: '姓名：王小明。這個藥一天吃三次，飯後吃，一次一顆。吃藥以後可能會想睡覺，所以不可以開車或騎車。請多喝水、多休息。如果三天以後還在發燒，必須再來看醫生。', id: 'Nama: Wang Xiaoming. Obat ini diminum tiga kali sehari, sesudah makan, sekali minum satu butir. Sesudah minum obat mungkin mengantuk, jadi tidak boleh menyetir atau naik motor. Banyak minum air dan istirahat. Kalau tiga hari lagi masih demam, harus kembali ke dokter.', en: 'Name: Wang Xiaoming. Take this three times a day after meals, one pill each time. It may make you sleepy, so don’t drive or ride. Drink water and rest. If you still have a fever after three days, see the doctor again.', q: [['一天要吃幾顆藥？', '三顆', '一顆', '兩顆', 'Tiga kali sehari × satu butir = tiga butir.', 'Three times a day × one pill = three.'], ['什麼時候吃藥？', '吃飯以後', '吃飯以前', '睡覺以前', '“飯後吃” = 吃飯以後.', '“飯後吃” = 吃飯以後.'], ['為什麼不可以騎車？', '可能會想睡覺', '可能會發燒', '可能會肚子痛', '“吃藥以後可能會想睡覺，所以不可以…”.', '“吃藥以後可能會想睡覺，所以不可以…”.']] },
+  d: { l: ['A：你臉色不太好，怎麼了？|Wajahmu pucat, kenapa?|You don’t look well. What’s wrong?', 'B：我頭痛，還有一點發燒。|Aku sakit kepala, agak demam juga.|I have a headache and a slight fever.', 'A：嚴重嗎？我陪你去看醫生。|Parah? Kuantar ke dokter.|Is it serious? I’ll take you to the doctor.', 'B：沒關係，我去藥房買藥就好。|Tidak apa-apa, aku beli obat di apotek saja.|It’s fine, I’ll just buy medicine.'], q: [['他要去哪裡？', '藥房', '醫院', '學校', 'Diajak ke dokter, tapi dia memilih “去藥房買藥就好”.', 'Offered a doctor, he says “去藥房買藥就好”.'], ['他哪裡不舒服？', '頭', '肚子', '腳', '“我頭痛”.', '“我頭痛”.']] } }
+);
+
+/* ========== V2.5 tema-a2 (lanjutan): tema 13–18 ========== */
+HC_TM.push(
+{ id: 13, zh: '味道', t: ['Rasa dan memasak', 'Taste and cooking'], h: ['Untuk bilang terlalu asin, kurang manis, atau minta tanpa es.', 'To say too salty, less sweet, or no ice.'], p: 1, w: `
+味道|這個湯的味道很好。|Rasa sup ini enak.|This soup tastes good.
+味|這個糖有水果味。|Permen ini rasa buah.|This candy is fruit-flavoured.
+酸|檸檬很酸。|Lemon itu asam.|Lemons are sour.
+苦|這個藥好苦。|Obat ini pahit sekali.|This medicine is so bitter.
+鹹|這碗麵太鹹了。|Mi ini terlalu asin.|These noodles are too salty.
+香|咖啡好香！|Kopinya harum!|The coffee smells great!
+臭|臭豆腐很臭，可是很好吃。|Tahu busuk itu bau, tapi enak.|Stinky tofu smells but tastes good.
+聞|你聞聞看，好香！|Coba cium, harum sekali!|Smell this, it’s lovely!
+嚐|請嚐嚐我做的菜。|Silakan cicipi masakanku.|Please taste my cooking.
+鹽|少放一點鹽。|Garamnya sedikit saja.|Use less salt.
+糖|我的奶茶不要糖。|Teh susuku tanpa gula.|No sugar in my milk tea.
+炒|我會炒飯。|Aku bisa bikin nasi goreng.|I can make fried rice.
+炸|炸的東西不要吃太多。|Jangan terlalu banyak makan gorengan.|Don’t eat too much fried food.
+烤|我們中秋節烤肉。|Waktu Festival Bulan kami bakar-bakar.|We barbecue at Mid-Autumn.
+熟|魚還沒熟，再等一下。|Ikannya belum matang, tunggu sebentar.|The fish isn’t cooked yet, wait a bit.
+新鮮|這裡的水果很新鮮。|Buah di sini segar.|The fruit here is fresh.
+泡|我幫你泡一杯茶。|Kubuatkan secangkir teh.|I’ll make you a cup of tea.
+開水|我要一杯溫開水。|Aku mau segelas air hangat.|I’d like a glass of warm water.
+冰|我想喝冰的。|Aku mau yang dingin.|I want something cold.
+冰塊|不要加冰塊，謝謝。|Tolong tanpa es batu, terima kasih.|No ice, please.
+加|咖啡要加牛奶嗎？|Kopinya mau ditambah susu?|Milk in your coffee?
+米|媽媽買了一包米。|Ibu membeli satu kantong beras.|Mum bought a bag of rice.
+餐|我一天吃三餐。|Aku makan tiga kali sehari.|I eat three meals a day.
+道|這道菜是我做的。|Hidangan ini aku yang masak.|I made this dish.
+盤|我要一盤水餃。|Aku mau sepiring pangsit rebus.|A plate of dumplings, please.
+片|我吃了一片麵包。|Aku makan selembar roti.|I ate a slice of bread.`,
+  r: { zh: '番茄炒蛋很簡單。先準備兩個番茄、三個蛋、一點鹽和糖。第一，把蛋炒熟，放在盤子上。第二，把番茄炒三分鐘，加一點鹽和糖。最後把蛋放進去，再炒一下就好了。如果覺得太酸，可以多加一點糖。', id: 'Tumis tomat telur itu gampang. Siapkan dua tomat, tiga telur, sedikit garam dan gula. Pertama, masak telur sampai matang, taruh di piring. Kedua, tumis tomat tiga menit, tambah garam dan gula. Terakhir masukkan telurnya, tumis sebentar, jadi. Kalau terasa asam, tambah gula.', en: 'Tomato and egg is easy. Prepare two tomatoes, three eggs, a little salt and sugar. First cook the eggs and set aside. Then fry the tomatoes for three minutes with salt and sugar. Put the eggs back in and stir. If it’s too sour, add sugar.', q: [['要準備幾個蛋？', '三個', '兩個', '一個', '“兩個番茄、三個蛋”.', '“兩個番茄、三個蛋”.'], ['先炒什麼？', '蛋', '番茄', '鹽', '“第一，把蛋炒熟”.', '“第一，把蛋炒熟”.'], ['太酸的時候怎麼辦？', '多加一點糖', '多加一點鹽', '再炒三分鐘', '“如果覺得太酸，可以多加一點糖”.', '“如果覺得太酸，可以多加一點糖”.']] },
+  d: { l: ['A：你嚐嚐看，味道怎麼樣？|Coba cicipi, rasanya bagaimana?|Try it. How does it taste?', 'B：很香，可是有點鹹。|Harum, tapi agak asin.|It smells good but a bit salty.', 'A：真的嗎？我只放了一點鹽。|Masa? Aku cuma pakai sedikit garam.|Really? I only used a little salt.', 'B：加一點開水就好了。|Tambah sedikit air saja.|Just add a little water.'], q: [['菜的味道怎麼樣？', '有點鹹', '有點甜', '不香', '“很香，可是有點鹹”.', '“很香，可是有點鹹”.']] } },
+{ id: 14, zh: '吃的和喝的', t: ['Makanan dan minuman', 'Food and drinks'], h: ['Nama makanan yang muncul di menu dan pasar malam.', 'Food names you see on menus and at night markets.'], p: 14, w: `
+食物|冰箱裡沒有食物了。|Di kulkas sudah tidak ada makanan.|There’s no food left in the fridge.
+小吃|台灣的小吃很有名。|Jajanan Taiwan terkenal.|Taiwanese snacks are famous.
+三明治|我早餐吃三明治。|Sarapanku sandwich.|I have a sandwich for breakfast.
+漢堡|我要一個漢堡和一杯可樂。|Aku mau satu burger dan segelas cola.|A burger and a cola, please.
+熱狗|弟弟愛吃熱狗。|Adikku suka hotdog.|My brother loves hot dogs.
+沙拉|我點了一份沙拉。|Aku pesan seporsi salad.|I ordered a salad.
+牛排|這家的牛排很貴。|Steak di sini mahal.|The steak here is expensive.
+海鮮|我不能吃海鮮。|Aku tidak bisa makan makanan laut.|I can’t eat seafood.
+火腿|這個三明治有火腿嗎？|Sandwich ini ada ham-nya?|Does this sandwich have ham?
+饅頭|早餐我買了兩個饅頭。|Untuk sarapan aku beli dua mantou.|I bought two steamed buns for breakfast.
+豆腐|豆腐很便宜，也很健康。|Tahu murah dan sehat.|Tofu is cheap and healthy.
+豆漿|我要一杯熱豆漿。|Aku mau segelas susu kedelai panas.|A hot soy milk, please.
+青菜|多吃青菜對身體好。|Banyak makan sayur baik untuk tubuh.|Eating greens is good for you.
+西瓜|夏天吃西瓜最舒服。|Makan semangka di musim panas paling segar.|Watermelon is best in summer.
+橘子|這些橘子很甜。|Jeruk-jeruk ini manis.|These oranges are sweet.
+葡萄|葡萄多少錢一斤？|Anggurnya berapa per jin?|How much are the grapes per catty?
+芒果|台南的芒果很好吃。|Mangga Tainan enak.|Mangoes from Tainan are delicious.
+餅乾|他帶了一包餅乾來。|Dia membawa sebungkus biskuit.|He brought a packet of biscuits.
+奶茶|我要一杯奶茶，少糖少冰。|Aku mau teh susu, gula dan es sedikit.|A milk tea, less sugar, less ice.
+烏龍茶|老師愛喝烏龍茶。|Guruku suka teh oolong.|My teacher likes oolong tea.
+可樂|喝太多可樂不健康。|Kebanyakan minum cola tidak sehat.|Too much cola is unhealthy.
+汽水|小朋友都愛喝汽水。|Anak-anak suka minuman bersoda.|Kids love fizzy drinks.
+啤酒|我不喝啤酒，請給我果汁。|Aku tidak minum bir, tolong jus saja.|I don’t drink beer; juice, please.
+罐|我買了三罐可樂。|Aku beli tiga kaleng cola.|I bought three cans of cola.
+顆|一天吃一顆蘋果。|Makan satu apel sehari.|Eat one apple a day.`,
+  r: { zh: '早餐店菜單：三明治四十五元，漢堡五十元，饅頭加蛋三十元，沙拉六十元。豆漿二十元，奶茶二十五元，果汁四十元。早上十點以前買三明治或漢堡，豆漿只要十元。星期一休息。', id: 'Menu kedai sarapan: sandwich 45, burger 50, mantou telur 30, salad 60. Susu kedelai 20, teh susu 25, jus 40. Sebelum jam 10 pagi, beli sandwich atau burger, susu kedelainya cuma 10. Senin tutup.', en: 'Breakfast menu: sandwich 45, burger 50, bun with egg 30, salad 60. Soy milk 20, milk tea 25, juice 40. Before 10 am, buy a sandwich or burger and soy milk is only 10. Closed Mondays.', q: [['早上九點買一個漢堡和一杯豆漿，一共多少錢？', '六十元', '七十元', '五十元', 'Sebelum jam 10: 50 + 10 = 60.', 'Before ten: 50 + 10 = 60.'], ['哪一種喝的最貴？', '果汁', '奶茶', '豆漿', '“果汁四十元”.', '“果汁四十元”.'], ['這家店哪一天沒有開？', '星期一', '星期天', '每天都開', '“星期一休息”.', '“星期一休息”.']] },
+  d: { l: ['A：你想吃什麼？這裡有漢堡和牛排。|Mau makan apa? Di sini ada burger dan steak.|What would you like? Burgers and steak.', 'B：我不吃牛肉，有沒有別的？|Aku tidak makan daging sapi, ada yang lain?|I don’t eat beef. Anything else?', 'A：有海鮮沙拉，也有豆腐。|Ada salad laut, ada juga tahu.|There’s seafood salad and tofu.', 'B：除了海鮮以外，我都可以。|Selain makanan laut, aku bisa semua.|Anything except seafood.'], q: [['他可能會點什麼？', '豆腐', '海鮮沙拉', '牛排', 'Tidak makan sapi, tidak makan makanan laut. Tinggal 豆腐.', 'No beef, no seafood: that leaves 豆腐.']] } },
+{ id: 15, zh: '在餐廳', t: ['Di restoran', 'At a restaurant'], h: ['Reservasi, memesan, bungkus, sampai membayar.', 'Booking, ordering, taking away, and paying.'], p: 10, w: `
+筷子|請給我一雙筷子。|Tolong minta sepasang sumpit.|A pair of chopsticks, please.
+叉子|我想用叉子吃。|Aku mau makan pakai garpu.|I’d like to use a fork.
+刀子|這把刀子很快，小心。|Pisau ini tajam, hati-hati.|This knife is sharp, careful.
+湯匙|湯匙掉在地上了。|Sendoknya jatuh ke lantai.|The spoon fell on the floor.
+茶館|我們在茶館聊天。|Kami mengobrol di kedai teh.|We chatted at a teahouse.
+夜市|晚上去夜市吧！|Nanti malam ke pasar malam yuk!|Let’s go to the night market tonight!
+客人|今天客人很多。|Hari ini tamunya banyak.|There are many customers today.
+主人|主人準備了很多菜。|Tuan rumah menyiapkan banyak hidangan.|The host prepared many dishes.
+請客|今天我請客！|Hari ini aku yang traktir!|It’s my treat today!
+訂|我想訂兩張票。|Aku mau pesan dua tiket.|I’d like to book two tickets.
+訂位|請問您有訂位嗎？|Permisi, sudah reservasi?|Do you have a reservation?
+客滿|對不起，現在客滿了。|Maaf, sekarang penuh.|Sorry, we are full now.
+座位|這個座位有人嗎？|Kursi ini ada orangnya?|Is this seat taken?
+位子|還有沒有位子？|Masih ada tempat duduk?|Are there any seats left?
+滿|杯子滿了，別倒了。|Gelasnya penuh, jangan dituang lagi.|The cup is full, stop pouring.
+店員|店員很客氣。|Pelayan tokonya ramah.|The shop assistant is polite.
+老闆娘|老闆娘，我要一碗麵。|Bu, saya mau semangkuk mi.|Ma’am, a bowl of noodles, please.
+小費|在台灣不用給小費。|Di Taiwan tidak perlu memberi tip.|No need to tip in Taiwan.
+付|我來付錢。|Biar aku yang bayar.|I’ll pay.
+信用卡|可以用信用卡嗎？|Bisa pakai kartu kredit?|Can I use a credit card?
+份|我要一份水餃。|Aku mau seporsi pangsit.|One portion of dumplings, please.
+一半|我吃不完，分你一半。|Aku tidak habis, separuh buatmu.|I can’t finish it; have half.
+包|這個可以幫我包起來嗎？|Ini bisa tolong dibungkus?|Could you wrap this up?
+裝|請用袋子裝。|Tolong dimasukkan ke kantong.|Please put it in a bag.
+服務|這家餐廳的服務很好。|Pelayanan restoran ini bagus.|The service here is great.`,
+  r: { zh: '大家好！星期五是小美的生日，我們要在學校旁邊的泰國餐廳請她吃飯。我已經訂位了，晚上六點半，一共八個人。那家店客人很多，請不要遲到。每個人付三百元，小美不用付。別告訴她喔！　大明', id: 'Halo semua! Jumat ulang tahun Xiaomei, kita mau traktir dia di restoran Thailand dekat kampus. Aku sudah reservasi jam setengah tujuh malam untuk delapan orang. Tempatnya ramai, jangan telat ya. Tiap orang bayar 300, Xiaomei tidak usah. Jangan bilang dia! Daming', en: 'Hi all! Friday is Xiaomei’s birthday and we’re treating her at the Thai restaurant by school. I’ve booked for 6:30 pm, eight people. It’s busy, so don’t be late. 300 each; Xiaomei doesn’t pay. Don’t tell her! Daming', q: [['他們幾點吃飯？', '六點半', '六點', '八點', '“晚上六點半”. 八 adalah jumlah orangnya.', '“晚上六點半”. 八 is the number of people.'], ['誰不用付錢？', '小美', '大明', '大家都要付', '“小美不用付”.', '“小美不用付”.'], ['小美知道嗎？', '不知道', '知道', '她已經訂位了', '“別告訴她喔！”: jadi ini kejutan.', '“別告訴她喔！”: it’s a surprise.']] },
+  d: { l: ['A：您好，請問有訂位嗎？|Selamat datang, sudah reservasi?|Hello, do you have a reservation?', 'B：沒有，我們兩個人。|Belum, kami berdua.|No, there are two of us.', 'A：不好意思，現在客滿了，要等半個小時。|Maaf, sekarang penuh, tunggu setengah jam.|Sorry, we’re full. It’s a half-hour wait.', 'B：沒關係，我們先去逛逛。|Tidak apa-apa, kami jalan-jalan dulu.|That’s fine, we’ll look around first.'], q: [['他們要等多久？', '三十分鐘', '兩個小時', '不用等', '“要等半個小時” = 三十分鐘.', '“要等半個小時” = 三十分鐘.']] } },
+{ id: 16, zh: '買東西', t: ['Belanja dan pakaian', 'Shopping and clothes'], h: ['Mencoba, menukar, dan menghitung uang.', 'Trying things on, exchanging, and counting money.'], p: 8, w: `
+逛|我們去百貨公司逛逛。|Ayo lihat-lihat di mal.|Let’s look around the department store.
+逛街|她週末常常去逛街。|Akhir pekan dia sering jalan-jalan belanja.|She often goes shopping at weekends.
+試|我可以試穿嗎？|Boleh saya coba?|Can I try it on?
+大衣|冬天要穿大衣。|Musim dingin harus pakai mantel.|You need a coat in winter.
+毛衣|這件毛衣很暖和。|Sweter ini hangat.|This sweater is warm.
+上衣|這件上衣有別的顏色嗎？|Atasan ini ada warna lain?|Does this top come in other colours?
+內衣|內衣在二樓。|Pakaian dalam ada di lantai dua.|Underwear is on the second floor.
+皮鞋|上班要穿皮鞋。|Kerja harus pakai sepatu kulit.|You wear leather shoes to work.
+手套|太冷了，戴手套吧。|Dingin sekali, pakai sarung tangan.|It’s too cold, wear gloves.
+口袋|手機在口袋裡。|Ponselnya ada di saku.|The phone is in my pocket.
+套|我想買一套運動服。|Aku mau beli satu setel baju olahraga.|I want to buy a sports outfit.
+合適|這雙鞋很合適。|Sepatu ini pas.|These shoes fit well.
+破|我的褲子破了。|Celanaku sobek.|My trousers are torn.
+換|太小了，可以換大一點的嗎？|Kekecilan, bisa tukar yang lebih besar?|Too small. Can I change it for a bigger one?
+零錢|你有沒有零錢？|Kamu punya uang receh?|Do you have any change?
+零用錢|媽媽每個月給我零用錢。|Ibu memberiku uang saku tiap bulan.|Mum gives me pocket money every month.
+有錢|他很有錢，可是不快樂。|Dia kaya, tapi tidak bahagia.|He is rich but not happy.
+存|我每個月存兩千塊。|Tiap bulan aku menabung dua ribu.|I save two thousand a month.
+毛|以前一毛錢可以買糖。|Dulu sepuluh sen bisa beli permen.|Ten cents used to buy candy.
+袋|我買了一袋蘋果。|Aku beli sekantong apel.|I bought a bag of apples.
+盒|一盒餅乾九十塊。|Sekotak biskuit 90.|A box of biscuits is ninety.
+提|這個袋子很重，我幫你提。|Kantong ini berat, kubantu bawakan.|This bag is heavy, let me carry it.
+書店|這家書店晚上也開。|Toko buku ini malam juga buka.|This bookshop is open at night too.
+生意|他們的生意很好。|Bisnis mereka lancar.|Their business is doing well.
+商人|他爸爸是商人。|Ayahnya pedagang.|His father is a businessman.`,
+  r: { zh: '週年慶！本週六、日，全部上衣打八折，大衣打七折。買兩件毛衣，送一雙手套。買滿兩千元，可以換一個小背包，數量不多，送完為止。衣服買錯了可以在七天內來換，請帶發票。內衣不可以換。', id: 'Diskon ulang tahun toko! Sabtu dan Minggu ini semua atasan diskon 20%, mantel diskon 30%. Beli dua sweter, gratis sepasang sarung tangan. Belanja minimal 2.000 dapat ransel kecil, jumlah terbatas. Salah beli bisa ditukar dalam tujuh hari, bawa struk. Pakaian dalam tidak bisa ditukar.', en: 'Anniversary sale! This Saturday and Sunday tops are 20% off, coats 30% off. Buy two sweaters, get gloves free. Spend 2,000 and get a small backpack while stocks last. Exchanges within seven days with receipt. Underwear cannot be exchanged.', q: [['大衣打幾折？', '七折', '八折', '沒有打折', '“大衣打七折”: 七折 = bayar 70%.', '“大衣打七折”: 七折 = pay 70%.'], ['怎麼樣可以拿到手套？', '買兩件毛衣', '買滿兩千元', '帶發票', '“買兩件毛衣，送一雙手套”.', '“買兩件毛衣，送一雙手套”.'], ['什麼東西不能換？', '內衣', '上衣', '大衣', '“內衣不可以換”.', '“內衣不可以換”.']] },
+  d: { l: ['A：這件毛衣可以試穿嗎？|Sweter ini boleh dicoba?|Can I try this sweater?', 'B：可以。怎麼樣，合適嗎？|Boleh. Bagaimana, pas?|Sure. How is it?', 'A：有點小，有沒有大一號的？|Agak kecil, ada satu ukuran lebih besar?|A bit small. One size up?', 'B：有，可是只有黑色的。|Ada, tapi cuma warna hitam.|Yes, but only in black.'], q: [['大一號的毛衣是什麼顏色？', '黑色', '白色', '什麼顏色都有', '“可是只有黑色的”.', '“可是只有黑色的”.']] } },
+{ id: 17, zh: '休閒', t: ['Hobi dan waktu luang', 'Hobbies and free time'], h: ['Untuk mengajak orang dan menceritakan akhir pekanmu.', 'To invite people and talk about your weekend.'], p: 17, w: `
+聊天|我們常常在宿舍聊天。|Kami sering mengobrol di asrama.|We often chat in the dorm.
+遊戲|弟弟一直玩遊戲。|Adikku main game terus.|My brother keeps playing games.
+游|我每天游一千公尺。|Tiap hari aku berenang seribu meter.|I swim a thousand metres a day.
+游泳池|學校有游泳池嗎？|Kampus ada kolam renangnya?|Does the school have a pool?
+慢跑|他早上去公園慢跑。|Paginya dia joging di taman.|He jogs in the park in the morning.
+散步|吃飽了去散步吧。|Sudah kenyang, ayo jalan santai.|Let’s take a walk after eating.
+野餐|天氣好，我們去野餐！|Cuacanya bagus, ayo piknik!|Nice weather, let’s picnic!
+爬|星期天我們去爬山。|Minggu kami naik gunung.|We’re hiking on Sunday.
+跳|他跳得很高。|Dia melompat tinggi.|He jumps high.
+唱|她很會唱歌。|Dia pandai menyanyi.|She sings well.
+舞|我們一起跳舞吧！|Ayo menari bareng!|Let’s dance together!
+樂器|你會玩什麼樂器？|Kamu bisa main alat musik apa?|What instrument do you play?
+吉他|我在學吉他。|Aku sedang belajar gitar.|I’m learning the guitar.
+美術|她對美術很有興趣。|Dia tertarik pada seni rupa.|She is interested in art.
+畫家|他想當畫家。|Dia ingin jadi pelukis.|He wants to be a painter.
+圖|請看這張圖。|Silakan lihat gambar ini.|Please look at this picture.
+體育|今天有體育課。|Hari ini ada pelajaran olahraga.|We have PE today.
+拍|這張照片拍得很漂亮。|Foto ini diambil dengan bagus.|This photo was taken beautifully.
+派對|週末有一個生日派對。|Akhir pekan ada pesta ulang tahun.|There’s a birthday party this weekend.
+約會|他今天晚上有約會。|Nanti malam dia ada kencan.|He has a date tonight.
+陪|你可以陪我去嗎？|Bisa temani aku pergi?|Can you come with me?
+門票|門票一張兩百塊。|Tiket masuk 200 per lembar.|Admission is 200 each.
+報紙|爺爺每天看報紙。|Kakek baca koran tiap hari.|Grandpa reads the paper every day.
+新聞|我看新聞學中文。|Aku belajar Mandarin dari berita.|I learn Chinese by watching the news.
+計畫|你暑假有什麼計畫？|Liburan musim panas ada rencana apa?|What are your summer plans?`,
+  r: { zh: '小李：你好！星期天我和同學要去爬山，早上八點在捷運站門口見面。中午我們會在山上野餐，下午三點左右下山。如果下雨，就改去看電影。你想一起來嗎？請星期五以前告訴我。　阿明', id: 'Li, halo! Minggu aku dan teman-teman mau naik gunung, ketemu jam 8 pagi di pintu stasiun MRT. Siang kami piknik di atas gunung, turun sekitar jam tiga. Kalau hujan, ganti nonton film. Mau ikut? Kabari sebelum Jumat ya. A-Ming', en: 'Hi Li! On Sunday my classmates and I are going hiking, meeting at 8 am at the MRT entrance. We’ll picnic on the mountain and come down around three. If it rains we’ll see a film instead. Want to come? Tell me by Friday. A-Ming', q: [['他們在哪裡見面？', '捷運站門口', '山上', '電影院', '“早上八點在捷運站門口見面”.', '“早上八點在捷運站門口見面”.'], ['如果下雨，他們要做什麼？', '看電影', '野餐', '回家', '“如果下雨，就改去看電影”.', '“如果下雨，就改去看電影”.'], ['小李什麼時候要告訴阿明？', '星期五以前', '星期天早上', '下午三點', '“請星期五以前告訴我”.', '“請星期五以前告訴我”.']] },
+  d: { l: ['A：週末你都做什麼？|Akhir pekan biasanya ngapain?|What do you do at weekends?', 'B：我常常去慢跑，有時候學吉他。|Sering joging, kadang belajar gitar.|I often jog, sometimes I learn guitar.', 'A：這個星期天要不要一起去唱歌？|Minggu ini mau nyanyi bareng?|Want to go singing this Sunday?', 'B：好啊！可是我唱得不好。|Boleh! Tapi suaraku jelek.|Sure! But I don’t sing well.'], q: [['他們星期天要做什麼？', '唱歌', '慢跑', '學吉他', '“這個星期天要不要一起去唱歌？” “好啊！”', '“這個星期天要不要一起去唱歌？” “好啊！”']] } },
+{ id: 18, zh: '節日和時間', t: ['Hari raya dan waktu', 'Festivals and time'], h: ['Imlek, liburan sekolah, dan kata keterangan waktu yang sering muncul di tes.', 'Lunar New Year, school holidays, and time words that tests love.'], p: 4, w: `
+春節|春節的時候大家都回家。|Waktu Imlek semua pulang kampung.|Everyone goes home for Lunar New Year.
+除夕|除夕晚上全家一起吃飯。|Malam Imlek sekeluarga makan bersama.|The family eats together on New Year’s Eve.
+節日|中秋節是重要的節日。|Festival Bulan itu hari raya penting.|Mid-Autumn is an important festival.
+祝|祝你生日快樂！|Selamat ulang tahun!|Happy birthday to you!
+假|我想請一天假。|Aku mau izin sehari.|I’d like to take a day off.
+放假|下個星期放假。|Minggu depan libur.|We’re on holiday next week.
+春假|春假有一個星期。|Libur musim semi seminggu.|Spring break is a week long.
+暑假|暑假我要回印尼。|Libur musim panas aku pulang ke Indonesia.|I’m going back to Indonesia this summer.
+寒假|寒假從一月開始。|Libur musim dingin mulai Januari.|Winter break starts in January.
+結束|電影九點結束。|Filmnya selesai jam sembilan.|The film ends at nine.
+前年|我前年來過台灣。|Dua tahun lalu aku pernah ke Taiwan.|I came to Taiwan the year before last.
+後年|我後年畢業。|Aku lulus dua tahun lagi.|I graduate the year after next.
+禮拜天|禮拜天銀行沒開。|Hari Minggu bank tutup.|Banks are closed on Sunday.
+鐘#746|我每天睡八個鐘頭。|Tiap hari aku tidur delapan jam.|I sleep eight hours a day.
+時|上課時請不要說話。|Waktu pelajaran jangan bicara.|Please don’t talk during class.
+當時|當時我才十歲。|Waktu itu aku baru sepuluh tahun.|I was only ten then.
+從前|從前這裡沒有捷運。|Dulu di sini tidak ada MRT.|There was no MRT here before.
+不久|他不久就回來。|Dia sebentar lagi kembali.|He’ll be back soon.
+有時候|我有時候自己做飯。|Kadang-kadang aku masak sendiri.|Sometimes I cook for myself.
+經常|他經常遲到。|Dia sering terlambat.|He is often late.
+總是|她總是很早到。|Dia selalu datang awal.|She always arrives early.
+總|他總說沒問題。|Dia selalu bilang tidak masalah.|He always says no problem.
+從來|我從來沒吃過榴槤。|Aku belum pernah makan durian.|I’ve never eaten durian.
+帶來|他帶來一個好消息。|Dia membawa kabar baik.|He brought good news.
+現代|現代人都用手機。|Orang zaman sekarang semua pakai ponsel.|Modern people all use phones.`,
+  r: { zh: '春節是台灣最重要的節日。除夕晚上，全家人會坐在一起吃飯，吃了飯，爸爸媽媽就給孩子紅包。春節放假的時候，路上車子很多，到處都塞車，不過大家都很高興。很多商店初一沒開，所以最好早一點買東西。', id: 'Imlek adalah hari raya terpenting di Taiwan. Malam Imlek sekeluarga duduk makan bersama, sesudah makan orang tua memberi anak-anak angpau. Waktu libur Imlek jalanan penuh mobil dan macet di mana-mana, tapi semua senang. Banyak toko tutup di hari pertama, jadi sebaiknya belanja lebih awal.', en: 'Lunar New Year is Taiwan’s most important festival. On New Year’s Eve the family eats together, then parents give children red envelopes. Roads are jammed during the holiday, but everyone is happy. Many shops close on the first day, so shop early.', q: [['孩子什麼時候拿到紅包？', '除夕吃了飯以後', '初一早上', '放假以前', '“吃了飯，爸爸媽媽就給孩子紅包”.', '“吃了飯，爸爸媽媽就給孩子紅包”.'], ['為什麼最好早一點買東西？', '很多商店初一沒開', '路上塞車', '東西會變貴', '“很多商店初一沒開，所以最好早一點買東西”.', '“很多商店初一沒開，所以最好早一點買東西”.']] },
+  d: { l: ['A：寒假你有什麼計畫？|Libur musim dingin ada rencana apa?|Any plans for winter break?', 'B：我要回印尼兩個星期。|Aku pulang ke Indonesia dua minggu.|I’m going to Indonesia for two weeks.', 'A：你什麼時候回來？|Kapan kembali?|When are you back?', 'B：開學以前，二月十五號左右。|Sebelum masuk kuliah, sekitar 15 Februari.|Before term starts, around February 15.'], q: [['他什麼時候回來？', '二月十五號左右', '兩個星期以前', '開學以後', '“開學以前，二月十五號左右”.', '“開學以前，二月十五號左右”.']] } }
+);
+
+/* ========== V2.5 tema-a2 (lanjutan): tema 19–24 ========== */
+HC_TM.push(
+{ id: 19, zh: '工作', t: ['Kerja dan kantor', 'Work and the office'], h: ['Berguna untuk kerja paruh waktu, magang, dan urusan dokumen.', 'Useful for part-time jobs, internships, and paperwork.'], p: null, w: `
+經理|經理今天不在。|Manajernya hari ini tidak ada.|The manager isn’t in today.
+開會|我們下午兩點開會。|Kami rapat jam dua siang.|We have a meeting at two.
+管理|他管理三家店。|Dia mengelola tiga toko.|He manages three shops.
+報告|我明天要交報告。|Besok aku harus mengumpulkan laporan.|I have to hand in a report tomorrow.
+資料|請把資料給我。|Tolong berikan datanya padaku.|Please give me the documents.
+辦|我要去辦居留證。|Aku mau mengurus kartu izin tinggal.|I’m going to apply for a residence card.
+正式|面試要穿得正式一點。|Wawancara harus berpakaian agak resmi.|Dress more formally for an interview.
+成功|他的生意很成功。|Bisnisnya sukses.|His business is successful.
+能力|她的工作能力很好。|Kemampuan kerjanya bagus.|She is very capable at work.
+合作|謝謝你們的合作。|Terima kasih atas kerja samanya.|Thank you for your cooperation.
+要求|老闆的要求很高。|Tuntutan bos tinggi.|The boss has high demands.
+目的|你來台灣的目的是什麼？|Tujuanmu datang ke Taiwan apa?|What’s the purpose of your coming to Taiwan?
+利用|我利用週末打工。|Aku memanfaatkan akhir pekan untuk kerja.|I use weekends to work.
+做法|這道菜的做法很簡單。|Cara membuat masakan ini gampang.|This dish is easy to make.
+選|你選哪一個？|Kamu pilih yang mana?|Which one do you choose?
+選擇|這是最好的選擇。|Ini pilihan terbaik.|This is the best choice.
+建議|你有什麼建議？|Kamu ada saran apa?|Do you have any suggestions?
+交|功課星期五以前要交。|Tugas harus dikumpulkan sebelum Jumat.|Homework is due before Friday.
+改|老師幫我改作文。|Guru mengoreksi karanganku.|The teacher corrects my essay.
+表|請先填這張表。|Tolong isi formulir ini dulu.|Please fill in this form first.
+傳真|請傳真給我。|Tolong kirim lewat faks.|Please fax it to me.
+郵件|我收到你的郵件了。|Emailmu sudah kuterima.|I got your email.
+困難|有困難就告訴我。|Kalau ada kesulitan bilang padaku.|Tell me if you have difficulties.
+麻煩|不好意思，麻煩你了。|Maaf merepotkan.|Sorry to trouble you.
+有用|這本書很有用。|Buku ini berguna.|This book is useful.`,
+  r: { zh: '找人：飲料店找週末打工的人，星期六、日早上十點到下午六點，一個小時兩百元。會說一點英文更好，沒有經驗也可以，我們會教你。想來的人請先填表，再帶學生證來店裡找陳經理。電話：07-123-4567。', id: 'Lowongan: kedai minuman mencari pekerja akhir pekan, Sabtu dan Minggu jam 10 pagi sampai 6 sore, 200 per jam. Lebih baik kalau bisa sedikit bahasa Inggris, tanpa pengalaman juga boleh, kami ajari. Yang berminat isi formulir dulu, lalu bawa kartu mahasiswa ke toko menemui Manajer Chen.', en: 'Help wanted: drinks shop needs weekend staff, Sat and Sun 10 am–6 pm, 200 an hour. Some English is a plus; no experience needed, we’ll train you. Fill in the form, then bring your student card and ask for Manager Chen.', q: [['一天要工作幾個小時？', '八個小時', '六個小時', '十個小時', 'Jam 10 pagi sampai 6 sore = 8 jam.', '10 am to 6 pm = 8 hours.'], ['沒有經驗的人可以去嗎？', '可以', '不可以', '會說英文才可以', '“沒有經驗也可以，我們會教你”.', '“沒有經驗也可以，我們會教你”.'], ['去店裡要帶什麼？', '學生證', '護照', '照片', '“再帶學生證來店裡”.', '“再帶學生證來店裡”.']] },
+  d: { l: ['A：你好，我想找陳經理。|Halo, saya mau bertemu Manajer Chen.|Hi, I’m looking for Manager Chen.', 'B：他在開會，三點才結束。|Dia sedang rapat, baru selesai jam tiga.|He’s in a meeting until three.', 'A：那我可以把資料留在這裡嗎？|Kalau begitu, boleh titip dokumen ini di sini?|Then may I leave my documents here?', 'B：可以，請先填這張表。|Boleh, tolong isi formulir ini dulu.|Sure, please fill in this form first.'], q: [['經理為什麼不能見他？', '在開會', '不在公司', '在填表', '“他在開會，三點才結束”.', '“他在開會，三點才結束”.']] } },
+{ id: 20, zh: '聯絡和幫忙', t: ['Kabar dan saling bantu', 'Keeping in touch and helping'], h: ['Mengirim kabar, meminjam, menitip pesan, dan menceritakan urutan kejadian.', 'Sending news, borrowing, leaving messages, and telling what happened next.'], p: 3, w: `
+消息|我有一個好消息！|Aku punya kabar baik!|I have good news!
+信箱|信箱裡有你的信。|Di kotak surat ada suratmu.|There’s a letter for you in the mailbox.
+郵票|我想買五張郵票。|Aku mau beli lima perangko.|I’d like five stamps.
+回信|他還沒回信。|Dia belum membalas surat.|He hasn’t replied yet.
+留|我留了一張紙條給他。|Aku meninggalkan catatan untuknya.|I left him a note.
+住址|請寫你的住址。|Tolong tulis alamatmu.|Please write your address.
+收|你收到包裹了嗎？|Paketmu sudah kamu terima?|Have you got the parcel?
+得到|他得到第一名。|Dia mendapat juara satu.|He won first place.
+借|可以借我一枝筆嗎？|Boleh pinjam satu pulpen?|Can I borrow a pen?
+幫助|謝謝你的幫助。|Terima kasih atas bantuanmu.|Thanks for your help.
+替|我替他上班。|Aku menggantikan dia kerja.|I’m working in his place.
+怎麼辦|錢包不見了，怎麼辦？|Dompetku hilang, bagaimana dong?|My wallet is gone. What do I do?
+事|你找我有什麼事？|Kamu mencariku ada perlu apa?|What did you want to see me about?
+情形|那裡的情形怎麼樣？|Keadaan di sana bagaimana?|What’s the situation there?
+關係|沒關係，別擔心。|Tidak apa-apa, jangan khawatir.|It’s all right, don’t worry.
+傳|我傳照片給你。|Kukirim fotonya ke kamu.|I’ll send you the photo.
+身邊|他身邊有很多朋友。|Di sekelilingnya banyak teman.|He has many friends around him.
+紙|請給我一張紙。|Tolong beri aku selembar kertas.|Please give me a sheet of paper.
+同時|我同時打兩份工。|Aku bekerja di dua tempat sekaligus.|I work two jobs at the same time.
+一塊|我們一塊去吧。|Ayo pergi bareng.|Let’s go together.
+後來|後來他們結婚了。|Akhirnya mereka menikah.|Later they got married.
+接著|先吃飯，接著看電影。|Makan dulu, lalu nonton film.|Eat first, then watch a film.
+結果|我等了一個小時，結果他沒來。|Aku menunggu satu jam, ternyata dia tidak datang.|I waited an hour, but he didn’t come.
+才|他十點才來。|Dia baru datang jam sepuluh.|He didn’t come until ten.
+等到|等到放假，我就回家。|Begitu libur, aku pulang.|When the holiday comes I’ll go home.`,
+  r: { zh: '媽媽：你好嗎？我在台灣一切都好，別擔心。上個星期我感冒了，室友替我買藥，還陪我去看醫生，現在已經好了。告訴你一個好消息：我找到打工了！下個月我會傳照片給你看。請替我跟爸爸說我很想他。', id: 'Ibu, apa kabar? Di Taiwan aku baik-baik saja, jangan khawatir. Minggu lalu aku flu, teman sekamar membelikanku obat dan menemaniku ke dokter, sekarang sudah sembuh. Ada kabar baik: aku dapat kerja paruh waktu! Bulan depan kukirim fotonya. Tolong sampaikan ke Ayah bahwa aku kangen.', en: 'Mum, how are you? I’m fine in Taiwan, don’t worry. Last week I had a cold; my roommate bought me medicine and took me to the doctor, and I’m well now. Good news: I found a part-time job! I’ll send photos next month. Please tell Dad I miss him.', q: [['上個星期誰感冒了？', '寫信的人', '室友', '媽媽', '“上個星期我感冒了”.', '“上個星期我感冒了”.'], ['好消息是什麼？', '找到打工了', '感冒好了', '要回家了', '“告訴你一個好消息：我找到打工了！”', '“告訴你一個好消息：我找到打工了！”'], ['他請媽媽做什麼？', '跟爸爸說他很想他', '傳照片給他', '買藥給他', '“請替我跟爸爸說我很想他”.', '“請替我跟爸爸說我很想他”.']] },
+  d: { l: ['A：我的手機壞了，怎麼辦？|Ponselku rusak, gimana dong?|My phone is broken. What do I do?', 'B：別急，先用我的吧。|Tenang, pakai punyaku dulu.|Don’t worry, use mine for now.', 'A：謝謝！我想打電話給我姐姐。|Makasih! Aku mau telepon kakakku.|Thanks! I want to call my sister.', 'B：沒問題，打完再還我。|Boleh, selesai telepon baru kembalikan.|Sure, give it back when you’re done.'], q: [['他借手機做什麼？', '打電話給姐姐', '傳照片', '打電話給老師', '“我想打電話給我姐姐”.', '“我想打電話給我姐姐”.']] } },
+{ id: 21, zh: '發生了什麼事', t: ['Kejadian dan berita', 'What happened'], h: ['Menceritakan kejadian: siapa berbuat apa, dan akibatnya.', 'Telling what happened, who did it, and the result.'], p: 5, w: `
+社會|他很關心社會問題。|Dia peduli masalah masyarakat.|He cares about social issues.
+法律|每個人都要遵守法律。|Semua orang harus mematuhi hukum.|Everyone must obey the law.
+自由|放假了，我自由了！|Libur! Aku bebas!|It’s the holidays, I’m free!
+保護|我們要保護動物。|Kita harus melindungi hewan.|We should protect animals.
+偷|他的腳踏車被偷了。|Sepedanya dicuri.|His bike was stolen.
+抓|貓抓到一隻老鼠。|Kucing menangkap seekor tikus.|The cat caught a mouse.
+發現|我發現他沒來上課。|Aku sadar dia tidak masuk kelas.|I noticed he wasn’t in class.
+掉|我的手機掉了。|Ponselku jatuh.|I dropped my phone.
+被|蛋糕被弟弟吃了。|Kuenya dimakan adik.|The cake was eaten by my brother.
+把|請把門關上。|Tolong tutup pintunya.|Please close the door.
+讓|讓我想一想。|Biar kupikir dulu.|Let me think.
+原因|他遲到的原因是塞車。|Penyebab dia telat adalah macet.|He was late because of traffic.
+沒想到|沒想到他會說印尼語！|Tak disangka dia bisa bahasa Indonesia!|I didn’t expect him to speak Indonesian!
+以為|我以為今天是星期五。|Kukira hari ini Jumat.|I thought today was Friday.
+認為|你認為哪一個比較好？|Menurutmu yang mana lebih baik?|Which do you think is better?
+立刻|請立刻來辦公室。|Tolong segera ke kantor.|Please come to the office at once.
+趕快|趕快起床，要遲到了！|Cepat bangun, nanti telat!|Get up quickly, you’ll be late!
+直接|你直接打電話給他吧。|Telepon dia langsung saja.|Just call him directly.
+別|別走！|Jangan pergi!|Don’t go!
+光|餅乾都吃光了。|Biskuitnya habis dimakan semua.|The biscuits are all gone.
+拉|門要用拉的，不是推的。|Pintunya ditarik, bukan didorong.|Pull the door, don’t push.
+脫|進門要脫鞋。|Masuk rumah harus lepas sepatu.|Take off your shoes inside.
+起|這個太貴了，我買不起。|Ini kemahalan, aku tidak sanggup beli.|It’s too expensive; I can’t afford it.
+起來|快起來，吃早餐了。|Cepat bangun, sarapan dulu.|Get up, it’s breakfast time.
+一下子|他一下子就吃完了。|Dalam sekejap dia sudah habis makan.|He finished eating in no time.
+一會兒|我休息一會兒就好。|Aku istirahat sebentar saja.|I just need a short rest.`,
+  r: { zh: '昨天晚上，學校附近發生了一件事。一個學生的腳踏車被偷了，他立刻打電話給警察。沒想到十分鐘以後，腳踏車自己回來了！原來不是被偷，是他的室友借去買晚餐，忘了告訴他。', id: 'Tadi malam ada kejadian di dekat kampus. Sepeda seorang mahasiswa dicuri, dia langsung menelepon polisi. Tak disangka, sepuluh menit kemudian sepedanya “kembali sendiri”! Ternyata bukan dicuri, teman sekamarnya meminjam untuk beli makan malam dan lupa bilang.', en: 'Last night something happened near school. A student’s bike was stolen and he called the police at once. Ten minutes later the bike came back! It hadn’t been stolen: his roommate had borrowed it to buy dinner and forgot to tell him.', q: [['腳踏車在哪裡？', '室友騎去買晚餐了', '被警察拿走了', '壞了', '“是他的室友借去買晚餐”. Kata 原來 membuka kenyataannya.', '“是他的室友借去買晚餐”. 原來 reveals the truth.'], ['學生發現腳踏車不見了，他先做什麼？', '打電話給警察', '找室友', '買晚餐', '“他立刻打電話給警察”.', '“他立刻打電話給警察”.']] },
+  d: { l: ['A：我的蛋糕怎麼不見了？|Kueku kok hilang?|Why is my cake gone?', 'B：啊，對不起，我以為是我的。|Ah, maaf, kukira punyaku.|Oh sorry, I thought it was mine.', 'A：你把它吃光了？|Kamu habiskan?|You ate it all?', 'B：對……我現在就去買一個給你！|Iya… sekarang juga kubelikan!|Yes… I’ll go and buy you one right now!'], q: [['蛋糕怎麼了？', '被吃光了', '掉了', '被偷了', '“你把它吃光了？” “對”.', '“你把它吃光了？” “對”.']] } },
+{ id: 22, zh: '數量', t: ['Jumlah dan bagian', 'Amounts and parts'], h: ['Kata jumlah sering jadi jebakan di soal bacaan.', 'Quantity words are common traps in reading questions.'], p: null, w: `
+全部|全部多少錢？|Semuanya berapa?|How much altogether?
+所有|所有的學生都來了。|Semua murid sudah datang.|All the students came.
+一切|一切都很順利。|Semuanya lancar.|Everything went well.
+許多|他認識許多外國人。|Dia kenal banyak orang asing.|He knows many foreigners.
+部分|大部分的人喜歡這個。|Sebagian besar orang suka ini.|Most people like this one.
+其中|我有三個姐姐，其中一個是老師。|Aku punya tiga kakak perempuan, salah satunya guru.|I have three sisters, one of whom is a teacher.
+其他|其他的人在哪裡？|Yang lain di mana?|Where are the others?
+另|另一個比較便宜。|Yang satu lagi lebih murah.|The other one is cheaper.
+另外|另外，我還要一杯茶。|Selain itu, aku juga mau secangkir teh.|Also, I’d like a cup of tea.
+各|各位同學，早安！|Selamat pagi, teman-teman semua!|Good morning, everyone!
+倍|今年的學生是去年的兩倍。|Murid tahun ini dua kali lipat tahun lalu.|There are twice as many students as last year.
+步|往前走三步。|Maju tiga langkah.|Take three steps forward.
+類|這類的書我常常看。|Buku jenis ini sering kubaca.|I often read this kind of book.
+樣|桌上有五樣菜。|Di meja ada lima macam masakan.|There are five dishes on the table.
+整|我睡了一整天。|Aku tidur seharian penuh.|I slept the whole day.
+名|我們班有二十名學生。|Kelas kami punya dua puluh murid.|Our class has twenty students.
+行#485|請看第三行。|Tolong lihat baris ketiga.|Please look at line three.
+台|我想買一台電腦。|Aku mau beli satu komputer.|I want to buy a computer.
+口|我家有五口人。|Keluargaku ada lima orang.|There are five people in my family.
+以上|六十分以上就及格。|Nilai 60 ke atas lulus.|Sixty or above is a pass.
+以下|六歲以下的孩子免費。|Anak 6 tahun ke bawah gratis.|Children six and under are free.
+加上|二加上三是五。|Dua ditambah tiga jadi lima.|Two plus three is five.
+減|十減四是六。|Sepuluh dikurangi empat jadi enam.|Ten minus four is six.
+乘|三乘三是九。|Tiga kali tiga jadi sembilan.|Three times three is nine.
+除|八除以二是四。|Delapan dibagi dua jadi empat.|Eight divided by two is four.
+包括|票價包括午餐。|Harga tiket termasuk makan siang.|The ticket includes lunch.
+任何|有任何問題都可以問我。|Kalau ada pertanyaan apa pun, tanya aku.|Ask me if you have any questions.`,
+  r: { zh: '動物園門票：大人一百元，學生五十元，六歲以下的孩子免費。二十人以上打八折。門票包括看表演，不包括午餐。每天早上九點到下午五點，四點以後不可以進去。星期一休息。', id: 'Tiket kebun binatang: dewasa 100, pelajar 50, anak 6 tahun ke bawah gratis. Rombongan 20 orang ke atas diskon 20%. Tiket termasuk pertunjukan, tidak termasuk makan siang. Setiap hari jam 9 pagi sampai 5 sore, sesudah jam 4 tidak boleh masuk. Senin tutup.', en: 'Zoo tickets: adults 100, students 50, children six and under free. 20% off for groups of 20 or more. Tickets include the show but not lunch. Open 9 am to 5 pm, no entry after 4. Closed Mondays.', q: [['爸爸、媽媽和一個五歲的孩子要付多少錢？', '兩百元', '兩百五十元', '三百元', 'Dua dewasa × 100 = 200, anak 5 tahun gratis.', 'Two adults × 100 = 200; the child is free.'], ['幾點以後不能進去？', '四點', '五點', '九點', '“四點以後不可以進去”. 五點 adalah jam tutup.', '“四點以後不可以進去”. 五點 is closing time.'], ['門票包括什麼？', '看表演', '午餐', '飲料', '“門票包括看表演，不包括午餐”.', '“門票包括看表演，不包括午餐”.']] },
+  d: { l: ['A：你們班有多少學生？|Kelasmu ada berapa murid?|How many students are in your class?', 'B：一共三十個，其中十二個是外國人。|Semuanya 30, 12 di antaranya orang asing.|Thirty altogether, twelve of them foreigners.', 'A：外國人都是從哪裡來的？|Orang asingnya dari mana saja?|Where are they from?', 'B：大部分是印尼人，其他的是越南人。|Sebagian besar Indonesia, sisanya Vietnam.|Mostly Indonesian, the rest Vietnamese.'], q: [['班上有幾個外國人？', '十二個', '三十個', '二十個', '“其中十二個是外國人”. 三十 adalah jumlah semuanya.', '“其中十二個是外國人”. 三十 is the total.'], ['大部分的外國人是哪國人？', '印尼人', '越南人', '日本人', '“大部分是印尼人”.', '“大部分是印尼人”.']] } },
+{ id: 23, zh: '連接句子', t: ['Penghubung kalimat', 'Linking words'], h: ['Kata kecil yang menentukan arah kalimat. Paling sering diuji di bagian isian.', 'Small words that steer a sentence. The most tested in gap-fills.'], p: null, w: `
+不但|他不但會說中文，還會說日文。|Dia tidak cuma bisa Mandarin, tapi juga Jepang.|He speaks not only Chinese but also Japanese.
+只好|沒有公車了，我只好走路。|Bus sudah tidak ada, terpaksa aku jalan kaki.|There were no more buses, so I had to walk.
+只要|只要有時間，我就去運動。|Asal ada waktu, aku olahraga.|As long as I have time, I exercise.
+除了|除了星期天，我每天上班。|Kecuali Minggu, aku kerja tiap hari.|I work every day except Sunday.
+不管|不管下不下雨，我們都要去。|Hujan atau tidak, kami tetap pergi.|Rain or not, we’re going.
+或|請用黑筆或藍筆寫。|Tulis pakai pulpen hitam atau biru.|Write in black or blue ink.
+或者|你可以坐車或者走路。|Kamu bisa naik bus atau jalan kaki.|You can take the bus or walk.
+或是|喝茶或是咖啡都可以。|Teh atau kopi boleh.|Tea or coffee is fine.
+不過|這件很漂亮，不過太貴了。|Ini bagus, tapi kemahalan.|It’s pretty, but too expensive.
+本來|我本來想去，可是生病了。|Awalnya aku mau pergi, tapi sakit.|I was going to go, but I got ill.
+不必|明天放假，你不必早起。|Besok libur, kamu tidak usah bangun pagi.|It’s a holiday; no need to get up early.
+不用|不用客氣。|Tidak usah sungkan.|You’re welcome.
+最好|你最好多休息。|Sebaiknya kamu banyak istirahat.|You’d better rest more.
+連|他忙得連飯都沒吃。|Dia sibuk sampai makan pun belum.|He was so busy he didn’t even eat.
+越|雨越下越大。|Hujannya makin lama makin deras.|The rain is getting heavier and heavier.
+更|今天比昨天更熱。|Hari ini lebih panas lagi dari kemarin.|Today is even hotter than yesterday.
+已|時間已到，請交卷。|Waktu sudah habis, kumpulkan jawaban.|Time is up, please hand in your papers.
+正|我正想打電話給你。|Aku baru saja mau meneleponmu.|I was just about to call you.
+完全|我完全聽不懂。|Aku sama sekali tidak paham.|I don’t understand at all.
+當然|你當然可以來！|Tentu saja kamu boleh datang!|Of course you can come!
+尤其|我喜歡水果，尤其是芒果。|Aku suka buah, terutama mangga.|I like fruit, especially mangoes.
+不同|這兩個字的意思不同。|Arti dua huruf ini berbeda.|These two characters mean different things.
+同樣|我們有同樣的問題。|Kami punya masalah yang sama.|We have the same problem.
+大概|他大概三十歲。|Dia kira-kira tiga puluh tahun.|He is about thirty.
+且|這家店便宜且好吃。|Toko ini murah serta enak.|This place is cheap and tasty.`,
+  r: { zh: '我本來不喜歡運動，連走路都覺得累。後來醫生說，我最好每天動一動。除了下雨天，我現在每天都去慢跑。不但身體變好了，晚上也睡得更好。所以，不管多忙，你也應該運動。只要每天二十分鐘就夠了！', id: 'Awalnya aku tidak suka olahraga, jalan kaki saja terasa capek. Lalu dokter bilang sebaiknya aku bergerak setiap hari. Sekarang, kecuali hari hujan, aku joging tiap hari. Tidak cuma badan jadi sehat, tidur malam juga lebih nyenyak. Jadi, sesibuk apa pun, kamu juga harus olahraga. Cukup dua puluh menit sehari!', en: 'I used to dislike exercise; even walking tired me. Then the doctor said I’d better move every day. Now I jog daily except when it rains. Not only am I healthier, I also sleep better. So however busy you are, exercise. Twenty minutes a day is enough!', q: [['他什麼時候不去慢跑？', '下雨的時候', '很忙的時候', '晚上', '“除了下雨天，我現在每天都去慢跑”: 除了 = kecuali.', '“除了下雨天…”: 除了 = except.'], ['誰告訴他要多動？', '醫生', '朋友', '老師', '“後來醫生說，我最好每天動一動”.', '“後來醫生說，我最好每天動一動”.'], ['他覺得一天要運動多久？', '二十分鐘', '一個小時', '越久越好', '“只要每天二十分鐘就夠了”.', '“只要每天二十分鐘就夠了”.']] },
+  d: { l: ['A：你要喝茶還是咖啡？|Mau teh atau kopi?|Tea or coffee?', 'B：茶或者水都可以，我不喝咖啡。|Teh atau air boleh, aku tidak minum kopi.|Tea or water is fine. I don’t drink coffee.', 'A：為什麼？你不喜歡嗎？|Kenapa? Tidak suka?|Why? Don’t you like it?', 'B：喜歡，不過喝了會睡不著。|Suka, tapi kalau minum aku tidak bisa tidur.|I do, but it keeps me awake.'], q: [['他為什麼不喝咖啡？', '喝了會睡不著', '他不喜歡', '太貴了', '“喜歡，不過喝了會睡不著”: alasan sebenarnya ada sesudah 不過.', '“喜歡，不過喝了會睡不著”: the real reason follows 不過.']] } },
+{ id: 24, zh: '語氣和感覺', t: ['Nuansa dan perasaan', 'Tone and nuance'], h: ['Kata yang membuat kalimatmu terdengar wajar, bukan seperti robot.', 'Words that make you sound natural, not robotic.'], p: null, w: `
+有點|我有點累。|Aku agak capek.|I’m a bit tired.
+極|他高興極了。|Dia senang sekali.|He was extremely happy.
+相當|這個考試相當難。|Ujian ini lumayan sulit.|This exam is quite hard.
+不得了|今天熱得不得了。|Hari ini panasnya bukan main.|It’s incredibly hot today.
+差|他的記性很差。|Ingatannya jelek.|He has a bad memory.
+正好|你來得正好！|Kamu datang di saat yang pas!|You came at just the right time!
+一直|雨一直下。|Hujannya turun terus.|It keeps raining.
+那樣|別那樣說。|Jangan bicara begitu.|Don’t say that.
+完|功課寫完了。|PR sudah selesai ditulis.|The homework is finished.
+行#484|明天去，行不行？|Pergi besok, boleh tidak?|Is it OK to go tomorrow?
+空#1199|這個盒子是空的。|Kotak ini kosong.|This box is empty.
+空#1200|你明天有空嗎？|Besok kamu ada waktu?|Are you free tomorrow?
+標準|你的發音很標準。|Pelafalanmu tepat.|Your pronunciation is very standard.
+呀|你是誰呀？|Kamu siapa ya?|Who are you?
+啦|好啦，我知道了。|Iya deh, aku tahu.|OK, OK, I get it.
+哇|哇，好漂亮！|Wah, bagusnya!|Wow, how pretty!
+地#740|他慢慢地走過來。|Dia berjalan pelan-pelan ke sini.|He walked over slowly.
+它|這本書很有意思，我很喜歡它。|Buku ini menarik, aku suka.|This book is interesting; I like it.
+它們|這些花很美，它們都是白色的。|Bunga-bunga ini indah, semuanya putih.|These flowers are lovely; they’re all white.
+看見|我在路上看見老師。|Aku melihat guru di jalan.|I saw my teacher on the street.
+聽見|你聽見了嗎？|Kamu dengar?|Did you hear that?
+方面|他在語言方面很厲害。|Dia jago di bidang bahasa.|He is great with languages.`,
+  r: { zh: '今天是我第一次自己去郵局。我有點害怕，所以先在家裡練習了好幾次。沒想到店員說話慢慢地，還說我的發音很標準！寄完東西，我高興極了。原來說中文沒有那麼可怕，只要敢開口就行。', id: 'Hari ini pertama kalinya aku ke kantor pos sendirian. Aku agak takut, jadi sebelumnya latihan beberapa kali di rumah. Tak disangka petugasnya bicara pelan-pelan, bahkan bilang pelafalanku bagus! Selesai mengirim barang, aku senang sekali. Ternyata bicara Mandarin tidak semenakutkan itu, asal berani buka mulut.', en: 'Today I went to the post office alone for the first time. I was a bit scared, so I practised at home first. The clerk spoke slowly and even said my pronunciation was good! I was so happy. Speaking Chinese isn’t that scary if you dare to open your mouth.', q: [['去郵局以前他做了什麼？', '在家裡練習', '打電話給店員', '寫信', '“先在家裡練習了好幾次”.', '“先在家裡練習了好幾次”.'], ['店員說他什麼很標準？', '發音', '漢字', '樣子', '“還說我的發音很標準”.', '“還說我的發音很標準”.'], ['現在他覺得說中文怎麼樣？', '沒有那麼可怕', '非常可怕', '很無聊', '“原來說中文沒有那麼可怕”.', '“原來說中文沒有那麼可怕”.']] },
+  d: { l: ['A：你明天有空嗎？|Besok kamu ada waktu?|Are you free tomorrow?', 'B：上午有課，下午正好沒事。|Pagi ada kelas, siang kebetulan kosong.|I have class in the morning, but the afternoon is free.', 'A：那一起去看電影，行不行？|Kalau begitu nonton bareng, boleh?|Then let’s see a film, OK?', 'B：好啊，我一直想看那部電影！|Boleh, aku dari dulu mau nonton film itu!|Sure, I’ve been wanting to see it!'], q: [['他們可能什麼時候去看電影？', '明天下午', '明天上午', '今天晚上', '“上午有課，下午正好沒事”.', '“上午有課，下午正好沒事”.']] } }
+);
+/* kunci cepat: tema per nomor pola */
+const HC_TMP = {}; HC_TM.forEach(T => { if (T.p !== null && T.p !== undefined) HC_TMP[T.p] = T.id; });
+
+/* ========== V2.5 cerita bentuk untuk 244 huruf dari tema A2 (format sama dengan 122) ========== */
+`
+他|亻 orang+也 juga|Orang (亻) di sana juga (也) ikut: DIA (laki-laki).
+們|亻 orang+~門 pintu|Orang-orang (亻) berkumpul di depan pintu (門): tanda JAMAK.
+二|二 gambar|Dua garis: DUA.
+三|三 gambar|Tiga garis: TIGA.
+四|囗 kotak+儿 kaki|Kotak bersisi EMPAT dengan kaki di dalamnya.
+五|五 gambar|Garis bersilang di antara langit dan bumi, di tengah hitungan: LIMA.
+六|亠 atap+八 kaki|Rumah kecil beratap (亠) dengan dua kaki (八): ENAM.
+七|七 gambar|Seperti angka 7 yang dibalik dan dipotong: TUJUH.
+八|八 gambar|Dua garis menjauh, terbagi rata: DELAPAN.
+九|九 gambar|Siku yang menekuk hampir penuh, tinggal satu lagi sepuluh: SEMBILAN.
+爺|父 ayah+~耶 ye|Ayah (父) dari ayah, bunyinya 耶 (yé): KAKEK.
+婆|波 ombak+女 perempuan|Perempuan (女) yang wajahnya sudah berombak (波) keriput: NENEK.
+伯|亻 orang+~白 putih|Orang (亻) yang rambutnya mulai putih (白): PAMAN tua, kakak ayah.
+叔|上 atas+小 kecil+又 tangan|Lebih kecil (小) dari ayah, tangannya (又) menggandengmu: PAMAN muda.
+姑|女 perempuan+~古 lama|Perempuan (女) dari keluarga lama (古) ayah: BIBI.
+阿|阝 bukit+~可 bisa|Awalan akrab untuk memanggil orang, seperti “si” atau “kak”.
+姨|女 perempuan+夷 busur besar|Perempuan (女) dari pihak ibu yang datang membawa oleh-oleh: TANTE.
+孫|子 anak+系 benang bersambung|Anak (子) yang benangnya bersambung (系) terus: CUCU.
+兄|口 mulut+儿 kaki|Yang mulutnya (口) memberi perintah kepada adik-adik: KAKAK laki-laki.
+庭|广 rumah+~廷 aula|Ruang terbuka di dalam rumah (广): HALAMAN.
+紀|糹 benang+~己 diri|Benang (糹) disimpul tiap tahun untuk mencatat diri (己): CATATAN, usia.
+顧|雇 burung di pintu+頁 kepala|Kepala (頁) menoleh terus ke arah pintu: MENJAGA, memperhatikan.
+笑|⺮ bambu+夭 badan miring|Bambu (⺮) ditiup angin, badannya miring (夭) terpingkal: TERTAWA.
+哭|口 dua mulut+犬 anjing|Dua mulut (口口) melolong seperti anjing (犬): MENANGIS.
+害|宀 rumah+丰 duri+口 mulut|Di dalam rumah (宀) ada mulut (口) yang menusuk seperti duri: MERUGIKAN.
+羞|羊 domba+丑 jari|Menawarkan domba (羊) dengan jari gemetar: MALU.
+幸|土 tanah+干 perisai|Terlindung perisai di atas tanah (土): BERUNTUNG.
+福|礻 altar+畐 guci penuh|Di altar (礻) ada guci yang penuh (畐): BERKAH.
+煩|火 api+頁 kepala|Kepala (頁) serasa terbakar api (火): KESAL.
+無|無 gambar|Rumah terbakar api (灬) sampai habis: TIDAK ADA.
+精|米 beras+~青 hijau segar|Beras (米) pilihan yang paling segar (青): SARI, semangat.
+神|礻 altar+~申 kilat|Kilat (申) di atas altar (礻): DEWA, semangat.
+慣|忄 hati+~貫 menembus|Hati (忄) yang sudah ditembus (貫) berkali-kali: TERBIASA.
+惜|忄 hati+昔 masa lalu|Hati (忄) mengingat masa lalu (昔): SAYANG sekali.
+麗|丽 sepasang tanduk+鹿 rusa|Rusa (鹿) dengan sepasang tanduk indah: CANTIK.
+帥|𠂤 pasukan+巾 bendera|Pemimpin pasukan membawa bendera kain (巾): GAGAH, ganteng.
+笨|⺮ bambu+~本 dasar|Dalam batang bambu (⺮) itu kosong, dasarnya (本) tidak berisi: BODOH.
+努|~奴 budak+力 tenaga|Bekerja memeras tenaga (力) seperti budak (奴): BERUSAHA.
+敢|耳 telinga+攵 tangan|Tangan (攵) menarik telinga (耳) harimau: BERANI.
+貌|豸 binatang+皃 wajah|Tiap binatang (豸) punya wajah (皃) sendiri: RUPA.
+像|亻 orang+~象 gajah|Orang (亻) menirukan gajah (象): MIRIP.
+低|亻 orang+~氐 dasar|Orang (亻) menunduk sampai dasar (氐): RENDAH.
+圓|囗 pagar+~員 anggota|Semua anggota (員) duduk melingkar (囗): BULAT.
+般|舟 perahu+殳 dayung|Perahu (舟) didayung (殳) ke mana-mana dengan cara yang sama: MACAM, biasa.
+正|一 garis+止 berhenti|Berhenti (止) tepat di garis (一): TEPAT, benar.
+變|言 kata+糸 benang+攵 tangan|Benang kusut dan kata-kata ditarik tangan (攵) sampai jadi lain: BERUBAH.
+其|其 gambar|Keranjang di atas rak: barang ITU, miliknya.
+雖|口 mulut+虫 serangga+~隹 burung|Mulut (口) bilang “MESKIPUN cuma serangga (虫), burung (隹) tetap mau.”
+授|扌 tangan+~受 menerima|Tangan (扌) memberi supaya orang menerima (受): MENGAJAR, memberikan.
+育|云 bayi terbalik+月 tubuh|Bayi lahir dari tubuh (月) ibu lalu dibesarkan: MENDIDIK.
+案|~安 tenang+木 kayu|Duduk tenang (安) di meja kayu (木) membahas KASUS.
+典|冊 buku+八 kaki meja|Buku (冊) besar di atas meja: KAMUS.
+操|扌 tangan+~喿 ramai|Tangan-tangan (扌) bergerak ramai bersama: LATIHAN, senam.
+解|角 tanduk+刀 pisau+牛 sapi|Pisau (刀) melepas tanduk (角) sapi (牛): MENGURAI, memahami.
+漢|氵 air+堇 tanah liat|Sungai (氵) Han, asal nama bangsa HAN.
+詞|訁 ucapan+~司 mengurus|Ucapan (訁) yang diurus (司) rapi: KATA.
+念|今 sekarang+心 hati|Sekarang (今) ada di hati (心): MERINDUKAN, membaca.
+討|訁 ucapan+寸 jari|Ucapan (訁) sambil menunjuk dengan jari (寸): MEMBAHAS.
+論|訁 ucapan+~侖 berurutan|Ucapan (訁) yang disusun berurutan (侖): BERDISKUSI.
+例|亻 orang+~列 berbaris|Orang (亻) paling depan di barisan (列) jadi CONTOH.
+度|广 rumah+廿 dua puluh+又 tangan|Tangan (又) mengukur isi rumah (广): UKURAN, derajat.
+研|石 batu+开 rata|Batu (石) digosok sampai rata: MENELITI sampai halus.
+究|穴 gua+~九 sembilan|Masuk gua (穴) sampai lorong kesembilan (九): MENYELIDIKI.
+化|亻 orang+匕 orang terbalik|Orang (亻) jungkir balik (匕): BERUBAH.
+清|氵 air+~青 hijau segar|Air (氵) yang bening kehijauan (青): JERNIH.
+楚|林 hutan+疋 kaki|Kaki melangkah keluar dari hutan (林), semua terlihat JELAS.
+遍|辶 berjalan+~扁 pipih|Berjalan (辶) menyapu semua yang rata: SELURUH, satu putaran.
+屋|尸 tubuh+至 tiba|Tempat tubuh (尸) tiba (至) untuk istirahat: RUMAH.
+臥|臣 mata menunduk+人 orang|Orang (人) dengan mata terkulai (臣): BERBARING.
+櫃|木 kayu+~匱 kotak dalam|Kayu (木) jadi kotak penyimpanan: LEMARI.
+層|尸 atap+~曾 bertumpuk|Atap (尸) dengan lantai bertumpuk (曾): LAPISAN, lantai.
+鎖|金 logam+貝 harta|Logam (金) yang menjaga harta (貝): KUNCI gembok.
+夢|艹 rumput+罒 mata+夕 malam|Malam (夕) hari mata (罒) tertutup, muncul padang rumput: MIMPI.
+枕|木 kayu+~冘 kepala rebah|Kayu (木) tempat kepala rebah zaman dulu: BANTAL.
+拖|扌 tangan+它 ekor|Tangan (扌) menarik sesuatu seperti ekor: MENYERET.
+巾|巾 gambar|Selembar KAIN tergantung di gantungan.
+膏|~高 tinggi+月 daging|Lemak daging (月) menumpuk tinggi (高): SALEP, pasta.
+肥|月 daging+巴 menempel|Daging (月) menempel (巴) banyak: GEMUK.
+皂|白 putih+七 tujuh|Digosok tujuh (七) kali jadi putih (白): SABUN.
+衛|行 jalan+~韋 mengitari|Mengitari (韋) jalan (行) sambil berjaga: MENJAGA.
+紙|糹 benang+~氏 marga|Serat seperti benang (糹) ditekan jadi lembaran: KERTAS.
+髒|骨 tulang+~葬 mengubur|Tulang (骨) yang baru digali dari kuburan (葬): KOTOR.
+亂|爫 tangan+乚 kait|Dua tangan menarik benang kusut: KACAU.
+垃|土 tanah+立 berdiri|Tumpukan di tanah (土) yang sampai berdiri (立): SAMPAH (垃圾 lèsè).
+圾|土 tanah+及 mencapai|Tumpukan tanah (土) yang mencapai (及) lutut: SAMPAH.
+丟|丿 jatuh+去 pergi|Satu benda terlempar pergi (去): HILANG, membuang.
+弄|王 giok+廾 dua tangan|Dua tangan memainkan giok (王): MENGUTAK-ATIK, mengerjakan.
+吵|口 mulut+~少 sedikit|Mulut (口) yang tidak tahu “sedikit” (少): BERISIK.
+季|禾 padi+子 anak|Padi (禾) masih anak (子), lalu panen: MUSIM.
+晴|日 matahari+~青 biru|Matahari (日) di langit biru (青): CERAH.
+暖|日 matahari+~爰 menarik|Sinar matahari (日) menarikmu mendekat: HANGAT.
+涼|氵 air+~京 ibu kota|Air (氵) di istana ibu kota (京): SEJUK.
+濕|氵 air+日 matahari+糸 benang|Benang (糸) kena air (氵), dijemur di bawah matahari (日): masih BASAH.
+雪|雨 hujan+彐 sapu|Hujan (雨) yang bisa disapu (彐): SALJU.
+湖|氵 air+~胡 jenggot|Air (氵) tenang dikelilingi pohon seperti jenggot (胡): DANAU.
+河|氵 air+~可 bisa|Air (氵) yang bisa (可) mengalir jauh: SUNGAI.
+草|艹 rumput+~早 pagi|Rumput (艹) berembun di pagi (早) hari: RUMPUT.
+蚊|虫 serangga+~文 tulisan|Serangga (虫) yang meninggalkan “tulisan” (文) bentol di kulit: NYAMUK.
+深|氵 air+罙 gua|Air (氵) di dasar gua: DALAM.
+淺|氵 air+~戔 sedikit|Air (氵) sedikit (戔): DANGKAL.
+區|匚 kotak+品 tiga mulut|Tiga tempat (品) dibatasi satu kotak (匚): DAERAH.
+鄉|幺 benang+阝 kampung|Kampung (阝) tempat keluarga bersambung: DESA, kampung halaman.
+北|北 gambar|Dua orang saling membelakangi, menghindari angin UTARA.
+離|离 makhluk+~隹 burung|Burung (隹) terbang meninggalkan sarang: PERGI, berjarak.
+停|亻 orang+~亭 pondok|Orang (亻) singgah di pondok (亭): BERHENTI.
+汙|氵 air+于 sampai|Air (氵) yang kena limbah: KOTOR.
+染|氵 air+九 sembilan+木 kayu|Kain dicelup sembilan (九) kali di air (氵) kulit kayu (木): MEWARNAI.
+摩|~麻 rami+手 tangan|Tangan (手) menggosok serat rami (麻): MENGGOSOK.
+托|扌 tangan+~乇 daun|Tangan (扌) menyangga daun: MENOPANG.
+船|舟 perahu+㕣 rongga|Perahu (舟) dengan delapan (八) mulut (口) penumpang: KAPAL.
+搭|扌 tangan+艹 rumput+合 cocok|Tangan (扌) naik dan duduk bersama: MENUMPANG.
+速|辶 berjalan+~束 ikat|Berjalan (辶) dengan baju diikat (束) supaya CEPAT.
+李|木 pohon+子 anak|Pohon (木) yang buahnya banyak seperti anak (子): PLUM, marga Li. 行李 = koper.
+背|~北 saling membelakangi+月 daging|Daging (月) di sisi belakang (北): PUNGGUNG.
+簽|⺮ bambu+~僉 semua|Nama ditulis di bilah bambu (⺮): TANDA TANGAN.
+證|訁 ucapan+~登 naik|Ucapan (訁) yang naik (登) ke sidang: BUKTI.
+陸|阝 bukit+坴 tanah tinggi|Bukit (阝) dan tanah luas: DARATAN.
+亞|亞 gambar|Bentuk simetris seperti denah istana. Dipakai untuk nama ASIA (亞洲).
+洲|氵 air+~州 pulau|Tanah yang dikelilingi air (氵): BENUA.
+歐|~區 daerah+欠 mulut terbuka|Dipakai untuk bunyi EROPA (歐洲).
+泉|白 putih+水 air|Air (水) putih (白) jernih keluar dari tanah: MATA AIR.
+處|虍 harimau+処 tempat|Tempat harimau (虍) tinggal: TEMPAT.
+險|阝 tebing+~僉 semua|Semua orang di tepi tebing (阝): BERISIKO.
+腿|月 daging+~退 mundur|Bagian tubuh (月) untuk mundur (退): KAKI, tungkai.
+脖|月 daging+~孛 bo|Bagian tubuh (月) di bawah kepala: LEHER.
+汗|氵 air+~干 kering|Air (氵) keluar sampai badan kering (干): KERINGAT.
+疼|疒 sakit+~冬 musim dingin|Sakit (疒) yang menusuk seperti musim dingin (冬): NYERI.
+救|~求 meminta+攵 tangan|Ada yang meminta (求), tangan (攵) terulur: MENYELAMATKAN.
+命|人 orang+一 satu+口 mulut+卩 berlutut|Orang berlutut (卩) mendengar perintah: PERINTAH, nyawa.
+危|⺈ orang+厂 tebing+㔾 meringkuk|Orang di atas tebing (厂), yang lain meringkuk di bawah: BAHAYA.
+嚴|口 mulut+厂 tebing+敢 berani|Mulut (口) di tebing memberi perintah yang tidak berani dilanggar: KETAT, parah.
+響|~鄉 kampung+音 suara|Suara (音) terdengar ke seluruh kampung (鄉): BERGEMA.
+死|歹 tulang+匕 orang rebah|Orang rebah (匕) di samping tulang (歹): MATI.
+須|彡 bulu+頁 kepala|Bulu (彡) di kepala (頁) laki-laki HARUS dicukur: harus.
+必|心 hati+丿 garis tegas|Garis tegas menembus hati (心): PASTI.
+味|口 mulut+~未 belum|Mulut (口) belum (未) menelan, baru mencicipi: RASA.
+酸|酉 guci+~夋 suan|Isi guci (酉) terlalu lama jadi ASAM.
+鹹|鹵 garam+~咸 xian|Butiran garam (鹵): ASIN.
+臭|自 hidung+犬 anjing|Hidung (自) anjing (犬) mencium sesuatu: BAU busuk.
+聞|~門 pintu+耳 telinga|Telinga (耳) menempel di pintu (門): MENDENGAR kabar, mencium bau.
+嚐|口 mulut+~嘗 mencoba|Mulut (口) mencoba (嘗): MENCICIPI.
+鹽|鹵 garam+監 mengawasi|Garam (鹵) dulu mahal sampai diawasi (監): GARAM.
+炒|火 api+~少 sedikit|Api (火) besar, waktu sedikit (少): MENUMIS.
+炸|火 api+~乍 tiba-tiba|Api (火) yang meletup tiba-tiba (乍): MENGGORENG.
+烤|火 api+~考 ujian|Daging diuji (考) di atas api (火): MEMANGGANG.
+熟|孰 siapa+灬 api|Siapa (孰) yang di atas api (灬) lama-lama MATANG, akrab.
+鮮|魚 ikan+羊 domba|Ikan (魚) dan domba (羊), bahan paling enak: SEGAR.
+泡|氵 air+~包 membungkus|Air (氵) membungkus (包) udara: GELEMBUNG, menyeduh.
+米|米 gambar|Butir BERAS berserakan ke segala arah.
+食|人 orang+良 baik|Orang (人) menikmati yang baik (良): MAKANAN.
+治|氵 air+~台 panggung|Air (氵) banjir dikendalikan: MENGATUR, mengobati. 三明治 = sandwich.
+堡|保 melindungi+土 tanah|Tanah (土) yang melindungi (保): BENTENG. 漢堡 = burger.
+饅|飠 makanan+~曼 lembut panjang|Makanan (飠) yang lembut mengembang: ROTI KUKUS.
+豆|豆 gambar|Mangkuk berkaki berisi KACANG.
+腐|~府 kantor+肉 daging|Daging (肉) disimpan lama di gudang (府): BUSUK. 豆腐 = tahu.
+漿|~將 akan+水 air|Kacang yang akan (將) jadi air (水) kental: SARI, cairan kental.
+青|生 tumbuh+月 bulan|Tumbuhan (生) muda di bawah bulan (月): HIJAU-biru, muda.
+瓜|瓜 gambar|Buah bergantung di sulurnya: MELON, labu.
+橘|木 pohon+~矞 ju|Buah dari pohon (木): JERUK.
+葡|艹 tanaman+~匍 merayap|Tanaman (艹) yang merayap (匍): ANGGUR.
+萄|艹 tanaman+~匋 guci|Tanaman (艹) yang buahnya disimpan di guci: ANGGUR.
+芒|艹 rumput+~亡 lenyap|Ujung rumput (艹) yang tajam menghilang. 芒果 = MANGGA.
+烏|烏 gambar|Burung 鳥 tanpa titik mata, karena bulunya hitam semua: GAGAK, hitam.
+啤|口 mulut+~卑 rendah|Mulut (口) + bunyi 卑. 啤酒 = BIR.
+罐|缶 guci+~雚 bangau|Guci (缶) kecil tertutup: KALENG.
+顆|果 buah+頁 kepala|Buah (果) bulat seperti kepala (頁): BUTIR.
+筷|⺮ bambu+~快 cepat|Bambu (⺮) yang membuat makan jadi cepat (快): SUMPIT.
+叉|又 tangan+丶 titik|Tangan (又) menusuk satu potong (丶): GARPU.
+刀|刀 gambar|Bilah dengan mata tajam di kiri: PISAU.
+訂|訁 ucapan+~丁 paku|Ucapan (訁) dipaku (丁) supaya pasti: MEMESAN.
+滿|氵 air+㒼 rata|Air (氵) rata sampai ke tepi: PENUH.
+員|口 mulut+貝 uang|Mulut (口) yang digaji uang (貝): ANGGOTA, pegawai.
+娘|女 perempuan+~良 baik|Perempuan (女) yang baik (良): IBU, nyonya.
+付|亻 orang+寸 tangan|Tangan (寸) menyerahkan sesuatu ke orang (亻): MEMBAYAR.
+份|亻 orang+~分 membagi|Dibagi (分) untuk tiap orang (亻): BAGIAN, porsi.
+逛|辶 berjalan+~狂 gila|Berjalan (辶) sampai lupa waktu seperti gila (狂): JALAN-JALAN.
+破|石 batu+~皮 kulit|Batu (石) merobek kulit (皮): PECAH, sobek.
+存|才 baru+子 anak|Untuk anak (子), dari sekarang: MENYIMPAN, menabung.
+盒|~合 pas+皿 wadah|Wadah (皿) yang tutupnya pas (合): KOTAK.
+提|扌 tangan+~是 adalah|Tangan (扌) mengangkat: “ini dia (是)!”: MENJINJING, mengajukan.
+戲|虎 harimau+豆 drum+戈 tombak|Harimau (虎), drum, dan tombak (戈) di panggung: DRAMA, permainan.
+池|氵 air+也 berkelok|Air (氵) yang tertampung: KOLAM.
+散|月 daging+攵 tangan|Tangan (攵) mencerai-beraikan: BERPENCAR, santai.
+野|里 desa+~予 memberi|Di luar desa (里): LIAR, alam terbuka.
+器|口 empat mulut+犬 anjing|Anjing (犬) menjaga empat wadah (口): ALAT.
+吉|士 orang baik+口 mulut|Dari mulut (口) orang baik (士) keluar kata BERUNTUNG. 吉他 = gitar.
+術|行 jalan+~朮 tanaman|Jalan (行) yang harus dipelajari: KEAHLIAN, seni.
+派|氵 air+𠂢 bercabang|Air (氵) yang bercabang: KELOMPOK. 派對 = party.
+陪|阝 bukit+~咅 bersama|Naik bukit (阝) bersama: MENEMANI.
+除|阝 tangga+~余 sisa|Turun tangga (阝), sisanya (余) disingkirkan: KECUALI, membagi.
+夕|夕 gambar|Bulan sabit yang baru muncul: SENJA.
+暑|日 matahari+~者 orang|Matahari (日) tepat di atas orang (者): PANAS terik.
+寒|宀 rumah+冫 es|Di dalam rumah (宀) pun ada es (冫): DINGIN membeku.
+束|木 kayu+口 tali|Tali melingkari kayu (木): MENGIKAT.
+總|糹 benang+~悤 tergesa|Benang-benang (糹) dikumpulkan jadi satu: SELALU, total.
+資|~次 berikutnya+貝 uang|Uang (貝) untuk langkah berikutnya (次): MODAL, bahan.
+求|求 gambar|Tangan terulur ke arah air (水): MEMINTA.
+選|辶 berjalan+~巽 berjajar|Berjalan (辶) melihat yang berjajar: MEMILIH.
+擇|扌 tangan+~睪 mengamati|Tangan (扌) mengambil sesudah diamati: MEMILIH.
+建|聿 kuas+廴 langkah panjang|Kuas (聿) menggambar denah, lalu melangkah (廴): MEMBANGUN.
+改|己 diri+攵 tangan|Tangan (攵) memperbaiki diri (己): MENGUBAH.
+困|囗 pagar+木 pohon|Pohon (木) terkurung pagar (囗): TERJEBAK, sulit.
+麻|广 rumah+林 rumpun|Rumpun rami dijemur di rumah (广): RAMI, kebas. 麻煩 = merepotkan.
+收|~丩 melilit+攵 tangan|Tangan (攵) menggulung: MENERIMA, mengumpulkan.
+借|亻 orang+昔 masa lalu|Orang (亻) yang dulu (昔) pernah meminta: MEMINJAM.
+助|且 bertumpuk+力 tenaga|Tenaga (力) ditambah lagi (且): MEMBANTU.
+替|夫 dua orang+日 hari|Dua orang (夫夫) bergantian hari (日): MENGGANTIKAN.
+形|开 bingkai+彡 garis hiasan|Bingkai dengan garis-garis (彡): BENTUK.
+社|礻 altar+土 tanah|Orang berkumpul di altar (礻) tanah (土): MASYARAKAT.
+由|由 gambar|Tunas keluar dari ladang (田): DARI, sebab.
+偷|亻 orang+~俞 menyelinap|Orang (亻) menyelinap diam-diam: MENCURI.
+抓|扌 tangan+~爪 cakar|Tangan (扌) seperti cakar (爪): MENANGKAP.
+掉|扌 tangan+~卓 tinggi|Terlepas dari tangan (扌) di tempat tinggi (卓): JATUH.
+被|衤 baju+~皮 kulit|Baju (衤) yang menutup kulit (皮): SELIMUT, terkena (di-).
+把|扌 tangan+~巴 menempel|Tangan (扌) menempel (巴) erat: MEMEGANG.
+讓|訁 ucapan+~襄 membantu|Ucapan (訁) “silakan duluan”: MEMPERSILAKAN, membiarkan.
+立|立 gambar|Orang BERDIRI tegak di atas tanah.
+刻|~亥 babi hutan+刂 pisau|Pisau (刂) menggores: MENGUKIR, sekejap. 立刻 = segera.
+趕|走 berlari+~旱 kering|Berlari (走) sebelum kering (旱): MENGEJAR, bergegas.
+光|⺌ sinar+儿 kaki|Sinar di atas kepala orang (儿): CAHAYA, habis tanpa sisa.
+脫|月 tubuh+~兌 bertukar|Tubuh (月) mengganti kulit: MELEPAS.
+切|七 tujuh+刀 pisau|Pisau (刀) memotong jadi tujuh (七): MEMOTONG. 一切 = semuanya.
+另|口 mulut+力 tenaga|Mulut (口) dan tenaga (力) punya tugas LAIN.
+各|夂 kaki+口 mulut|Kaki (夂) dan mulut (口) berjalan MASING-MASING.
+倍|亻 orang+~咅 berlipat|Satu orang (亻) jadi berlipat: KALI LIPAT.
+類|米 beras+犬 anjing+頁 kepala|Beras (米), anjing (犬), kepala (頁): dipisah menurut JENIS.
+整|束 ikat+攵 tangan+正 lurus|Tangan (攵) mengikat (束) sampai lurus (正): UTUH, rapi.
+減|冫 es+~咸 xian|Es (冫) mencair, makin sedikit: BERKURANG.
+乘|禾 pohon+北 dua kaki|Dua kaki menginjak dahan pohon: NAIK, mengalikan.
+括|扌 tangan+~舌 lidah|Tangan (扌) merangkum semua: MENCAKUP.
+任|亻 orang+~壬 memikul|Orang (亻) memikul (壬) tugas: TUGAS, membiarkan.
+何|亻 orang+~可 bisa|Orang (亻) bertanya, “APA bisa (可)?”
+或|戈 tombak+口 wilayah|Wilayah (口) dijaga tombak (戈): punyaku ATAU punyamu?
+連|辶 berjalan+車 kereta|Kereta (車) berjalan (辶) bergandengan: TERHUBUNG, bahkan.
+更|一 garis+日 matahari+乂 silang|Matahari (日) naik LEBIH tinggi LAGI.
+完|宀 atap+~元 awal|Atap (宀) dipasang, rumahnya SELESAI.
+尤|尤 gambar|Orang dengan satu titik yang menonjol: TERUTAMA.
+概|木 kayu+~既 sudah|Kayu (木) perata takaran beras: KIRA-KIRA, umum.
+極|木 kayu+~亟 mendesak|Balok kayu (木) di titik tertinggi atap: PUNCAK, sangat.
+標|木 pohon+~票 tiket|Tanda di puncak pohon (木): TANDA, standar.
+呀|口 mulut+~牙 gigi|Mulut (口) terbuka sampai gigi (牙) terlihat: “YA!”
+啦|口 mulut+~拉 menarik|Mulut (口) menarik (拉) nada akhir: “LAH.”
+哇|口 mulut+~圭 gui|Mulut (口) menganga: “WAH!”
+它|宀 atap+匕 sendok|Sendok (匕) di bawah atap (宀) itu benda: IA (benda).
+`.trim().split('\n').forEach(l => { const [c, p, s] = l.split('|'); if (!HC_HZ[c]) HC_HZ[c] = [p, s]; });
+
+/* ========== V2.5 hacimi-tema — 24 tema A2 sebagai pelajaran Hacimi ==========
+   Kata resmi TOCFL sampai A2 (W 0–1225) yang tidak ada di buku dijadikan pelajaran maya KLM[8001…8024] (tidak masuk KLS,
+   jadi menu Kelas tidak berubah). Urutan tema: dengar → kata per 6 → pola → simak percakapan → bacaan → cek. */
+const HC_TN = 8000, HC_OFF = 1226;                                                                  // nomor awal pelajaran tema; batas kata resmi A2
+const HC_TEX = {};                                                                                  // contoh kalimat terpilih: kata → { zh, py, id, en }
+const HC_BYS = (() => { const m = {}; for (let i = 0; i < HC_OFF; i++) { const w = W[i]; if (w) (m[w.s] = m[w.s] || []).push(i); } return m; })();
+/* butir kata untuk pelajaran, dari indeks kosakata app */
+function hcVW(i, ex) {
+  const w = W[i], k = w.km || {}; return { hz: w.s, py: w.p, y: w.y, pos: w.o, id: k.id || w.m[0], en: k.en || w.m[1], tl: k.tl || w.m[2], vi: k.vi, wid: i, g: 'tm', ex: ex || HC_TEX[w.s] || null };
+}
+HC_TM.forEach(T => {
+  const vocab = T.w.trim().split('\n').map(l => { const [z, zh, id, en] = l.split('|'); const [hz, ix] = z.split('#'); const i = ix ? +ix : (HC_BYS[hz] || [])[0]; const e = { zh, get py() { return hcPyOf(zh); }, id, en }; HC_TEX[hz] = HC_TEX[hz] || e; return i === undefined ? null : hcVW(i, e); }).filter(Boolean);
+  KLM[HC_TN + T.id] = { n: HC_TN + T.id, num: 'T' + T.id, course: 'a2', T, title: { zh: T.zh, get py() { return hcPyOf(T.zh); }, id: T.t[0], en: T.t[1] }, vocab, groups: [], grammar: [], dialog: [], mcq: [], tf: [], speak: [], book: { dialogs: [], activity: [], notes: [] } };
+});
+const hcTs = () => HC_TM.map(T => KLM[HC_TN + T.id]);
+const hcTDone = n => { const U = hcUnits(n); return U.length > 0 && U.every(u => hcUDone(n, u)); };
+const hcTDlg = T => T.d.l.map(x => { const [z, id, en] = x.split('|'); const sp = z[0]; const zh = z.slice(2); return { sp, zh, py: hcPyOf(zh), id, en }; });
+function hcTUnits(L) {
+  const T = L.T, out = [{ k: 'buka', ti: 'Dengar dulu', ic: 'headphone', min: 3 }]; const N = L.vocab.length, p = Math.round(N / 6), s = Math.ceil(N / p);
+  for (let a = 0, j = 1; a < N; a += s, j++) out.push({ k: 'w:' + j, ti: 'Kata baru · ' + j, ic: 'seed', min: Math.min(s, N - a) + 3, vi: L.vocab.slice(a, a + s).map((_, i) => a + i) });
+  if (T.p !== null && T.p !== undefined && HC_AJX[T.p]) out.push(hcXUnit(T.p));
+  out.push({ k: 'simak', ti: 'Simak percakapan', ic: 'headphone', min: 5 }, { k: 'baca', ti: 'Bacaan ala TOCFL', ic: 'book', min: 5 }, { k: 'cek', ti: 'Cek penguasaan', ic: 'target', min: 5 });
+  return out;
+}
+/* soal pilihan ganda dari bacaan atau percakapan tema: pertanyaan dan pilihan memakai hanzi seperti di tes */
+function hcTQ(n, T, q, src) {
+  const r = q.slice(1, 4), o = shuffle(r), L0 = src === 'd' ? hcTDlg(T) : null, doc = src === 'r' ? `<div class="hc-doc hz">${esc(T.r.zh)}</div>` : `<button class="btn sec" data-a="hctd" data-v="${n}">${ICON('headphone')} ${hcL('Dengar lagi', 'Listen again')}</button>`;
+  const gl = z => pbSeg(z).filter(x => x.han && x.wi >= 0 && x.t.length > 1).slice(0, 4).map(x => `${x.t} (${shortMean(wMean(W[x.wi]))})`).join(', ');
+  const near = a => { const cs = [...new Set(a)].filter(isHan); const l = L0.map((x, i) => [i, cs.filter(c => x.zh.includes(c)).length]).sort((x, y) => y[1] - x[1])[0][0]; const x = L0[l > 0 ? l - 1 : l]; return `${x.sp}：${x.zh} (${hcTr(x)})`; };
+  return { t: 'q', kc: (src === 'd' ? 'dn:' : 'bc:') + n, ty: src === 'd' ? 'lq' : 'rd', col: 1, sk: src === 'd' ? 'dengar' : 'baca', ask: src === 'd' ? hcL('Jawab dari percakapan tadi', 'Answer from the conversation') : hcL('Jawab dari bacaan', 'Answer from the text'), big: `${doc}<p class="hc-qz hz">${esc(q[0])}</p>`, bigc: 'hc-sub', opts: o.map(x => `<span class="hz">${esc(x)}</span>`), a: o.indexOf(q[1]), say: '',
+    hint: () => (src === 'd' ? hcL('Dengar lagi, jawabannya ada di sekitar kalimat ini: ', 'Listen again; the answer is around this line: ') + near(q[1]) : hcL('Pertanyaannya dibaca: ', 'The question reads: ') + hcPyOf(q[0]) + '. ' + (gl(q[0]) ? hcL('Kuncinya: ', 'Keys: ') + gl(q[0]) + '.' : '')),
+    why: () => `<div class="hc-sent">${hcSpk(q[0])}<div class="hc-zh">${hcRuby(q[0], hcPyOf(q[0]))}</div></div><p>${hcMix(hcL(q[4], q[5]))}</p>`, diag: k => hcL('Kata itu muncul, tapi bukan jawaban untuk pertanyaan ini.', 'That may appear in the text, but it does not answer this question.') };
+}
+function hcTBuild(n, L, u, out) {
+  const T = L.T, D = hcTDlg(T);
+  if (u.k === 'buka') {
+    out.push(hcSay(`<h3><span class="hz">${esc(T.zh)}</span></h3><p class="hc-py2">${esc(L.title.py)} · ${esc(hcL(...T.t))}</p><p class="hc-core">${esc(hcL(...T.h))}</p><div class="hc-chips">${L.vocab.slice(0, 10).map(v => `<span class="hz">${esc(v.hz)}</span>`).join('')}<span>+${L.vocab.length - 10}</span></div>`, { ex: 'wave', g: 'wave', b: hcL(`Tema baru: ${T.t[0].toLowerCase()}.`, `New theme: ${T.t[1].toLowerCase()}.`), say: T.zh }));
+    out.push(hcSay(`<h3>${hcL('Dengar tanpa membaca', 'Listen without reading')}</h3><p>${hcL('Tangkap siapa bicara soal apa. Belum paham semua itu wajar, sesudah tema ini kamu akan mengerti.', 'Catch who talks about what. It’s fine not to get it all yet.')}</p><button class="btn sec" data-a="hctd" data-v="${n}">${ICON('headphone')} ${hcL('Putar percakapan', 'Play the conversation')}</button>`, { ex: 'happy', b: hcL('Telinga dulu, mata belakangan.', 'Ears first, eyes later.') }));
+    const q = hcTQ(n, T, T.d.q[0], 'd'); out.push(Object.assign(q, { guess: 1, ask: hcL('Tebak dulu, boleh salah', 'Take a guess, mistakes are fine'), after: () => hcL('Nanti kita dengar lagi sesudah kata-katanya kamu kenal.', 'We’ll listen again once you know the words.') }));
+  } else if (u.k === 'simak') {
+    out.push(hcSay(`<h3>${hcL('Simak percakapan', 'Listen to the conversation')}</h3><p>${hcL('Di tes TOCFL kamu tidak melihat naskahnya. Dengarkan dua kali: pertama topiknya, kedua angka dan alasannya.', 'In TOCFL you won’t see the script. Listen twice: first for the topic, then for numbers and reasons.')}</p><button class="btn sec" data-a="hctd" data-v="${n}">${ICON('headphone')} ${hcL('Putar percakapan', 'Play the conversation')}</button>`, { ex: 'happy', g: 'point', b: hcL('Sekarang kata-katanya sudah kamu kenal.', 'Now you know the words.') }));
+    T.d.q.forEach(q => out.push(hcTQ(n, T, q, 'd'))); const seen = new Set();
+    for (let a = 0; a < D.length; a += 2) out.push(hcSay(D.slice(a, a + 2).map(x => hcLine(x, L, seen)).join(''), { say: D.slice(a, a + 2).map(x => x.zh).join(' '), ex: a ? 'joy' : 'happy', b: a ? '' : hcL('Sekarang lihat naskahnya. Tebak artinya sebelum membuka.', 'Now the script. Guess before opening.') }));
+    const me = D.filter(x => x.sp === 'B' && [...x.zh].length <= 20); me.slice(0, 2).forEach((x, k) => out.push({ t: 'speak', zh: x.zh, py: x.py, tr: hcTr(x), kc: 'dn:' + n, role: k ? '' : 'B', cue: D[D.indexOf(x) - 1] }));
+  } else if (u.k === 'baca') {
+    const R = T.r; out.push(hcSay(`<h3>${hcL('Baca dulu tanpa pinyin', 'Read without pinyin first')}</h3><div class="hc-doc hz">${esc(R.zh)}</div>`, { ex: 'think', b: hcL('Ada huruf asing? Lewati dulu, tangkap isinya.', 'Unknown characters? Skip them and get the gist.'), more: () => `<div class="hc-sent">${hcSpk(R.zh)}<div class="hc-zh">${hcRuby(R.zh, hcPyOf(R.zh))}</div></div>`, ml: hcL('Tampilkan pinyin', 'Show pinyin') }));
+    R.q.forEach(q => out.push(hcTQ(n, T, q, 'r')));
+    out.push(hcSay(`<h3>${hcL('Bacaan lengkap', 'The full text')}</h3><div class="hc-sent">${hcSpk(R.zh)}<div class="hc-zh">${hcRuby(R.zh, hcPyOf(R.zh))}</div></div><p class="hc-tr2">${esc(hcL(R.id, R.en))}</p><p class="hc-note">${hcL('Kata tema ini yang muncul', 'Theme words used')}: ${L.vocab.filter(v => R.zh.includes(v.hz)).map(v => `<span class="hz">${esc(v.hz)}</span>`).join('、')}</p>`, { ex: 'joy', say: '', b: hcL('Dengarkan sambil menunjuk huruf dengan jari.', 'Listen while pointing at each character.') }));
+  } else {
+    const wk = shuffle(L.vocab).sort((a, b) => hcKc('w:' + a.hz) - hcKc('w:' + b.hz)).slice(0, 5).map((v, k) => hcQWord(n, v, k % 2 && v.ex.zh.includes(v.hz) ? 'cloze' : k === 2 && voiceOK() ? 'hear' : 'hz'));
+    const gx = T.p !== null && T.p !== undefined ? hcQTrap(0, 0, HC_AJX[T.p], 'x:' + T.p) : null; const bd = shuffle(L.vocab).map(v => hcQBuild(n, v.ex.zh, v.ex.py, hcTr(v.ex), 'w:' + v.hz)).find(Boolean);
+    out.push(hcSay(`<p>${hcL('Campuran kata, bacaan, dan percakapan dari tema ini. Nilai 80 ke atas berarti tema ini selesai.', 'A mix of words, reading, and listening. 80 or more completes this theme.')}</p>`, { ex: 'joy', b: hcL('Saatnya buktikan!', 'Time to prove it!') }));
+    out.push(...[wk[0], hcTQ(n, T, shuffle(T.r.q)[0], 'r'), wk[1], gx, wk[2], bd, hcTQ(n, T, T.d.q[0], 'd'), wk[3], wk[4]].filter(Boolean));
+  }
+  return out;
+}
+/* putar percakapan tema: A dan B bersuara beda */
+function hcTPlay(n) {
+  const T = (KL(n) || {}).T; if (!T) return; hushAll(); const D = hcTDlg(T); const run = HC.td = (HC.td || 0) + 1; let k = 0;
+  const step = () => { if (run !== HC.td || k >= D.length || ROUTE !== 'hacimi') return; const x = D[k++]; hcSayAs(x.zh, x.sp === 'A' ? 'F' : 'M', () => setTimeout(step, 380)); }; step();
+}
+Object.assign(ACT, { hctd: b => hcTPlay(+b.dataset.v) });
+/* contoh tema ikut mesin tanya-jawab */
+function hcTIndex(add) { hcTs().forEach(L => { const src = hcL('Tema: ', 'Theme: ') + hcL(...L.T.t); L.vocab.forEach(v => add('s', v.ex.zh, v.ex.py, v.ex.id, v.ex.en, src)); hcTDlg(L.T).forEach(x => add('s', x.zh, x.py, x.id, x.en, src)); }); }
+Object.assign(I18N, { 'Dengar dulu': ['Listen first', 'Makinig muna'], 'Simak percakapan': ['Listen to a conversation', 'Makinig sa usapan'], 'Bacaan ala TOCFL': ['TOCFL-style reading', 'Babasahing TOCFL'] }); for (let k = 1; k <= 6; k++) { I18N['Kata baru · ' + k] = ['New words · ' + k, 'Bagong salita · ' + k]; I18N_VI['Kata baru · ' + k] = 'Từ mới · ' + k; }
+Object.assign(I18N_VI, { 'Dengar dulu': 'Nghe trước', 'Simak percakapan': 'Nghe hội thoại', 'Bacaan ala TOCFL': 'Bài đọc kiểu TOCFL' });
+
+/* ========== V2.5 hacimi-peta — tahap 1: peta belajar sampai hari tes ==========
+   goal  S.hc.goal = { d tanggal tes, m menit per hari, dy hari per minggu, lean 1 = jalur hemat }
+   tes   tes awal biner 18 tingkat (Bab 1–15, kata A1, kata A2, pola A2): 16–20 soal, tanpa pembahasan
+   antre hcQueue(): semua bagian yang belum selesai, bab dan tema berselang-seling
+   pekan hcWeek(): sasaran Senin–Minggu, dihitung mundur dari tanggal tes dan kecepatan belajar yang terukur
+   sesi  hcToday(): 2–4 langkah untuk hari ini (ulang → baru → latihan titik lemah), dijalankan dalam satu alur       */
+const HC_REV = 0.3;                                                                                 // bagian waktu untuk mengulang dan latihan
+const HC_DAYN = [['Min', 'Sun'], ['Sen', 'Mon'], ['Sel', 'Tue'], ['Rab', 'Wed'], ['Kam', 'Thu'], ['Jum', 'Fri'], ['Sab', 'Sat']];
+const HC_MON = [['Januari', 'January'], ['Februari', 'February'], ['Maret', 'March'], ['April', 'April'], ['Mei', 'May'], ['Juni', 'June'], ['Juli', 'July'], ['Agustus', 'August'], ['September', 'September'], ['Oktober', 'October'], ['November', 'November'], ['Desember', 'December']];
+const hcDt = k => new Date(k + 'T12:00:00');
+const hcDiff = (a, b) => Math.round((hcDt(b) - hcDt(a)) / 864e5);
+const hcDateT = (k, y) => { const d = hcDt(k), m = HC_MON[d.getMonth()]; return meanLang() === 'id' ? `${d.getDate()} ${m[0]}${y ? ' ' + d.getFullYear() : ''}` : `${m[1]} ${d.getDate()}${y ? ', ' + d.getFullYear() : ''}`; };
+const hcMon = k => keyAdd(k, -((hcDt(k).getDay() + 6) % 7));                                        // Senin pekan itu
+const hcGoal = () => { const g = hcS().goal; return g && /^\d{4}-\d{2}-\d{2}$/.test(g.d) ? g : null; };
+const hcCal = () => clamp(+hcS().cal || 1, 0.5, 2);                                                  // kecepatan nyata ÷ perkiraan
+const hcMin = u => Math.max(2, Math.round(u.min * hcCal()));
+/* bab dan tema berselang-seling: sesudah Bab 3, tiap bab diikuti satu tema; sisa tema sesudah Bab 15 */
+const HC_ORD = (() => { const o = []; let t = 1; for (let b = 1; b <= 15; b++) { o.push(['b', b]); if (b >= 3) o.push(['t', t++]); } while (t <= HC_TM.length) o.push(['t', t++]); return o; })();
+const hcOrdL = () => { const B = {}; hcLs().forEach(L => { B[L.num] = L; }); return HC_ORD.map(([k, i]) => (k === 'b' ? B[i] : KLM[HC_TN + i])).filter(Boolean); };
+const hcExam = n => ({ k: 'ujian', ti: 'Ujian bab', ic: 'crown', min: 8, exam: 1 });
+const hcItemOK = (n, u) => (u.exam ? kbLessonDone(n) : hcUDone(n, u));
+function hcQueue(lean = !!(hcGoal() || {}).lean) {
+  const sk = hcS().skip || {}, out = [];
+  hcOrdL().forEach(L => { if (sk[L.n] && !kbLessonDone(L.n)) return; if (!L.T && kbLessonDone(L.n)) return;
+    hcUnits(L.n).forEach(u => { if (u.opt || (lean && /^(tw|obrol|buka)$/.test(u.k)) || hcUDone(L.n, u)) return; out.push({ n: L.n, k: u.k, u, L, min: hcMin(u) }); });
+    if (!L.T) { const u = hcExam(L.n); out.push({ n: L.n, k: u.k, u, L, min: hcMin(u) }); } });
+  return out;
+}
+/* hitungan mundur: cukupkah waktunya? */
+function hcPeta() {
+  const g = hcGoal(), today = todayKey(), q = hcQueue(), need = q.reduce((a, x) => a + x.min, 0); const m = g ? g.m : 20, dy = g ? g.dy : 5; const net = m * (1 - HC_REV) * dy / 7;
+  const D = g ? hcDiff(today, g.d) : null; const res = D === null ? 0 : D > 75 ? 14 : D > 35 ? 10 : D > 14 ? 5 : D > 4 ? 2 : 0; const days = D === null ? null : Math.max(0, D - res); const cap = days === null ? null : days * net;
+  const fin = keyAdd(today, Math.ceil(need / Math.max(1, net))); const st = cap === null ? 'bebas' : need < 1 ? 'aman' : cap >= need ? 'aman' : cap >= need * 0.8 ? 'ketat' : 'kurang';
+  const want = days ? Math.min(180, Math.ceil(need / days / (1 - HC_REV) * 7 / dy / 5) * 5) : null; const ns = g && !g.lean ? hcQueue(true).reduce((a, x) => a + x.min, 0) : need;
+  return { g, q, need, D, res, days, fin, st, want, lean: ns, net };
+}
+/* sasaran pekan ini: dibekukan sejak Senin supaya tidak berubah-ubah di tengah jalan */
+function hcWeek() {
+  const h = hcS(), w = hcMon(todayKey()), g = hcGoal(), sig = g ? [g.d, g.m, g.dy, g.lean ? 1 : 0].join() : '-';
+  if (!h.wk || h.wk.w !== w || h.wk.g !== sig) {
+    if (h.wk && h.wk.w !== w) { const it = hcWkItems(h.wk.ids); h.wlog = (Array.isArray(h.wlog) ? h.wlog : []).filter(x => x.w !== h.wk.w).concat({ w: h.wk.w, n: it.length, ok: it.filter(x => x.ok).length }).slice(-26); }
+    const left = 7 - (hcDt(todayKey()).getDay() + 6) % 7, bud = (g ? g.m * g.dy : 100) * (1 - HC_REV) * left / 7; let s = 0; const ids = []; const keep = h.wk && h.wk.w === w ? hcWkItems(h.wk.ids).filter(x => x.ok).map(x => x.n + '|' + x.k) : [];
+    for (const x of hcQueue()) { if (s >= bud && ids.length) break; ids.push(x.n + '|' + x.k); s += x.min; } h.wk = { w, g: sig, ids: keep.concat(ids) }; save();
+  }
+  const items = hcWkItems(h.wk.ids); return { items, ok: items.filter(x => x.ok).length, n: items.length };
+}
+function hcWkItems(ids) { return (ids || []).map(id => { const i = id.indexOf('|'), n = +id.slice(0, i), k = id.slice(i + 1), L = KL(n); if (!L) return null; const u = k === 'ujian' ? hcExam(n) : hcUnits(n).find(x => x.k === k); return u ? { n, k, u, L, ok: hcItemOK(n, u), min: hcMin(u) } : null; }).filter(Boolean); }
+
+/* ---------- ulangan harian di dalam kelas Hacimi ---------- */
+function hcMkLesson(n, num, ti, units) { KLM[n] = { n, num, course: 'x', V: 1, title: { zh: ti[2], py: ti[3], id: ti[0], en: ti[1] }, vocab: [], groups: [], grammar: [], dialog: [], mcq: [], tf: [], speak: [], book: { dialogs: [], activity: [], notes: [] }, units }; }
+const HC_NU = 8900, HC_NF = 8901, HC_NC = 8902;
+const hcDueN = () => { const a = memStats().risk.length; return Math.max(a, dueIds().length); };
+hcMkLesson(HC_NU, 'U', ['Ulangan', 'Review', '複習', 'fù xí'], () => [{ k: 'ul', ti: 'Ulangan hari ini', ic: 'refresh', min: Math.max(2, Math.ceil(hcRevN() / 4)), make: hcMakeRev }]);
+const hcRevN = () => clamp(hcDueN(), 0, Math.max(8, Math.round((hcGoal() ? hcGoal().m : 20) * 0.35 * 4)));
+function hcMakeRev(n, L, u, out) {
+  const now = Date.now(); const ids = [...new Set([...dueIds(), ...memStats().risk.map(x => +x[0])])].filter(i => W[i] && S.cards[i] && !S.cards[i].skip).map(i => [i, recallProb(i, now)]).sort((a, b) => a[1] - b[1]).slice(0, Math.max(6, hcRevN())).map(x => x[0]);
+  const known = shuffle(Object.keys(S.cards).map(Number).filter(i => W[i] && !ids.includes(i))).slice(0, 24); L.vocab = [...ids, ...known].map(i => hcVW(i)); if (L.vocab.length < 6) L.vocab.push(...hcLs()[0].vocab.slice(0, 12)); const V = L.vocab.slice(0, ids.length).map(hcWithEx);
+  if (!V.length) { out.push(hcSay(`<p>${hcL('Belum ada kata yang perlu diulang. Belajar hal baru saja dulu.', 'Nothing to review yet. Learn something new first.')}</p>`, { ex: 'joy' })); return; }
+  out.push(hcSay(`${hcKick('Mulai pudar', 'Starting to fade')}<div class="hc-chips">${V.slice(0, 14).map(v => `<span class="hz">${esc(v.hz)}</span>`).join('')}${V.length > 14 ? `<span>+${V.length - 14}</span>` : ''}</div><p>${hcL('Yang paling mendekati lupa kutanyakan duluan. Mengingat sendiri jauh lebih kuat daripada membaca ulang.', 'I’ll start with what you’re closest to forgetting. Recalling beats rereading.')}</p>`, { ex: 'happy', b: hcL('Pemanasan: panggil lagi ingatanmu.', 'Warm-up: call your memory back.') }));
+  V.forEach((v, k) => { const r = recallProb(v.wid, now); const modes = r < 0.6 ? ['mean', 'hear'] : ['hz', 'cloze', 'hear', 'mean']; let m = modes[k % modes.length]; if (m === 'hear' && !voiceOK()) m = 'mean'; out.push(hcQWord(n, v, m)); });
+  const b = shuffle(V.filter(v => v.ex)).map(v => hcQBuild(n, v.ex.zh, v.ex.py, hcTr(v.ex), 'w:' + v.hz)).find(Boolean); if (b) out.push(b);
+}
+
+/* ---------- sesi hari ini ---------- */
+function hcToday() {
+  const h = hcS(), d = todayKey(), g = hcGoal(), M = g ? g.m : 20; if (h.td && h.td.d === d && h.td.m === M && Array.isArray(h.td.s) && h.td.s.length) return h.td;
+  const s = []; let left = M; const old = h.td && h.td.d === d ? h.td.s.filter(x => x.ok) : []; old.forEach(x => { s.push(x); left -= x.min; });
+  const has = t => s.some(x => x.t === t); const rv = hcRevN(); if (rv >= 4 && !has('ul')) { const mn = Math.max(2, Math.ceil(rv / 4)); s.push({ t: 'ul', n: HC_NU, k: 'ul', min: mn }); left -= mn; }
+  const dg = typeof hcDiag === 'function' ? hcDiag().find(x => x.unit) : null; const cm = typeof hcCmDue === 'function' && hcCmDue(); let tail = null; if (cm && !has('cm')) tail = { t: 'cm', n: HC_NC, k: 'cm', min: 6 }; else if (dg && M >= 15 && !has('fk')) tail = { t: 'fk', n: HC_NF, k: dg.unit, min: 5 }; if (tail) left -= tail.min;
+  const wk = hcWeek().items.filter(x => !x.ok), pool = [...wk, ...hcQueue().filter(x => !wk.some(y => y.n === x.n && y.k === x.k))]; let c = 0; for (const x of pool) { if (s.some(y => y.n === x.n && y.k === x.k)) continue; if (c && left < x.min * 0.6) break; if (x.k === 'cek' && hcUScore(x.n, x.u) !== undefined && hcReList(x.n).length && !s.some(y => y.k === 're' && y.n === x.n)) { s.push({ t: 'br', n: x.n, k: 're', min: 5 }); left -= 5; } s.push({ t: x.u.exam ? 'uj' : 'br', n: x.n, k: x.k, min: x.min }); left -= x.min; if (++c >= 4) break; } if (tail) s.push(tail);
+  h.td = { d, m: M, s }; save(); return h.td;
+}
+const hcStepU = x => { const L = KL(x.n); if (!L) return null; return x.k === 'ujian' ? hcExam(x.n) : x.k === 're' ? hcReUnit() : hcUnits(x.n).find(u => u.k === x.k) || (x.k.startsWith('fk:') && typeof hcFkUnit === 'function' ? hcFkUnit(x.k) : null); };
+const hcStepOK = x => { if (x.ok) return true; const u = hcStepU(x); if (x.k !== 're' && (x.t === 'uj' || x.t === 'br')) return !!u && hcItemOK(x.n, u); return false; };
+const hcSesi = () => { const T = hcToday(), s = T.s.map(x => Object.assign({ u: hcStepU(x), L: KL(x.n), done: hcStepOK(x) }, x)).filter(x => x.u); return { s, ok: s.filter(x => x.done).length, n: s.length, next: s.find(x => !x.done) || null, min: s.filter(x => !x.done).reduce((a, x) => a + x.min, 0) }; };
+const hcLab = L => (L.T ? hcL('Tema', 'Theme') + ' ' + L.T.id : L.V ? hcTr(L.title) : hcL('Bab', 'Chapter') + ' ' + L.num);
+const hcStepT = x => (x.t === 'ul' ? hcL('Ulang yang mulai pudar', 'Review what is fading') : x.t === 'cm' ? hcL('Cek mingguan', 'Weekly check') : x.t === 'fk' ? hcL('Latihan titik lemah', 'Weak-spot practice') : x.t === 'uj' ? hcL('Ujian Bab ', 'Test, Chapter ') + x.L.num : t(x.u.ti));
+const hcStepS = x => (x.t === 'ul' ? hcRevN() + ' ' + hcL('kata', 'words') : x.t === 'fk' ? hcTxt(x.u.ti) : x.t === 'cm' ? hcL('kata, listening, dan bacaan', 'words, listening, and reading') : hcLab(x.L) + ' · ' + x.L.title.zh);
+const hcTxt = s => String(t(s) || '');
+function hcGoStep(x) { if (!x) return; HC.ses = 1; if (x.k === 'ujian') { hushAll(); return kbRun(x.n, 'test'); } if (x.t === 'cm') return hcCmStart(); hcStart(x.n, x.k); }
+/* dipanggil saat satu bagian selesai: tandai langkah sesi dan ukur kecepatan nyata */
+function hcStepDone(n, k, est, ms) {
+  const h = hcS(), T = h.td; if (T && T.d === todayKey()) T.s.forEach(x => { if (x.n === n && (x.k === k || (x.t === 'fk' && k.startsWith('fk:')))) x.ok = 1; });
+  if (est && ms > 40000 && n < HC_NU) { const r = clamp(ms / 60000 / est, 0.35, 2.5); h.cal = Math.round((hcCal() * 0.8 + r * 0.2) * 100) / 100; }
+  const wd = h.wmin || (h.wmin = {}); const w = hcMon(todayKey()); wd[w] = Math.round(((wd[w] || 0) + ms / 60000) * 10) / 10;
+}
+
+/* ---------- tes awal ---------- */
+const HC_TPN = 18;                                                                                  // 1–15 bab, 16 kata A1, 17 kata A2, 18 pola A2
+function hcTpItems(lv) {
+  const out = []; const mc = (n, v, mode) => { const q = hcQWord(n, v, mode); return { ask: q.ask, big: q.big, bigc: q.bigc, opts: q.opts, a: q.a, kc: q.kc, auto: q.auto, ty: mode === 'hear' ? 'listen' : 'mc_mean' }; };
+  if (lv <= 15) { const L = hcLs().find(x => x.num === lv); const c = shuffle(L.vocab.filter(v => [...v.hz].length > 1 && !/專有|PN/.test(v.pos || ''))).slice(0, 3); out.push(mc(L.n, c[0], 'mean'), mc(L.n, c[1], voiceOK() ? 'hear' : 'mean'), mc(L.n, c[2], 'hz')); const gi = Math.floor(Math.random() * L.grammar.length), q = hcQTrap(L.n, gi); if (q) out.push({ ask: q.ask, big: q.big, bigc: q.bigc, opts: q.opts, a: q.a, kc: q.kc, col: 1, ty: 'cloze' }); }
+  else if (lv < 18) { const ws = shuffle(HC_TM.flatMap(T => KLM[HC_TN + T.id].vocab.filter(v => (lv === 16 ? W[v.wid].l <= 2 && W[v.wid].l > 0 : W[v.wid].l === 3)).map(v => [HC_TN + T.id, v]))).slice(0, 4); ws.forEach(([n, v], k) => out.push(mc(n, v, k === 1 && voiceOK() ? 'hear' : k === 2 ? 'cloze' : 'mean'))); }
+  else shuffle(HC_AJX.map((A, i) => i)).slice(0, 4).forEach(i => { const q = hcQTrap(0, 0, HC_AJX[i], 'x:' + i); if (q) out.push({ ask: q.ask, big: q.big, bigc: q.bigc, opts: q.opts, a: q.a, kc: q.kc, col: 1, ty: 'cloze' }); });
+  return out;
+}
+function hcTpStart() {
+  hushAll(); const done = hcLs().filter(L => kbLessonDone(L.n)).length; const s0 = clamp(done + 1 || 4, 4, 14); HC.v = 'tes'; HC.qa = [];
+  HC.tp = { lo: 0, hi: HC_TPN + 1, lv: s0, q: hcTpItems(s0), i: 0, ok: 0, n: 0, all: 0, sk: {}, step: 4 }; HC.expr = 'happy'; HC.bub = hcL('Aku mau tahu titik mulaimu. Kalau belum tahu, tekan “Belum tahu”. Jangan menebak ya.', 'I want to find your starting point. If you don’t know, tap “I don’t know”. No guessing.'); if (ROUTE !== 'hacimi') go('hacimi'); else render(); window.scrollTo(0, 0); hcTpSay();
+}
+const hcTpSay = () => { const q = HC.tp && HC.tp.q[HC.tp.i]; if (q && q.auto) setTimeout(() => hcSpeak(q.auto), 350); };
+function hcTpAns(k) {
+  const T = HC.tp; if (!T) return; if (T.cm) return hcCmAns(k); const q = T.q[T.i]; const ok = k === q.a; FX.play('tap'); T.n++; T.all++; if (ok) T.ok++; const c = T.sk[q.ty] || (T.sk[q.ty] = [0, 0]); c[1]++; if (ok) c[0]++; if (k >= 0) hcKc(q.kc, ok, q.opts.length === 2); T.i++;
+  const bad = T.n - T.ok, len = T.q.length;
+  if (T.i >= len || bad >= 2) { /* tingkat ini selesai dinilai */ if (bad < 2) T.lo = Math.max(T.lo, T.lv); else T.hi = Math.min(T.hi, T.lv); if (T.hi - T.lo <= 1 || T.all >= 26) return hcTpEnd(); const nx = bad < 2 ? Math.min(T.lv + T.step, T.hi - 1) : Math.max(T.lv - T.step, T.lo + 1); T.lv = nx; T.step = Math.max(1, Math.ceil((T.hi - T.lo) / 4)); T.q = hcTpItems(nx); T.i = 0; T.n = 0; T.ok = 0; HC.expr = bad < 2 ? 'joy' : 'happy'; HC.bub = bad < 2 ? hcL('Oke, kunaikkan sedikit.', 'OK, a bit harder.') : hcL('Oke, kuturunkan sedikit.', 'OK, a bit easier.'); }
+  hcPaint(); hcTpSay();
+}
+function hcTpEnd() {
+  const T = HC.tp, h = hcS(), lv = T.lo; h.tp = { d: todayKey(), lv, sk: T.sk, n: T.all }; h.skip = {}; hcLs().forEach(L => { if (L.num <= Math.min(lv, 15) && !kbLessonDone(L.n)) { h.skip[L.n] = 1; L.vocab.forEach(v => { const k = 'w:' + v.hz; if (!h.kc[k]) h.kc[k] = [0.7, 0, 0]; }); } });
+  delete h.wk; delete h.td; save(true); HC.tp = null; HC.v = 'tesok'; HC.expr = 'joy'; HC.bub = hcL('Ketemu! Ini titik mulaimu.', 'Found it! Here is your starting point.'); addXP(20); FX.play('level'); hcPaint(); hcGest('jump');
+}
+function hcTesV() {
+  const T = HC.tp, q = T.q[T.i]; const dn = T.cm ? Math.round(T.i / T.q.length * 100) : Math.min(95, Math.round(T.all / 20 * 100));
+  return `<section class="card glass hc-c hc-les"><div class="hc-top"><button class="ibtn" data-a="hchome" aria-label="${esc(t('Tutup'))}">${ICON('close')}</button><div class="pb-bar"><i style="width:${dn}%"></i></div><small>${T.cm ? hcL('Cek mingguan', 'Weekly check') : hcL('Tes awal', 'Placement')}</small></div><div class="hc-bd"><div class="q-kind">${esc(q.ask)}</div>${q.big ? `<div class="${q.bigc || 'hc-qbig'}">${q.big}</div>` : ''}<div class="hc-opts">${q.opts.map((o, k) => `<button class="hc-o" data-a="hctp" data-v="${k}">${o}</button>`).join('')}</div></div><button class="btn sec wide" data-a="hctp" data-v="-1">${hcL('Belum tahu', 'I don’t know')}</button><p class="small muted" style="text-align:center;margin:10px 0 0">${hcL('Soal ke-', 'Question ')}${T.cm ? T.i + 1 + ' ' + hcL('dari', 'of') + ' ' + T.q.length : T.all + 1 + ' · ' + hcL('biasanya 16–20 soal', 'usually 16–20')}</p></section>`;
+}
+function hcTesOkV() {
+  const p = hcS().tp, lv = p.lv, sk = p.sk || {}; const pc = k => (sk[k] ? Math.round(sk[k][0] / sk[k][1] * 100) : null); const start = lv >= 15 ? hcL('tema kosakata A2', 'the A2 themes') : hcL('Bab ', 'Chapter ') + (lv + 1);
+  const rows = [['mc_mean', hcL('Kata', 'Words')], ['listen', hcL('Mendengar', 'Listening')], ['cloze', hcL('Pola kalimat', 'Patterns')]].filter(x => pc(x[0]) !== null);
+  return `<section class="card glass hc-c hc-fin"><h1>${hcL('Mulai dari ', 'Start from ')}${esc(start)}</h1><p>${lv === 0 ? hcL('Kita mulai dari awal dengan fondasi yang rapi. Tidak ada yang dilewati.', 'We start from the beginning with solid foundations. Nothing is skipped.') : hcL(`Bab 1–${Math.min(15, lv)} kutandai “sudah bisa”. Isinya tetap kuselipkan di pemanasan, dan kubuka lagi kalau ternyata goyah.`, `Chapters 1–${Math.min(15, lv)} are marked “known”. I’ll still slip them into warm-ups and reopen them if they turn out shaky.`)}</p>${rows.length ? `<div class="hc-bars">${rows.map(([k, l]) => `<div class="hc-bar"><span>${l}</span><i><u style="width:${pc(k)}%"></u></i><b>${pc(k)}%</b></div>`).join('')}</div>` : ''}<p class="hc-note">${hcL('Ini perkiraan dari sekitar 20 soal, jadi bisa meleset satu dua bab. Kamu bebas membuka bab mana pun.', 'An estimate from about 20 questions, so it may be off by a chapter or two. You can open any chapter.')}</p><button class="btn pri big wide" data-a="${hcGoal() ? 'hchome' : 'hcgedit'}">${hcGoal() ? hcL('Lihat peta belajarku', 'See my plan') : hcL('Lanjut: atur tanggal tes', 'Next: set the test date')} ${ICON('chevron')}</button></section>`;
+}
+
+/* ---------- atur target ---------- */
+function hcGoalForm() {
+  const g = HC.gf || (HC.gf = Object.assign({ d: S.onboarded && targetDate() >= keyAdd(todayKey(), 10) ? targetDate() : '', m: 20, dy: 5 }, hcGoal() || {})); const seg = (k, a) => `<div class="seg hc-seg">${a.map(([v, l]) => `<button class="${g[k] === v ? 'on' : ''}" data-a="hcgf" data-k="${k}" data-v="${v}">${l}</button>`).join('')}</div>`; const min = keyAdd(todayKey(), 7), max = keyAdd(todayKey(), 540); const ok = g.d >= min && g.d <= max; let pv = '';
+  if (ok) { const keep = hcS().goal; hcS().goal = { d: g.d, m: g.m, dy: g.dy, lean: g.lean }; const P = hcPeta(); if (keep) hcS().goal = keep; else delete hcS().goal; pv = `<p class="hc-pv ${P.st}">${hcPvText(P)}</p>`; }
+  return `<section class="card glass hc-c hc-goal"><div class="hc-hd"><h2>${hcL('Atur target A2', 'Set your A2 goal')}</h2>${hcGoal() ? `<button class="btn ghost small" data-a="hchome">${hcL('Batal', 'Cancel')}</button>` : ''}</div>
+  <label class="hc-lb" for="hcgd">${hcL('Kapan tes TOCFL-mu?', 'When is your TOCFL test?')}</label><input class="inp" type="date" id="hcgd" min="${min}" max="${max}" value="${esc(g.d)}"><div class="hc-chips q">${[8, 12, 16, 24].map(w => `<button data-a="hcgw" data-v="${w}">${w} ${hcL('minggu lagi', 'weeks')}</button>`).join('')}</div><p class="small muted">${hcL('Belum tahu pasti? Pilih kira-kira dulu, bisa diganti kapan saja.', 'Not sure yet? Pick a rough date; you can change it anytime.')}</p>
+  <span class="hc-lb">${hcL('Berapa menit sehari?', 'Minutes per day?')}</span>${seg('m', [[10, '10'], [20, '20'], [30, '30'], [45, '45'], [60, '60']])}<span class="hc-lb">${hcL('Berapa hari seminggu?', 'Days per week?')}</span>${seg('dy', [[3, '3'], [4, '4'], [5, '5'], [6, '6'], [7, '7']])}${pv}
+  <button class="btn pri big wide" data-a="hcgsave" ${ok ? '' : 'disabled'}>${hcL('Buat petaku', 'Build my plan')}</button></section>`;
+}
+const hcHM = m => (m < 90 ? Math.round(m) + ' ' + hcL('menit', 'min') : Math.round(m / 60) + ' ' + hcL('jam', 'hours'));
+function hcPvText(P) {
+  if (P.need < 1) return hcL('Semua materi sudah selesai. Sisa waktunya untuk simulasi dan mengulang.', 'All material is done. The rest is mock tests and review.');
+  const base = hcL(`Sisa materi sekitar ${hcHM(P.need)}.`, `About ${hcHM(P.need)} of material left.`);
+  return base + ' ' + (P.st === 'aman' ? hcL(`Selesai sekitar ${hcDateT(P.fin)}, masih ada waktu untuk simulasi.`, `Done around ${hcDateT(P.fin)}, with time for mock tests.`) : P.st === 'ketat' ? hcL(`Waktunya pas-pasan. Usahakan jangan bolong, atau naikkan ke ${P.want} menit.`, `It’s tight. Try not to miss days, or go up to ${P.want} minutes.`) : hcL(`Dengan tempo ini baru selesai sekitar ${hcDateT(P.fin, 1)}, lewat dari hari tes. Yang cukup: ${P.want} menit sehari.`, `At this pace you’d finish around ${hcDateT(P.fin, 1)}, after the test. Enough would be ${P.want} minutes a day.`));
+}
+
+/* ---------- peta bergambar: 8 stasiun, dua baris berkelok ---------- */
+function hcStations() {
+  const sk = hcS().skip || {}, ls = hcLs(), pb = a => { const l = ls.filter(L => L.num >= a[0] && L.num <= a[1]); return l.reduce((x, L) => x + (kbLessonDone(L.n) || sk[L.n] ? 1 : hcChStat(L.n).pct), 0) / l.length; }, ts = hcTs(), pt = (a, b) => ts.slice(a, b).reduce((x, L) => x + hcChStat(L.n).pct, 0) / (b - a);
+  const tf = tfState().filter(r => r.mode === 'exam'), sm = Math.min(1, new Set(tf.map(r => r.form + r.sec)).size / 4); const g = hcGoal();
+  return [[hcL('Tes awal', 'Placement'), hcS().tp ? 1 : 0, 'target', 'hctpgo'], ['Bab 1–5', pb([1, 5]), 'seed', 'hcm:b'], ['Bab 6–10', pb([6, 10]), 'class', 'hcm:b'], ['Bab 11–15', pb([11, 15]), 'award', 'hcm:b'], [hcL('Tema 1–12', 'Themes 1–12'), pt(0, 12), 'layers', 'hcm:t'], [hcL('Tema 13–24', 'Themes 13–24'), pt(12, 24), 'layers', 'hcm:t'], [hcL('Simulasi', 'Mock tests'), sm, 'headphone', 'hcsim'], [g ? hcDateT(g.d) : hcL('Hari tes', 'Test day'), g && g.d < todayKey() ? 1 : 0, 'crown', 'hcgedit']].map(x => { x[0] = String(x[0]).replace(/^Bab/, hcL('Bab', 'Ch.')); return x; });
+}
+function hcPathV() {
+  const st = hcStations(), cur = Math.max(0, st.findIndex(x => x[1] < 0.995)); const X = [44, 128, 212, 296], P = st.map((_, i) => (i < 4 ? [X[i], 40] : [X[7 - i], 128])); const d = `M${P[0]}L${P[3]}C${P[3][0] + 44} 40 ${P[3][0] + 44} 128 ${P[4]}L${P[7]}`; const L1 = 252, LC = 118, T = L1 * 2 + LC; const at = i => (i < 4 ? i * 84 : L1 + LC + (i - 4) * 84); const seg = i => (i === 3 ? LC : 84); const go = Math.min(T, at(cur) + (cur < 7 ? seg(cur) * st[cur][1] : 0));
+  return `<div class="hc-path"><svg viewBox="0 0 348 176" aria-hidden="true"><path class="p0" d="${d}"/><path class="p1" d="${d}" pathLength="${T}" stroke-dasharray="${go} ${T}"/></svg>${st.map((x, i) => { const [a, v] = x[3].split(':'); return `<button class="hc-stn${x[1] >= 0.995 ? ' ok' : ''}${i === cur ? ' on' : ''}" style="left:${P[i][0] / 3.48}%;top:${P[i][1] / 1.76}%;--p:${Math.round(x[1] * 360)}deg" data-a="${a}"${v ? ` data-v="${v}"` : ''} aria-label="${esc(x[0])}, ${Math.round(x[1] * 100)}%"><span>${x[1] >= 0.995 ? ICON('check') : ICON(x[2])}</span><i>${esc(x[0])}</i></button>`; }).join('')}</div>`;
+}
+function hcPetaCard() {
+  const g = hcGoal(); if (!g) return `<section class="card glass hc-c hc-ajak"><h2>${hcL('Peta sampai lolos A2', 'Your road to A2')}</h2><p>${hcL('Beri tahu tanggal tesmu dan waktu luangmu. Aku hitung mundur, lalu susun yang harus dipelajari tiap minggu dan tiap hari.', 'Tell me your test date and free time. I’ll count back and plan every week and day.')}</p>${hcPathV()}<button class="btn pri big wide" data-a="hcgedit">${hcL('Atur target', 'Set my goal')}</button>${hcS().tp ? '' : `<button class="btn sec wide" data-a="hctpgo">${hcL('Tes awal dulu, ±6 menit', 'Placement test first, ±6 min')}</button>`}</section>`;
+  const P = hcPeta(), K = hcWeek(), over = P.D < 0; const nm = { aman: hcL('Sesuai rencana', 'On track'), ketat: hcL('Pas-pasan', 'Tight'), kurang: hcL('Waktu kurang', 'Not enough time'), bebas: '' }[P.st];
+  const wmin = Math.round(((hcS().wmin || {})[hcMon(todayKey())] || 0)), wt = g.m * g.dy;
+  return `<section class="card glass hc-c hc-petac"><div class="hc-hd"><h2>${over ? hcL('Hari tes sudah lewat', 'Test day has passed') : P.D === 0 ? hcL('Hari ini tesnya!', 'Test day!') : `<b class="hc-cd">${P.D}</b> ${hcL('hari lagi ke tes', 'days to the test')}`}</h2><button class="btn ghost small" data-a="hcgedit">${hcL('Ubah', 'Edit')}</button></div>
+  ${over ? '' : `<p class="hc-pv ${P.st}"><b>${nm}.</b> ${hcPvText(P)}</p>${P.st === 'kurang' || P.st === 'ketat' ? `<div class="hc-acts">${P.want && P.want > g.m ? `<button class="btn sec small" data-a="hcgm" data-v="${P.want}">${hcL('Naikkan ke', 'Go up to')} ${P.want}′</button>` : ''}${!g.lean && P.lean < P.need - 20 ? `<button class="btn sec small" data-a="hcgl" data-v="1">${hcL('Pakai jalur hemat', 'Use the lean path')} (−${hcHM(P.need - P.lean)})</button>` : ''}</div>` : ''}${g.lean ? `<p class="small muted">${hcL('Jalur hemat: bagian pembuka, slang, dan ngobrol bebas tidak masuk sasaran karena tidak diuji.', 'Lean path: openers, slang, and free chat are left out because they aren’t tested.')} <button class="hc-lk" data-a="hcgl" data-v="0">${hcL('Kembali ke lengkap', 'Back to full')}</button></p>` : ''}`}
+  ${hcPathV()}
+  <div class="hc-wk"><div class="hc-hd"><h3>${hcL('Sasaran minggu ini', 'This week')}</h3><b>${K.ok}/${K.n}</b></div><div class="hc-segs">${K.items.map(x => `<i class="${x.ok ? 'ok' : ''}"></i>`).join('')}</div><p class="small muted">${wmin} ${hcL('dari', 'of')} ${wt} ${hcL('menit', 'minutes')}${K.ok >= K.n && K.n ? ' · ' + hcL('tuntas, selebihnya bonus', 'done, the rest is a bonus') : ''}</p><details class="hc-det"${HC.open === 'wk' ? ' open' : ''}><summary>${hcL('Lihat daftarnya', 'Show the list')}</summary><div class="hc-us">${K.items.map(x => `<button class="hc-u${x.ok ? ' ok' : ''}" data-a="${x.u.exam ? 'hcexam' : 'hcgo'}" data-v="${x.k}" data-n="${x.n}"><span class="n">${x.ok ? ICON('check') : ICON(x.u.ic)}</span><span class="grow"><b>${esc(hcTxt(x.u.ti))}</b><small>${esc(hcLab(x.L))} · <span class="hz">${esc(x.L.title.zh)}</span></small></span><i>${x.min}′</i></button>`).join('')}</div></details></div></section>`;
+}
+/* kartu paling atas: apa yang harus dikerjakan sekarang */
+function hcSesiCard() {
+  const Z = hcSesi(); if (!Z.n) return ''; const nx = Z.next;
+  return `<section class="card glass hc-c hc-sesi"><div class="hc-hd"><h2>${nx ? hcL('Sesi hari ini', 'Today’s session') : hcL('Sesi hari ini selesai', 'Today’s session is done')}</h2><b>${nx ? '±' + Z.min + '′' : ICON('check')}</b></div><ol class="hc-sl">${Z.s.map((x, i) => `<li class="${x.done ? 'ok' : x === nx ? 'on' : ''}"><button data-a="hcstep" data-v="${i}"><span class="n">${x.done ? ICON('check') : i + 1}</span><span class="grow"><b>${esc(hcStepT(x))}</b><small>${hcMix(hcStepS(x))}</small></span><i>${x.min}′</i></button></li>`).join('')}</ol>${nx ? `<button class="btn pri big wide" data-a="hcses">${ICON('play')} ${Z.ok ? hcL('Lanjutkan sesi', 'Continue') : hcL('Mulai sesi', 'Start session')}</button>` : `<p>${hcL('Ingatanmu butuh jeda. Sampai besok, atau ambil bonus dari sasaran minggu ini.', 'Your memory needs a break. See you tomorrow, or take a bonus from this week’s list.')}</p><button class="btn sec wide" data-a="hcbonus">${hcL('Ambil satu bagian lagi', 'One more part')}</button>`}</section>`;
+}
+Object.assign(ACT, {
+  hcses: () => hcGoStep(hcSesi().next), hcstep: b => hcGoStep(hcSesi().s[+b.dataset.v]), hcbonus: () => { const x = hcWeek().items.find(y => !y.ok) || hcQueue()[0]; if (x) hcGoStep(x); },
+  hctpgo: () => hcTpStart(), hctp: b => hcTpAns(+b.dataset.v), hcgedit: () => { HC.gf = null; HC.v = 'goal'; if (ROUTE !== 'hacimi') go('hacimi'); else render(); window.scrollTo(0, 0); },
+  hcgf: b => { HC.gf[b.dataset.k] = +b.dataset.v; const i = document.getElementById('hcgd'); if (i) HC.gf.d = i.value; FX.play('tap'); hcPaint(); }, hcgw: b => { HC.gf.d = keyAdd(todayKey(), +b.dataset.v * 7); FX.play('tap'); hcPaint(); },
+  hcgsave: () => { const i = document.getElementById('hcgd'), g = HC.gf; if (i) g.d = i.value; const h = hcS(); h.goal = { d: g.d, m: g.m, dy: g.dy, set: todayKey() }; if (g.lean) h.goal.lean = 1; delete h.wk; if (h.td) h.td.m = -1; hcSyncGoal(); save(true); HC.gf = null; HC.v = 'home'; FX.play('level'); render(); window.scrollTo(0, 0); hcGest('jump'); },
+  hcgm: b => { const h = hcS(); h.goal.m = +b.dataset.v; delete h.wk; save(true); render(); toast(hcL('Target harian jadi ', 'Daily goal is now ') + h.goal.m + ' ' + hcL('menit.', 'minutes.')); }, hcgl: b => { const h = hcS(); if (b.dataset.v === '1') h.goal.lean = 1; else delete h.goal.lean; delete h.wk; save(true); render(); },
+  hcm: b => { HC.map = b.dataset.v; if (HC.v !== 'home') { HC.v = 'home'; render(); } else hcPaint(); const e = document.querySelector('.hc-materi'); if (e) e.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, hcsim: () => { VK.view = 'tocfl'; go('kelas'); loadTF(); }
+});
+/* satu rencana untuk seluruh app: jatah kata baru harian ikut tanggal tes */
+function hcSyncGoal() { const g = hcGoal(); if (!g) return; try { S.start = todayKey(); S.targetDays = clamp(hcDiff(todayKey(), g.d), 20, 365); replanDay(); } catch (e) { console.warn('sinkron target', e); } }
+document.addEventListener('change', e => { if (e.target && e.target.id === 'hcgd' && HC.gf) { HC.gf.d = e.target.value; hcPaint(); } });
+Object.assign(I18N, { 'Ulangan hari ini': ['Today’s reviews', 'Mga balik-aral ngayon'], 'Ujian bab': ['Chapter test', 'Pagsusulit ng kabanata'] });
+
+/* ========== V2.5 hacimi-catatan — tahap 2: Hacimi mencatat muridnya ==========
+   catat   hcNoteQ()/recAnswer: tiap jawaban di seluruh app masuk ke keterampilan (S.hc.sk), pasangan yang tertukar (S.hc.cf),
+           kesalahan kalimat (S.hc.er), dan kebiasaan menjawab (S.hc.hb). Hanya hitungan, tidak ada data yang dikirim ke mana pun.
+   baca    hcDiag(): pola salah yang cukup buktinya, diurutkan dari yang paling merugikan, lengkap dengan buktinya
+   ubah    hcTune() menyelipkan latihan ke pelajaran biasa, hcQWord memilih jenis soal, hcFkUnit() membuat latihan khusus   */
+const HC_SK = { dengar: ['Mendengar', 'Listening', 'headphone'], baca: ['Membaca', 'Reading', 'book'], arti: ['Arti kata', 'Word meaning', 'brain'], bentuk: ['Bentuk hanzi', 'Character shapes', 'write'], nada: ['Nada', 'Tones', 'tone'], pakai: ['Pola kalimat', 'Patterns', 'grammar'], susun: ['Urutan kata', 'Word order', 'layers'], tulis: ['Kalimat sendiri', 'Own sentences', 'chat'] };
+const HC_SKT = { listen: 'dengar', lq: 'dengar', lfill: 'dengar', lmean: 'dengar', rd: 'baca', mc_mean: 'arti', hz: 'arti', recall: 'arti', mc_hanzi: 'bentuk', part: 'bentuk', combine: 'bentuk', write: 'bentuk', tone: 'nada', tonepair: 'nada', type: 'nada', build: 'susun', cloze: 'pakai' };
+/* keluarga pola: nomor "bab.urutan" dan x = pola menuju A2 */
+const HC_FAM = {
+  waktu: ['Letak waktu', 'Placing time', 'Waktu selalu disebut sebelum kata kerja, biasanya tepat setelah pelaku.', 'Time always comes before the verb, usually right after the subject.', '2.0 2.1 9.1 12.1 12.2 12.3 12.9 13.4 13.5 14.0 14.1 14.2'],
+  tempat: ['Letak tempat', 'Placing location', '在 + tempat ditaruh sebelum kegiatannya. Keberadaan memakai 在, ada-tidaknya benda memakai 有.', '在 + place goes before the activity. 在 locates, 有 states existence.', '5.0 5.1 5.3 5.4 7.0 13.1 x0'],
+  tanya: ['Membuat pertanyaan', 'Asking questions', 'Kata tanya ditaruh di tempat jawabannya. Kalau sudah ada kata tanya, 嗎 tidak dipakai.', 'The question word sits where the answer goes. With one, drop 嗎.', '1.2 1.3 2.5 8.2'],
+  dasar: ['Kalimat dasar', 'Basic sentences', 'Benda memakai 是, sifat memakai 很. Keduanya jarang bertemu.', 'Nouns use 是, adjectives use 很. They rarely meet.', '1.0 1.1 1.4 2.2 3.6 4.0 4.1 7.3'],
+  de: ['Penjelas dengan 的', 'Describing with 的', 'Penjelas ditaruh di depan 的, bendanya di belakang. Kebalikan dari bahasa Indonesia.', 'The description goes before 的 and the noun after it.', '2.3 3.3 3.4 3.5 10.1 10.2 10.3'],
+  ukur: ['Kata bantu bilangan', 'Measure words', 'Angka dan 這/那 tidak menempel langsung ke benda. Selalu ada kata bantu di tengah.', 'Numbers and 這/那 never touch the noun; a measure word sits between.', '3.0 3.2 4.3 4.4 4.5'],
+  bantu: ['Bisa, boleh, harus', 'Can, may, must', '會 karena belajar, 能 karena keadaan, 可以 karena boleh. Letaknya sebelum kata kerja.', '會 from learning, 能 from circumstances, 可以 from permission. All before the verb.', '2.4 6.0 6.6 6.7 9.3 9.4 9.5 10.5 x16'],
+  de2: ['Menilai dengan 得', 'Rating with 得', 'Kata kerja + 得 + penilaian. Kalau ada objek, kata kerjanya disebut dua kali.', 'Verb + 得 + rating. With an object, say the verb twice.', '6.1 6.2 6.3 6.4 x7'],
+  banding: ['Membandingkan', 'Comparing', 'A 比 B + sifat. Kata 很 tidak ikut, selisihnya di belakang.', 'A 比 B + adjective. No 很; the difference comes last.', '9.6 14.6 14.7 15.0 15.1 x1 x2 x9'],
+  le: ['Pemakaian 了', 'Using 了', '了 menandai kejadian selesai atau keadaan berubah, bukan sekadar masa lalu.', '了 marks completion or a change, not simply the past.', '7.2 8.4 11.0 11.1 11.2 11.3 12.8 13.3 14.3 14.4 14.5 x4'],
+  depan: ['Kata depan sebelum kerja', 'Phrases before the verb', '跟, 給, 從, 離, 對 + orang/tempat ditaruh sebelum kata kerja.', '跟, 給, 從, 離, 對 + person/place go before the verb.', '3.1 7.1 10.0 11.8 12.0 12.4 12.5 12.6'],
+  hubung: ['Menyambung dua kalimat', 'Linking sentences', 'Pasangan kata sambung dipakai dua-duanya: 因為…所以…, 雖然…但是….', 'Chinese connectors come in pairs: 因為…所以…, 雖然…但是….', '7.4 8.1 9.2 10.6 11.5 11.6 11.7 13.2 15.2 x3 x8 x10 x11 x14 x15'],
+  aspek: ['Sedang, pernah, masih', 'Ongoing, ever, still', '在 sebelum kata kerja = sedang, 過 sesudahnya = pernah, 著 = keadaan bertahan.', '在 before the verb = ongoing, 過 after = ever, 著 = lasting state.', '8.3 9.0 11.4 12.7 13.0 15.3 15.4 x12 x17'],
+  babei: ['把, 被, dan hasil', '把, 被, and results', '把 menaruh benda sebelum kata kerja, dan sesudah kata kerja harus ada hasilnya.', '把 moves the object before the verb, and the verb needs a result after it.', 'x5 x6 x13'],
+  nuansa: ['Kata kecil penunjuk sikap', 'Small attitude words', '就, 才, 都, 也, 還 ditaruh tepat sebelum kata kerja.', '就, 才, 都, 也, 還 go right before the verb.', '4.2 5.2 6.5 8.0 10.4']
+};
+const HC_FAMK = (() => { const m = {}; Object.keys(HC_FAM).forEach(f => HC_FAM[f][4].split(' ').forEach(k => { m[k] = f; })); return m; })();
+const hcFamOf = kc => { const p = String(kc).split(':'); return p[0] === 'x' ? HC_FAMK['x' + p[1]] : p[0] === 'g' && KL(+p[1]) ? HC_FAMK[KL(+p[1]).num + '.' + p[2]] : undefined; };
+
+/* judul pola buku kadang panjang dan berisi rumus: untuk chip dan bukti cukup bagian depannya */
+const hcShort = s => { const a = String(s).split(/[:：(（]/)[0].trim(); return (a.length > 6 ? a : String(s)).slice(0, 52).trim(); };
+
+/* ---------- mencatat ---------- */
+function hcSkOf(b) { if (b.sk) return b.sk; if (b.t === 'free') return 'tulis'; if (b.t === 'build') return 'susun'; if (b.ty === 'lq') return 'baca'; return HC_SKT[b.ty] || 'arti'; }
+function hcSkAdd(sk, ok) {
+  if (!sk) return; const h = hcS(), a = h.sk || (h.sk = {}), r = a[sk] || (a[sk] = [0.75, 0, 0]); const k = Math.max(0.07, 1 / (r[1] + 3)); r[0] = Math.round((r[0] + ((ok ? 1 : 0) - r[0]) * k) * 1000) / 1000; r[1]++; if (ok) r[2]++;
+  const W0 = h.skw || (h.skw = {}), w = hcMon(todayKey()), c = W0[w] || (W0[w] = {}), q = c[sk] || (c[sk] = [0, 0]); q[0]++; if (ok) q[1]++; const ks = Object.keys(W0).sort(); while (ks.length > 9) delete W0[ks.shift()];
+}
+/* kenapa dua kata ini tertukar: bunyi, nada, bentuk, atau arti */
+const HC_BUN = [['zh', 'z'], ['ch', 'c'], ['sh', 's'], ['zh', 'j'], ['ch', 'q'], ['sh', 'x'], ['l', 'r'], ['b', 'p'], ['d', 't'], ['g', 'k'], ['j', 'q'], ['n', 'l'], ['h', 'f']];
+const hcIni = b => (b.match(/^(zh|ch|sh|[bpmfdtnlgkhjqxrzcs])/) || [''])[0];
+function hcSndDiff(a, b) {
+  if (!a || !b || a.length !== b.length) return null; const A = a.map(x => stripTone(x).toLowerCase()), B = b.map(x => stripTone(x).toLowerCase()); const d = A.map((x, i) => (x !== B[i] ? i : -1)).filter(i => i >= 0); if (!d.length) { const t0 = a.map(toneOfPy), t1 = b.map(toneOfPy), i = t0.findIndex((x, k) => x !== t1[k]); return i < 0 ? null : { k: 'nada', a: t0[i], b: t1[i] }; } if (d.length > 1) return null;
+  const x = A[d[0]], y = B[d[0]], ix = hcIni(x), iy = hcIni(y), fx = x.slice(ix.length), fy = y.slice(iy.length); if (fx === fy) { const p = HC_BUN.find(p => p.includes(ix) && p.includes(iy) && ix !== iy); return p ? { k: 'bunyi', p: p.join('-') } : null; } if (ix === iy && fx.replace(/ng$/, 'n') === fy.replace(/ng$/, 'n')) return { k: 'bunyi', p: 'n-ng' }; return null;
+}
+const hcTwinP = (a, b) => HC_KEMBAR.find(x => [...a].some(c => !b.includes(c) && isHan(c) && x[0].includes(c)) && [...b].some(c => !a.includes(c) && isHan(c) && x[0].includes(c)));
+function hcWhyMix(x, y, mode) { const d = hcSndDiff(x.y, y.y); if (d && (d.k === 'nada' || mode === 'hear')) return d; if (hcTwinP(x.hz, y.hz) || [...x.hz].some(c => isHan(c) && y.hz.includes(c))) return { k: 'bentuk' }; const px = [...x.hz].flatMap(c => hcHzParts(c).map(a => a.p)), py = [...y.hz].flatMap(c => hcHzParts(c).map(a => a.p)); if (mode === 'hz' && px.some(p => p && [...p].length === 1 && py.includes(p))) return { k: 'bentuk' }; return { k: 'arti' }; }
+function hcMixAdd(x, y, mode) {
+  const w = hcWhyMix(x, y, mode), h = hcS(), cf = h.cf || (h.cf = {}), k = [x.hz, y.hz].sort().join('|'); const r = cf[k] || (cf[k] = [0, '', '', '']); r[0]++; r[1] = todayKey(); r[2] = w.k; r[3] = w.p || (w.k === 'nada' ? [w.a, w.b].join('-') : '');
+  if (w.k === 'nada' && w.a >= 1 && w.a <= 4 && w.b >= 1 && w.b <= 4) S.adapt.tc[w.a - 1][w.b - 1]++; const ks = Object.keys(cf); if (ks.length > 140) ks.sort((a, b) => cf[a][0] - cf[b][0] || (cf[a][1] < cf[b][1] ? -1 : 1)).slice(0, 20).forEach(z => { delete cf[z]; });
+}
+function hcNoteQ(b, ok, ms, k) {
+  HC.skNow = hcSkOf(b); const h = hcS(), hb = h.hb || (h.hb = { q: 0, f: 0, fw: 0, e: [0, 0], l: [0, 0] }), now = Date.now(); if (!HC.last || now - HC.last > 6e5) HC.ses0 = now; HC.last = now; hb.q++;
+  if (b.t === 'q' && k >= 0 && ms < 1300) { hb.f++; if (!ok) hb.fw++; } const mn = (now - HC.ses0) / 6e4, z = mn < 8 ? hb.e : mn > 15 ? hb.l : null; if (z) { z[0]++; if (ok) z[1]++; }
+  if (hb.q % 160 === 0) { ['f', 'fw'].forEach(x => { hb[x] = Math.round(hb[x] / 2); }); ['e', 'l'].forEach(x => { hb[x] = hb[x].map(y => Math.round(y / 2)); }); }                // kebiasaan lama pelan-pelan dilupakan
+  if (!ok && b.v && b.o && k >= 0 && b.o[k] && b.o[k] !== b.v) hcMixAdd(b.v, b.o[k], b.mode); if (!ok && b.pr2 && k >= 0) hcMixAdd(b.pr2[b.a], b.pr2[k], 'hz');
+  if (b.t === 'free' && b.said) b.said.errs.forEach(e => { const i = HC_ERR.findIndex(x => x[1] === e.id); if (i < 0) return; const er = h.er || (h.er = {}), r = er[i] || (er[i] = [0, '']); r[0]++; r[1] = todayKey(); });
+}
+const hcRecBase = recAnswer;
+recAnswer = function (type, ok, ms) { const sk = HC.skNow || HC_SKT[type]; HC.skNow = null; try { hcSkAdd(sk, ok); } catch (e) { console.warn('catatan', e); } return hcRecBase.apply(this, arguments); };
+const hcSkAcc = k => { const r = (hcS().sk || {})[k]; return r && r[1] >= 8 ? r[0] : null; };
+const hcRush = () => { const b = hcS().hb; return !!b && b.f >= 8 && b.fw / b.f > 0.45; };
+const hcTired = () => { const b = hcS().hb; return !!b && b.e[0] >= 25 && b.l[0] >= 20 && b.e[1] / b.e[0] - b.l[1] / b.l[0] > 0.12; };
+
+/* ---------- membaca pola ---------- */
+const hcPairs = kind => Object.entries(hcS().cf || {}).filter(([, r]) => r[2] === kind && hcDiff(r[1], todayKey()) < 45).sort((a, b) => b[1][0] - a[1][0]);
+const HC_TPR = {
+  '1-2': ['Nada 1 mulai tinggi dan diam di sana. Nada 2 mulai dari tengah lalu naik. Dengarkan AWAL suaranya: sudah tinggi atau belum?', 'Tone 1 starts high and stays. Tone 2 starts mid and climbs. Listen to the START: already high or not?'],
+  '1-3': ['Nada 1 di langit-langit, nada 3 di lantai. Kalau suaranya berat dan rendah, itu nada 3.', 'Tone 1 is the ceiling, tone 3 the floor. A low, creaky sound means tone 3.'],
+  '1-4': ['Sama-sama mulai tinggi. Nada 1 bertahan panjang, nada 4 langsung jatuh dan pendek. Dengarkan AKHIR suaranya.', 'Both start high. Tone 1 holds; tone 4 drops fast. Listen to the END.'],
+  '2-3': ['Nada 2 naik sejak awal. Nada 3 turun dulu dan lama di bawah. Dengarkan bagian TENGAH: di bawah lama, berarti nada 3.', 'Tone 2 rises from the start. Tone 3 stays low first. Listen to the MIDDLE: long and low means tone 3.'],
+  '2-4': ['Arahnya berlawanan. Nada 2 naik seperti bertanya “hah?”, nada 4 jatuh seperti memerintah “stop!”.', 'Opposite directions. Tone 2 rises like “huh?”, tone 4 falls like “stop!”.'],
+  '3-4': ['Nada 4 mulai dari ATAS lalu jatuh. Nada 3 sudah rendah sejak awal. Dengarkan awalnya: tinggi berarti nada 4.', 'Tone 4 starts HIGH and falls. Tone 3 is low from the start. High start means tone 4.']
+};
+const HC_BPR = {
+  'zh-z': ['zh: ujung lidah menekuk ke atas. z: lidah rata di belakang gigi bawah.', 'zh: curl the tongue tip up. z: tongue flat behind the lower teeth.'], 'ch-c': ['ch: ujung lidah menekuk, udaranya kuat. c: lidah rata, seperti “ts” dengan embusan.', 'ch: tongue curled with a puff. c: flat tongue, “ts” with a puff.'], 'sh-s': ['sh: ujung lidah menekuk ke atas. s: lidah rata, bibir tersenyum.', 'sh: tongue tip curled up. s: tongue flat, lips in a smile.'],
+  'zh-j': ['zh: lidah menekuk, bibir agak bulat. j: lidah rendah, bibir melebar.', 'zh: tongue curled, lips rounded. j: tongue low, lips spread.'], 'ch-q': ['ch: lidah menekuk. q: lidah rendah, bibir melebar, udaranya kuat.', 'ch: tongue curled. q: tongue low, lips spread, strong puff.'], 'sh-x': ['sh: lidah menekuk. x: seperti berbisik “syi” sambil tersenyum.', 'sh: tongue curled. x: whisper “shee” while smiling.'],
+  'l-r': ['l: ujung lidah menyentuh langit-langit. r: lidah menekuk tanpa menyentuh.', 'l: the tongue tip touches. r: the tongue curls without touching.'], 'b-p': ['p disertai embusan udara, b tidak. Taruh tangan di depan mulut.', 'p comes with a puff of air, b doesn’t. Hold a hand to your mouth.'], 'd-t': ['t disertai embusan udara, d tidak.', 't comes with a puff of air, d doesn’t.'], 'g-k': ['k disertai embusan udara, g tidak.', 'k comes with a puff of air, g doesn’t.'], 'j-q': ['q disertai embusan udara, j tidak.', 'q comes with a puff of air, j doesn’t.'],
+  'n-l': ['n keluar lewat hidung. l lewat samping lidah. Tutup hidungmu: n akan macet.', 'n goes through the nose, l around the tongue. Pinch your nose: n gets stuck.'], 'h-f': ['f memakai gigi dan bibir, h dari tenggorokan.', 'f uses teeth and lip, h comes from the throat.'], 'n-ng': ['n: lidah menempel di belakang gigi, mulut hampir tertutup. ng: pangkal lidah naik, mulut tetap terbuka.', 'n: tongue touches behind the teeth. ng: the back of the tongue rises, mouth stays open.']
+};
+const hcPc = x => Math.round(x * 100) + '%';
+function hcDiag() {
+  const h = hcS(), today = todayKey(), out = []; const cool = id => { const f = (h.fk || {})[id]; return !!f && hcDiff(f[0], today) < (f[1] >= 80 ? 3 : 1); }; const add = o => { o.cool = cool(o.id); o.conf = o.n >= 15 ? 2 : o.n >= 7 ? 1 : 0; out.push(o); };
+  const tc = toneConfusion(); if (tc) { const k = [tc.a, tc.b].sort().join('-'), n = Math.round(S.adapt.tc[tc.a - 1][tc.b - 1] + S.adapt.tc[tc.b - 1][tc.a - 1]), ex = hcPairs('nada').filter(([, r]) => r[3].split('-').sort().join('-') === k).slice(0, 2).map(x => x[0].replace('|', ' dan ')); add({ id: 'nada:' + k, n, sev: 0.52 + Math.min(0.4, n / 30), ti: hcL(`Nada ${tc.a} sering kamu kira nada ${tc.b}`, `You hear tone ${tc.a} as tone ${tc.b}`), ev: hcL(`Tertukar ${n} kali`, `Mixed up ${n} times`) + (ex.length ? hcL(', misalnya ', ', e.g. ') + ex.join(', ').replace(/ dan /g, hcL(' dan ', ' and ')) : '') + '.', act: hcL('Soal membedakan dua nada ini kuselipkan di pelajaran biasa.', 'I slip questions on these two tones into normal lessons.'), unit: 'fk:nada:' + k }); }
+  const bn = {}; hcPairs('bunyi').forEach(([k, r]) => { const b = bn[r[3]] || (bn[r[3]] = [0, []]); b[0] += r[0]; b[1].push(k.replace('|', hcL(' dan ', ' and '))); }); Object.entries(bn).filter(x => x[1][0] >= 3).sort((a, b) => b[1][0] - a[1][0]).slice(0, 1).forEach(([p, [n, ex]]) => add({ id: 'bunyi:' + p, n, sev: 0.5 + Math.min(0.35, n / 25), ti: hcL(`Bunyi ${p.replace('-', ' dan ')} tertukar`, `Mixing up ${p.replace('-', ' and ')}`), ev: hcL(`${n} kali saat mendengar, misalnya ${ex.slice(0, 2).join(', ')}.`, `${n} times while listening, e.g. ${ex.slice(0, 2).join(', ')}.`), act: hcL('Kuajarkan letak lidahnya, lalu kulatih telinganya.', 'I’ll show the tongue position, then train your ear.'), unit: 'fk:bunyi:' + p }));
+  const bt = hcPairs('bentuk').filter(x => x[1][0] >= 2 || hcTwinP(...x[0].split('|'))), bnn = bt.reduce((a, x) => a + x[1][0], 0); if (bnn >= 3) add({ id: 'bentuk', n: bnn, sev: 0.46 + Math.min(0.4, bnn / 25), ti: hcL('Huruf yang mirip tertukar', 'Look-alike characters get mixed up'), ev: hcL('Yang paling sering: ', 'Most often: ') + bt.slice(0, 3).map(x => x[0].replace('|', ' / ') + ' (' + x[1][0] + '×)').join(', ') + '.', act: hcL('Dua huruf kujejerkan supaya kelihatan bagian yang membedakan.', 'I put them side by side so the difference stands out.'), unit: 'fk:bentuk' });
+  const ref = ['arti', 'bentuk', 'pakai'].map(hcSkAcc).filter(x => x !== null), avg = ref.length ? ref.reduce((a, b) => a + b, 0) / ref.length : 0.8;
+  const skd = (k, unit, ti, act, lim) => { const r = (h.sk || {})[k]; if (!r || r[1] < 12 || r[0] > lim) return; if (k !== 'susun' && r[0] > avg - 0.06 && r[0] > 0.6) return; add({ id: k, n: r[1], sev: 0.45 + (lim - r[0]), ti, ev: hcL(`Ketepatanmu ${hcPc(r[0])} dari ${r[1]} soal`, `You score ${hcPc(r[0])} over ${r[1]} questions`) + (avg ? hcL(`, sedangkan arti dan pola ${hcPc(avg)}.`, `, against ${hcPc(avg)} for meaning and patterns.`) : '.'), act, unit }); };
+  skd('dengar', 'fk:dengar', hcL('Telingamu tertinggal dari matamu', 'Your ears lag behind your eyes'), hcL('Lebih banyak soal dengar, dan kalimat diputar dulu sebelum tulisannya muncul.', 'More listening questions, and audio before text.'), 0.76); skd('baca', 'fk:baca', hcL('Bacaan pendek masih berat', 'Short readings are still hard'), hcL('Kuberi bacaan pendek dan cara mencari kata kuncinya.', 'You’ll get short texts and a way to find the key words.'), 0.72); skd('susun', 'fk:susun', hcL('Urutan kata sering terbalik', 'Word order often flips'), hcL('Lebih banyak soal susun kalimat dengan blok berwarna.', 'More sentence building with coloured blocks.'), 0.72);
+  const fm = {}; Object.entries(h.kc).forEach(([k, r]) => { const f = (k[0] === 'g' || k[0] === 'x') && hcFamOf(k); if (!f) return; const a = fm[f] || (fm[f] = [0, 0, []]); a[0] += r[1]; a[1] += r[2]; if (r[2] && r[0] < 0.85) a[2].push([k, r[0], r[2]]); }); Object.entries(fm).filter(([, a]) => a[1] >= 3 && a[1] / a[0] > 0.3 && a[2].length).sort((a, b) => b[1][1] / b[1][0] - a[1][1] / a[1][0]).slice(0, 2).forEach(([f, a]) => { const F = HC_FAM[f]; const w = a[2].sort((x, y) => x[1] - y[1])[0][0].split(':'), nm = hcShort(w[0] === 'x' ? hcL(...HC_AJX[+w[1]].t) : hcTi(hcTr(KL(+w[1]).grammar[+w[2]].t))); add({ id: 'pola:' + f, n: a[0], sev: 0.42 + a[1] / a[0] * 0.6, ti: hcL('Pola yang goyah: ', 'Shaky pattern: ') + hcL(F[0], F[1]).toLowerCase(), ev: hcL(`Salah ${a[1]} dari ${a[0]} soal, terutama “${nm}”.`, `${a[1]} wrong out of ${a[0]}, mostly “${nm}”.`), act: hcL('Kuajarkan ulang dari kesalahannya, bukan dari rumusnya.', 'I’ll reteach it from the mistake, not the formula.'), unit: 'fk:pola:' + f }); });
+  const lw = hcLeech(); if (lw.length >= 4) add({ id: 'arti', n: lw.length * 2, sev: 0.4 + Math.min(0.3, lw.length / 40), ti: hcL('Ada kata yang bandel', 'Some words won’t stick'), ev: hcL(`${lw.length} kata sudah salah tiga kali atau lebih: `, `${lw.length} words missed three times or more: `) + lw.slice(0, 4).map(v => v.hz).join('、') + '.', act: hcL('Kuajarkan lagi lewat cerita hurufnya, bukan diulang saja.', 'I’ll reteach them through their stories, not just repeat them.'), unit: 'fk:arti' });
+  Object.entries(h.er || {}).filter(([, r]) => r[0] >= 2 && hcDiff(r[1], today) < 40).sort((a, b) => b[1][0] - a[1][0]).slice(0, 1).forEach(([i, r]) => { const e = HC_ERR[+i]; if (e) add({ id: 'er:' + i, n: r[0] * 3, sev: 0.44 + Math.min(0.25, r[0] / 16), ti: hcL('Kebiasaan di kalimatmu sendiri', 'A habit in your own sentences'), ev: hcL(`Muncul ${r[0]} kali. `, `Seen ${r[0]} times. `) + hcL(e[1], e[2]), act: hcL('Kuingatkan tepat sebelum kamu menulis kalimat.', 'I’ll remind you right before you write.') }); });
+  if (hcRush()) add({ id: 'rush', n: h.hb.f, hab: 1, sev: 0.41, ti: hcL('Kadang menjawab terlalu cepat', 'Sometimes you answer too fast'), ev: hcL(`${h.hb.fw} dari ${h.hb.f} jawaban di bawah 1,3 detik ternyata salah.`, `${h.hb.fw} of ${h.hb.f} answers given in under 1.3 seconds were wrong.`), act: hcL('Pilihan jawaban kumunculkan sedetik setelah soalnya.', 'The options appear a second after the question.') });
+  if (hcTired()) add({ id: 'lelah', n: h.hb.l[0], hab: 1, sev: 0.4, ti: hcL('Ketepatan turun setelah 15 menit', 'Accuracy drops after 15 minutes'), ev: hcL(`Awal sesi ${hcPc(h.hb.e[1] / h.hb.e[0])}, sesudah 15 menit ${hcPc(h.hb.l[1] / h.hb.l[0])}.`, `${hcPc(h.hb.e[1] / h.hb.e[0])} early on, ${hcPc(h.hb.l[1] / h.hb.l[0])} after 15 minutes.`), act: hcL('Kuajak istirahat lima menit di antara langkah. Dua sesi pendek lebih baik daripada satu yang panjang.', 'I’ll suggest a five-minute break between steps. Two short sessions beat one long one.') });
+  out.sort((a, b) => (a.cool ? 1 : 0) - (b.cool ? 1 : 0) || b.sev - a.sev); const dg = h.dg || (h.dg = {}); out.forEach(o => { if (!dg[o.id]) dg[o.id] = [today, today]; else dg[o.id][1] = today; dg[o.id][2] = o.ti; }); return out;
+}
+function hcLeech() { const kc = hcS().kc; return Object.keys(kc).filter(k => k[0] === 'w' && kc[k][2] >= 3 && kc[k][0] < 0.8).sort((a, b) => kc[a][0] - kc[b][0]).map(k => hcVocOf(k.slice(2))).filter(Boolean); }
+/* butir kata lengkap (contoh, pinyin, nada) dari hanzi, dicari di buku, tema, lalu kosakata resmi */
+function hcVocOf(hz) { const f = hcFindVoc(hz); if (f) return hcWithEx(f[1]); for (const L of hcTs()) { const v = L.vocab.find(x => x.hz === hz); if (v) return v; } const i = (HC_BYS[hz] || [])[0]; return i === undefined ? null : hcWithEx(hcVW(i)); }
+/* yang dulu bermasalah dan sekarang tidak lagi */
+function hcHealed() { const now = new Set(hcDiag().map(x => x.id)); return Object.entries(hcS().dg || {}).filter(([k, r]) => !now.has(k) && !/^(rush|lelah)$/.test(k) && r[2] && hcDiff(r[1], todayKey()) >= 1).sort((a, b) => (a[1][1] < b[1][1] ? 1 : -1)).slice(0, 4).map(x => x[1][2]); }
+
+/* pengingat kebiasaan salah, tepat sebelum menulis kalimat */
+function hcErTip() { const e = Object.entries(hcS().er || {}).filter(([i, r]) => r[0] >= 2 && HC_ERR[+i] && hcDiff(r[1], todayKey()) < 40).sort((a, b) => b[1][0] - a[1][0])[0]; return e ? `<p class="hc-tw"><b>${hcL('Ingat kebiasaanmu', 'Mind your habit')}</b> ${hcMix(hcL(HC_ERR[+e[0]][1], HC_ERR[+e[0]][2]))}</p>` : ''; }
+
+/* ---------- mengubah pelajaran ---------- */
+/* jenis soal kata mengikuti titik lemah: telinga → dengar, bentuk → pilih hanzi */
+function hcBias(v) { const d = hcSkAcc('dengar'), b = hcSkAcc('bentuk'); if (voiceOK() && d !== null && d < 0.74 && Math.random() < 0.5) return 'hear'; if (b !== null && b < 0.74 && Math.random() < 0.4) return 'hz'; return null; }
+const hcKnown = (f, max = 400) => { const o = [], s = new Set(); Object.keys(S.cards).forEach(i => { const w = W[i]; if (w && +i < HC_OFF && !s.has(w.s)) { s.add(w.s); o.push(hcVW(+i)); } }); if (o.length < 40) hcLs().slice(0, 3).forEach(L => L.vocab.forEach(v => { if (!s.has(v.hz)) { s.add(v.hz); o.push(v); } })); return (f ? o.filter(f) : o).slice(-max); };
+const hcTG = (t, on) => `<span class="hc-tg t${t}">${hcToneSvg(t)}<b>${hcL('Nada', 'Tone')} ${t}</b><small>${esc(hcTr(hcTone[t]))}</small></span>`;
+/* dengar satu kata → pilih kontur nadanya */
+function hcQTone(v, a, b) {
+  const ys = v.y && v.y.length ? v.y : hcSylls(v.py), ts = ys.map(toneOfPy), i = ts.findIndex(x => x === a || x === b); if (i < 0) return null; const r = ts[i], o = [a, b].sort(); const hs = [...v.hz].filter(isHan);
+  return { t: 'q', kc: 'w:' + v.hz, sk: 'nada', ty: 'tone', col: 1, fix: 1, ask: ts.length > 1 ? hcL(`Dengar. Huruf ke-${i + 1} nada berapa?`, `Listen. Which tone is character ${i + 1}?`) : hcL('Dengar. Ini nada berapa?', 'Listen. Which tone is it?'), big: hcSpk(v.hz, 'xl') + `<small class="hz">${hs.map((c, k) => (k === i ? '<u>' + c + '</u>' : c)).join('')}</small>`, opts: o.map(x => hcTG(x)), a: o.indexOf(r), auto: v.hz, say: v.hz, why: () => `<p><b class="hz">${esc(v.hz)}</b> (${esc(v.py)}) = ${esc(hcTr(v))}.</p><p>${hcEm(hcL(...HC_TPR[o.join('-')]))}</p>`, diag: k => { if (r !== o[k]) S.adapt.tc[r - 1][o[k] - 1] += HC.dgT === HC.i ? 0 : 1; HC.dgT = HC.i; return hcL(`Yang kamu dengar sebenarnya nada ${r}. Putar lagi dan perhatikan arah suaranya.`, `That was tone ${r}. Play it again and follow the pitch.`); } };
+}
+/* dua kata yang hanya beda nada atau bunyi: dengar → pilih */
+function hcQDuo(x, y, sk, why) { const o = shuffle([x, y]), r = Math.random() < 0.5 ? x : y; const lb = v => `<span class="hc-duo"><b class="hz">${esc(v.hz)}</b><i>${esc(v.py)}</i><small>${esc(hcTr(v))}</small></span>`; return { t: 'q', kc: 'w:' + r.hz, sk, ty: sk === 'nada' ? 'tone' : 'listen', fix: 1, o, v: r, n: HC_NF, mode: 'hear', ask: hcL('Yang mana yang kamu dengar?', 'Which one do you hear?'), big: hcSpk(r.hz, 'xl'), auto: r.hz, say: r.hz, opts: o.map(lb), a: o.indexOf(r), why: () => `<p>${why}</p><div class="hc-acts">${o.map(v => `<button class="btn sec small" data-a="hcsay" data-v="${esc(v.hz)}">${ICON('speaker')} <span class="hz">${esc(v.hz)}</span> ${esc(v.py)}</button>`).join('')}</div>`, diag: k => hcL(`Itu ${o[k].hz} (${o[k].py}). Yang diputar ${r.hz} (${r.py}).`, `That’s ${o[k].hz} (${o[k].py}). You heard ${r.hz} (${r.py}).`) }; }
+let HC_MPC = null;
+function hcMinPairs(test) { if (!HC_MPC) { HC_MPC = []; const G = {}; for (let i = 0; i < HC_OFF; i++) { const w = W[i]; if (w && w.y && w.y.length <= 2 && !/[（(\/]/.test(w.s)) (G[w.y.length] = G[w.y.length] || []).push([i, w]); } Object.values(G).forEach(l => { for (let a = 0; a < l.length; a++) for (let b = a + 1; b < l.length; b++) { if (l[a][1].s === l[b][1].s) continue; const d = hcSndDiff(l[a][1].y, l[b][1].y); if (d) HC_MPC.push([l[a][0], l[b][0], d]); } }); } const kn = i => (S.cards[i] ? 0 : W[i].l <= 2 ? 1 : 2); return shuffle(HC_MPC.filter(x => test(x[2]))).sort((a, b) => kn(a[0]) + kn(a[1]) - kn(b[0]) - kn(b[1])).map(x => [hcVW(x[0]), hcVW(x[1])]); }
+/* dengar kalimat → artinya, atau susun yang didengar */
+const hcSentPool = () => { const o = []; const sk = hcS().skip || {}; hcLs().forEach(L => { const c = hcS().ch[L.n]; if (sk[L.n] || kbLessonDone(L.n) || (c && Object.keys(c).length > 1)) L.vocab.forEach(v => { const x = hcWithEx(v); if (x.ex) { const l = [...x.ex.zh].filter(isHan).length; if (l >= 4 && l <= 14 && !/[A-Za-z＿]/.test(x.ex.zh)) o.push([x, x.ex]); } }); }); hcTs().forEach(L => { const c = hcS().ch[L.n]; if (c && Object.keys(c).length) L.vocab.forEach(v => o.push([v, v.ex])); }); if (o.length < 12) hcLs().slice(0, 2).forEach(L => L.vocab.forEach(v => { const x = hcWithEx(v); if (x.ex && [...x.ex.zh].length < 13) o.push([x, x.ex]); })); return o; };
+function hcQHearS(v, e, pool) { const oth = shuffle(pool.filter(x => x[1].zh !== e.zh && hcTr(x[1]) !== hcTr(e))).slice(0, 2).map(x => x[1]); if (oth.length < 2) return null; const o = shuffle([e, ...oth]); const kw = pbSeg(e.zh).filter(x => x.han && x.wi >= 0 && x.t.length > 1).slice(0, 2).map(x => x.t + ' (' + shortMean(wMean(W[x.wi])) + ')'); return { t: 'q', kc: 'w:' + v.hz, sk: 'dengar', ty: 'listen', col: 1, ask: hcL('Dengar kalimatnya. Artinya apa?', 'Listen to the sentence. What does it mean?'), big: hcSpk(e.zh, 'xl') + `<button class="btn ghost small" data-a="hcslow" data-v="${esc(e.zh)}">${ICON('slow')} ${hcL('Pelan', 'Slow')}</button>`, auto: e.zh, say: e.zh, opts: o.map(x => esc(hcTr(x))), a: o.indexOf(e), hint: () => (kw.length ? hcL('Tangkap kata ini: ', 'Catch these: ') + kw.join(', ') + '.' : hcL('Putar pelan, tangkap satu kata yang kamu kenal.', 'Play it slowly and catch one word you know.')), why: () => hcSent(e.zh, e.py, hcTr(e), { parse: 1, max: 1 }), diag: () => hcL('Itu arti kalimat lain.', 'That is another sentence.') }; }
+function hcQDict(n, v, e) { const q = hcQBuild(n, e.zh, e.py, hcTr(e), 'w:' + v.hz); if (!q) return null; return Object.assign(q, { sk: 'dengar', ask: hcL('Susun kalimat yang kamu dengar', 'Build the sentence you hear'), big: hcSpk(e.zh, 'xl'), auto: e.zh }); }
+/* dua huruf mirip: arti → huruf */
+function hcQPair(a, b) { const x = hcVocOf(a), y = hcVocOf(b); if (!x || !y) return null; const o = shuffle([x, y]), r = Math.random() < 0.5 ? x : y; const tw = hcTwinP(a, b); return { t: 'q', kc: 'w:' + r.hz, sk: 'bentuk', ty: 'mc_hanzi', fix: 1, o, v: r, n: HC_NF, mode: 'hz', ask: hcL('Hati-hati, mirip. Mana yang artinya…', 'Careful, look-alikes. Which one means…'), big: esc(hcTr(r)) + `<small>${esc(r.py)}</small>`, opts: o.map(v => `<span class="hz">${esc(v.hz)}</span>`), a: o.indexOf(r), say: r.hz, why: () => (tw ? `<p>${hcEm(hcL(tw[1], tw[2]))}</p>` : '') + `<p><b class="hz">${esc(x.hz)}</b> = ${esc(hcTr(x))}. <b class="hz">${esc(y.hz)}</b> = ${esc(hcTr(y))}.</p>`, diag: k => hcL(`${o[k].hz} artinya ${hcTr(o[k])}.`, `${o[k].hz} means ${hcTr(o[k])}.`) }; }
+/* satu-dua soal titik lemah diselipkan ke pelajaran biasa, memakai kata pelajaran itu kalau bisa */
+function hcTune(n, u, bs) {
+  const L = KL(n); if (L.course === 'x' || u.k === 'cek' || u.k === 're' || u.k === 'buka' || bs.length < 9) return bs; const D = hcDiag().filter(d => !d.cool && d.unit && d.conf > 0).slice(0, 2); if (!D.length) return bs; const lv = u.vi ? u.vi.map(i => hcWithEx(L.vocab[i])) : [], out = [];
+  D.forEach(d => { const [, k, p] = d.unit.split(':'); let q = null; if (k === 'nada' && voiceOK()) { const [a, b] = p.split('-').map(Number), has = v => { const ts = (v.y || []).map(toneOfPy); return ts.includes(a) !== ts.includes(b); }, v = shuffle(lv.filter(has))[0] || shuffle(hcKnown(has))[0]; q = v && hcQTone(v, a, b); } else if (k === 'bunyi' && voiceOK()) { const m = hcMinPairs(x => x.k === 'bunyi' && x.p === p)[0]; q = m && hcQDuo(m[0], m[1], 'dengar', esc(hcL(...HC_BPR[p]))); } else if (k === 'bentuk') { const c = shuffle(hcPairs('bentuk').slice(0, 4))[0]; q = c && hcQPair(...c[0].split('|')); } else if (k === 'dengar' && voiceOK()) { const pool = hcSentPool(), v = shuffle(lv.filter(x => x.ex && [...x.ex.zh].length < 16))[0]; const e = v ? [v, v.ex] : shuffle(pool)[0]; q = e && hcQHearS(e[0], e[1], pool); } else if (k === 'susun') { const e = shuffle(hcSentPool()).slice(0, 12).map(x => hcQBuild(n, x[1].zh, x[1].py, hcTr(x[1]), 'w:' + x[0].hz)).find(Boolean); q = e; } else if (k === 'pola') q = hcFamQs(p, 1)[0]; else if (k === 'arti') { const v = shuffle(hcLeech().slice(0, 6))[0]; q = v && Object.assign(hcQWordX(v), {}); } if (q) out.push(Object.assign(q, { fk: 1 })); });
+  if (!out.length) return bs; const at = bs.map((b, i) => (b.t !== 'say' && !b.guess && i > 2 ? i : -1)).filter(i => i >= 0 && i < bs.length - 1); if (!at.length) return bs; const r = bs.slice(); out.map((q, i) => [at[Math.floor(at.length * (i + 1) / (out.length + 1))], q]).sort((a, b) => b[0] - a[0]).forEach(([i, q]) => r.splice(i + 1, 0, q)); return r;
+}
+/* soal kata di luar pelajaran yang sedang dibuka: pengecohnya diambil dari kata yang sudah dikenal */
+function hcQWordX(v, mode) { const L = KL(HC_NF); const k = hcKnown().filter(x => x.hz !== v.hz); L.vocab = [v, ...shuffle(k).slice(0, 14)]; if (L.vocab.length < 4) L.vocab.push(...hcLs()[0].vocab.slice(0, 8)); return hcQWord(HC_NF, v, mode); }
+/* soal dari satu keluarga pola, yang paling lemah dulu */
+function hcFamKs(f) { const kc = hcS().kc; return Object.keys(kc).filter(k => hcFamOf(k) === f).sort((a, b) => kc[a][0] - kc[b][0]); }
+function hcFamQs(f, max = 4) { const out = []; hcFamKs(f).forEach(k => { if (out.length >= max * 2) return; const p = k.split(':'); if (p[0] === 'x') { const A = HC_AJX[+p[1]], q = hcQTrap(0, 0, A, k); if (q) out.push(q); const b = shuffle(A.e.map(hcEx)).map(e => hcQBuild(0, e.zh, e.py, e.tr, k)).find(Boolean); if (b) out.push(b); } else { const q = hcQTrap(+p[1], +p[2]); if (q) out.push(q); const b = shuffle(hcGramQs(+p[1], +p[2]))[0]; if (b) out.push(b); } }); return out.slice(0, max); }
+
+/* ---------- latihan khusus ±5 menit ---------- */
+hcMkLesson(HC_NF, 'F', ['Latihan titik lemah', 'Weak-spot practice', '加強練習', 'jiā qiáng liàn xí'], () => hcDiag().filter(d => d.unit).map(d => hcFkUnit(d.unit)).filter(Boolean));
+function hcFkUnit(k) {
+  const [, t0, p] = k.split(':'); const mk = (ti, ic, make, id) => ({ k, ti, ic, min: 5, make, done: sc => hcFkDone(id || k.slice(3), sc) }); const F = HC_FAM[p];
+  return t0 === 'nada' ? mk(hcL(`Bedakan nada ${p.replace('-', ' dan ')}`, `Tell tones ${p.replace('-', ' and ')} apart`), 'tone', (n, L, u, out) => hcMkTone(p, out)) : t0 === 'bunyi' ? mk(hcL(`Bedakan bunyi ${p.replace('-', ' dan ')}`, `Tell ${p.replace('-', ' and ')} apart`), 'headphone', (n, L, u, out) => hcMkSound(p, out)) : t0 === 'bentuk' ? mk(hcL('Huruf yang mirip', 'Look-alike characters'), 'write', (n, L, u, out) => hcMkShape(out)) : t0 === 'dengar' ? mk(hcL('Latihan telinga', 'Ear training'), 'headphone', (n, L, u, out) => hcMkEar(out)) : t0 === 'baca' ? mk(hcL('Bacaan pendek', 'Short reading'), 'book', (n, L, u, out) => hcMkRead(out)) : t0 === 'susun' ? mk(hcL('Urutan kata', 'Word order'), 'layers', (n, L, u, out) => hcMkOrder(out)) : t0 === 'arti' ? mk(hcL('Kata yang bandel', 'Stubborn words'), 'brain', (n, L, u, out) => hcMkLeech(out)) : t0 === 'pola' && F ? mk(hcL(F[0], F[1]), 'grammar', (n, L, u, out) => hcMkFam(p, out)) : null;
+}
+function hcFkDone(id, sc) {
+  const h = hcS(), f = h.fk || (h.fk = {}); f[id] = [todayKey(), sc, ((f[id] || [])[2] || 0) + 1]; const cut = sc >= 80 ? 0.35 : sc >= 60 ? 0.65 : 0.9; const [k, p] = id.split(':');
+  if (k === 'nada') { const [a, b] = p.split('-').map(x => +x - 1); [[a, b], [b, a]].forEach(([x, y]) => { S.adapt.tc[x][y] = Math.floor(S.adapt.tc[x][y] * cut * 100) / 100; }); } if (/^(nada|bunyi|bentuk)$/.test(k)) hcPairs(k).forEach(([z, r]) => { if (k === 'bentuk' || r[3].split('-').sort().join('-') === p.split('-').sort().join('-')) { r[0] = Math.floor(r[0] * cut); if (!r[0]) r[0] = 0.5; } });
+}
+function hcMkTone(p, out) {
+  const [a, b] = p.split('-').map(Number), T = HC_TPR[p], prs = hcMinPairs(d => d.k === 'nada' && [d.a, d.b].sort().join('-') === p), w = prs[0];
+  out.push(hcSay(`${hcKick('Dua nada ini', 'These two tones')}<div class="hc-tgs">${hcTG(a)}${hcTG(b)}</div><p class="hc-core">${hcEm(hcL(...T))}</p>`, { ex: 'think', g: 'point', b: hcL('Ikuti garisnya dengan jari sambil mendengar.', 'Trace the line with your finger as you listen.') }));
+  if (w) out.push(hcSay(`${hcKick('Dengar bedanya', 'Hear the difference')}<div class="hc-two">${w.map(v => `<div class="hc-word"><div class="hc-big hz sm">${esc(v.hz)}</div><div class="hc-wpy"><span class="py t${toneOfPy(v.y[0])}">${esc(v.py)}</span> ${hcSpk(v.hz)}</div><div class="hc-mean">${esc(hcTr(v))}</div></div>`).join('')}</div>`, { ex: 'happy', say: w[0].hz, b: hcL('Ketuk bergantian, tiga kali.', 'Tap back and forth, three times.') }));
+  const V = shuffle(hcKnown(v => { const ts = (v.y || []).map(toneOfPy); return v.y && v.y.length <= 2 && ts.includes(a) !== ts.includes(b); })); const Q = [...prs.slice(0, 4).map(x => hcQDuo(x[0], x[1], 'nada', hcEm(hcL(...T)))), ...V.slice(0, 4).map(v => hcQTone(v, a, b))].filter(Boolean); if (voiceOK()) out.push(...shuffle(Q)); else out.push(hcSay(`<p>${hcL('Suara Mandarin belum ada di perangkat ini, jadi kita latih lewat pinyin dulu.', 'No Mandarin voice on this device, so we practise with pinyin.')}</p>`));
+  prs.slice(0, 2).forEach(x => { const v = x[Math.random() < 0.5 ? 0 : 1]; if (v.ex) out.push({ t: 'speak', zh: v.ex.zh, py: v.ex.py, tr: hcTr(v.ex), kc: 'w:' + v.hz }); });
+}
+function hcMkSound(p, out) {
+  const T = HC_BPR[p], prs = hcMinPairs(d => d.k === 'bunyi' && d.p === p); out.push(hcSay(`${hcKick('Letak lidah dan bibir', 'Tongue and lips')}<h3>${esc(p.replace('-', hcL(' dan ', ' and ')))}</h3><p class="hc-core">${esc(hcL(...T))}</p>${prs[0] ? `<div class="hc-two">${prs[0].map(v => `<div class="hc-word"><div class="hc-big hz sm">${esc(v.hz)}</div><div class="hc-wpy">${esc(v.py)} ${hcSpk(v.hz)}</div><div class="hc-mean">${esc(hcTr(v))}</div></div>`).join('')}</div>` : ''}`, { ex: 'think', g: 'point', say: prs[0] ? prs[0][0].hz : '', b: hcL('Rasakan bedanya di mulut dulu, baru di telinga.', 'Feel it in your mouth first, then hear it.') }));
+  if (voiceOK()) prs.slice(0, 7).forEach(x => out.push(hcQDuo(x[0], x[1], 'dengar', esc(hcL(...T))))); prs.slice(0, 2).forEach(x => { const v = hcWithEx(x[0]); if (v.ex) out.push({ t: 'speak', zh: v.ex.zh, py: v.ex.py, tr: hcTr(v.ex), kc: 'w:' + v.hz }); });
+}
+function hcMkShape(out) {
+  let ps = hcPairs('bentuk').slice(0, 3).map(x => x[0].split('|')); if (!ps.length) ps = [['買', '賣']]; ps.forEach(([a, b]) => { const ca = [...a].filter(c => isHan(c) && !b.includes(c)), cb = [...b].filter(c => isHan(c) && !a.includes(c)); const x = ca[0] || a[0], y = cb[0] || b[0], tw = hcTwinP(a, b); out.push(hcSay(`${hcKick('Jejerkan', 'Side by side')}<div class="hc-vs2"><b class="hz">${esc(a)}</b><i>≠</i><b class="hz">${esc(b)}</b></div>${tw ? `<p class="hc-core">${hcEm(hcL(tw[1], tw[2]))}</p>` : ''}${hcShape(x, { twin: false })}${y !== x ? hcShape(y, { twin: false }) : ''}`, { ex: 'think', g: 'point', b: hcL('Cari bagian yang BERBEDA saja.', 'Look only for the part that differs.') })); const q = hcQPair(a, b); if (q) out.push(q); });
+  shuffle(ps).forEach(([a, b]) => { const q = hcQPair(a, b); if (q) out.push(q); [a, b].forEach(h => { const v = hcVocOf(h); if (v && v.ex && out.length < 14) out.push(hcQWordX(v, 'cloze')); }); });
+}
+function hcMkEar(out) {
+  const pool = shuffle(hcSentPool()); out.push(hcSay(`<h3>${hcL('Cara mendengar yang benar', 'How to listen')}</h3><ol class="hc-ol"><li>${hcL('Putaran pertama: siapa dan soal apa. Jangan menerjemahkan.', 'First play: who and what about. Don’t translate.')}</li><li>${hcL('Putaran kedua: waktu, tempat, angka.', 'Second play: time, place, numbers.')}</li><li>${hcL('Kata yang tidak dikenal dilewati saja, jangan berhenti di situ.', 'Skip unknown words; don’t get stuck.')}</li></ol>`, { ex: 'happy', b: hcL('Pejamkan mata saat suaranya diputar.', 'Close your eyes while it plays.') }));
+  pool.slice(0, 4).forEach(([v, e]) => { const q = hcQHearS(v, e, pool); if (q) out.push(q); }); pool.slice(4, 14).map(([v, e]) => hcQDict(HC_NF, v, e)).filter(Boolean).slice(0, 3).forEach(q => out.push(q)); const s = pool.find(x => [...x[1].zh].length <= 12); if (s) out.push({ t: 'speak', zh: s[1].zh, py: s[1].py, tr: hcTr(s[1]), kc: 'w:' + s[0].hz });
+}
+function hcMkRead(out) { const T = shuffle(hcTs().filter(L => Object.keys(hcS().ch[L.n] || {}).length))[0] || hcTs()[0], R = T.T.r; out.push(hcSay(`<h3>${hcL('Baca pertanyaannya dulu', 'Read the question first')}</h3><p class="hc-core">${hcL('Di tes, waktu habis karena membaca semuanya pelan-pelan. Baca pertanyaan, cari kata kuncinya di teks, baru baca kalimat di sekitarnya.', 'Time runs out when you read everything slowly. Read the question, find its key word in the text, then read around it.')}</p>`, { ex: 'think', g: 'point', b: hcL('Mata mencari, bukan membaca satu per satu.', 'Scan, don’t read word by word.') })); R.q.forEach(q => out.push(hcTQ(T.n, T.T, q, 'r'))); out.push(hcSay(`<h3>${hcL('Bacaan lengkap', 'The full text')}</h3><div class="hc-sent">${hcSpk(R.zh)}<div class="hc-zh">${hcRuby(R.zh, hcPyOf(R.zh))}</div></div><p class="hc-tr2">${esc(hcL(R.id, R.en))}</p>`, { ex: 'joy' })); }
+function hcMkOrder(out) {
+  out.push(hcSay(`<h3>${hcL('Satu urutan untuk hampir semua kalimat', 'One order for almost every sentence')}</h3>${hcLane(['Aku1|makan4|di kampus*3|besok*2', '我1|明天*2|在學校*3|吃飯4', 'I1|eat4|on campus*3|tomorrow*2'])}<p class="hc-rule">${hcL('Siapa → kapan → di mana → melakukan apa', 'Who → when → where → does what')}</p>`, { ex: 'wow', g: 'point', say: '我明天在學校吃飯。', b: hcL('Kerjanya selalu belakangan.', 'The action always comes last.') }));
+  shuffle(hcSentPool()).sort((a, b) => (/[天點早晚在]/.test(b[1].zh) ? 1 : 0) - (/[天點早晚在]/.test(a[1].zh) ? 1 : 0)).slice(0, 24).map(([v, e]) => hcQBuild(HC_NF, e.zh, e.py, hcTr(e), 'w:' + v.hz)).filter(Boolean).slice(0, 6).forEach(q => out.push(q));
+}
+function hcMkLeech(out) { const V = hcLeech().slice(0, 4); V.forEach(v => { const wh = hcFindVoc(v.hz); out.push(hcSay(hcWordHTML(wh ? wh[0] : HC_NF, v, 1), { w: v, n: HC_NF, say: v.hz, ex: 'think', b: hcL('Bayangkan ceritanya, bukan kamusnya: ', 'Picture the story, not the dictionary: ') + v.hz })); out.push(hcQWordX(v, 'mean')); }); shuffle(V).forEach(v => out.push(hcQWordX(v, 'hz'))); shuffle(V).forEach(v => { if (v.ex && v.ex.zh.includes(v.hz)) out.push(hcQWordX(v, 'cloze')); }); }
+function hcMkFam(f, out) {
+  const F = HC_FAM[f], ks = hcFamKs(f).slice(0, 2); out.push(hcSay(`<h3>${esc(hcL(F[0], F[1]))}</h3><p class="hc-core">${hcMix(hcL(F[2], F[3]))}</p>`, { ex: 'think', g: 'point', b: hcL('Kita mulai dari tempat kamu biasanya keliru.', 'We start where you usually slip.') }));
+  ks.forEach(k => { const p = k.split(':'); if (p[0] === 'g') return hcTeachAgain(+p[1], KL(+p[1]), +p[2], out); const A = HC_AJX[+p[1]], E = A.e.map(hcEx); out.push(hcSay(`<h3>${hcMix(hcL(...A.t))}</h3><p class="hc-x"><s class="hz">${esc(A.x[0])}</s><b class="hz">${esc(A.x[1])}</b></p><p class="hc-core">${hcEm(hcL(A.x[2], A.x[3]))}</p><p class="hc-rule">${hcMix(hcL(...A.m))}</p>${hcSent(E[0].zh, E[0].py, E[0].tr)}`, { say: A.x[1], ex: 'think', b: hcL('Kali ini kita mulai dari salahnya.', 'This time we start from the mistake.') })); });
+  const have = new Set(out.filter(b => b.t !== 'say').map(b => (b.say || ''))); hcFamQs(f, 6).forEach(q => { if (!have.has(q.say)) out.push(q); });
+}
+
+/* ---------- halaman "Catatan Hacimi" ---------- */
+function hcSkRows() { const h = hcS(), w = hcMon(todayKey()), w0 = keyAdd(w, -7), W0 = h.skw || {}; return Object.keys(HC_SK).map(k => { const r = (h.sk || {})[k]; if (!r || r[1] < 4) return null; const a = (W0[w] || {})[k], b = (W0[w0] || {})[k]; const d = a && b && a[0] >= 10 && b[0] >= 10 ? Math.round((a[1] / a[0] - b[1] / b[0]) * 100) : null; return { k, p: r[0], n: r[1], d }; }).filter(Boolean); }
+const HC_CONF = [['mulai terlihat', 'early sign'], ['cukup jelas', 'fairly clear'], ['jelas', 'clear']];
+const hcFindV = d => `<article class="hc-find${d.cool ? ' cool' : ''}"><div class="hc-hd"><h3>${hcMix(d.ti)}</h3><span class="hc-cf c${d.conf}">${esc(hcL(...HC_CONF[d.conf]))}</span></div><p>${hcMix(d.ev)}</p><p class="hc-do"><b>${hcL('Yang kuubah', 'What I change')}:</b> ${hcMix(d.act)}</p>${d.unit ? (d.cool ? `<p class="small muted">${ICON('check')} ${hcL('Baru dilatih. Kulihat lagi hasilnya beberapa hari ke depan.', 'Just practised. I’ll check again in a few days.')}</p>` : `<button class="btn sec small" data-a="hcgo" data-v="${d.unit}" data-n="${HC_NF}">${ICON('play')} ${hcL('Latih sekarang, ±5 menit', 'Practise now, ±5 min')}</button>`) : ''}</article>`;
+function hcCatatCard() {
+  const D = hcDiag().filter(d => !d.cool), q = (hcS().hb || {}).q || 0; const d = D[0];
+  return `<section class="card glass hc-c hc-ntc"><div class="hc-hd"><h2>${hcL('Catatan Hacimi tentangmu', 'Hacimi’s notes on you')}</h2>${D.length ? `<b>${D.length}</b>` : ''}</div>${d ? `<p><b>${hcMix(d.ti)}.</b> ${hcMix(d.ev)}</p>` : `<p>${q < 30 ? hcL('Aku masih mengenalmu. Sesudah sekitar 30 jawaban, pola salahmu mulai kelihatan di sini.', 'I’m still getting to know you. After about 30 answers your patterns will show here.') : hcL('Belum ada pola salah yang menonjol. Terus begini.', 'No clear pattern of mistakes. Keep going.')}</p>`}<div class="hc-acts"><button class="btn sec small" data-a="hcnotes">${hcL('Buka catatan', 'Open the notes')}</button>${d && d.unit ? `<button class="btn sec small" data-a="hcgo" data-v="${d.unit}" data-n="${HC_NF}">${ICON('play')} ${hcL('Latih ini', 'Practise this')}</button>` : ''}</div></section>`;
+}
+function hcCatatV() {
+  const D = hcDiag(), R = hcSkRows(), H = hcHealed(), q = (hcS().hb || {}).q || 0, gh = goldenHour(), cf = Object.entries(hcS().cf || {}).filter(x => x[1][0] >= 2).sort((a, b) => b[1][0] - a[1][0]).slice(0, 8); const pc = { ringkas: hcL('ringkas, karena jawabanmu banyak benar', 'short, because you get most answers right'), pelan: hcL('pelan dan lebih detail', 'slow and more detailed'), normal: hcL('normal', 'normal') }[hcPace()];
+  return `<section class="card glass hc-c"><button class="btn ghost small" data-a="hchome">‹ Hacimi</button><h1><span>${hcL('Catatan Hacimi', 'Hacimi’s notes')}</span></h1><p>${q ? hcL(`Kutulis dari ${q} jawabanmu di kelas ini, ditambah latihan di menu lain. Semuanya hanya tersimpan di HP-mu.`, `Written from your ${q} answers in class plus practice elsewhere. It all stays on your phone.`) : hcL('Halaman ini terisi sendiri sambil kamu belajar.', 'This page fills itself as you study.')}</p>${R.length ? `<div class="hc-bars">${R.map(r => `<div class="hc-bar${r.p < 0.7 ? ' low' : ''}"><span>${ICON(HC_SK[r.k][2])} ${esc(hcL(HC_SK[r.k][0], HC_SK[r.k][1]))}</span><i><u style="width:${Math.round(r.p * 100)}%"></u></i><b>${Math.round(r.p * 100)}%${r.d ? `<small class="${r.d > 0 ? 'up' : 'dn'}">${r.d > 0 ? '+' : '−'}${Math.abs(r.d)}</small>` : ''}</b></div>`).join('')}</div><p class="small muted">${hcL('Rata-rata jawaban terbaru. Angka kecil: dibanding minggu lalu.', 'Average of recent answers. Small number: against last week.')}</p>` : ''}</section>
+  <section class="card glass hc-c"><h2>${hcL('Pola yang kulihat', 'Patterns I see')}</h2>${D.length ? D.slice(0, 3).map(hcFindV).join('') + (D.length > 3 ? `<details class="hc-det"><summary>${hcL('Pola lain', 'Other patterns')} (${D.length - 3})</summary>${D.slice(3).map(hcFindV).join('')}</details>` : '') : `<p>${q < 30 ? hcL('Belum cukup jawaban untuk menyimpulkan. Aku tidak mau asal menebak.', 'Not enough answers to conclude. I don’t want to guess.') : hcL('Tidak ada pola salah yang berulang. Bagus!', 'No recurring mistakes. Great!')}</p>`}</section>
+  <section class="card glass hc-c"><h2>${hcL('Cara mengajarku untukmu sekarang', 'How I teach you right now')}</h2><ul class="hc-ul"><li>${hcL('Tempo penjelasan', 'Pace')}: ${esc(pc)}.</li>${hcSkAcc('dengar') !== null && hcSkAcc('dengar') < 0.74 ? `<li>${hcL('Separuh soal kata kubuat jadi soal dengar.', 'Half of word questions become listening questions.')}</li>` : ''}${hcRush() ? `<li>${hcL('Pilihan jawaban muncul sedetik setelah soal.', 'Options appear a second after the question.')}</li>` : ''}${gh >= 0 ? `<li>${hcL(`Jawabanmu paling tepat sekitar pukul ${String(gh).padStart(2, '0')}.00. Simpan bagian tersulit untuk jam itu.`, `You answer best around ${String(gh).padStart(2, '0')}:00. Save the hardest part for then.`)}</li>` : ''}<li>${hcCal() > 1.15 ? hcL('Kamu belajar lebih lama dari perkiraanku, jadi rencananya kulonggarkan.', 'You take longer than I estimated, so the plan is looser.') : hcCal() < 0.85 ? hcL('Kamu lebih cepat dari perkiraanku, jadi rencananya kupadatkan.', 'You’re faster than I estimated, so the plan is tighter.') : hcL('Kecepatan belajarmu sesuai perkiraanku.', 'Your pace matches my estimate.')}</li></ul></section>
+  ${cf.length ? `<section class="card glass hc-c"><h2>${hcL('Pasangan yang tertukar', 'Mixed-up pairs')}</h2><div class="hc-chips">${cf.map(([k, r]) => `<button class="hz" data-a="hcq" data-v="${esc(hcL('Apa bedanya ', 'What’s the difference between ') + k.replace('|', hcL(' dan ', ' and ')) + '?')}">${esc(k.replace('|', ' / '))} <small>${Math.round(r[0])}×</small></button>`).join('')}</div></section>` : ''}
+  ${H.length ? `<section class="card glass hc-c"><h2>${hcL('Sudah membaik', 'Getting better')}</h2><ul class="hc-ul ok">${H.map(x => `<li>${hcMix(x)}</li>`).join('')}</ul></section>` : ''}${HC.qa.length ? hcAskBox() : ''}`;
+}
+Object.assign(ACT, { hcnotes: () => { hushAll(); HC.v = 'catat'; HC.qa = []; if (ROUTE !== 'hacimi') go('hacimi'); else render(); window.scrollTo(0, 0); } });
+
+/* ========== V2.5 hacimi-siap — tahap 3: perkiraan kesiapan, cek mingguan, jadwal simulasi ==========
+   hcModel()   seberapa banyak bahan A2 yang benar-benar dikuasai (1.226 kata resmi, 117 pola, telinga, bacaan)
+   hcReady()   perkiraan nilai listening & reading (0–80) dengan rentang; hasil simulasi lebih dipercaya daripada model
+   hcCm…       cek mingguan 18 soal acak dari SELURUH bahan A2, tanpa petunjuk, terpisah dari soal simulasi
+   Semua angka adalah perkiraan. Nilai resmi TOCFL dikalibrasi secara statistik, jadi tidak pernah ditulis sebagai jaminan.   */
+const HC_SEC = { L: ['Listening', 'Listening', 'headphone'], R: ['Reading', 'Reading', 'book'] };
+function hcModel() {
+  const h = hcS(), kc = h.kc, sk = h.skip || {}, now = Date.now(); const s = [0, 0], n = [0, 0], weak = [0, 0];
+  for (let i = 0; i < HC_OFF; i++) { const w = W[i]; if (!w) continue; const k = kc['w:' + w.s], c = S.cards[i]; const p = !k && !c ? 0 : (k ? k[0] : 0.72) * (c ? 0.5 + 0.5 * recallProb(i, now) : 0.92); const g = w.l === 3 ? 1 : 0; s[g] += p; n[g]++; if (p < 0.5) weak[g]++; }
+  let gs = 0, gn = 0; hcLs().forEach(L => { const kh = kbLessonDone(L.n) || sk[L.n]; L.grammar.forEach((_, i) => { const k = kc['g:' + L.n + ':' + i]; gs += k ? k[0] : kh ? 0.68 : 0; gn++; }); }); HC_AJX.forEach((_, i) => { const k = kc['x:' + i]; gs += k ? k[0] : 0; gn++; });
+  const sh = (k, p0) => { const r = (h.sk || {})[k]; return r ? (r[0] * r[1] + p0 * 12) / (r[1] + 12) : p0; }; return { V1: s[0] / n[0], V2: s[1] / n[1], G: gs / gn, D: sh('dengar', 0.66), B: (sh('baca', 0.66) + sh('arti', 0.7)) / 2, weak, n };
+}
+/* penguasaan bahan → perkiraan nilai 0–80 (menebak saja sudah memberi sekitar 30% benar) */
+const hcScoreM = (m, sec) => { const C = 0.45 * m.V1 + 0.55 * m.V2, k = clamp(C * (0.6 + 0.4 * m.G) * (sec === 'L' ? 0.55 + 0.55 * m.D : 0.62 + 0.45 * m.B), 0, 1); return 80 * (0.3 + 0.7 * k); };
+const hcEvid = () => ((hcS().hb || {}).q || 0) + (hcS().tp ? 60 : 0) + Object.keys(S.cards).length;
+function hcReady() {
+  const h = hcS(), m = hcModel(), today = todayKey(), rd = Array.isArray(h.rd) ? h.rd : (h.rd = []); const out = { m, ok: hcEvid() >= 60 };
+  ['L', 'R'].forEach(sec => {
+    const mo = hcScoreM(m, sec), then = d => { const x = rd.filter(r => r.d <= d).slice(-1)[0]; return x ? x['m' + sec] : null; }; let a = mo * 0.6, w = 0.6, we = 0; const seen = {}; const recs = tfState().filter(r => r.sec === sec).slice(-8);
+    recs.forEach(r => { const rep = seen[r.form]; seen[r.form] = 1; const dd = Math.max(0, hcDiff(r.d, today)); const q = (r.mode === 'exam' ? 1 : 0.4) * Math.pow(0.5, dd / 25) * (rep ? 0.35 : 1); const m0 = then(r.d); const v = clamp(r.scaled + (m0 === null ? 0 : 0.6 * (mo - m0)), 10, 80); a += v * q * 1.6; w += q * 1.6; we += q; });
+    (h.cm || []).slice(-4).forEach(c => { const x = c[sec]; if (!x || !x[1]) return; const q = 0.4 * Math.pow(0.5, hcDiff(c.d, today) / 14); a += 80 * (0.3 + 0.7 * Math.max(0, (x[0] - x[2] / 2) / x[1])) * q; w += q; });
+    const e = Math.round(a / w), r = we < 0.3 ? 12 : we < 1 ? 9 : 7, C = TF_CUT[sec]; out[sec] = { e, r, lo: Math.max(0, e - r), hi: Math.min(80, e + r), mo, we, st: e - r >= C[1] ? 3 : e >= C[1] ? 2 : e >= C[0] ? 1 : 0, n: recs.length };
+  });
+  out.st = Math.min(out.L.st, out.R.st); out.conf = Math.min(out.L.we, out.R.we) < 0.3 ? 0 : Math.min(out.L.we, out.R.we) < 1 ? 1 : 2;
+  if (out.ok) { const x = { d: today, L: out.L.e, R: out.R.e, mL: Math.round(out.L.mo * 10) / 10, mR: Math.round(out.R.mo * 10) / 10 }, k = rd.findIndex(r => r.d === today); if (k >= 0) rd[k] = x; else rd.push(x); if (rd.length > 160) rd.splice(0, rd.length - 160); } return out;
+}
+const HC_STN = [['Masih membangun dasar', 'Still building the base'], ['Kira-kira setara A1', 'About A1 level'], ['Mendekati A2', 'Close to A2'], ['Kemungkinan besar siap A2', 'Very likely ready for A2']];
+/* apa yang paling menaikkan perkiraan nilai */
+function hcLevers(m) {
+  const g = (d, sec) => hcScoreM(Object.assign({}, m, d), sec) - hcScoreM(m, sec), both = d => (g(d, 'L') + g(d, 'R')) / 2; const L = []; const nt = hcTs().find(x => !hcTDone(x.n)), nb = hcLs().find(x => !kbLessonDone(x.n) && !(hcS().skip || {})[x.n]);
+  const v2 = Math.min(50, m.weak[1]); if (v2 > 5 && nt) L.push([both({ V2: Math.min(1, m.V2 + v2 / m.n[1]) }), hcL(`${v2} kata A2 lagi`, `${v2} more A2 words`), hcL('dari tema ', 'from theme ') + nt.title.zh, 'hcbab', nt.n]); const v1 = Math.min(50, m.weak[0]); if (v1 > 5 && nb) L.push([both({ V1: Math.min(1, m.V1 + v1 / m.n[0]) }), hcL(`${v1} kata dasar lagi`, `${v1} more basic words`), hcL('dari Bab ', 'from Chapter ') + nb.num, 'hcbab', nb.n]);
+  if (m.G < 0.9) L.push([both({ G: Math.min(1, m.G + 10 / 117) }), hcL('10 pola kalimat lagi', '10 more patterns'), hcL('buku dan pola menuju A2', 'book and A2 patterns'), nb ? 'hcbab' : 'hcm', nb ? nb.n : 'x']); if (m.D < 0.88) L.push([g({ D: Math.min(1, m.D + 0.1) }, 'L'), hcL('Telinga 10% lebih tepat', 'Ears 10% sharper'), hcL('nilai listening', 'listening score'), 'hcgo', 'fk:dengar', HC_NF]); if (m.B < 0.88) L.push([g({ B: Math.min(1, m.B + 0.1) }, 'R'), hcL('Membaca 10% lebih tepat', 'Reading 10% sharper'), hcL('nilai reading', 'reading score'), 'hcgo', 'fk:baca', HC_NF]);
+  return L.filter(x => x[0] >= 0.4).sort((a, b) => b[0] - a[0]).slice(0, 3);
+}
+
+/* ---------- jadwal simulasi ---------- */
+const HC_TFA = { L1: ['Lihat gambarnya dulu dan sebut isinya dalam Mandarin sebelum suaranya diputar.', 'Look at the picture first and name it in Chinese before the audio.'], L2: ['Jawabannya sering ada di kalimat KEDUA, bukan yang pertama.', 'The answer is often in the SECOND line, not the first.'], L3: ['Awas perubahan rencana: sesudah 可是, 但是, atau 那 biasanya jawabannya berubah.', 'Watch for changes of plan after 可是, 但是, or 那.'], L4: ['Baca empat pilihannya sebelum dialog mulai, lalu tunggu kata yang cocok.', 'Read the four options before the dialogue starts.'], R1: ['Cari siapa, di mana, dan sedang apa. Tiga hal itu cukup untuk memilih gambar.', 'Find who, where, and doing what.'], R2: ['Perhatikan kata bantu bilangan dan arah: 上, 下, 裡, 旁邊.', 'Mind measure words and directions: 上, 下, 裡, 旁邊.'], R3: ['Baca kata SESUDAH bagian kosong. Biasanya di situ petunjuknya.', 'Read the word AFTER the blank; the clue is usually there.'], R4: ['Isi yang paling yakin dulu, coret kata yang sudah dipakai.', 'Fill the surest first and cross out used words.'], R5: ['Baca pertanyaannya dulu, baru cari kata kuncinya di teks.', 'Read the questions first, then scan for key words.'] };
+function hcMatPct() { const ls = hcOrdL(), sk = hcS().skip || {}; return ls.reduce((a, L) => a + (sk[L.n] || (!L.T && kbLessonDone(L.n)) ? 1 : hcChStat(L.n).pct), 0) / ls.length; }
+function hcSimNext() {
+  const g = hcGoal(), D = g ? hcDiff(todayKey(), g.d) : null, pct = hcMatPct(), ms = [0.5, 0.75, 0.95], pass = ms.filter(x => pct >= x).length; const ex = s => tfState().filter(r => r.sec === s && r.mode === 'exam'); const L = ex('L'), R = ex('R'); const sec = L.length <= R.length ? 'L' : 'R', E = sec === 'L' ? L : R; const used = E.map(r => String(r.form)); const form = [1, 2, 3].find(f => !used.includes(String(f))) || +((used.slice(-3)[0]) || 1); const last = [...L, ...R].map(r => r.d).sort().slice(-1)[0], since = last ? hcDiff(last, todayKey()) : 99;
+  const fin = D !== null && D >= 0 && D <= 14; const due = (fin && D >= 1 && since >= 3) || (E.length < pass && since >= 2); return { sec, form, due, fin, D, pct, next: ms.find(x => pct < x), rep: used.length >= 3 };
+}
+
+/* ---------- cek mingguan ---------- */
+hcMkLesson(HC_NC, 'C', ['Cek mingguan', 'Weekly check', '每週小考', 'měi zhōu xiǎo kǎo'], () => [{ k: 'cm', ti: 'Cek mingguan', ic: 'target', min: 6 }]);
+function hcCmDue() { const h = hcS(), c = (h.cm || []).slice(-1)[0], ref = c ? c.d : h.tp ? h.tp.d : (h.rd || [])[0] ? h.rd[0].d : null; return !!ref && hcDiff(ref, todayKey()) >= 7 && hcEvid() >= 60; }
+function hcCmStart() {
+  hushAll(); const all = [...hcLs(), ...hcTs()], rw = () => { const L = all[Math.floor(Math.random() * all.length)], v = L.vocab.filter(x => x.g !== 'plus' && [...x.hz].filter(isHan).length)[Math.floor(Math.random() * L.vocab.length)] || L.vocab[0]; return [L.n, v]; }; const strip = (q, sec, ty) => (q ? { ask: q.ask, big: q.big, bigc: q.bigc, opts: q.opts, a: q.a, kc: q.kc, auto: q.auto, col: q.col, sec, ty, w: q.v ? q.v.hz : '' } : null); const Q = [], pool = all.flatMap(L => shuffle(L.vocab).slice(0, 3).map(hcWithEx)).filter(v => v.ex && [...v.ex.zh].length < 16).map(v => [v, v.ex]);
+  for (let i = 0; i < 6; i++) { const [n, v] = rw(); Q.push(strip(hcQWord(n, v, i % 2 ? 'hz' : 'mean'), 'R', 'mc_mean')); } if (voiceOK()) { for (let i = 0; i < 2; i++) { const [n, v] = rw(); Q.push(strip(hcQWord(n, v, 'hear'), 'L', 'listen')); } shuffle(pool).slice(0, 5).forEach(([v, e]) => Q.push(strip(hcQHearS(v, e, pool), 'L', 'listen'))); }
+  const P = []; hcLs().forEach(L => L.grammar.forEach((_, i) => P.push([L.n, i]))); HC_AJX.forEach((_, i) => P.push([0, i, 1])); shuffle(P).slice(0, 5).forEach(([n, i, x]) => Q.push(strip(x ? hcQTrap(0, 0, HC_AJX[i], 'x:' + i) : hcQTrap(n, i), 'R', 'cloze'))); const T = shuffle(hcTs())[0]; Q.push(strip(hcTQ(T.n, T.T, shuffle(T.T.r.q)[0], 'r'), 'R', 'rd'));
+  HC.v = 'tes'; HC.qa = []; HC.tp = { cm: 1, q: Q.filter(Boolean), i: 0, r: { L: [0, 0, 0], R: [0, 0, 0] }, miss: [], t0: Date.now() }; HC.expr = 'happy'; HC.bub = hcL('Soal acak dari seluruh bahan A2, termasuk yang belum kuajarkan. Tekan “Belum tahu” kalau memang belum.', 'Random questions from all A2 material, even untaught ones. Tap “I don’t know” when you don’t.'); if (ROUTE !== 'hacimi') go('hacimi'); else render(); window.scrollTo(0, 0); hcTpSay();
+}
+function hcCmAns(k) { const T = HC.tp, q = T.q[T.i], ok = k === q.a, r = T.r[q.sec]; FX.play('tap'); r[1]++; if (ok) r[0]++; else if (k >= 0) r[2]++; if (k >= 0) { hcKc(q.kc, ok, q.opts.length === 2); recAnswer(q.ty, ok, 5000); } if (!ok) T.miss.push(q.kc); if (++T.i >= T.q.length) return hcCmEnd(); hcPaint(); hcTpSay(); }
+function hcCmEnd() {
+  const T = HC.tp, h = hcS(), old = hcReady(); h.cm = (h.cm || []).concat({ d: todayKey(), L: T.r.L, R: T.r.R }).slice(-30); hcStepDone(HC_NC, 'cm', 6, Date.now() - T.t0); addXP(20); save(true); HC.tp = null; HC.cmr = { r: T.r, miss: [...new Set(T.miss)], old, now: hcReady() }; HC.v = 'cmok'; HC.expr = 'joy'; HC.bub = hcL('Selesai. Ini yang kulihat minggu ini.', 'Done. Here’s what I see this week.'); FX.play('level'); save(); hcPaint(); hcGest('nod');
+}
+function hcCmV() {
+  const X = HC.cmr, N = X.now, f = r => (r[1] ? `${r[0]}/${r[1]}` : '–'); const ws = X.miss.map(k => { const p = k.split(':'); return p[0] === 'w' ? { zh: p[1] } : p[0] === 'x' ? { zh: hcL(...HC_AJX[+p[1]].t), a: `data-a="hcgo" data-v="${k}" data-n="${hcLs()[14].n}"` } : p[0] === 'g' ? { zh: hcShort(hcTi(hcTr(KL(+p[1]).grammar[+p[2]].t))), a: `data-a="hcgo" data-v="g:${p[2]}" data-n="${p[1]}"` } : null; }).filter(Boolean).slice(0, 8);
+  return `<section class="card glass hc-c hc-fin"><h1>${hcL('Cek mingguan', 'Weekly check')}</h1><div class="kpis"><div class="kpi"><b>${f(X.r.L)}</b><span>${hcL('mendengar', 'listening')}</span></div><div class="kpi"><b>${f(X.r.R)}</b><span>${hcL('kata, pola, bacaan', 'words, patterns, reading')}</span></div></div>${['L', 'R'].map(s => hcMeter(s, N[s])).join('')}${ws.length ? `<p><b>${hcL('Yang belum kena', 'What you missed')}</b></p><div class="hc-chips">${ws.map(w => `<button ${w.a || `data-a="hcq" data-v="${esc(w.zh)}"`}>${hcMix(w.zh)}</button>`).join('')}</div><p class="small muted">${hcL('Wajar kalau sebagian memang belum kuajarkan. Ketuk untuk melihat penjelasannya.', 'Some simply haven’t been taught yet. Tap one to see it explained.')}</p>` : ''}${hcNextBtn()}</section>${HC.qa.length ? hcAskBox() : ''}`;
+}
+
+/* ---------- tampilan ---------- */
+function hcMeter(sec, x) {
+  const C = TF_CUT[sec], p = v => (v / 80 * 100).toFixed(1); return `<div class="hc-mt s${x.st}"><div class="hc-hd"><span>${ICON(HC_SEC[sec][2])} ${hcL(...HC_SEC[sec])}</span><b>${x.lo}–${x.hi}<small> / 80</small></b></div><div class="hc-mb" role="img" aria-label="${HC_SEC[sec][0]} ${x.lo}–${x.hi} / 80"><i style="left:${p(x.lo)}%;width:${p(x.hi - x.lo)}%"></i><u style="left:${p(x.e)}%"></u><s style="left:${p(C[0])}%"></s><s class="b" style="left:${p(C[1])}%"></s></div><div class="hc-ml"><span style="left:${p(C[0])}%">A1 ${C[0]}</span><span style="left:${p(C[1])}%">A2 ${C[1]}</span></div></div>`;
+}
+const hcSimBtn = (N, cls = 'sec') => `<button class="btn ${cls} wide" data-a="hcsimgo" data-v="${N.sec}" data-n="${N.form}">${ICON(HC_SEC[N.sec][2])} ${hcL('Simulasi', 'Mock test')} ${HC_SEC[N.sec][0]} · Form ${N.form} · ${N.sec === 'L' ? '±40' : '60'}′</button>`;
+function hcSiapCard() {
+  const X = hcReady(), N = hcSimNext(); if (!X.ok) return `<section class="card glass hc-c"><h2>${hcL('Kesiapan tes', 'Test readiness')}</h2><p>${hcL('Perkiraan nilai listening dan reading muncul di sini sesudah sekitar 60 jawaban, atau langsung sesudah tes awal.', 'Your estimated listening and reading scores show up after about 60 answers, or right after the placement test.')}</p>${hcS().tp ? '' : `<button class="btn sec wide" data-a="hctpgo">${hcL('Tes awal, ±6 menit', 'Placement test, ±6 min')}</button>`}</section>`;
+  return `<section class="card glass hc-c hc-siapc"><div class="hc-hd"><h2>${hcL('Kesiapan tes', 'Test readiness')}</h2><button class="btn ghost small" data-a="hcready">${hcL('Rinci', 'Details')}</button></div><p><b>${hcL(...HC_STN[X.st])}.</b> ${hcL('Perkiraan nilaimu kalau tes hari ini:', 'Your likely score if the test were today:')}</p>${['L', 'R'].map(s => hcMeter(s, X[s])).join('')}${N.due ? `<p class="hc-note">${N.fin ? hcL('Sudah dekat hari tes. Biasakan diri dengan suasana ujian.', 'The test is near. Get used to the real thing.') : hcL('Materimu sudah cukup untuk satu simulasi penuh. Hasilnya membuat perkiraan ini jauh lebih tepat.', 'You know enough for a full mock test. It will sharpen this estimate a lot.')}</p>${hcSimBtn(N)}` : ''}</section>`;
+}
+function hcSpark(rd) {
+  const d = rd.slice(-60); if (d.length < 3) return ''; const w = 320, h = 92, x = i => 6 + i / (d.length - 1) * (w - 62), y = v => 8 + (1 - v / 80) * (h - 16); const ln = k => d.map((r, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(r[k]).toFixed(1)).join(''); const e = d[d.length - 1], ap = Math.abs(y(e.L) - y(e.R)) < 13, yl = y(e.L) + (ap ? (e.L >= e.R ? -5 : 7) : 0), yr = y(e.R) + (ap ? (e.L >= e.R ? 7 : -5) : 0);
+  return `<svg class="hc-sp" viewBox="0 0 ${w} ${h}" role="img" aria-label="${hcL('Perkembangan perkiraan nilai', 'Estimated score over time')}"><path class="g" d="M6 ${y(60)}H${w - 56}M6 ${y(42)}H${w - 56}"/><path class="l" d="${ln('L')}"/><path class="r" d="${ln('R')}"/><text class="l" x="${w - 50}" y="${yl + 4}">Listen ${e.L}</text><text class="r" x="${w - 50}" y="${yr + 4}">Read ${e.R}</text></svg><p class="small muted">${hcDateT(d[0].d)} – ${hcDateT(e.d)}. ${hcL('Garis putus: batas A1 dan A2.', 'Dashed lines: A1 and A2 cut-offs.')}</p>`;
+}
+function hcSiapV() {
+  const X = hcReady(), N = hcSimNext(), LV = hcLevers(X.m), T = tfState().filter(r => r.mode === 'exam').slice(-6).reverse(), cf = [hcL('kasar, karena belum ada simulasi', 'rough, no mock test yet'), hcL('sedang, sudah ada simulasi', 'fair, with a mock test'), hcL('cukup kuat, simulasi listening dan reading masih baru', 'fairly strong, with recent mocks for both')][X.conf]; const adv = ['L', 'R'].map(s => { const r = T.find(x => x.sec === s); if (!r) return ''; const w = Object.entries(r.parts || {}).map(([p, a]) => [p, a[0] / a[1], a]).sort((a, b) => a[1] - b[1])[0]; if (!w || w[1] > 0.8) return ''; const P = TF_PARTS[s].find(x => x.p === +w[0]); return `<div class="hc-adv"><b>${HC_SEC[s][0]} ${hcL('bagian', 'part')} ${w[0]}: ${esc(kx(P))}</b><small>${w[2][0]}/${w[2][1]} ${hcL('benar', 'correct')}</small><p>${hcEm(hcL(...HC_TFA[s + w[0]]))}</p></div>`; }).join(''); const pc = v => Math.round(v * 100) + '%';
+  return `<section class="card glass hc-c"><button class="btn ghost small" data-a="hchome">‹ Hacimi</button><h1><small>${hcL('Kesiapan TOCFL A2', 'TOCFL A2 readiness')}</small><span>${hcL(...HC_STN[X.st])}</span></h1>${X.ok ? '' : `<p class="hc-pv ketat">${hcL('Datanya masih sedikit, jadi angka ini belum bisa dipegang.', 'There’s little data yet, so don’t rely on this.')}</p>`}${['L', 'R'].map(s => hcMeter(s, X[s])).join('')}<p class="small muted">${hcL('Tingkat keyakinan', 'Confidence')}: ${cf}. ${hcL('Untuk lulus A2, listening dan reading dua-duanya harus 60 ke atas. Ini perkiraan, bukan janji: nilai resmi dihitung dengan cara lain dan suasana ujian ikut berpengaruh.', 'To pass A2, both must reach 60. This is an estimate, not a promise: official scoring differs and test-day conditions matter.')}</p>${hcSpark(hcS().rd || [])}</section>
+  ${LV.length ? `<section class="card glass hc-c"><h2>${hcL('Yang paling menaikkan nilaimu', 'What raises your score most')}</h2><div class="hc-us">${LV.map((l, i) => `<button class="hc-u" data-a="${l[3]}" data-v="${l[4]}"${l[5] ? ` data-n="${l[5]}"` : ''}><span class="n">${i + 1}</span><span class="grow"><b>${esc(l[1])}</b><small>${hcMix(l[2])}</small></span><i class="up">+${l[0] < 1.5 ? '1' : Math.round(l[0])}</i></button>`).join('')}</div></section>` : ''}
+  <section class="card glass hc-c"><h2>${hcL('Simulasi', 'Mock tests')}</h2><p>${N.due ? (N.rep ? hcL('Ketiga form sudah pernah kamu kerjakan, jadi hasilnya cenderung lebih tinggi dari aslinya. Tetap berguna untuk melatih waktu.', 'You’ve used all three forms, so scores will run high. Still good for timing.') : hcL('Sekarang waktu yang pas. Kerjakan sekali duduk, tanpa membuka kamus.', 'Now is a good time. Do it in one sitting, no dictionary.')) : N.next ? hcL(`Kusarankan berikutnya saat materi mencapai ${Math.round(N.next * 100)}% (sekarang ${pc(N.pct)}). Hanya ada tiga form, jadi jangan dihabiskan di awal.`, `Next one at ${Math.round(N.next * 100)}% of the material (now ${pc(N.pct)}). There are only three forms, so save them.`) : hcL('Beri jarak beberapa hari dari simulasi terakhir.', 'Leave a few days after the last one.')}</p>${hcSimBtn(N, N.due ? 'pri' : 'sec')}${adv}${T.length ? `<div class="hc-tfl">${T.map(r => `<div><span>${hcDateT(r.d)}</span><span>${HC_SEC[r.sec][0]} · Form ${r.form}</span><b class="${r.level === 2 ? 'up' : ''}">${r.scaled}</b></div>`).join('')}</div>` : ''}</section>
+  <section class="card glass hc-c"><h2>${hcL('Dihitung dari', 'Based on')}</h2><div class="hc-bars">${[[hcL('Kata dasar A1', 'Basic A1 words'), X.m.V1], [hcL('Kata A2', 'A2 words'), X.m.V2], [hcL('Pola kalimat', 'Patterns'), X.m.G], [hcL('Telinga', 'Listening'), X.m.D], [hcL('Membaca', 'Reading'), X.m.B]].map(([l, v]) => `<div class="hc-bar"><span>${l}</span><i><u style="width:${pc(v)}"></u></i><b>${pc(v)}</b></div>`).join('')}</div><button class="btn sec wide" data-a="hccm">${ICON('target')} ${hcL('Cek mingguan, ±6 menit', 'Weekly check, ±6 min')}</button></section>`;
+}
+/* tahap pelajaran: murid tahu sedang di mana */
+const HC_PH = { inti: ['Penjelasan', 'Explanation', 'book'], tebak: ['Tebak dulu', 'Guess first', 'sparkle'], latih: ['Latihan', 'Practice', 'target'], bicara: ['Bicara', 'Speak', 'mic'], tulis: ['Kalimatmu', 'Your sentence', 'chat'] };
+/* balon Hacimi saat soal: aba-aba singkat sesuai jenis soal, bukan mengulang pertanyaannya */
+const HC_CO = { dengar: [['Dengarkan dulu sampai habis.', 'Listen to the end first.'], ['Tangkap kata kuncinya saja.', 'Just catch the key words.']], baca: [['Baca pertanyaannya dulu, baru cari di teks.', 'Read the question first, then scan the text.']], arti: [['Bayangkan bendanya, bukan terjemahannya.', 'Picture the thing, not the translation.'], ['Pernah lihat di kalimat mana?', 'Which sentence did you see it in?'], ['Ingat ceritanya.', 'Remember its story.']], bentuk: [['Lihat bagian-bagian hurufnya.', 'Look at the parts.'], ['Cari bagian yang kamu kenal.', 'Find a part you know.']], nada: [['Ikuti arah suaranya dengan jari.', 'Follow the pitch with your finger.']], pakai: [['Baca keras-keras, mana yang terasa janggal?', 'Read it aloud. Which one feels off?'], ['Ingat polanya, bukan terjemahannya.', 'Recall the pattern, not the translation.']], susun: [['Siapa, kapan, di mana, baru kerjanya.', 'Who, when, where, then the action.'], ['Cari dulu siapa pelakunya.', 'Find who does it first.']] };
+const hcCoach = b => { if (b.redo) return hcL('Yang ini tadi sempat keliru. Sekarang pasti bisa.', 'You missed this earlier. You’ve got it now.'); if (b.guess) return hcL('Tebak saja. Salah pun tidak dinilai.', 'Just guess. It isn’t graded.'); const l = HC_CO[hcSkOf(b)] || HC_CO.arti; return hcL(...l[HC.i % l.length]); };
+const hcPhOf = b => (b.t === 'say' ? 'inti' : b.guess ? 'tebak' : b.t === 'speak' ? 'bicara' : b.t === 'free' ? 'tulis' : 'latih');
+function hcPhase(b) { const p = hcPhOf(b), P = HC_PH[p], q = HC.beats.filter(x => x.t !== 'say' && !x.guess), i = q.indexOf(b); return `<div class="hc-ph p-${p}"><span>${ICON(P[2])} ${hcL(P[0], P[1])}</span>${i >= 0 ? `<i>${hcL('Soal', 'Question')} ${i + 1} ${hcL('dari', 'of')} ${q.length}</i>` : ''}</div>`; }
+const hcLabS = L => (L.T ? hcL('Tema', 'Theme') + ' ' + L.T.id : L.course === 'x' ? { U: hcL('Ulangan', 'Review'), F: hcL('Fokus', 'Focus'), C: hcL('Cek', 'Check') }[L.num] || '' : hcL('Bab', 'Ch.') + ' ' + L.num);
+/* tombol sesudah selesai: langkah sesi berikutnya, atau pulang */
+function hcNextBtn() {
+  const Z = hcSesi(), nx = Z.next; const dots = `<div class="hc-dots" aria-label="${Z.ok}/${Z.n}">${Z.s.map(x => `<i class="${x.done ? 'ok' : x === nx ? 'on' : ''}"></i>`).join('')}</div>`; const mn = HC.ses0 ? (Date.now() - HC.ses0) / 6e4 : 0, rest = nx && (mn > 25 || (mn > 14 && hcTired()));
+  return `${dots}${nx ? `${rest ? `<p class="hc-note">${hcL('Kamu sudah belajar cukup lama. Istirahat lima menit dulu, lalu lanjut. Itu bukan malas, itu strategi.', 'You’ve been at it a while. Take five, then continue. That’s strategy, not laziness.')}</p>` : ''}<button class="btn pri big wide" data-a="hcses">${hcL('Langkah berikutnya', 'Next step')}: ${esc(hcStepT(nx))}</button>` : `<p class="hc-note">${hcL('Sesi hari ini tuntas. Sampai besok!', 'Today’s session is complete. See you tomorrow!')}</p>`}<button class="btn sec wide" data-a="hchome">${nx ? hcL('Istirahat dulu', 'Take a break') : hcL('Kembali ke Hacimi', 'Back to Hacimi')}</button>`;
+}
+
+/* ---------- beranda Hacimi ---------- */
+const HC_TABS = [['b', 'Bab 1–15', 'Ch. 1–15'], ['t', 'Tema A2', 'A2 themes'], ['x', 'Pola A2', 'A2 patterns']];
+function hcMateri() {
+  const k = HC.map || (hcLs().every(L => kbLessonDone(L.n) || (hcS().skip || {})[L.n]) ? 't' : 'b'), ls = hcLs(), ts = hcTs(), cur = hcCur(), sk = hcS().skip || {}; const node = (L, no, lab) => { const s = hcChStat(L.n), sp = sk[L.n] && !s.khatam; return `<button class="hc-b${s.khatam ? ' ok' : sp ? ' sk' : ''}${L.n === cur && k === 'b' ? ' on' : ''}" data-a="hcbab" data-v="${L.n}" style="--p:${Math.round((sp ? 1 : s.pct) * 360)}deg" aria-label="${esc(lab + ' ' + L.title.zh + ' ' + Math.round(s.pct * 100) + '%')}"><span><b>${no}</b></span><i class="hz">${esc(L.title.zh.replace(/[？！?!]/g, ''))}</i></button>`; };
+  const kh = ls.filter(L => kbLessonDone(L.n)).length, td = ts.filter(L => hcTDone(L.n)).length, xd = HC_AJX.filter((_, i) => hcXDone(i)).length; let b = '';
+  if (k === 'b') b = `<p class="small muted">${hcL(`${kh} dari 15 bab khatam. Buku 時代華語 1.`, `${kh} of 15 completed. Book: 時代華語 1.`)}${Object.keys(sk).length ? ' ' + hcL('Lingkaran abu-abu: sudah kamu kuasai menurut tes awal.', 'Grey rings: already known, per the placement test.') : ''}</p><div class="hc-map">${ls.map(L => node(L, L.num, hcL('Bab ', 'Chapter ') + L.num)).join('')}</div>`;
+  else if (k === 't') b = `<p class="small muted">${hcL(`${td} dari 24 tema selesai. Isinya 600 kata resmi TOCFL sampai A2 yang tidak ada di buku.`, `${td} of 24 themes done: the 600 official TOCFL words up to A2 that the book leaves out.`)}</p><div class="hc-map">${ts.map(L => node(L, L.T.id, hcL('Tema ', 'Theme ') + L.T.id)).join('')}</div>`;
+  else b = `<p class="small muted">${hcL(`${xd} dari ${HC_AJX.length} pola. Muncul di kelas lanjutan dan tes TOCFL, dan tiap pola juga ada di dalam temanya.`, `${xd} of ${HC_AJX.length} patterns. Common in later classes and TOCFL; each also appears in its theme.`)}</p><div class="hc-us">${HC_AJX.map((A, i) => `<button class="hc-u${hcXDone(i) ? ' ok' : ''}" data-a="hcgo" data-v="x:${i}" data-n="${ls[14].n}"><span class="n">${hcXDone(i) ? ICON('check') : i + 1}</span><span class="grow"><b>${hcMix(hcL(...A.t))}</b></span><i>5′</i></button>`).join('')}</div>`;
+  return `<section class="card glass hc-c hc-materi"><h2>${hcL('Semua materi', 'All material')}</h2><div class="seg hc-seg">${HC_TABS.map(([v, a, e]) => `<button class="${v === k ? 'on' : ''}" data-a="hcm" data-v="${v}">${hcL(a, e)}</button>`).join('')}</div>${b}</section>`;
+}
+function hcMenus() {
+  const P = hcPlan().filter(p => !['bab', 'ujian', 'risk', 'due'].includes(p.k)).slice(0, 5); return `<section class="card glass hc-c"><details class="hc-det top"><summary><h2>${hcL('Kegiatan dan menu lain', 'Other activities and menus')}</h2></summary>${P.map((p, k) => hcPlanRow(p, k + 1)).join('')}${hcSuaraRow()}${u2Groups().map(([g, l]) => [g, l.filter(r => !['hacimi', 'home'].includes(r[0]))]).filter(g => g[1].length).map(([g, l]) => `<h3 class="u2-eyebrow">${esc(t(g || 'Belajar'))}</h3><div class="hc-mn">${l.map(([r, ic, lb]) => `<button data-a="goto" data-v="${r}">${TILE(ic, 'tint ' + (ROUTE_COLOR[r] || 'c0'))}<span>${esc(t(TAB_SHORT[r] || lb))}</span></button>`).join('')}</div>`).join('')}</details></section>`;
+}
+function hcHi() {
+  const h = new Date().getHours(), z = h < 11 ? '早安' : h < 18 ? '午安' : '晚安', nm = S.name ? ' ' + esc(S.name) : '', Z = hcSesi(), g = hcGoal(), D = g ? hcDiff(todayKey(), g.d) : null; const hi = `<span class="hz">${z}</span>${nm}! `;
+  if (!Object.keys(S.cards).length && !hcS().tp) return hi + hcL('Aku Hacimi, gurumu. Kita susun jalan ke A2 dulu, yuk.', 'I’m Hacimi, your teacher. Let’s map the road to A2 first.'); if (D === 0) return hi + hcL('Hari ini tesnya. Tarik napas, kamu sudah berlatih. <span class="hz">加油！</span>', 'It’s test day. Breathe, you’ve trained for this. <span class="hz">加油！</span>'); if (D === 1) return hi + hcL('Besok tesnya. Hari ini cukup ulang ringan, lalu tidur cukup.', 'The test is tomorrow. Light review only, then sleep well.');
+  if (!Z.next) return hi + hcL('Sesi hari ini sudah tuntas. Aku bangga!', 'Today’s session is done. Proud of you!'); if (Z.ok) return hi + hcL(`Tinggal ${Z.n - Z.ok} langkah lagi hari ini.`, `Just ${Z.n - Z.ok} more step(s) today.`); return hi + hcL(`Hari ini ${Z.n} langkah, sekitar ${Z.min} menit. Sudah kususun.`, `${Z.n} steps today, about ${Z.min} minutes. All planned.`);
+}
+Object.assign(ACT, { hcready: () => { hushAll(); HC.v = 'siap'; HC.qa = []; if (ROUTE !== 'hacimi') go('hacimi'); else render(); window.scrollTo(0, 0); }, hccm: () => hcCmStart(), hcsimgo: b => { hushAll(); tfOpen({ sec: b.dataset.v, form: +b.dataset.n, mode: 'exam' }); }, hcout: () => { hushAll(); const L = KL(HC.n); if (HC.ses || !L || L.course === 'x') { HC.ses = 0; HC.v = 'home'; HC.qa = []; render(); window.scrollTo(0, 0); } else { HC.v = 'bab'; HC.qa = []; render(); window.scrollTo(0, 0); } } });
+Object.assign(I18N, { 'Cek mingguan': ['Weekly check', 'Lingguhang pagsusuri'] });
+
+/* ========== V2.5 hacimi-suara — suara guru yang sama di semua HP ==========
+   Klip MP3 pendek yang dirender lebih dulu di luar app (tools/suara/) dan disimpan per paket di suara/*.bin.
+   suara.js = daftar isi: sidik jari teks → paket, letak, panjang, lama. Hanya klip yang lolos pemeriksaan pengenal suara
+   (bunyi dan nadanya terbaca sama dengan pinyin app) yang masuk; teks lain tetap memakai suara perangkat.
+   Pemasangan: membungkus speechSynthesis.speak seperti TTS Server (115), jadi semua menu ikut tanpa diubah.
+   Suara: F = guru dan narator, M = lawan bicara pria. Pengaturan: S.settings.hv (0 = suara HP).            */
+const HV = {
+  st: 0, map: null, packs: [], mem: new Map(), au: null, cur: null, busy: 0, urls: [], hook: null, wait: [],
+  on() { return S.settings.hv !== 0 && !!this.map && this.map.size > 0; },
+  key(t0) { return [...String(t0)].filter(c => /[㐀-鿿A-Za-z0-9]/.test(c)).join(''); },
+  hash(s) { let h = 0x811c9dc5; for (const c of unescape(encodeURIComponent(s))) { h ^= c.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); },
+  load(cb) {
+    if (cb) this.wait.push(cb); if (this.st === 2) return this.flush(); if (this.st === 1) return; this.st = 1; const s = document.createElement('script'); s.src = 'suara.js?v=k170'; s.async = true;
+    s.onload = () => { const X = window.XB_SUARA; if (X && Array.isArray(X.p)) { this.map = new Map(); X.p.forEach(([f, l], i) => { let o = 0; this.packs[i] = f; l.split(' ').forEach(x => { const [h, d, n] = x.split('.'); const b = parseInt(n, 36); this.map.set(h, [i, o, b, parseInt(d, 36) / 10]); o += b; }); }); this.mb = X.mb; } this.st = 2; this.flush(); };
+    s.onerror = () => { this.st = 0; s.remove(); this.wait = []; }; document.head.appendChild(s);
+  },
+  flush() { const w = this.wait; this.wait = []; w.forEach(f => { try { f(); } catch (e) { console.warn(e); } }); },
+  one(k, who) { return k ? this.map.get(this.hash((who === 'M' ? 'M' : 'F') + k)) : null; },
+  /* teks → deretan klip; kalimat panjang boleh disusun dari kalimat-kalimatnya. Tidak lengkap = null */
+  find(text, who) {
+    if (!this.map) return null; const t0 = String(text || '').replace(/[()（）＿]/g, ''); if (/[A-Za-z0-9]/.test(t0) || !/[㐀-鿿]/.test(t0)) return null; const a = this.one(this.key(t0), who); if (a) return [a];
+    const p = (t0.match(/[^。！？!?\n]+[。！？!?\n]*/g) || []).flatMap(x => x.split(/\s+/)).filter(x => this.key(x)); if (p.length < 2 || p.length > 24) return null; const r = p.map(x => this.one(this.key(x), who)); return r.every(Boolean) ? r : null;
+  },
+  dur(text, rate) { const r = this.on() && this.find(text, 'F'); return r ? r.reduce((x, c) => x + c[3], 0) * 1000 / this.pr(rate) + (r.length - 1) * 260 : 0; },
+  pr(rate) { const r = (+rate || 0.85) / 0.86; return Math.abs(r - 1) < 0.08 ? 1 : clamp(r, 0.6, 1.3); },
+  async pack(i) { if (this.mem.has(i)) return this.mem.get(i); const q = fetch('suara/' + this.packs[i] + '.bin').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); }); this.mem.set(i, q); try { const b = await q; if (this.mem.size > 14) this.mem.delete(this.mem.keys().next().value); return b; } catch (e) { this.mem.delete(i); throw e; } },
+  el() { if (!this.au) { this.au = new Audio(); this.au.preload = 'auto'; try { this.au.preservesPitch = this.au.webkitPreservesPitch = this.au.mozPreservesPitch = true; } catch (e) {} } return this.au; },
+  /* iPhone: elemen audio harus pernah diputar di dalam sentuhan */
+  unlock() { if (this.ul || !this.on()) return; this.ul = 1; try { const a = this.el(); a.muted = true; a.src = xtsWav(); const p = a.play(); const off = () => { if (!this.busy) a.pause(); a.muted = false; }; if (p && p.then) p.then(off, () => { a.muted = false; this.ul = 0; }); else off(); } catch (e) { this.ul = 0; } },
+  halt() { this.cur = null; this.busy = 0; this.hook = null; if (this.au) { this.au.onended = this.au.onerror = null; try { this.au.pause(); } catch (e) {} } },
+  playing() { return !!this.busy; },
+  async play(u, r) {
+    this.busy = 1; const ab = await Promise.race([Promise.all(r.map(c => this.pack(c[0]))), new Promise((_, no) => setTimeout(() => no(new Error('lambat')), 3500))]); if (this.cur !== u) return; const a = this.el(), pr = this.pr(u.rate); const src = r.map((c, i) => URL.createObjectURL(new Blob([new Uint8Array(ab[i], c[1], c[2])], { type: 'audio/mpeg' })));
+    this.urls.push(...src); while (this.urls.length > 40) URL.revokeObjectURL(this.urls.shift()); const hk = this.hook; this.hook = null; a.muted = false;
+    for (let i = 0; i < src.length; i++) { if (this.cur !== u) return; await new Promise((ok, no) => { a.onended = ok; a.onerror = () => no(new Error('audio')); a.src = src[i]; a.defaultPlaybackRate = a.playbackRate = pr; const p = a.play(); if (p && p.catch) p.catch(no); if (!i) { try { u.onstart && u.onstart({ type: 'start', utterance: u }); } catch (e) {} if (hk) hk(r.reduce((x, c) => x + c[3], 0) * 1000 / pr + (r.length - 1) * 260); } }); if (i < src.length - 1) await new Promise(z => setTimeout(z, 260)); }
+    if (this.cur === u) this.busy = 0;
+  },
+  /* siapkan paket untuk pelajaran yang akan dibuka, supaya tidak ada jeda */
+  warm(ts) { if (!this.on()) return; const s = new Set(); ts.forEach(x => { const r = x && this.find(x, 'F'); if (r) r.forEach(c => s.add(c[0])); }); [...s].slice(0, 10).reduce((p, i) => p.then(() => this.pack(i).catch(() => {})), Promise.resolve()); }
+};
+(function () {
+  const ss = window.speechSynthesis; if (!ss || ss._hvWrap) return; const sp0 = ss.speak.bind(ss), cc0 = ss.cancel.bind(ss); let own = Object.getOwnPropertyDescriptor(ss, 'speaking'); if (!own) { const P = Object.getPrototypeOf(ss); own = P && Object.getOwnPropertyDescriptor(P, 'speaking'); }
+  ss.speak = function (u) {
+    if (u && u.volume === 0) HV.unlock(); const zh = u && (!u.lang || /^(zh|cmn)/i.test(u.lang)); if (!u || !u.text || u.volume === 0 || !zh || !HV.on() || (XTS.active() && XTS.st === 'ok')) { HV.hook = null; return sp0(u); }
+    const r = HV.find(u.text, u._hv); if (!r) { const h = HV.hook; HV.hook = null; if (h) h(0); return sp0(u); } const hk = HV.hook; HV.halt(); HV.hook = hk; try { cc0(); } catch (e) {} HV.cur = u;
+    HV.play(u, r).then(() => { if (HV.cur !== u) return; HV.cur = null; try { u.onend && u.onend({ type: 'end', utterance: u }); } catch (e) {} }, () => { if (HV.cur !== u) return; HV.cur = null; HV.busy = 0; if (hk && HV.hook) { HV.hook = null; hk(0); } sp0(u); });
+  };
+  ss.cancel = function () { HV.halt(); return cc0(); };
+  try { Object.defineProperty(ss, 'speaking', { configurable: true, get: () => HV.playing() || !!(own && (own.get ? own.get.call(ss) : own.value)) }); } catch (e) {} ss._hvWrap = 1;
+})();
+const hvStopBase = TTS.stop;
+TTS.stop = function () { HV.halt(); return hvStopBase.apply(this, arguments); };
+document.addEventListener('click', () => HV.unlock(), true);
+/* satu kalimat dengan suara tertentu: F guru, M lawan bicara */
+function hcSayAs(zh, who, onend) { if (HC.h3) { const q = hcSeq(zh); if (who === 'F' && q.length) HC.h3.talk((HV.dur(zh, S.settings.tfRate || 0.88) || q.length * 265) + 100, q); } tfPlay([{ who, zh, gap: 60 }], onend); }
+
+/* ---------- pilih suara ---------- */
+const HV_CONTOH = '好，我們明天坐捷運去吧！';
+const hcVocRows = () => { const on = S.settings.hv !== 0, dv = TTS.voice ? TTS.voice.name.replace(/\s*\(.*$/, '') : hcL('belum ada suara Mandarin', 'no Mandarin voice yet'); return `<div class="hc-voc">${[[1, hcL('Suara Hacimi', 'Hacimi’s voice'), hcL('Suara AI, sama di semua HP, ada suara pria untuk percakapan. Aksennya standar, bukan logat Taiwan.', 'AI voice, same on every phone, with a male partner for dialogues. Standard accent, not Taiwanese.')], [0, hcL('Suara HP-mu', 'Your phone’s voice'), dv]].map(([v, a, b]) => `<div class="${(v === 1) === on ? 'on' : ''}"><button class="hc-spk" data-a="hvtry" data-v="${v}" aria-label="${esc(hcL('Dengar contoh', 'Play a sample'))}">${ICON('speaker')}</button><div class="grow"><b>${esc(a)}</b><small>${esc(b)}</small></div><button class="btn ${(v === 1) === on ? 'pri' : 'sec'} small" data-a="hvset" data-v="${v}">${(v === 1) === on ? hcL('Dipakai', 'In use') : hcL('Pakai', 'Use')}</button></div>`).join('')}</div>`; };
+function hcSuaraCard() { if (!HV.map || !HV.map.size || S.settings.hvPick || !Object.keys(S.cards).length) return ''; return `<section class="card glass hc-c"><h2>${hcL('Pilih suara gurumu', 'Choose your teacher’s voice')}</h2><p>${hcL('Dengarkan dua-duanya, lalu pakai yang paling enak di telingamu.', 'Listen to both and use the one you like.')}</p>${hcVocRows()}<button class="btn ghost small" data-a="hvok">${hcL('Selesai memilih', 'Done')}</button></section>`; }
+const hcSuaraRow = () => (HV.map && HV.map.size ? `<h3 class="u2-eyebrow">${hcL('Suara guru', 'Teacher’s voice')}</h3>${hcVocRows()}<div class="hc-acts"><button class="btn sec small" data-a="hvall">${ICON('download')} ${HV.dl ? esc(HV.dl) : hcL('Unduh semua suara untuk dipakai tanpa internet', 'Download all audio for offline use') + ` (±${HV.mb} MB)`}</button></div>` : '');
+Object.assign(ACT, {
+  hvtry: b => { const v = +b.dataset.v, was = S.settings.hv; hushAll(); S.settings.hv = v; HV.unlock(); TTS.speak(HV_CONTOH); setTimeout(() => { S.settings.hv = was; }, 400); }, hvset: b => { S.settings.hv = +b.dataset.v; S.settings.hvPick = 1; save(true); hushAll(); render(); TTS.speak(HV_CONTOH); }, hvok: () => { S.settings.hvPick = 1; save(true); render(); },
+  hvall: async () => { if (HV.dl) return; let n = 0; const up = () => { HV.dl = hcL('Mengunduh ', 'Downloading ') + n + '/' + HV.packs.length; document.querySelectorAll('[data-a=hvall]').forEach(e => { e.textContent = HV.dl; }); }; up(); for (let i = 0; i < HV.packs.length; i++) { try { const r = await fetch('suara/' + HV.packs[i] + '.bin'); if (!r.ok) throw 0; await r.arrayBuffer(); n++; up(); } catch (e) { HV.dl = ''; toast(hcL('Unduhan terputus. Yang sudah masuk tetap tersimpan, coba lagi nanti.', 'Interrupted. What’s downloaded is kept; try again later.'), 3200); return render(); } } HV.dl = hcL('Semua suara tersimpan', 'All audio saved'); render(); }
+});
+setTimeout(() => { if (S.settings.hv !== 0 || !S.settings.hvPick) HV.load(() => { if (ROUTE === 'hacimi' && HC.v === 'home') hcPaint(); }); }, 1800);
 
 /* Cadangan boot — SELALU file terakhir (999-) supaya semua modul sudah terdefinisi sebelum boot().
    Normalnya peak.js (dimuat sesudah app.js) yang memanggil boot(); index.html menyetel XB_DEFER_BOOT.

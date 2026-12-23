@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.dirname(fileURLToPath(import.meta.url));
 const mode = process.argv[2] || 'build';
 const MARK = 'k170';
-const DEPLOY = ['index.html', 'app.js', 'app.css', 'peak.js', 'peak.css', 'plus.js', 'plus.css', 'kompak.css', 'pasang-iphone.html', 'guru.html', 'guru.js', 'guru.css', 'guru.webmanifest', 'qr.js', 'data.js', 'sd.js', 'ctx.js', 'tocfl.js', 'hw.js', 'mdict.js', 'paket.js', 'paket.css', 'hacimi3d.js', 'hacimi.css', 'sw.js',
+const DEPLOY = ['index.html', 'app.js', 'app.css', 'peak.js', 'peak.css', 'plus.js', 'plus.css', 'kompak.css', 'pasang-iphone.html', 'guru.html', 'guru.js', 'guru.css', 'guru.webmanifest', 'qr.js', 'data.js', 'sd.js', 'ctx.js', 'tocfl.js', 'hw.js', 'mdict.js', 'paket.js', 'paket.css', 'hacimi3d.js', 'hacimi.css', 'suara.js', 'LICENSES-suara.txt', 'sw.js',
   'manifest.webmanifest', 'netlify.toml', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'LICENSES-kamus.txt'];
 const TEXT_STAMP = ['index.html', 'sw.js', 'app.js', 'peak.js', 'plus.js', 'guru.html', 'guru.js', 'pasang-iphone.html'];          // file yang memuat penanda versi
 
@@ -40,7 +40,7 @@ function iosSafe(files) {
   const bad = files.filter(f => /\(\?<[=!]/.test(fs.readFileSync(path.join(root, f), 'utf8')));
   if (bad.length) throw new Error('Regex lookbehind (?<= / (?<!) tidak didukung iPhone lama — ganti di: ' + bad.join(', '));
 }
-const SHIP_JS = ['app.js', 'peak.js', 'plus.js', 'guru.js', 'sw.js', 'qr.js', 'data.js', 'sd.js', 'ctx.js', 'tocfl.js', 'hw.js', 'mdict.js', 'paket.js', 'hacimi3d.js'];
+const SHIP_JS = ['app.js', 'peak.js', 'plus.js', 'guru.js', 'sw.js', 'qr.js', 'data.js', 'sd.js', 'ctx.js', 'tocfl.js', 'hw.js', 'mdict.js', 'paket.js', 'hacimi3d.js', 'suara.js'];
 
 /* Paket Harian: gabungkan src/paket/*.json (file berawalan _ dilewati) + daftar audio neural pra-render */
 function assemblePaket() {
@@ -94,6 +94,8 @@ if (mode === 'rilis') {
   }
   const ad = path.join(root, 'audio', 'pk');                                   // suara neural pra-render (opsional)
   if (fs.existsSync(ad)) { const od = path.join(dest, 'audio', 'pk'); fs.mkdirSync(od, { recursive: true }); for (const f of fs.readdirSync(ad)) if (f.endsWith('.mp3')) fs.copyFileSync(path.join(ad, f), path.join(od, f)); }
+  const sd = path.join(root, 'suara');                                          // paket suara Hacimi
+  if (fs.existsSync(sd)) { const od = path.join(dest, 'suara'); fs.mkdirSync(od, { recursive: true }); for (const f of fs.readdirSync(sd)) if (f.endsWith('.bin')) fs.copyFileSync(path.join(sd, f), path.join(od, f)); }
   if (hits < 10) throw new Error(`penanda ${MARK} hanya ditemukan ${hits}× — periksa index.html, sw.js, app.js`);
   syntax([path.relative(root, path.join(dest, 'app.js')), path.relative(root, path.join(dest, 'sw.js'))]);
   const size = DEPLOY.reduce((a, f) => a + fs.statSync(path.join(dest, f)).size, 0);

@@ -87,7 +87,7 @@ function tfPlay(seq, onDone, onStep) {
     const u = new SpeechSynthesisUtterance(String(s.zh).replace(/[()（）＿]/g, '').replace(/\n/g, '，'));
     const v = V[s.who] || V.nar; u.lang = v ? v.lang : 'zh-TW'; try { if (v) u.voice = v; } catch (e) {}
     u.rate = s.who === 'N' ? 0.92 : (S.settings.tfRate || 0.88);
-    u.pitch = V.sameMF ? (s.who === 'M' ? 0.72 : s.who === 'F' ? 1.22 : 1) : 1;
+    u.pitch = V.sameMF ? (s.who === 'M' ? 0.72 : s.who === 'F' ? 1.22 : 1) : 1; u._hv = s.who;
     let done = false; const fin = () => { if (done) return; done = true; clearTimeout(dog); if (run === TFA.run) setTimeout(next, s.gap || 420); };
     u.onend = fin; u.onerror = fin; TFA.u = u;
     const dog = setTimeout(fin, 2500 + String(s.zh).length * 420);

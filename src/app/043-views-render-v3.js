@@ -659,7 +659,7 @@ const ACT = {
   tgl: b => { const k = b.dataset.v; const s = S.settings; if (k.startsWith('lang-')) { const l = k.slice(5); if (l === s.primary) return toast(t('Bahasa arti utama selalu tampil')); s.langsSet = true; s.langs[l] = !s.langs[l]; } else s[k] = !s[k]; save(); render(); },
   set: b => {
     const k = b.dataset.k; let v = b.dataset.v;
-    if (k === 'targetDays') { S.targetDays = +v; S.start = todayKey(); const d = dayRec(); replanDay(); toast(t('🎯 Target {v} hari · {n} kata baru hari ini', { v, n: d.plan.new })); }
+    if (k === 'targetDays') { S.targetDays = +v; S.start = todayKey(); if (S.hc && S.hc.goal) { S.hc.goal.d = targetDate(); delete S.hc.wk; delete S.hc.td; } const d = dayRec(); replanDay(); toast(t('🎯 Target {v} hari · {n} kata baru hari ini', { v, n: d.plan.new })); }
     else { if (k === 'rate') v = +v; S.settings[k] = v; if (k === 'primary') { S.settings.langs[v] = true; S.settings.primarySet = v !== S.settings.ui; } if (k === 'ui' && !S.settings.primarySet) { S.settings.primary = v; S.settings.langs[v] = true; } if (k === 'theme' || k === 'perf' || k === 'ui') applyTheme(); if (k === 'rate') TTS.speak('你好', v); }
     save(); render();
   },

@@ -948,3 +948,16 @@ Tambahkan `content-manifest.json` yang mencatat sumber dan lisensi tiap paket; b
 - **Salah pertama = petunjuk.** `hcPick` memberi petunjuk dan satu kesempatan lagi; penguasaan tetap dihitung dari jawaban pertama.
 - **Dasar pilihan ini.** Contoh dulu baru aturan (Cerezo dkk. 2016), satu langkah per layar dengan umpan balik (Kestin dkk. 2025), urutan salah yang khas penutur Indonesia (Mustika 2011), 了 dimulai dari akhir kalimat.
 - **Syarat perubahan.** Setiap naskah, contoh, dan aturan `HC_ERR` harus lolos uji "Hacimi" di `tes.js`: 0 kalimat benar dituduh salah.
+
+---
+
+## Lampiran — V2.5 Hacimi sebagai otak utama (`src/app/125`–`134`, `suara.js`, `suara/`)
+
+- **Tema A2** (`125`–`130`). 24 tema berisi 600 kata resmi TOCFL sampai A2 (`W` 0–1225) yang tidak ada di buku maupun pelengkap. Tiap tema = pelajaran maya `KLM[8001…8024]`: dengar → kata → pola lanjutan → simak → bacaan → cek. `129` = cerita bentuk untuk huruf barunya. Satu kata hanya boleh muncul di satu tema.
+- **Peta** (`131`). `S.hc.goal` = tanggal tes, menit per hari, hari per minggu. `hcQueue()` = semua bagian yang belum selesai (bab dan tema berselang-seling sesudah Bab 3), `hcPeta()` menghitung mundur dan mengaku bila waktunya tidak cukup, `hcWeek()` membekukan sasaran sejak Senin, `hcToday()`/`hcSesi()` menyusun sesi harian. Perkiraan menit disesuaikan dengan kecepatan nyata (`S.hc.cal`).
+- **Tes awal.** Pencarian biner 18 tingkat, 13–26 soal, tombol "Belum tahu". Bab yang dilewati (`S.hc.skip`) tetap muncul di ulangan dan bisa dibuka.
+- **Catatan murid** (`132`). `recAnswer` dibungkus supaya semua menu ikut mengisi keterampilan (`S.hc.sk`). Pasangan yang tertukar (`S.hc.cf`) dibedakan sebabnya: nada, bunyi, bentuk, atau arti. `hcDiag()` hanya menyebut pola yang cukup buktinya dan selalu menampilkan buktinya. `hcTune()` menyelipkan paling banyak dua soal titik lemah ke pelajaran biasa; `hcFkUnit()` membuat latihan khusus lima menit. App TIDAK menyimpulkan "tipe visual/auditori" karena tidak punya dasar bukti yang kuat.
+- **Kesiapan** (`133`). Perkiraan 0–80 per bagian = model penguasaan bahan + cek mingguan + hasil simulasi (paling dipercaya, bobotnya turun dengan umur dan form yang diulang). Selalu ditulis sebagai rentang dan perkiraan. Soal cek mingguan diambil acak dari seluruh bahan A2, bukan dari soal simulasi.
+- **Suara Hacimi** (`134`). Klip MP3 pra-render di `suara/*.bin`, daftar isi di `suara.js`. Hanya klip yang lolos pengenal suara (bunyi dan nada sama dengan pinyin app) yang masuk; selebihnya memakai suara perangkat. Cara membuat ulang: `tools/suara/README.md`. Lisensi: `LICENSES-suara.txt`.
+- **Pinyin otomatis.** `hcPyOf` memakai bacaan bentuk katanya sendiri (窗戶 bukan bacaan 窗子).
+- **Syarat perubahan.** Kata resmi A2 wajib tetap terajarkan semua, 0 kalimat tema dituduh salah, dan perkiraan kesiapan tidak boleh berstatus siap tanpa bukti (diuji di `tes.js`).
