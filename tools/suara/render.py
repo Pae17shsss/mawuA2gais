@@ -9,6 +9,8 @@ else: melo.init(1)
 P='buka/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09/'
 A1=sherpa_onnx.OfflineRecognizer.from_sense_voice(model=P+'model.int8.onnx',tokens=P+'tokens.txt',num_threads=1,language='zh',use_itn=False)
 Q='buka/sherpa-onnx-paraformer-zh-2024-03-09/'
+ADA_PAR=os.path.exists(Q)   # Paraformer (950 MB) opsional: tanpa itu hanya SenseVoice yang memeriksa
+FF=os.environ.get('FFMPEG','ffmpeg')   # ffmpeg dari PATH, atau jalur lain lewat FFMPEG (mis. dari paket imageio-ffmpeg)
 A2=None
 def par():
     global A2
@@ -60,7 +62,7 @@ for x in L:
             else: a=melo.say(x['t'],x['py'],sp,ns,nw,end); sr=44100
         except Exception as e: best=(9,None,0,str(e)[:60]); break
         a=fin(a,sr); g=run(A1,a,sr); e=cmpr(x['t'],x['py'],g)
-        if e>0: 
+        if e>0 and ADA_PAR:
             g2=run(par(),a,sr); e2=cmpr(x['t'],x['py'],g2)
             if e2<e: e,g=e2,g2
         if best is None or e<best[0]: best=(e,a,sr,g)
@@ -68,5 +70,5 @@ for x in L:
     e,a,sr,g=best; rec={'id':id,'k':x['k'],'v':x['v'],'e':round(e,2),'n':x['n'],'g':g if e else ''}
     if a is not None:
         rec['d']=round(len(a)/sr,2); dur+=rec['d']; pc=(np.clip(a,-1,1)*32767).astype('<i2').tobytes()
-        subprocess.run(['ffmpeg','-loglevel','error','-y','-f','s16le','-ar',str(sr),'-ac','1','-i','-','-ar','24000','-c:a','libmp3lame','-b:a','32k','-reservoir','0','-write_xing','0','-id3v2_version','0','-f','mp3',f'klip/{id}.mp3'],input=pc,check=True)
+        subprocess.run([FF,'-loglevel','error','-y','-f','s16le','-ar',str(sr),'-ac','1','-i','-','-ar','24000','-c:a','libmp3lame','-b:a','32k','-reservoir','0','-write_xing','0','-id3v2_version','0','-f','mp3',f'klip/{id}.mp3'],input=pc,check=True)
     out.write(json.dumps(rec,ensure_ascii=False)+'\n'); out.flush()

@@ -338,6 +338,100 @@
     const L = hcLs()[0].dialog[0]; ya(hcTs().flatMap(x => x.vocab).filter(v => HV.find(v.ex.zh, 'F')).length > 400, 'contoh tema bersuara'); ya(L, 'dialog');
   });
 
+  /* ---------- V2.6 Mocktest Terverifikasi ---------- */
+  // pulihkan hanya bagian S yang berubah (log, hasil, kartu, statistik), supaya uji tidak meninggalkan jejak
+  const mqSnap = () => { const b = {}; Object.keys(S).forEach(k => { b[k] = JSON.stringify(S[k]); }); return () => { Object.keys(S).forEach(k => { if (!(k in b)) delete S[k]; else if (JSON.stringify(S[k]) !== b[k]) S[k] = JSON.parse(b[k]); }); }; };
+  const mqSiap = () => new Promise(ok => { mqLoad(ok); setTimeout(ok, 8000); });
+  /* jalankan satu tahap tanpa audio: tandai semua soal tahap ini tampil + dijawab, lalu kumpulkan */
+  const mqJawabTahap = benar => { TF.phase = 'q'; TF.qs.forEach(q => { if (!q.seen) { q.seen = 1; q.user = benar(q) ? q.a : (q.a + 1) % q.opts.length; q.ms = 4000; } }); TF.i = TF.qs.length - 1; tfSubmit(false); clearTimeout(TF && TF.pt); };
+  const mqTutup = () => { if (TF) { TF.xp = 0; clearTimeout(TF.pt); } tfClose(); };
+  await T('Mocktest: bank dan mesin adaptif termuat, tiap modul 10 / 8 / 7 soal', async () => {
+    await mqSiap(); ya(window.TF_MOCK && window.XBA, 'mocktest.js / adaptif.js tidak termuat'); ya(TFD && TF_ICONS, 'tocfl.js');
+    ['L', 'R'].forEach(sec => eq(JSON.stringify(TF_MOCK.sesi[sec].tahap), '[10,8,7]', 'tahap ' + sec));
+    Object.keys(TF_MOCK.modul).forEach(k => eq(XBA.susun(TF_MOCK, k, 0).length, [10, 8, 7][+k[1] - 1], 'jumlah soal ' + k));
+    ['L2A1', 'L2A2', 'L2B1', 'L3A1', 'L3A2', 'L3B1', 'R2A1', 'R2A2', 'R2B1', 'R3A1', 'R3A2', 'R3B1'].forEach(k => ya(TF_MOCK.modul[k], 'modul ' + k));
+    eq(Object.keys(MQ_ID).length, 110, 'jumlah soal di indeks');
+  });
+  await T('Mocktest: semua gambar memakai ikon yang ada di TF_ICONS, label ≤ 9 karakter', () => {
+    const miss = []; const cek = (p, at) => { (p.i || []).forEach(x => { if (!TF_ICONS[x]) miss.push(at + ':' + x); }); if (!(p.i || []).length) miss.push(at + ': tanpa ikon'); if (p.b && [...String(p.b)].length > 9) miss.push(at + ': label ' + p.b); };
+    Object.values(TF_MOCK.modul).flat().forEach(it => { if (it.pic) cek(it.pic, it.id); if (it.type === 'Lpic' || it.type === 'Rpic') it.opts.forEach((o, j) => cek(o, it.id + '#' + j)); });
+    eq(miss.join(', '), '', 'ikon hilang');
+    const q = MQ_ID['L1-5'] || Object.values(MQ_ID).find(x => x.q.type === 'Lpic'); ya(tfPic(q.q.opts[0]).includes('<svg') || tfPic(q.q.opts[0]).includes('tf-pic'), 'gambar tidak tergambar');
+  });
+  await T('Mocktest: rute adaptif mengikuti jawaban, level dan keyakinan masuk akal', () => {
+    const tahap1 = XBA.susun(TF_MOCK, 'L1', 0), A = ok => tahap1.map(q => ({ b: q.b, n: q.opts.length, ok: ok(q), jb: q.jb }));
+    eq(XBA.rute(A(() => true)), 'B1', 'semua benar'); eq(XBA.rute(A(() => false)), 'A1', 'semua salah'); eq(XBA.rute(A(q => q.lv === 'A1')), 'A1', 'hanya soal A1 yang benar');
+    eq(XBA.rute([]), 'A2', 'tanpa jawaban mulai dari tengah');
+    const L = XBA.level(A(() => false)); eq(L.k, 0, 'semua salah = belum A1'); ya(L.p.length === 4 && Math.abs(L.p.reduce((a, b) => a + b, 0) - 1) < 1e-6, 'peluang berjumlah 1');
+    const L2 = XBA.level(A(() => true)); ya(L2.k >= 2, 'semua benar ≥ A2: ' + L2.k); ya(!L2.pasti ? L2.antara.length === 2 : true, 'tidak pasti → dua level');
+  });
+  await T('Mocktest: tes lengkap 25 + 25 soal, rute naik untuk yang benar semua, hasil di klState().mt (bukan tfState)', async () => {
+    const balik = mqSnap(), tf0 = JSON.stringify(tfState()); try {
+      mqS().jalan = null; const h0 = mqS().hasil.length, n0 = mqS().log.length;
+      mqOpen({ sec: 'full', twice: 0 }); await sl(30); ya(TF && TF.mt && TF.phase === 'cover', 'sampul'); eq(TF.qs.length, 10, 'tahap 1');
+      ya($('#tf.mq') && $('#tfbody').innerText.includes(mqSub()), 'subjudul wajib di sampul');
+      mqJawabTahap(() => true); eq(TF.phase, 'stage', 'layar antar-tahap'); eq(TF.qs.length, 18, 'tahap 2'); eq(TF.mt.ses.L.tahap[1], 'L2B1', 'rute tahap 2');
+      ya(mqS().jalan && mqS().jalan.sec === 'L', 'posisi tersimpan setelah tahap');
+      mqJawabTahap(() => true); eq(TF.qs.length, 25, 'tahap 3'); eq(TF.mt.ses.L.tahap[2], 'L3B1', 'rute tahap 3');
+      mqJawabTahap(() => true); eq(TF.phase, 'break', 'istirahat sebelum Reading'); eq(TF.results.length, 1);
+      tfToReading(); eq(TF.sec, 'R'); eq(TF.qs.length, 10, 'reading tahap 1');
+      for (let k = 0; k < 3; k++) mqJawabTahap(() => true);
+      eq(TF.phase, 'result', 'hasil'); eq(TF.results.length, 2); TF.results.forEach(x => { eq(x.qs.length, 25, 'soal ' + x.sec); eq(x.res.rute.length, 3, 'rute ' + x.sec); eq(x.res.c, 25, 'benar ' + x.sec); ya(x.res.k >= 2, 'level ' + x.sec + ' ' + x.res.k); });
+      const H = mqS().hasil; eq(H.length, h0 + 1, 'hasil tersimpan'); ya(H[H.length - 1].L && H[H.length - 1].R, 'dua sesi'); eq(mqS().log.length, Math.min(600, n0 + 50), 'log 50 jawaban'); eq(mqS().jalan, null, 'tes selesai = tidak ada posisi');
+      eq(JSON.stringify(tfState()), tf0, 'tfState tidak boleh berubah (Hacimi membaca skor simulasi dari sana)');
+      const body = $('#tfbody').innerText; ya(/Listening/.test(body) && /Reading/.test(body), 'kartu hasil'); ya(!/resmi TOCFL|S[1-9]\b|lulus TOCFL/i.test(body.replace(/bukan (hasil|skor|soal) (atau nilai )?(TOCFL )?resmi|not (an )?official/gi, '')), 'tidak boleh mengaku resmi');
+      ya($('#tfbody .mq-jeb'), 'tabel jebakan'); $('#tfbody [data-t="review"]').click(); ya($('#tfbody .tf-rev'), 'pembahasan'); ya($('#tfbody').innerText.includes(t('Jawaban')), 'isi pembahasan');
+    } finally { mqTutup(); balik(); }
+  });
+  await T('Mocktest: yang salah semua dibawa ke modul A1 dan hasilnya belum A1 / A1', async () => {
+    const balik = mqSnap(); try {
+      mqS().jalan = null; mqOpen({ sec: 'L', twice: 0 }); await sl(30);
+      for (let k = 0; k < 3; k++) mqJawabTahap(() => false);
+      eq(TF.phase, 'result'); const r = TF.results[0].res; eq(r.rute.join(','), 'L1,L2A1,L3A1', 'rute'); ya(r.k <= 1, 'level ' + r.k); eq(TF.results.length, 1, 'hanya Listening');
+    } finally { mqTutup(); balik(); }
+  });
+  await T('Mocktest: ditutup di tengah Reading → dilanjutkan di soal yang sama, urutan pilihan dan sisa waktu sama', async () => {
+    const balik = mqSnap(); try {
+      mqS().jalan = null; mqOpen({ sec: 'R', twice: 0 }); await sl(30); TF.phase = 'q'; TF.deadline = Date.now() + 20 * 60000; TF.t0 = Date.now() - 10 * 60000;
+      for (let i = 0; i < 6; i++) { tfShow(i); tfPick((TF.qs[i].a + (i % 2)) % TF.qs[i].opts.length); } tfShow(6);
+      tfShow(2); eq(TF.i, 6, 'reading tidak boleh mundur');
+      const lama = TF.qs.slice(0, 7).map(q => [q.id, JSON.stringify(q.opts), q.user, q.a].join('|'));
+      mqTutup(); const j = mqS().jalan; ya(j, 'posisi tersimpan saat ditutup'); eq(j.i, 6); eq(j.sec, 'R'); ya(j.sisa > 19 * 60000 && j.sisa <= 20 * 60000, 'sisa waktu ' + j.sisa);
+      const kopi = JSON.parse(JSON.stringify(j)); mqOpen(kopi.cfg, kopi); await sl(30);
+      eq(TF.i, 6, 'lanjut di soal 7'); eq(TF.phase, 'cover'); eq(JSON.stringify(TF.qs.slice(0, 7).map(q => [q.id, JSON.stringify(q.opts), q.user, q.a].join('|'))), JSON.stringify(lama), 'soal, pilihan, dan jawaban sama');
+      ya($('#tfbody').innerText.includes('7 / 25'), 'sampul menyebut posisi'); eq(TF.mt.sisa, j.sisa, 'sisa waktu dibawa');
+    } finally { mqTutup(); balik(); }
+  });
+  await T('Mocktest: latihan satu per satu, pembahasan langsung, kata salah masuk FSRS, level tidak berubah', async () => {
+    const balik = mqSnap(); try {
+      const h0 = mqS().hasil.length, n0 = mqS().log.length, c0 = Object.keys(S.cards).length;
+      mqLatih('R'); await sl(30); ya(TF && TF.mt.latih, 'latihan terbuka'); eq(TF.qs.length, 1);
+      const q = TF.qs[0]; tfPick((q.a + 1) % q.opts.length); ya(q.done, 'langsung dinilai'); ya($('#tffb .tf-exp.bad'), 'pembahasan tampil');
+      const e = mqS().log[mqS().log.length - 1]; eq(e[0], q.id); eq(e[2], 0); eq(e[6], 'l', 'tercatat sebagai latihan'); eq(mqS().log.length, Math.min(600, n0 + 1));
+      ya(Object.keys(S.cards).length >= c0, 'kartu'); eq(mqS().hasil.length, h0, 'latihan tidak mengubah level');
+      tfSubmit(false); eq(TF.qs.length, 2, 'soal berikutnya'); ya(TF.qs[1].id !== q.id, 'tidak mengulang soal yang sama');
+      for (let k = 0; k < 12; k++) { const x = TF.qs[TF.qs.length - 1]; tfPick(x.a); tfSubmit(false); } eq(new Set(TF.qs.map(x => x.id)).size, TF.qs.length, '14 soal latihan tanpa ulangan');
+    } finally { mqTutup(); balik(); }
+  });
+  await T('Mocktest: semua kalimat menyimak punya klip suara Hacimi (pria dan wanita)', async () => {
+    await new Promise(ok => { HV.load(ok); setTimeout(ok, 6000); }); if (!HV.map || !HV.map.size) return;
+    const miss = [], cek = (zh, who) => { if (!HV.find(zh, who)) miss.push(who + ':' + zh); };
+    Object.keys(TF_MOCK.modul).filter(k => k[0] === 'L').forEach(k => XBA.susun(TF_MOCK, k, 0).forEach(q => {
+      if (q.type === 'L1') q.opts.forEach(o => { cek(o.zh, 'F'); cek(o.zh, 'M'); });   // pilihan diacak, jadi tiap pilihan bisa dibaca pria atau wanita else { q.dlg.forEach(l => cek(l.zh, l.sp === 'M' ? 'M' : 'F')); cek('問：' + q.q.zh, 'N'); }
+    }));
+    for (let n = 1; n <= 25; n++) cek('第' + numZh(n) + '題。', 'N');
+    eq(miss.slice(0, 5).join(' / '), '', miss.length + ' kalimat tanpa klip');
+    mqBaru({ sec: 'L', twice: 0 }); try { ya(HV.all(), 'suara Hacimi harus dipaksa menyala selama mocktest'); } finally { TF = null; }
+  });
+  await T('Mocktest: hub, kartu masuk di Kelas dan Simulasi TOCFL tampil dengan subjudul wajib', async () => {
+    const v0 = VK.view; try {
+      ya(tfBanner().includes('data-a="mqopen"') && tfBanner().includes(mqSub()), 'kartu masuk di peta Kelas'); ya(U2_KL.mqopen, 'ikon ubin');
+      ya(vTocfl().includes('data-a="mqopen"'), 'tautan di Simulasi TOCFL');
+      go('kelas'); for (let k = 0; k < 25 && ROUTE !== 'kelas'; k++) await sl(80); ACT.mqopen(); await sl(60);
+      const m = $('#main'); ya(m.innerText.includes('Mocktest Terverifikasi') && m.innerText.includes(mqSub()), 'hub'); ya(m.querySelector('[data-a="mqgo"]') && m.querySelectorAll('[data-a="mqlatih"]').length === 2, 'tombol mode');
+    } finally { VK.view = v0; render(); }
+  });
+
   /* ---------- semua halaman ---------- */
   // Dari baris perintah (uji.mjs → ?cli=1) browser tanpa jendela tidak menggambar frame,
   // jadi transisi antar halaman tidak pernah selesai di sana: dimatikan khusus untuk jalur itu.

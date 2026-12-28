@@ -9,7 +9,9 @@
     "rilis": "node build.mjs rilis",
     "uji": "node uji.mjs",
     "paket": "node tools/paket-cek.mjs",
-    "suara": "node tools/tts-render.mjs && node build.mjs build"
+    "suara": "node tools/tts-render.mjs && node build.mjs build",
+    "mock": "node tools/mocktest-cek.mjs --penuh",
+    "mock-sim": "node tools/mocktest-sim.mjs"
   },
   "devDependencies": {
     "jsqr": "^1.4.0",

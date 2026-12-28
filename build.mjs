@@ -13,11 +13,12 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { cekMock } from './tools/mocktest-cek.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const mode = process.argv[2] || 'build';
 const MARK = 'k170';
-const DEPLOY = ['index.html', 'app.js', 'app.css', 'peak.js', 'peak.css', 'plus.js', 'plus.css', 'kompak.css', 'pasang-iphone.html', 'guru.html', 'guru.js', 'guru.css', 'guru.webmanifest', 'qr.js', 'data.js', 'sd.js', 'ctx.js', 'tocfl.js', 'hw.js', 'mdict.js', 'paket.js', 'paket.css', 'hacimi3d.js', 'hacimi.css', 'suara.js', 'LICENSES-suara.txt', 'sw.js',
+const DEPLOY = ['index.html', 'app.js', 'app.css', 'peak.js', 'peak.css', 'plus.js', 'plus.css', 'kompak.css', 'pasang-iphone.html', 'guru.html', 'guru.js', 'guru.css', 'guru.webmanifest', 'qr.js', 'data.js', 'sd.js', 'ctx.js', 'tocfl.js', 'mocktest.js', 'adaptif.js', 'mocktest.css', 'hw.js', 'mdict.js', 'paket.js', 'paket.css', 'hacimi3d.js', 'hacimi.css', 'suara.js', 'LICENSES-suara.txt', 'sw.js',
   'manifest.webmanifest', 'netlify.toml', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'LICENSES-kamus.txt'];
 const TEXT_STAMP = ['index.html', 'sw.js', 'app.js', 'peak.js', 'plus.js', 'guru.html', 'guru.js', 'pasang-iphone.html'];          // file yang memuat penanda versi
 
@@ -40,7 +41,14 @@ function iosSafe(files) {
   const bad = files.filter(f => /\(\?<[=!]/.test(fs.readFileSync(path.join(root, f), 'utf8')));
   if (bad.length) throw new Error('Regex lookbehind (?<= / (?<!) tidak didukung iPhone lama — ganti di: ' + bad.join(', '));
 }
-const SHIP_JS = ['app.js', 'peak.js', 'plus.js', 'guru.js', 'sw.js', 'qr.js', 'data.js', 'sd.js', 'ctx.js', 'tocfl.js', 'hw.js', 'mdict.js', 'paket.js', 'hacimi3d.js', 'suara.js'];
+const SHIP_JS = ['app.js', 'peak.js', 'plus.js', 'guru.js', 'sw.js', 'qr.js', 'data.js', 'sd.js', 'ctx.js', 'tocfl.js', 'mocktest.js', 'adaptif.js', 'hw.js', 'mdict.js', 'paket.js', 'hacimi3d.js', 'suara.js'];
+
+/* Mocktest Terverifikasi: bank soal harus lolos cek struktur (tools/mocktest-cek.mjs); kosakata dicek terpisah: npm run mock */
+function mock() {
+  const r = cekMock({ penuh: false });
+  if (r.err.length) throw new Error('mocktest.js tidak lolos cek:\n' + r.err.slice(0, 8).join('\n'));
+  console.log(`mocktest.js: ${r.soal} soal lolos cek struktur${r.warn.length ? `, ${r.warn.length} peringatan` : ''}`);
+}
 
 /* Paket Harian: gabungkan src/paket/*.json (file berawalan _ dilewati) + daftar audio neural pra-render */
 function assemblePaket() {
@@ -65,7 +73,7 @@ const current = fs.existsSync(target) ? fs.readFileSync(target, 'utf8') : '';
 if (mode === 'cek') {
   if (current !== text) { console.error('BEDA: app.js tidak sama dengan src/app — jalankan: npm run build'); process.exit(1); }
   if (pkCurrent !== PK.text) { console.error('BEDA: paket.js tidak sama dengan src/paket — jalankan: npm run build'); process.exit(1); }
-  syntax(['app.js', 'peak.js', 'plus.js', 'guru.js', 'sw.js', 'tes.js', 'paket.js', 'hacimi3d.js']); iosSafe(SHIP_JS);
+  syntax(['app.js', 'peak.js', 'plus.js', 'guru.js', 'sw.js', 'tes.js', 'paket.js', 'hacimi3d.js', 'mocktest.js', 'adaptif.js']); iosSafe(SHIP_JS); mock();
   console.log(`OK: paket.js = ${PK.n} paket; `);
   console.log(`OK: app.js = gabungan ${n} file; sintaks app.js, peak.js, sw.js, tes.js sah`);
   process.exit(0);
@@ -73,7 +81,7 @@ if (mode === 'cek') {
 
 if (current !== text) fs.writeFileSync(target, text);
 if (pkCurrent !== PK.text) fs.writeFileSync(pkTarget, PK.text);
-syntax(['app.js', 'peak.js', 'plus.js', 'guru.js', 'sw.js', 'tes.js', 'paket.js', 'hacimi3d.js']); iosSafe(SHIP_JS);
+syntax(['app.js', 'peak.js', 'plus.js', 'guru.js', 'sw.js', 'tes.js', 'paket.js', 'hacimi3d.js', 'mocktest.js', 'adaptif.js']); iosSafe(SHIP_JS); mock();
 console.log(`paket.js: ${PK.n} paket, ${PK.au} file suara neural`);
 console.log(`app.js dirakit dari ${n} file (${text.length.toLocaleString('id-ID')} karakter)${current === text ? ' — tidak berubah' : ''}; sintaks sah`);
 

@@ -961,3 +961,16 @@ Tambahkan `content-manifest.json` yang mencatat sumber dan lisensi tiap paket; b
 - **Suara Hacimi** (`134`). Klip MP3 pra-render di `suara/*.bin`, daftar isi di `suara.js`. Hanya klip yang lolos pengenal suara (bunyi dan nada sama dengan pinyin app) yang masuk; selebihnya memakai suara perangkat. Cara membuat ulang: `tools/suara/README.md`. Lisensi: `LICENSES-suara.txt`.
 - **Pinyin otomatis.** `hcPyOf` memakai bacaan bentuk katanya sendiri (窗戶 bukan bacaan 窗子).
 - **Syarat perubahan.** Kata resmi A2 wajib tetap terajarkan semua, 0 kalimat tema dituduh salah, dan perkiraan kesiapan tidak boleh berstatus siap tanpa bukti (diuji di `tes.js`).
+
+---
+
+## Lampiran — V2.6 Mocktest Terverifikasi (`src/app/135`, `mocktest.js`, `adaptif.js`, `mocktest.css`)
+
+- **Bentuk tes.** Sesi 1 聽力 lalu Sesi 2 閱讀, masing-masing 10 + 8 + 7 soal. Tahap 1 campuran; tahap 2 dan 3 dipilih `XBA.rute` (θ < −1 → A1, < 1 → A2, selain itu B1). Reading 30 menit untuk satu sesi dan hanya maju; soal kosong dilewati dengan dua ketukan. Bila waktu habis, hanya soal yang sudah tampil yang dinilai.
+- **Mesin layar.** Fungsi Simulasi TOCFL (`063`) dibungkus, tidak ditulis ulang. Setiap bungkus memeriksa `TF.mt` lalu memanggil fungsi aslinya, jadi Simulasi TOCFL tidak berubah. Awalan nama `mq`/`MQ` dipakai karena `mt` sudah dipakai modul metode (`069`).
+- **Suara.** Semua kalimat menyimak memakai klip Hacimi (MeloTTS wanita, Kokoro zm_010 pria). Selama mocktest `HV.all()` dipaksa menyala dan `XTS.active()` dimatikan. Narator tidak membaca huruf "A/B/C" (tidak ada klip Latin); tombol hurufnya menyala saat pilihan itu dibacakan. Soal ke-2 dari rekaman yang sama hanya memutar pertanyaannya.
+- **Data.** `klState().mt = { log: [[id, pilihan asli, benar, ms, ganti, hari, 't'|'l']] (maks. 600), hasil: [{d, L, R}] (maks. 40), dilihat, jalan, cfg, lat }`, bukan `tfState()` (Hacimi membaca skor simulasi dari sana). `jalan` disimpan setiap soal tampil dan setiap jawaban: tutup app di tengah tes → lanjut di soal yang sama, urutan pilihan sama, sisa waktu sama.
+- **Hasil.** Level per sesi + keyakinan, atau "di antara X dan Y" bila keyakinan < 70%. Juga distribusi peluang 4 level, rute per tahap, benar per jebakan, dan pembahasan (hanzi + pinyin + arti). Pola jebakan di hub ditulis "dugaan" sebelum 200 jawaban dan "pola" sesudahnya; jawaban < 2 detik dihitung untuk level tetapi tidak untuk pola.
+- **Mode Latihan.** `XBA.pilih` satu per satu (target peluang benar 70%, jebakan lemah lebih sering, soal yang baru keluar dihindari). Ada pembahasan langsung, jawaban masuk `recAnswer`, dan kata dari soal yang salah masuk FSRS (maks. 2). Level tidak berubah.
+- **Larangan.** Tidak ada soal, gambar, audio, atau logo TOCFL yang disalin; tidak menulis "resmi", "lulus TOCFL", atau nilai S. Subjudul wajib: "Soal orisinal yang sudah dicek, bukan soal resmi TOCFL".
+- **Syarat perubahan.** `npm run build` menolak bank yang rusak (`tools/mocktest-cek.mjs`); `npm run mock` juga mengecek cakupan kosakata. `tes.js` menguji jumlah 10/8/7, ikon, rute, tes lengkap 50 soal, lanjut-setelah-tutup, latihan, dan klip Hacimi untuk setiap kalimat menyimak.
