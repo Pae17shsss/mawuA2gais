@@ -413,15 +413,35 @@
       for (let k = 0; k < 12; k++) { const x = TF.qs[TF.qs.length - 1]; tfPick(x.a); tfSubmit(false); } eq(new Set(TF.qs.map(x => x.id)).size, TF.qs.length, '14 soal latihan tanpa ulangan');
     } finally { mqTutup(); balik(); }
   });
-  await T('Mocktest: semua kalimat menyimak punya klip suara Hacimi (pria dan wanita)', async () => {
-    await new Promise(ok => { HV.load(ok); setTimeout(ok, 6000); }); if (!HV.map || !HV.map.size) return;
-    const miss = [], cek = (zh, who) => { if (!HV.find(zh, who)) miss.push(who + ':' + zh); };
-    Object.keys(TF_MOCK.modul).filter(k => k[0] === 'L').forEach(k => XBA.susun(TF_MOCK, k, 0).forEach(q => {
-      if (q.type === 'L1') q.opts.forEach(o => { cek(o.zh, 'F'); cek(o.zh, 'M'); });   // pilihan diacak, jadi tiap pilihan bisa dibaca pria atau wanita else { q.dlg.forEach(l => cek(l.zh, l.sp === 'M' ? 'M' : 'F')); cek('問：' + q.q.zh, 'N'); }
-    }));
-    for (let n = 1; n <= 25; n++) cek('第' + numZh(n) + '題。', 'N');
-    eq(miss.slice(0, 5).join(' / '), '', miss.length + ' kalimat tanpa klip');
-    mqBaru({ sec: 'L', twice: 0 }); try { ya(HV.all(), 'suara Hacimi harus dipaksa menyala selama mocktest'); } finally { TF = null; }
+  await T('Mocktest: semua kalimat menyimak diputar dari paket suara khusus yang tersimpan di HP', async () => {
+    await new Promise(ok => { HV.load(ok); setTimeout(ok, 6000); }); ya(HV.map && HV.map.size, 'suara.js tidak termuat');
+    await new Promise(ok => { mqSuara(ok); setTimeout(ok, 20000); }); eq(MQV.st, 2, 'paket suara mocktest siap'); ya(MQV.buf && MQV.buf.byteLength > 1e6, 'paket dipegang di memori');
+    const c = await caches.open('xb-suara'); let ada = null; for (let k = 0; k < 30 && !ada; k++) { ada = await c.match('suara/' + MQV.f + '.bin'); if (!ada) await sl(100); }
+    ya(ada, 'paket tersimpan di Cache Storage xb-suara (tetap ada tanpa internet)');
+    mqBaru({ sec: 'L', twice: 0 });
+    try {
+      ya(HV.all(), 'suara Hacimi harus dipaksa menyala selama mocktest');
+      const miss = [], luar = [], cek = (zh, who) => { const r = HV.find(String(zh).replace(/[()（）＿]/g, '').replace(/\n/g, '，'), who); if (!r) miss.push(who + ':' + zh); else if (r.some(x => x[0] !== MQ_PK)) luar.push(who + ':' + zh); };
+      Object.keys(TF_MOCK.modul).filter(k => k[0] === 'L').forEach(k => XBA.susun(TF_MOCK, k, 0).forEach(q => {
+        if (q.type === 'L1') q.opts.forEach(o => { cek(o.zh, 'F'); cek(o.zh, 'M'); });        // pilihan diacak: tiap pilihan bisa dibaca pria atau wanita
+        else { q.dlg.forEach(l => cek(l.zh, l.sp === 'M' ? 'M' : 'F')); cek('問：' + q.q.zh, 'N'); }
+      }));
+      for (let n = 1; n <= 25; n++) cek('第' + numZh(n) + '題。', 'N');
+      eq(miss.slice(0, 5).join(' / '), '', miss.length + ' kalimat tanpa klip'); eq(luar.slice(0, 5).join(' / '), '', luar.length + ' kalimat masih diambil dari paket lain');
+      const r = HV.find('第一題。', 'N'), ab = await HV.pack(r[0][0]), h = new Uint8Array(ab, r[0][1], 3);
+      ya(h[0] === 0x49 && h[1] === 0x44 && h[2] === 0x33 || h[0] === 0xff && (h[1] & 0xe0) === 0xe0, 'klip dari paket mocktest berawalan MP3');
+    } finally { TF = null; }
+    ya(HV.find('第一題。', 'N')[0][0] !== MQ_PK, 'di luar mocktest, menu lain tetap memakai paket biasa');
+  });
+  await T('Mocktest: klip yang lambat mulai tidak dipotong pemutar listening', async () => {
+    await new Promise(ok => { mqSuara(ok); setTimeout(ok, 20000); }); if (MQV.st !== 2) return;
+    hushAll(); tfStop(); await sl(300);                                                    // suara berantai dari uji lain berhenti dulu
+    const p0 = HV.play, h0 = HV.halt, ini = u => u && u.text === '第一題。'; let potong = 0, main = 0;
+    HV.play = function (u) { if (!ini(u)) return p0.apply(this, arguments); main++; return new Promise(ok => setTimeout(ok, 4500)); };   // = unduhan/HP lambat; tfPlay lama memotong di 2,5 + 4 × 0,42 = 4,18 dtk
+    HV.halt = function () { if (ini(this.cur)) potong++; return h0.call(this); };
+    mqBaru({ sec: 'L', twice: 0 });
+    try { const t0 = Date.now(); await new Promise(ok => { tfPlay([{ who: 'N', zh: '第一題。', gap: 10 }], ok); setTimeout(ok, 9000); }); eq(main, 1, 'klip diputar lewat HV'); eq(potong, 0, 'tidak dipotong'); ya(Date.now() - t0 >= 4400, 'menunggu klip selesai'); }
+    finally { HV.play = p0; HV.halt = h0; tfStop(); TF = null; }
   });
   await T('Mocktest: hub, kartu masuk di Kelas dan Simulasi TOCFL tampil dengan subjudul wajib', async () => {
     const v0 = VK.view; try {

@@ -14,11 +14,12 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { cekMock } from './tools/mocktest-cek.mjs';
+import { cekPaketMock } from './tools/suara/mocktest-paket.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const mode = process.argv[2] || 'build';
 const MARK = 'k170';
-const DEPLOY = ['index.html', 'app.js', 'app.css', 'peak.js', 'peak.css', 'plus.js', 'plus.css', 'kompak.css', 'pasang-iphone.html', 'guru.html', 'guru.js', 'guru.css', 'guru.webmanifest', 'qr.js', 'data.js', 'sd.js', 'ctx.js', 'tocfl.js', 'mocktest.js', 'adaptif.js', 'mocktest.css', 'hw.js', 'mdict.js', 'paket.js', 'paket.css', 'hacimi3d.js', 'hacimi.css', 'suara.js', 'LICENSES-suara.txt', 'sw.js',
+const DEPLOY = ['index.html', 'app.js', 'app.css', 'peak.js', 'peak.css', 'plus.js', 'plus.css', 'kompak.css', 'pasang-iphone.html', 'guru.html', 'guru.js', 'guru.css', 'guru.webmanifest', 'qr.js', 'data.js', 'sd.js', 'ctx.js', 'tocfl.js', 'mocktest.js', 'adaptif.js', 'mocktest.css', 'mocktest-suara.js', 'hw.js', 'mdict.js', 'paket.js', 'paket.css', 'hacimi3d.js', 'hacimi.css', 'suara.js', 'LICENSES-suara.txt', 'sw.js',
   'manifest.webmanifest', 'netlify.toml', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'LICENSES-kamus.txt'];
 const TEXT_STAMP = ['index.html', 'sw.js', 'app.js', 'peak.js', 'plus.js', 'guru.html', 'guru.js', 'pasang-iphone.html'];          // file yang memuat penanda versi
 
@@ -41,13 +42,16 @@ function iosSafe(files) {
   const bad = files.filter(f => /\(\?<[=!]/.test(fs.readFileSync(path.join(root, f), 'utf8')));
   if (bad.length) throw new Error('Regex lookbehind (?<= / (?<!) tidak didukung iPhone lama — ganti di: ' + bad.join(', '));
 }
-const SHIP_JS = ['app.js', 'peak.js', 'plus.js', 'guru.js', 'sw.js', 'qr.js', 'data.js', 'sd.js', 'ctx.js', 'tocfl.js', 'mocktest.js', 'adaptif.js', 'hw.js', 'mdict.js', 'paket.js', 'hacimi3d.js', 'suara.js'];
+const SHIP_JS = ['app.js', 'peak.js', 'plus.js', 'guru.js', 'sw.js', 'qr.js', 'data.js', 'sd.js', 'ctx.js', 'tocfl.js', 'mocktest.js', 'adaptif.js', 'mocktest-suara.js', 'hw.js', 'mdict.js', 'paket.js', 'hacimi3d.js', 'suara.js'];
 
 /* Mocktest Terverifikasi: bank soal harus lolos cek struktur (tools/mocktest-cek.mjs); kosakata dicek terpisah: npm run mock */
 function mock() {
   const r = cekMock({ penuh: false });
   if (r.err.length) throw new Error('mocktest.js tidak lolos cek:\n' + r.err.slice(0, 8).join('\n'));
   console.log(`mocktest.js: ${r.soal} soal lolos cek struktur${r.warn.length ? `, ${r.warn.length} peringatan` : ''}`);
+  const v = cekPaketMock(root);                                                // listening harus bisa diputar seluruhnya dari paket suara khusus mocktest
+  if (!v.ok) throw new Error('paket suara mocktest: ' + v.alasan + ' (jalankan: node tools/suara/mocktest-paket.mjs)');
+  console.log(`paket suara mocktest: ${v.n} klip, ${v.mb} MB${v.hilang.length ? `, ${v.hilang.length} ucapan tanpa klip` : ''}`);
 }
 
 /* Paket Harian: gabungkan src/paket/*.json (file berawalan _ dilewati) + daftar audio neural pra-render */

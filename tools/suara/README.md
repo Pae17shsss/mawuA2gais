@@ -20,3 +20,7 @@ Bunyi dikendalikan oleh pinyin app per suku kata (termasuk bacaan Taiwan seperti
 4. `node tools/suara/tambah.mjs <folder-kerja> [--izinkan id1,id2]` menambah paket baru `suara/pNNN-*.bin` di belakang daftar. Paket lama dan sidik jarinya tidak berubah.
 
 `--izinkan` hanya untuk klip yang sudah didengar dan "gagal" karena pengenal suara salah dengar: 您→你, 女的→你的, 網路→网络 (bentuk daratan), atau 星期 xīng qí→新奇 (bacaan Taiwan).
+
+## Paket khusus Mocktest (V2.6.1)
+
+Listening mocktest diputar dari satu paket `suara/mt-<sidik>.bin` (indeks: `mocktest-suara.js`). Paket ini disimpan di HP sebelum tes dimulai, jadi suara tidak terputus karena unduhan. Isinya salinan klip yang sudah ada, tanpa render baru. Setelah bank soal atau klip berubah, jalankan `node tools/suara/mocktest-paket.mjs`. `npm run build` menolak bila paketnya sudah tidak cocok.

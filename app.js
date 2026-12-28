@@ -9666,7 +9666,7 @@ setTimeout(() => { const f = () => { try { loadCtx(); } catch (e) {} }; if ('req
 /* ========== KELAS · 華語準備級課程(一) L1–6 + 當代中文課程 第一冊 L6–16 — Xiǎobù Kelas V0.2 ==========
    Materi diambil dari PDF kelas: kosakata (inti + tambahan), dialog, grammar, latihan.
    Semua kata lesson memakai mesin yang sama (SRS, suara, arcade), tapi arti & pengecoh diambil dari lesson. */
-const KLS_VER = 'V2.6';
+const KLS_VER = 'V2.6.1';
 ICON_PATHS.class = '<path d="M3 8.2 12 4l9 4.2-9 4.2z"/><path d="M6.6 10v4.6c0 1.6 2.4 3 5.4 3s5.4-1.4 5.4-3V10"/><path d="M21 8.2v5.4"/>';
 ICON_PATHS.cards = '<rect x="3.2" y="6.4" width="12.4" height="14" rx="2.2"/><path d="M8.4 6.4V5a1.8 1.8 0 0 1 1.8-1.8h8.6A1.8 1.8 0 0 1 20.6 5v11.2a1.8 1.8 0 0 1-1.8 1.8h-3.2"/>';
 ICON_PATHS.mic = '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.6 11a6.4 6.4 0 0 0 12.8 0M12 17.4V21M8.6 21h6.8"/>';
@@ -30094,7 +30094,7 @@ const HV = {
 (function () {
   const ss = window.speechSynthesis; if (!ss || ss._hvWrap) return; const sp0 = ss.speak.bind(ss), cc0 = ss.cancel.bind(ss); let own = Object.getOwnPropertyDescriptor(ss, 'speaking'); if (!own) { const P = Object.getPrototypeOf(ss); own = P && Object.getOwnPropertyDescriptor(P, 'speaking'); }
   ss.speak = function (u) {
-    if (u && u.volume === 0) HV.unlock(); const zh = u && (!u.lang || /^(zh|cmn)/i.test(u.lang)), who = u && (u._hv || (u.pitch && u.pitch < 0.9 ? 'M' : 'F')); const asli = () => { const f = u && u.text && HV.take(u.text); if (f) f(0); return sp0(u); }; if (!u || !u.text || u.volume === 0 || !zh || !HV.on(who) || (XTS.active() && XTS.st === 'ok')) return asli();
+    if (u && u.volume === 0) HV.unlock(); const zh = u && (!u.lang || /^(zh|cmn)/i.test(u.lang)), who = u && (u._hv || (u.pitch && u.pitch < 0.9 ? 'M' : 'F')); const asli = () => { const f = u && u.text && HV.take(u.text); if (f) f(0); return sp0(u); }; if (!u || !u.text || u._hvNo || u.volume === 0 || !zh || !HV.on(who) || (XTS.active() && XTS.st === 'ok')) return asli();
     const r = HV.find(u.text, who); if (!r) return asli(); HV.halt(); try { cc0(); } catch (e) {} HV.cur = u;
     HV.play(u, r).then(() => { if (HV.cur !== u) return; HV.cur = null; try { u.onend && u.onend({ type: 'end', utterance: u }); } catch (e) {} }, () => { if (HV.cur !== u) return; HV.cur = null; HV.busy = 0; asli(); });
   };
@@ -30283,6 +30283,7 @@ function mqSeqDengar(q) {
 }
 function mqSorot(k) { document.querySelectorAll('#tfbody .tf-q .tf-opts.letters .tf-opt').forEach((b, j) => b.classList.toggle('mq-say', j === k)); }
 function mqInfoSuara() {
+  if (MQV.st) return mqSuaraTeks('t');
   if (HV.has()) return `${ICON('check')} ${hcL('Suara Hacimi: rekaman yang sama dengan Guru Hacimi, pria dan wanita.', 'Hacimi voice: the same recordings as Teacher Hacimi, male and female.')}`;
   if (HV.st === 1) return hcL('Memuat suara Hacimi…', 'Loading the Hacimi voice…');
   return esc(tfVoiceInfo());
@@ -30294,6 +30295,65 @@ function mqTesSuara() {
   const v = $('#tfvoice'); if (v) v.innerHTML = mqInfoSuara();
 }
 function mqDengar(id) { if (!TF) return; const q = TF.qs.concat(...TF.results.map(x => x.qs)).find(x => x.id === id); if (!q || !q.dlg && q.type !== 'L1') return; tfStop(); HV.unlock(); tfPlay(mqSeqDengar(q)); }
+
+/* ---------- suara mocktest disimpan di HP ----------
+   Semua klip listening ada di SATU paket (suara/mt-*.bin, dibuat oleh tools/suara/mocktest-paket.mjs). Paket diunduh sekali,
+   disimpan di Cache Storage 'xb-suara' (sama dengan paket Hacimi lain, tidak dihapus saat app diperbarui), lalu dipegang di
+   memori selama mocktest. Sebelumnya klipnya tersebar di 18 paket, padahal HV hanya menahan 14 paket di memori: paket yang harus
+   diunduh ulang di tengah tes (batas 3,5 detik) atau batas waktu tfPlay yang dihitung dari jumlah huruf memotong suara. */
+const MQ_PK = -7;                                                                   // nomor paket semu: HV.pack(MQ_PK) = paket mocktest
+const MQV = { st: 0, map: null, buf: null, f: '', mb: 2.3, pct: 0, wait: [] };      // st 0 belum · 1 menyiapkan · 2 siap · 3 gagal
+const mqSuaraIndeks = () => window.XB_SUARA_MT ? Promise.resolve(window.XB_SUARA_MT) : new Promise((ok, no) => {
+  const s = document.createElement('script'); s.src = 'mocktest-suara.js?v=k170'; s.async = true;
+  s.onload = () => window.XB_SUARA_MT ? ok(window.XB_SUARA_MT) : no(new Error('indeks kosong'));
+  s.onerror = () => { s.remove(); no(new Error('indeks tidak termuat')); }; document.head.appendChild(s);
+});
+function mqSuara(cb) {
+  if (cb) MQV.wait.push(cb); if (MQV.st === 2) return mqSuaraKabar(); if (MQV.st === 1) return;
+  MQV.st = 1; MQV.pct = 0; mqSuaraUI();
+  mqSuaraIndeks().then(async X => {
+    const m = new Map(); let o = 0; X.l.split(' ').forEach(x => { const [h, d, n] = x.split('.'); const b = parseInt(n, 36); m.set(h, [MQ_PK, o, b, parseInt(d, 36) / 10]); o += b; });
+    MQV.f = X.f; MQV.mb = X.mb; const url = 'suara/' + X.f + '.bin'; let buf = null, c = null;
+    try { c = await caches.open('xb-suara'); const r = await c.match(url); if (r) { buf = await r.arrayBuffer(); if (buf.byteLength !== o) { buf = null; await c.delete(url); } } } catch (e) { buf = null; }
+    if (!buf) buf = await mqUnduh(url, o, c);
+    MQV.map = m; MQV.buf = buf; MQV.st = 2; MQV.pct = 100; mqSuaraKabar();
+    if (c) c.keys().then(ks => ks.forEach(k => { if (/\/suara\/mt-[0-9a-f]+\.bin$/.test(k.url) && !k.url.endsWith('/' + url)) c.delete(k); })).catch(() => {});   // paket mocktest versi lama
+  }).catch(e => { console.warn('suara mocktest', e); MQV.st = 3; mqSuaraKabar(); });
+}
+async function mqUnduh(url, total, c) {
+  let err = null;
+  for (let k = 0; k < 3; k++) {
+    if (k) await new Promise(ok => setTimeout(ok, 1000 * k));
+    try {
+      const r = await fetch(url); if (!r.ok) throw new Error('HTTP ' + r.status); let buf;
+      if (r.body && r.body.getReader) {
+        const rd = r.body.getReader(), u = new Uint8Array(total); let n = 0;
+        for (;;) { const { done, value } = await rd.read(); if (done) break; if (n + value.length > total) throw new Error('ukuran'); u.set(value, n); n += value.length; const p = Math.min(99, Math.floor(n / total * 100)); if (p !== MQV.pct) { MQV.pct = p; mqSuaraUI(); } }
+        if (n !== total) throw new Error('ukuran ' + n); buf = u.buffer;
+      } else { buf = await r.arrayBuffer(); if (buf.byteLength !== total) throw new Error('ukuran ' + buf.byteLength); }
+      if (c && !(navigator.serviceWorker && navigator.serviceWorker.controller)) c.put(url, new Response(buf.slice(0))).catch(() => {});   // dengan service worker, sw.js yang menyimpan
+      return buf;
+    } catch (e) { err = e; }
+  }
+  throw err;
+}
+function mqSuaraKabar() { const w = MQV.wait; MQV.wait = []; w.forEach(f => { try { f(); } catch (e) { console.error('mqSuara', e); } }); mqSuaraUI(); }
+const mqMB = () => Number(MQV.mb).toLocaleString(LOCALE[S.settings.ui] || 'id-ID') + ' MB';
+/* ctx 't' = layar tes (data-t, mqClick), 'a' = hub (data-a, ACT) */
+function mqSuaraTeks(ctx) {
+  const btn = (l, cls) => `<button class="btn sec small ${cls || ''}" ${ctx === 'a' ? 'data-a' : 'data-t'}="mqsuara">${l}</button>`;
+  if (MQV.st === 2) return `${ICON('check')} <span>${hcL(`Suara Hacimi tersimpan di HP (${mqMB()}), jadi suara listening tidak butuh internet.`, `Hacimi voice is saved on this device (${mqMB()}), so listening audio needs no internet.`)}</span>`;
+  if (MQV.st === 1) return `<span class="mq-vbar"><i style="width:${MQV.pct}%"></i></span><span>${hcL('Menyimpan suara Hacimi ke HP…', 'Saving the Hacimi voice to this device…')} ${MQV.pct}%</span>`;
+  if (MQV.st === 3) return `${ICON('info')} <span>${hcL('Suara belum tersimpan di HP; tes tetap bisa jalan, tapi suara diambil dari internet.', 'Audio is not saved yet; the test still works but streams audio.')}</span> ${btn(hcL('Coba lagi', 'Try again'))}`;
+  return `${ICON('download')} <span>${hcL(`Suara Hacimi (${mqMB()}) disimpan di HP sebelum listening dimulai.`, `The Hacimi voice (${mqMB()}) is saved on this device before listening starts.`)}</span> ${ctx === 'a' ? btn(hcL('Simpan sekarang', 'Save now')) : ''}`;
+}
+function mqSuaraUI() {
+  document.querySelectorAll('.mq-vstat').forEach(e => { e.innerHTML = mqSuaraTeks(e.dataset.ctx); e.dataset.st = MQV.st; });
+  const b = document.querySelector('#tf.mq .tf-start'); if (b && TF && TF.mt && TF.sec === 'L') b.disabled = MQV.st === 1;
+}
+/* klip mocktest dicari di paket mocktest dulu (hanya selama mocktest); paket lain tetap seperti biasa */
+const mqOne0 = HV.one; HV.one = function (k, who) { if (k && MQV.map && TF && TF.mt) { const c = MQV.map.get(this.hash((who === 'M' ? 'M' : 'F') + k)); if (c) return c; } return mqOne0.call(this, k, who); };
+const mqPack0 = HV.pack; HV.pack = function (i) { return i === MQ_PK ? (MQV.buf ? Promise.resolve(MQV.buf) : Promise.reject(new Error('paket mocktest belum ada'))) : mqPack0.call(this, i); };
 
 /* ---------- alur tes ---------- */
 function mqStart() {
@@ -30380,11 +30440,11 @@ function mqSampul() {
     <div class="tf-kicker">Mocktest · ${hcL('Sesi', 'Session')} ${L ? 1 : 2} · ${L ? 'Listening' : 'Reading'}</div><h1>${L ? '聽力測驗' : '閱讀測驗'}</h1><p class="mq-sub">${esc(mqSub())}</p>
     <div class="tf-facts"><div><b>25</b><span>${t('soal')}</span></div><div><b>3</b><span>${hcL('tahap', 'stages')}</span></div><div><b>${menit}</b><span>${t('menit')}</span></div><div><b>A1–B1</b><span>${hcL('perkiraan level', 'level estimate')}</span></div></div>
     <ol class="tf-rules">${rules.map(x => `<li>${x}</li>`).join('')}</ol>
-    ${L ? `<div class="tf-sound"><button class="btn sec" data-t="soundtest">${ICON('speaker')} ${t('Tes suara')}</button><span class="small muted" id="tfvoice">${mqInfoSuara()}</span></div>` : ''}
+    ${L ? `<div class="tf-sound"><button class="btn sec" data-t="soundtest">${ICON('speaker')} ${t('Tes suara')}</button><span class="small muted mq-vstat" data-ctx="t" data-st="${MQV.st}" id="tfvoice">${mqInfoSuara()}</span></div>` : ''}
     ${lanjut ? `<div class="gtip">${ICON('refresh')}<span>${hcL('Melanjutkan dari soal', 'Resuming at question')} ${TF.i + 1} / 25${!L && M.sisa != null ? ' · ' + hcL('sisa waktu', 'time left') + ' ' + fmtClock(M.sisa) : ''}</span></div>` : ''}
-    <button class="btn pri big tf-start" data-t="start">${lanjut ? hcL('Lanjutkan', 'Resume') : t('Mulai')} ${ICON('chevron')}</button></div>`;
+    <button class="btn pri big tf-start" data-t="start" ${L && MQV.st === 1 ? 'disabled' : ''}>${lanjut ? hcL('Lanjutkan', 'Resume') : t('Mulai')} ${ICON('chevron')}</button></div>`;
   $('#tffoot').innerHTML = '';
-  HV.load(() => { const v = $('#tfvoice'); if (v) v.innerHTML = mqInfoSuara(); HV.warm(mqTeks(TF ? TF.qs.slice(TF.i, TF.i + 10) : [])); });
+  HV.load(() => { if (L) mqSuara(); else { const v = $('#tfvoice'); if (v) v.innerHTML = mqInfoSuara(); } });
 }
 function mqHias(q) {
   const qh = $('#tfbody .tf-qh'); if (!qh) return; const f = qh.querySelector('.tf-flag'); if (f) f.remove();
@@ -30461,7 +30521,10 @@ function mqUnit(sec) { return MQ_UNIT[sec] || (MQ_UNIT[sec] = Object.values(mqIn
 function mqLatih(sec) {
   mqLoad(() => {
     mqBaru({ sec }, 'practice'); TF.mt.latih = 1; TF.mt.stat = { n: 0, ok: 0 }; TF.mt.topik = []; TF.mt.perm = {}; TF.phase = 'q'; TF.t0 = Date.now();
-    mqLayar(); clearInterval(TF.tick); TF.tick = setInterval(tfClock, 500); tfClock(); mqLatihBerikut();
+    mqLayar(); clearInterval(TF.tick); TF.tick = setInterval(tfClock, 500); tfClock();
+    if (sec !== 'L' || MQV.st === 2) return mqLatihBerikut();
+    $('#tfbody').innerHTML = `<div class="tf-part tf-in mq-siap">${ICON('headphone')}<h2>${hcL('Menyiapkan suara', 'Preparing audio')}</h2><p class="small muted mq-vstat" data-ctx="t">${mqSuaraTeks('t')}</p></div>`; $('#tffoot').innerHTML = '';
+    HV.load(() => mqSuara(() => { if (TF && TF.mt && TF.mt.latih && !TF.qs.length) mqLatihBerikut(); }));
   });
 }
 function mqLatihBerikut() {
@@ -30511,8 +30574,42 @@ const mqSeq0 = tfSeq; tfSeq = function (q, twice) { return TF && TF.mt ? mqSeq(q
 const mqPlay0 = tfPlay;
 tfPlay = function (seq, onDone, onStep) {
   if (!TF || !TF.mt) return mqPlay0(seq, onDone, onStep);
-  return mqPlay0(seq, () => { mqSorot(-1); if (onDone) onDone(); }, (s, j) => { if (s.hl !== undefined) mqSorot(s.hl); if (onStep) onStep(s, j); });
+  return mqPutar(seq, () => { mqSorot(-1); if (onDone) onDone(); }, (s, j) => { if (s.hl !== undefined) mqSorot(s.hl); if (onStep) onStep(s, j); });
 };
+/* Pemutar listening mocktest. Urutannya sama dengan tfPlay (063), bedanya:
+   1) klip Hacimi diputar langsung lewat HV dari paket di memori, tidak lewat speechSynthesis;
+   2) batas waktu tiap kalimat = lama klip sebenarnya + 5 detik. tfPlay memakai 2,5 dtk + 0,42 dtk per huruf; untuk kalimat
+      pendek itu hanya beberapa detik lebih lama dari klipnya, jadi unduhan yang tersendat langsung memotong suara. */
+function mqPutar(seq, onDone, onStep) {
+  const run = ++TFA.run; TFA.playing = true; const V = tfVoices(); let j = 0;
+  HV.halt(); try { speechSynthesis.cancel(); } catch (e) {}
+  const next = () => {
+    if (run !== TFA.run) return;
+    if (j >= seq.length) { TFA.playing = false; if (onDone) onDone(); return; }
+    const s = seq[j++]; if (onStep) onStep(s, j - 1);
+    if (s.pause) return setTimeout(next, s.pause);
+    if (s.beep) { tfBeep(s.beep); return setTimeout(next, 650); }
+    const txt = String(s.zh).replace(/[()（）＿]/g, '').replace(/\n/g, '，'), rate = s.who === 'N' ? 0.92 : (S.settings.tfRate || 0.88);
+    let done = false, dog = 0; const fin = () => { if (done) return; done = true; clearTimeout(dog); if (run === TFA.run) setTimeout(next, s.gap || 420); };
+    const r = HV.on(s.who) && HV.find(txt, s.who);
+    if (!r) return mqUcapHP(s, txt, rate, V, fin);
+    const u = { text: txt, rate, _hv: s.who };
+    dog = setTimeout(() => { if (HV.cur === u) HV.halt(); fin(); }, r.reduce((x, c) => x + c[3], 0) * 1000 / HV.pr(rate) + r.length * 300 + 5000);
+    HV.halt(); HV.cur = u;
+    HV.play(u, r).then(() => { if (HV.cur !== u) return; HV.cur = null; fin(); },
+      e => { if (HV.cur !== u) return; HV.cur = null; HV.busy = 0; clearTimeout(dog); console.warn('klip mocktest', e); if (run === TFA.run) mqUcapHP(s, txt, rate, V, fin); });
+  };
+  next();
+}
+/* cadangan: suara perangkat (_hvNo supaya 134 tidak membelokkannya lagi ke klip yang baru saja gagal) */
+function mqUcapHP(s, txt, rate, V, fin) {
+  if (!TTS.ok) return setTimeout(fin, 900);
+  const u = new SpeechSynthesisUtterance(txt), v = V[s.who] || V.nar; u.lang = v ? v.lang : 'zh-TW'; try { if (v) u.voice = v; } catch (e) {}
+  u.rate = rate; u.pitch = V.sameMF ? (s.who === 'M' ? 0.72 : s.who === 'F' ? 1.22 : 1) : 1; u._hv = s.who; u._hvNo = 1;
+  u.onend = u.onerror = fin; TFA.u = u; setTimeout(fin, 2500 + txt.length * 420);
+  try { if (speechSynthesis.paused) speechSynthesis.resume(); speechSynthesis.speak(u); } catch (e) { fin(); }
+}
+const mqStop0 = tfStop; tfStop = function () { if (TF && TF.mt) HV.halt(); return mqStop0(); };
 const mqShow0 = tfShow;
 tfShow = function (i) {
   if (!TF || !TF.mt) return mqShow0(i); const q = TF.qs[i]; if (!q) return;
@@ -30559,7 +30656,8 @@ function mqClick(e) {
   const b = e.target.closest('[data-t]'); if (!b || !TF || !TF.mt) return tfClick(e); const a = b.dataset.t;
   if (a === 'quit') return tfClose();
   if (a === 'soundtest') return mqTesSuara();
-  if (a === 'start') { HV.unlock(); return tfStart(); }
+  if (a === 'start') { if (TF.sec === 'L' && MQV.st === 1) return toast(hcL('Tunggu sebentar, suara sedang disimpan ke HP.', 'One moment, the audio is being saved.')); HV.unlock(); return tfStart(); }
+  if (a === 'mqsuara') { if (MQV.st === 3) MQV.st = 0; return mqSuara(); }
   if (a === 'mqmaju') return mqMaju();
   if (a === 'mqgo') return mqLanjutTahap();
   if (a === 'mqnext') return mqLatihBerikut();
@@ -30588,6 +30686,7 @@ function mqPolaHTML(sec) {
     ${rows[0] && rows[0].z <= -0.7 ? `<div class="gtip">${ICON('lightbulb')}<span>${esc(mqJbTip(rows[0].jb))}</span></div>` : ''}</div>`;
 }
 function vMq() {
+  if (!MQV.st && navigator.onLine !== false && !(navigator.connection && navigator.connection.saveData)) setTimeout(() => { if (!MQV.st && ROUTE === 'kelas' && VK.view === 'mq') HV.load(() => mqSuara()); }, 800);
   const m = mqS(), c = m.cfg, j = m.jalan, H = m.hasil, last = [...H].reverse().find(h => h.L || h.R), ada = mqAda();
   if (!ada && MQL.st !== 1) setTimeout(() => mqLoad(() => { if (VK.view === 'mq') render(); }), 0);
   const seg = (k, arr) => `<div class="seg">${arr.map(([v, l]) => `<button class="${String(c[k]) === String(v) ? 'on' : ''}" data-a="mqset" data-k="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
@@ -30605,6 +30704,7 @@ function vMq() {
         <ul class="mq-ul"><li>${hcL('Tahap 2 dan 3 menyesuaikan jawabanmu', 'Stages 2 and 3 adapt to your answers')}</li><li>${hcL('Listening otomatis; Reading 30 menit dan hanya maju', 'Listening runs by itself; Reading has 30 minutes, forward only')}</li><li>${hcL('Bisa ditutup, lalu dilanjutkan di soal yang sama', 'Close any time and resume at the same question')}</li></ul>
         <div class="tf-set"><label>${t('Bagian')}</label>${seg('sec', [['full', hcL('Lengkap', 'Full')], ['L', '聽力'], ['R', '閱讀']])}</div>
         <div class="tf-set"><label>${t('Audio')}</label>${seg('twice', [[0, hcL('Diputar 1×', 'Played once')], [1, hcL('Diputar 2×', 'Played twice')]])}</div>
+        <p class="small muted mq-vstat" data-ctx="a" data-st="${MQV.st}">${mqSuaraTeks('a')}</p>
         <button class="btn pri big" data-a="mqgo">${ICON('play')} ${hcL('Mulai tes', 'Start test')}</button></div>
       <div class="mq-mode"><div class="mq-mh">${TILE('target', 'tint c2')}<div><b>${hcL('Mode Latihan', 'Practice mode')}</b><span>${hcL('Satu per satu · pembahasan langsung · level tidak berubah', 'One at a time · instant feedback · level unchanged')}</span></div></div>
         <ul class="mq-ul"><li>${hcL('Soal dipilih supaya peluang benarmu sekitar 70%', 'Questions are picked so you get about 70% right')}</li><li>${hcL('Jebakan yang sering menjebakmu muncul lebih sering', 'Traps that often catch you come up more')}</li><li>${hcL('Kata dari soal yang salah masuk kartu ulangan', 'Words from missed questions go to your review cards')}</li></ul>
@@ -30653,6 +30753,7 @@ Object.assign(ACT, {
   mqlanjut: () => { closeModal(); FX.ensure(); TTS.unlock && TTS.unlock(); HV.unlock(); const j = mqS().jalan; if (!j) return render(); mqOpen(j.cfg, j); },
   mqbuang: () => openModal(`<h2>${hcL('Hapus tes ini?', 'Discard this test?')}</h2><p>${hcL('Posisi tes yang belum selesai akan dihapus.', 'The unfinished test position will be removed.')}</p><div class="row wrap" style="gap:8px"><button class="btn sec" data-a="close">${t('Batal')}</button><button class="btn pri" data-a="mqbuangok">${hcL('Hapus', 'Discard')}</button></div>`),
   mqbuangok: () => { closeModal(); mqS().jalan = null; save(true); render(); },
+  mqsuara: () => { if (MQV.st === 3) MQV.st = 0; HV.load(() => mqSuara()); },
   mqlatih: b => { FX.ensure(); TTS.unlock && TTS.unlock(); HV.unlock(); mqLatih(b.dataset.v === 'R' ? 'R' : 'L'); }
 });
 ['mqgo', 'mqbaruok', 'mqlanjut', 'mqlatih'].forEach(a => START_ACTS.add(a));

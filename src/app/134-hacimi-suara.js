@@ -47,7 +47,7 @@ const HV = {
 (function () {
   const ss = window.speechSynthesis; if (!ss || ss._hvWrap) return; const sp0 = ss.speak.bind(ss), cc0 = ss.cancel.bind(ss); let own = Object.getOwnPropertyDescriptor(ss, 'speaking'); if (!own) { const P = Object.getPrototypeOf(ss); own = P && Object.getOwnPropertyDescriptor(P, 'speaking'); }
   ss.speak = function (u) {
-    if (u && u.volume === 0) HV.unlock(); const zh = u && (!u.lang || /^(zh|cmn)/i.test(u.lang)), who = u && (u._hv || (u.pitch && u.pitch < 0.9 ? 'M' : 'F')); const asli = () => { const f = u && u.text && HV.take(u.text); if (f) f(0); return sp0(u); }; if (!u || !u.text || u.volume === 0 || !zh || !HV.on(who) || (XTS.active() && XTS.st === 'ok')) return asli();
+    if (u && u.volume === 0) HV.unlock(); const zh = u && (!u.lang || /^(zh|cmn)/i.test(u.lang)), who = u && (u._hv || (u.pitch && u.pitch < 0.9 ? 'M' : 'F')); const asli = () => { const f = u && u.text && HV.take(u.text); if (f) f(0); return sp0(u); }; if (!u || !u.text || u._hvNo || u.volume === 0 || !zh || !HV.on(who) || (XTS.active() && XTS.st === 'ok')) return asli();
     const r = HV.find(u.text, who); if (!r) return asli(); HV.halt(); try { cc0(); } catch (e) {} HV.cur = u;
     HV.play(u, r).then(() => { if (HV.cur !== u) return; HV.cur = null; try { u.onend && u.onend({ type: 'end', utterance: u }); } catch (e) {} }, () => { if (HV.cur !== u) return; HV.cur = null; HV.busy = 0; asli(); });
   };
