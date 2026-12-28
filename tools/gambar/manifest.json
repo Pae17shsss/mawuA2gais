@@ -1,0 +1,2184 @@
+{
+ "versi": 1,
+ "dibuat": "node tools/gambar/manifest.mjs",
+ "gambar": {
+  "rain__umbrella+rain": {
+   "spec": {
+    "i": [
+     "umbrella",
+     "rain"
+    ],
+    "bg": "rain"
+   },
+   "alt": "Payung dan hujan",
+   "adegan": "an umbrella, rain falling, outdoors on a rainy day",
+   "pakai": [
+    "L1-1"
+   ],
+   "ukuran": [
+    "b"
+   ],
+   "set": null,
+   "tipe": "tunggal",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "home__cat+chair": {
+   "spec": {
+    "i": [
+     "cat",
+     "chair"
+    ],
+    "bg": "home"
+   },
+   "alt": "Kucing dan kursi di rumah",
+   "adegan": "a cat, a chair, inside a simple Taiwanese apartment living room",
+   "pakai": [
+    "L1-2"
+   ],
+   "ukuran": [
+    "b"
+   ],
+   "set": null,
+   "tipe": "tunggal",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "home__sick+medicine": {
+   "spec": {
+    "i": [
+     "sick",
+     "medicine"
+    ],
+    "bg": "home"
+   },
+   "alt": "Seseorang sedang sakit dengan obat di rumah",
+   "adegan": "looking sick, holding the forehead, medicine tablets and a glass of water, inside a simple Taiwanese apartment living room",
+   "pakai": [
+    "L1-3"
+   ],
+   "ukuran": [
+    "b"
+   ],
+   "set": null,
+   "tipe": "tunggal",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "street__old_woman+bus": {
+   "spec": {
+    "i": [
+     "old_woman",
+     "bus"
+    ],
+    "bg": "street"
+   },
+   "alt": "Nenek dengan bus kota di jalan",
+   "adegan": "an elderly woman (character GRANDMA), with a city bus, on a quiet Taiwanese street with low shophouses",
+   "pakai": [
+    "L1-4"
+   ],
+   "ukuran": [
+    "b"
+   ],
+   "set": null,
+   "tipe": "tunggal",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__coffee": {
+   "spec": {
+    "i": [
+     "coffee"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Kopi",
+   "adegan": "a cup of coffee, on a plain light background",
+   "pakai": [
+    "L1-5#0"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L1-5",
+   "tipe": "satu-detail",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__juice": {
+   "spec": {
+    "i": [
+     "juice"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Jus",
+   "adegan": "a glass of fruit juice, on a plain light background",
+   "pakai": [
+    "L1-5#1"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L1-5",
+   "tipe": "satu-detail",
+   "metode": "ai-sunting:polos__coffee",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__tea": {
+   "spec": {
+    "i": [
+     "tea"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Teh",
+   "adegan": "a cup of tea, on a plain light background",
+   "pakai": [
+    "L1-5#2"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L1-5",
+   "tipe": "satu-detail",
+   "metode": "ai-sunting:polos__coffee",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "street__train": {
+   "spec": {
+    "i": [
+     "train"
+    ],
+    "bg": "street"
+   },
+   "alt": "Kereta api di jalan",
+   "adegan": "a passenger train, on a quiet Taiwanese street with low shophouses",
+   "pakai": [
+    "L1-6#0"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L1-6",
+   "tipe": "satu-detail",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "street__bus": {
+   "spec": {
+    "i": [
+     "bus"
+    ],
+    "bg": "street"
+   },
+   "alt": "Bus kota di jalan",
+   "adegan": "a city bus, on a quiet Taiwanese street with low shophouses",
+   "pakai": [
+    "L1-6#1",
+    "L3B1-1#1"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L3B1-1",
+   "tipe": "satu-detail",
+   "metode": "ai-sunting:street__scooter",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "street__car": {
+   "spec": {
+    "i": [
+     "car"
+    ],
+    "bg": "street"
+   },
+   "alt": "Mobil di jalan",
+   "adegan": "a car, on a quiet Taiwanese street with low shophouses",
+   "pakai": [
+    "L1-6#2",
+    "L3B1-1#2"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L3B1-1",
+   "tipe": "satu-detail",
+   "metode": "ai-sunting:street__scooter",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__clock": {
+   "spec": {
+    "i": [
+     "clock"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Jam dinding",
+   "adegan": "a wall clock with a blank face and no hands, on a plain light background",
+   "pakai": [
+    "L2A1-1",
+    "L3A1-4#0",
+    "L3A1-4#1",
+    "L3A1-4#2"
+   ],
+   "ukuran": [
+    "b",
+    "k"
+   ],
+   "set": "L3A1-4",
+   "tipe": "overlay",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__girl+swim": {
+   "spec": {
+    "i": [
+     "girl",
+     "swim"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Anak perempuan sedang berenang",
+   "adegan": "a girl (character GIRL), swimming in a pool, on a plain light background",
+   "pakai": [
+    "L2A1-2"
+   ],
+   "ukuran": [
+    "b"
+   ],
+   "set": null,
+   "tipe": "tunggal",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "home__family+eat": {
+   "spec": {
+    "i": [
+     "family",
+     "eat"
+    ],
+    "bg": "home"
+   },
+   "alt": "Satu keluarga sedang makan di rumah",
+   "adegan": "a family of four (characters FAMILY), eating a meal, inside a simple Taiwanese apartment living room",
+   "pakai": [
+    "L2A1-3"
+   ],
+   "ukuran": [
+    "b"
+   ],
+   "set": null,
+   "tipe": "tunggal",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "home__phone+bag": {
+   "spec": {
+    "i": [
+     "phone",
+     "bag"
+    ],
+    "bg": "home"
+   },
+   "alt": "Ponsel dan tas di rumah",
+   "adegan": "a smartphone, a bag, inside a simple Taiwanese apartment living room",
+   "pakai": [
+    "L2A1-4#0"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L2A1-4",
+   "tipe": "satu-detail",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "home__phone+bed": {
+   "spec": {
+    "i": [
+     "phone",
+     "bed"
+    ],
+    "bg": "home"
+   },
+   "alt": "Ponsel dan tempat tidur di rumah",
+   "adegan": "a smartphone, a bed, inside a simple Taiwanese apartment living room",
+   "pakai": [
+    "L2A1-4#1"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L2A1-4",
+   "tipe": "satu-detail",
+   "metode": "ai-sunting:home__phone+bag",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "home__phone+table": {
+   "spec": {
+    "i": [
+     "phone",
+     "table"
+    ],
+    "bg": "home"
+   },
+   "alt": "Ponsel dan meja di rumah",
+   "adegan": "a smartphone, a table, inside a simple Taiwanese apartment living room",
+   "pakai": [
+    "L2A1-4#2"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L2A1-4",
+   "tipe": "satu-detail",
+   "metode": "ai-sunting:home__phone+bag",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__money": {
+   "spec": {
+    "i": [
+     "money"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Uang",
+   "adegan": "banknotes and coins, on a plain light background",
+   "pakai": [
+    "L2A1-5#0",
+    "L2A1-5#1",
+    "L2A1-5#2"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L2A1-5",
+   "tipe": "overlay",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__teacher": {
+   "spec": {
+    "i": [
+     "teacher"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Guru",
+   "adegan": "a teacher (character TEACHER), on a plain light background",
+   "pakai": [
+    "L2A1-6#0"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L2A1-6",
+   "tipe": "satu-detail",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__student": {
+   "spec": {
+    "i": [
+     "student"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Mahasiswa",
+   "adegan": "a university student (character STUDENT), on a plain light background",
+   "pakai": [
+    "L2A1-6#1"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L2A1-6",
+   "tipe": "satu-detail",
+   "metode": "ai-sunting:polos__teacher",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__doctor": {
+   "spec": {
+    "i": [
+     "doctor"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Dokter",
+   "adegan": "a doctor (character DOCTOR), on a plain light background",
+   "pakai": [
+    "L2A1-6#2"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L2A1-6",
+   "tipe": "satu-detail",
+   "metode": "ai-sunting:polos__teacher",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "street__right_arrow": {
+   "spec": {
+    "i": [
+     "right_arrow"
+    ],
+    "bg": "street"
+   },
+   "alt": "Panah ke kanan di jalan",
+   "adegan": "a road sign arrow pointing right, on a quiet Taiwanese street with low shophouses",
+   "pakai": [
+    "L2A2-1#0"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L2A2-1",
+   "tipe": "satu-detail",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "street__left_arrow": {
+   "spec": {
+    "i": [
+     "left_arrow"
+    ],
+    "bg": "street"
+   },
+   "alt": "Panah ke kiri di jalan",
+   "adegan": "a road sign arrow pointing left, on a quiet Taiwanese street with low shophouses",
+   "pakai": [
+    "L2A2-1#1"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L2A2-1",
+   "tipe": "satu-detail",
+   "metode": "ai-sunting:street__right_arrow",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "street__straight_arrow": {
+   "spec": {
+    "i": [
+     "straight_arrow"
+    ],
+    "bg": "street"
+   },
+   "alt": "Panah lurus di jalan",
+   "adegan": "a road sign arrow pointing straight ahead, on a quiet Taiwanese street with low shophouses",
+   "pakai": [
+    "L2A2-1#2"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L2A2-1",
+   "tipe": "satu-detail",
+   "metode": "ai-sunting:street__right_arrow",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__beach": {
+   "spec": {
+    "i": [
+     "beach"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Pantai",
+   "adegan": "at a beach, on a plain light background",
+   "pakai": [
+    "L2A2-2#0"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L2A2-2",
+   "tipe": "kategori",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__movie+ticket": {
+   "spec": {
+    "i": [
+     "movie",
+     "ticket"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Layar bioskop dan tiket",
+   "adegan": "a cinema screen with seats, a ticket, on a plain light background",
+   "pakai": [
+    "L2A2-2#1"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L2A2-2",
+   "tipe": "kategori",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__mountain": {
+   "spec": {
+    "i": [
+     "mountain"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Gunung",
+   "adegan": "in the mountains, on a plain light background",
+   "pakai": [
+    "L2A2-2#2"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L2A2-2",
+   "tipe": "kategori",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__airplane+ticket": {
+   "spec": {
+    "i": [
+     "airplane",
+     "ticket"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Pesawat dan tiket",
+   "adegan": "an airplane, a ticket, on a plain light background",
+   "pakai": [
+    "L2B1-1#0"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L2B1-1",
+   "tipe": "kategori",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__camera": {
+   "spec": {
+    "i": [
+     "camera"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Kamera",
+   "adegan": "a camera, on a plain light background",
+   "pakai": [
+    "L2B1-1#1"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L2B1-1",
+   "tipe": "kategori",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__phone": {
+   "spec": {
+    "i": [
+     "phone"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Ponsel",
+   "adegan": "a smartphone, on a plain light background",
+   "pakai": [
+    "L2B1-1#2"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L2B1-1",
+   "tipe": "kategori",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__basketball": {
+   "spec": {
+    "i": [
+     "basketball"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Seseorang bermain basket",
+   "adegan": "playing basketball, on a plain light background",
+   "pakai": [
+    "L2B1-2#0"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L2B1-2",
+   "tipe": "satu-detail",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__swim": {
+   "spec": {
+    "i": [
+     "swim"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Seseorang sedang berenang",
+   "adegan": "swimming in a pool, on a plain light background",
+   "pakai": [
+    "L2B1-2#1"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L2B1-2",
+   "tipe": "satu-detail",
+   "metode": "ai-sunting:polos__basketball",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__run": {
+   "spec": {
+    "i": [
+     "run"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Seseorang sedang berlari",
+   "adegan": "running, on a plain light background",
+   "pakai": [
+    "L2B1-2#2"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L2B1-2",
+   "tipe": "satu-detail",
+   "metode": "ai-sunting:polos__basketball",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "park__boy+soccer": {
+   "spec": {
+    "i": [
+     "boy",
+     "soccer"
+    ],
+    "bg": "park"
+   },
+   "alt": "Anak laki-laki bermain sepak bola di taman",
+   "adegan": "a boy (character BOY), playing soccer, in a city park",
+   "pakai": [
+    "L3A1-1"
+   ],
+   "ukuran": [
+    "b"
+   ],
+   "set": null,
+   "tipe": "tunggal",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__dumplings": {
+   "spec": {
+    "i": [
+     "dumplings"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Pangsit",
+   "adegan": "a plate of dumplings, on a plain light background",
+   "pakai": [
+    "L3A1-2"
+   ],
+   "ukuran": [
+    "b"
+   ],
+   "set": null,
+   "tipe": "tunggal",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__cat": {
+   "spec": {
+    "i": [
+     "cat"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Kucing",
+   "adegan": "a cat, on a plain light background",
+   "pakai": [
+    "L3A1-3#0"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L3A1-3",
+   "tipe": "satu-detail",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__bird": {
+   "spec": {
+    "i": [
+     "bird"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Burung",
+   "adegan": "a bird, on a plain light background",
+   "pakai": [
+    "L3A1-3#1"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L3A1-3",
+   "tipe": "satu-detail",
+   "metode": "ai-sunting:polos__cat",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__dog": {
+   "spec": {
+    "i": [
+     "dog"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Anjing",
+   "adegan": "a dog, on a plain light background",
+   "pakai": [
+    "L3A1-3#2"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L3A1-3",
+   "tipe": "satu-detail",
+   "metode": "ai-sunting:polos__cat",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__jacket": {
+   "spec": {
+    "i": [
+     "jacket"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Jaket",
+   "adegan": "a jacket, on a plain light background",
+   "pakai": [
+    "L3A1-5#0"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L3A1-5",
+   "tipe": "satu-detail",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__hat": {
+   "spec": {
+    "i": [
+     "hat"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Topi",
+   "adegan": "a hat, on a plain light background",
+   "pakai": [
+    "L3A1-5#1"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L3A1-5",
+   "tipe": "satu-detail",
+   "metode": "ai-sunting:polos__jacket",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__shirt": {
+   "spec": {
+    "i": [
+     "shirt"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Kemeja",
+   "adegan": "a shirt, on a plain light background",
+   "pakai": [
+    "L3A1-5#2"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L3A1-5",
+   "tipe": "satu-detail",
+   "metode": "ai-sunting:polos__jacket",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "street__store": {
+   "spec": {
+    "i": [
+     "store"
+    ],
+    "bg": "street"
+   },
+   "alt": "Toko di jalan",
+   "adegan": "at a small shop counter, on a quiet Taiwanese street with low shophouses",
+   "pakai": [
+    "L3A2-1#0"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L3A2-1",
+   "tipe": "kategori",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "park__park": {
+   "spec": {
+    "i": [
+     "park"
+    ],
+    "bg": "park"
+   },
+   "alt": "Taman",
+   "adegan": "in a park, in a city park",
+   "pakai": [
+    "L3A2-1#1"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L3A2-1",
+   "tipe": "kategori",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "street__mrt": {
+   "spec": {
+    "i": [
+     "mrt"
+    ],
+    "bg": "street"
+   },
+   "alt": "Kereta MRT di jalan",
+   "adegan": "a metro train at a platform, on a quiet Taiwanese street with low shophouses",
+   "pakai": [
+    "L3A2-1#2"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L3A2-1",
+   "tipe": "kategori",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__dress": {
+   "spec": {
+    "i": [
+     "dress"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Gaun",
+   "adegan": "a dress, on a plain light background",
+   "pakai": [
+    "L3A2-2#0"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L3A2-2",
+   "tipe": "satu-detail",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__skirt": {
+   "spec": {
+    "i": [
+     "skirt"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Rok",
+   "adegan": "a skirt, on a plain light background",
+   "pakai": [
+    "L3A2-2#1"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L3A2-2",
+   "tipe": "satu-detail",
+   "metode": "ai-sunting:polos__dress",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__pants": {
+   "spec": {
+    "i": [
+     "pants"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Celana panjang",
+   "adegan": "a pair of trousers, on a plain light background",
+   "pakai": [
+    "L3A2-2#2"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L3A2-2",
+   "tipe": "satu-detail",
+   "metode": "ai-sunting:polos__dress",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "street__scooter": {
+   "spec": {
+    "i": [
+     "scooter"
+    ],
+    "bg": "street"
+   },
+   "alt": "Skuter di jalan",
+   "adegan": "a motor scooter, on a quiet Taiwanese street with low shophouses",
+   "pakai": [
+    "L3B1-1#0"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "L3B1-1",
+   "tipe": "satu-detail",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "home__boy+sleep": {
+   "spec": {
+    "i": [
+     "boy",
+     "sleep"
+    ],
+    "bg": "home"
+   },
+   "alt": "Anak laki-laki sedang tidur di rumah",
+   "adegan": "a boy (character BOY), sleeping in bed, inside a simple Taiwanese apartment living room",
+   "pakai": [
+    "R1-1#0"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "R1-1",
+   "tipe": "kategori",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "home__boy+eat": {
+   "spec": {
+    "i": [
+     "boy",
+     "eat"
+    ],
+    "bg": "home"
+   },
+   "alt": "Anak laki-laki sedang makan di rumah",
+   "adegan": "a boy (character BOY), eating a meal, inside a simple Taiwanese apartment living room",
+   "pakai": [
+    "R1-1#1"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "R1-1",
+   "tipe": "kategori",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "park__boy+run": {
+   "spec": {
+    "i": [
+     "boy",
+     "run"
+    ],
+    "bg": "park"
+   },
+   "alt": "Anak laki-laki sedang berlari di taman",
+   "adegan": "a boy (character BOY), running, in a city park",
+   "pakai": [
+    "R1-1#2"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "R1-1",
+   "tipe": "kategori",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__rain+umbrella": {
+   "spec": {
+    "i": [
+     "rain",
+     "umbrella"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Hujan dan payung",
+   "adegan": "rain falling, an umbrella, on a plain light background",
+   "pakai": [
+    "R1-2#0"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "R1-2",
+   "tipe": "kategori",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__snow+cold": {
+   "spec": {
+    "i": [
+     "snow",
+     "cold"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Salju dan udara dingin",
+   "adegan": "snow falling, a very cold day, shivering, on a plain light background",
+   "pakai": [
+    "R1-2#1"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "R1-2",
+   "tipe": "kategori",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__sun+hot": {
+   "spec": {
+    "i": [
+     "sun",
+     "hot"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Cerah dan udara panas",
+   "adegan": "bright sunshine, a very hot day, sweating, on a plain light background",
+   "pakai": [
+    "R1-2#2"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "R1-2",
+   "tipe": "kategori",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "home__woman+cook": {
+   "spec": {
+    "i": [
+     "woman",
+     "cook"
+    ],
+    "bg": "home"
+   },
+   "alt": "Wanita dewasa sedang memasak di rumah",
+   "adegan": "an adult woman (character WOMAN), cooking at a stove, inside a simple Taiwanese apartment living room",
+   "pakai": [
+    "R1-3#0",
+    "R3A1-1"
+   ],
+   "ukuran": [
+    "k",
+    "b"
+   ],
+   "set": "R1-3",
+   "tipe": "kategori",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "shop__woman+book": {
+   "spec": {
+    "i": [
+     "woman",
+     "book"
+    ],
+    "bg": "shop"
+   },
+   "alt": "Wanita dewasa dengan buku di toko",
+   "adegan": "an adult woman (character WOMAN), with a book, inside a small neighbourhood shop",
+   "pakai": [
+    "R1-3#1"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "R1-3",
+   "tipe": "kategori",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "shop__woman+fruit": {
+   "spec": {
+    "i": [
+     "woman",
+     "fruit"
+    ],
+    "bg": "shop"
+   },
+   "alt": "Wanita dewasa dengan buah-buahan di toko",
+   "adegan": "an adult woman (character WOMAN), with a bowl of fruit, inside a small neighbourhood shop",
+   "pakai": [
+    "R1-3#2"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "R1-3",
+   "tipe": "kategori",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "home__glasses+bag": {
+   "spec": {
+    "i": [
+     "glasses",
+     "bag"
+    ],
+    "bg": "home"
+   },
+   "alt": "Kacamata dan tas di rumah",
+   "adegan": "a pair of glasses, a bag, inside a simple Taiwanese apartment living room",
+   "pakai": [
+    "R1-4#0"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "R1-4",
+   "tipe": "satu-detail",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "home__glasses+book": {
+   "spec": {
+    "i": [
+     "glasses",
+     "book"
+    ],
+    "bg": "home"
+   },
+   "alt": "Kacamata dan buku di rumah",
+   "adegan": "a pair of glasses, a book, inside a simple Taiwanese apartment living room",
+   "pakai": [
+    "R1-4#1"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "R1-4",
+   "tipe": "satu-detail",
+   "metode": "ai-sunting:home__glasses+bag",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "home__glasses+bed": {
+   "spec": {
+    "i": [
+     "glasses",
+     "bed"
+    ],
+    "bg": "home"
+   },
+   "alt": "Kacamata dan tempat tidur di rumah",
+   "adegan": "a pair of glasses, a bed, inside a simple Taiwanese apartment living room",
+   "pakai": [
+    "R1-4#2"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "R1-4",
+   "tipe": "satu-detail",
+   "metode": "ai-sunting:home__glasses+bag",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "rain__man+scooter": {
+   "spec": {
+    "i": [
+     "man",
+     "scooter"
+    ],
+    "bg": "rain"
+   },
+   "alt": "Pria dewasa dengan skuter saat hujan",
+   "adegan": "an adult man (character MAN), with a motor scooter, outdoors on a rainy day",
+   "pakai": [
+    "R1-5#0"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "R1-5",
+   "tipe": "satu-detail",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "rain__man+walk": {
+   "spec": {
+    "i": [
+     "man",
+     "walk"
+    ],
+    "bg": "rain"
+   },
+   "alt": "Pria dewasa sedang berjalan saat hujan",
+   "adegan": "an adult man (character MAN), walking, outdoors on a rainy day",
+   "pakai": [
+    "R1-5#1"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "R1-5",
+   "tipe": "satu-detail",
+   "metode": "ai-sunting:rain__man+scooter",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "rain__man+bus": {
+   "spec": {
+    "i": [
+     "man",
+     "bus"
+    ],
+    "bg": "rain"
+   },
+   "alt": "Pria dewasa dengan bus kota saat hujan",
+   "adegan": "an adult man (character MAN), with a city bus, outdoors on a rainy day",
+   "pakai": [
+    "R1-5#2"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "R1-5",
+   "tipe": "satu-detail",
+   "metode": "ai-sunting:rain__man+scooter",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "park__old_man+dog": {
+   "spec": {
+    "i": [
+     "old_man",
+     "dog"
+    ],
+    "bg": "park"
+   },
+   "alt": "Kakek dengan anjing di taman",
+   "adegan": "an elderly man (character GRANDPA), with a dog, in a city park",
+   "pakai": [
+    "R1-6"
+   ],
+   "ukuran": [
+    "b"
+   ],
+   "set": null,
+   "tipe": "tunggal",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__train+clock": {
+   "spec": {
+    "i": [
+     "train",
+     "clock"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Kereta api dan jam dinding",
+   "adegan": "a passenger train, a wall clock with a blank face and no hands, on a plain light background",
+   "pakai": [
+    "R1-7"
+   ],
+   "ukuran": [
+    "b"
+   ],
+   "set": null,
+   "tipe": "tunggal",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__book+book": {
+   "spec": {
+    "i": [
+     "book",
+     "book"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Buku dan buku",
+   "adegan": "a book, a book, on a plain light background",
+   "pakai": [
+    "R2A1-1#0"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "R2A1-1",
+   "tipe": "kategori",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__book+pen": {
+   "spec": {
+    "i": [
+     "book",
+     "pen"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Buku dan pulpen",
+   "adegan": "a book, a pen, on a plain light background",
+   "pakai": [
+    "R2A1-1#1"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "R2A1-1",
+   "tipe": "kategori",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__book+book+pen": {
+   "spec": {
+    "i": [
+     "book",
+     "book",
+     "pen"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Buku, buku dan pulpen",
+   "adegan": "a book, a book, a pen, on a plain light background",
+   "pakai": [
+    "R2A1-1#2"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "R2A1-1",
+   "tipe": "kategori",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__woman+tea": {
+   "spec": {
+    "i": [
+     "woman",
+     "tea"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Wanita dewasa dengan teh",
+   "adegan": "an adult woman (character WOMAN), with a cup of tea, on a plain light background",
+   "pakai": [
+    "R2A1-2#0"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "R2A1-2",
+   "tipe": "satu-detail",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__woman+coffee": {
+   "spec": {
+    "i": [
+     "woman",
+     "coffee"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Wanita dewasa dengan kopi",
+   "adegan": "an adult woman (character WOMAN), with a cup of coffee, on a plain light background",
+   "pakai": [
+    "R2A1-2#1"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "R2A1-2",
+   "tipe": "satu-detail",
+   "metode": "ai-sunting:polos__woman+tea",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__woman+milk": {
+   "spec": {
+    "i": [
+     "woman",
+     "milk"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Wanita dewasa dengan susu",
+   "adegan": "an adult woman (character WOMAN), with a glass of milk, on a plain light background",
+   "pakai": [
+    "R2A1-2#2"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "R2A1-2",
+   "tipe": "satu-detail",
+   "metode": "ai-sunting:polos__woman+tea",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__man+basketball": {
+   "spec": {
+    "i": [
+     "man",
+     "basketball"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Pria dewasa bermain basket",
+   "adegan": "an adult man (character MAN), playing basketball, on a plain light background",
+   "pakai": [
+    "R2A1-3#0",
+    "R2A1-3#2"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "R2A1-3",
+   "tipe": "satu-detail",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__man+tennis": {
+   "spec": {
+    "i": [
+     "man",
+     "tennis"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Pria dewasa bermain tenis",
+   "adegan": "an adult man (character MAN), playing tennis, on a plain light background",
+   "pakai": [
+    "R2A1-3#1"
+   ],
+   "ukuran": [
+    "k"
+   ],
+   "set": "R2A1-3",
+   "tipe": "satu-detail",
+   "metode": "ai-sunting:polos__man+basketball",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "school__teacher+student": {
+   "spec": {
+    "i": [
+     "teacher",
+     "student"
+    ],
+    "bg": "school"
+   },
+   "alt": "Guru dan mahasiswa di sekolah",
+   "adegan": "a teacher (character TEACHER) and a university student (character STUDENT), in a classroom",
+   "pakai": [
+    "R2A1-4"
+   ],
+   "ukuran": [
+    "b"
+   ],
+   "set": null,
+   "tipe": "tunggal",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "polos__fish_food+rice": {
+   "spec": {
+    "i": [
+     "fish_food",
+     "rice"
+    ],
+    "bg": "polos"
+   },
+   "alt": "Ikan masak dan nasi",
+   "adegan": "a cooked fish dish, a bowl of rice, on a plain light background",
+   "pakai": [
+    "R2A1-5"
+   ],
+   "ukuran": [
+    "b"
+   ],
+   "set": null,
+   "tipe": "tunggal",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  },
+  "home__birthday+family": {
+   "spec": {
+    "i": [
+     "birthday",
+     "family"
+    ],
+    "bg": "home"
+   },
+   "alt": "Satu keluarga dengan kue ulang tahun di rumah",
+   "adegan": "a family of four (characters FAMILY), with a birthday cake with candles, inside a simple Taiwanese apartment living room",
+   "pakai": [
+    "R3A1-2"
+   ],
+   "ukuran": [
+    "b"
+   ],
+   "set": null,
+   "tipe": "tunggal",
+   "metode": "ai-baru",
+   "status": "svg",
+   "overlay": {},
+   "catatan": ""
+  }
+ },
+ "set": {
+  "L1-5": {
+   "tipe": "satu-detail",
+   "beda": "ikon ke-1: coffee / juice / tea",
+   "kunci": [
+    "polos__coffee",
+    "polos__juice",
+    "polos__tea"
+   ]
+  },
+  "L1-6": {
+   "tipe": "satu-detail",
+   "beda": "ikon ke-1: train / bus / car",
+   "kunci": [
+    "street__train",
+    "street__bus",
+    "street__car"
+   ]
+  },
+  "L2A1-4": {
+   "tipe": "satu-detail",
+   "beda": "ikon ke-2: bag / bed / table",
+   "kunci": [
+    "home__phone+bag",
+    "home__phone+bed",
+    "home__phone+table"
+   ]
+  },
+  "L2A1-5": {
+   "tipe": "overlay",
+   "beda": "badge: 60 / 50 / 30",
+   "kunci": [
+    "polos__money",
+    "polos__money",
+    "polos__money"
+   ]
+  },
+  "L2A1-6": {
+   "tipe": "satu-detail",
+   "beda": "ikon ke-1: teacher / student / doctor",
+   "kunci": [
+    "polos__teacher",
+    "polos__student",
+    "polos__doctor"
+   ]
+  },
+  "L2A2-1": {
+   "tipe": "satu-detail",
+   "beda": "ikon ke-1: right_arrow / left_arrow / straight_arrow",
+   "kunci": [
+    "street__right_arrow",
+    "street__left_arrow",
+    "street__straight_arrow"
+   ]
+  },
+  "L2A2-2": {
+   "tipe": "kategori",
+   "beda": "beach / movie+ticket / mountain",
+   "kunci": [
+    "polos__beach",
+    "polos__movie+ticket",
+    "polos__mountain"
+   ]
+  },
+  "L2B1-1": {
+   "tipe": "kategori",
+   "beda": "airplane+ticket / camera / phone",
+   "kunci": [
+    "polos__airplane+ticket",
+    "polos__camera",
+    "polos__phone"
+   ]
+  },
+  "L2B1-2": {
+   "tipe": "satu-detail",
+   "beda": "ikon ke-1: basketball / swim / run",
+   "kunci": [
+    "polos__basketball",
+    "polos__swim",
+    "polos__run"
+   ]
+  },
+  "L3A1-3": {
+   "tipe": "satu-detail",
+   "beda": "ikon ke-1: cat / bird / dog",
+   "kunci": [
+    "polos__cat",
+    "polos__bird",
+    "polos__dog"
+   ]
+  },
+  "L3A1-4": {
+   "tipe": "overlay",
+   "beda": "badge: 07:30 / 06:30 / 07:00",
+   "kunci": [
+    "polos__clock",
+    "polos__clock",
+    "polos__clock"
+   ]
+  },
+  "L3A1-5": {
+   "tipe": "satu-detail",
+   "beda": "ikon ke-1: jacket / hat / shirt",
+   "kunci": [
+    "polos__jacket",
+    "polos__hat",
+    "polos__shirt"
+   ]
+  },
+  "L3A2-1": {
+   "tipe": "kategori",
+   "beda": "store / park / mrt",
+   "kunci": [
+    "street__store",
+    "park__park",
+    "street__mrt"
+   ]
+  },
+  "L3A2-2": {
+   "tipe": "satu-detail",
+   "beda": "ikon ke-1: dress / skirt / pants",
+   "kunci": [
+    "polos__dress",
+    "polos__skirt",
+    "polos__pants"
+   ]
+  },
+  "L3B1-1": {
+   "tipe": "satu-detail",
+   "beda": "ikon ke-1: scooter / bus / car",
+   "kunci": [
+    "street__scooter",
+    "street__bus",
+    "street__car"
+   ]
+  },
+  "R1-1": {
+   "tipe": "kategori",
+   "beda": "boy+sleep / boy+eat / boy+run",
+   "kunci": [
+    "home__boy+sleep",
+    "home__boy+eat",
+    "park__boy+run"
+   ]
+  },
+  "R1-2": {
+   "tipe": "kategori",
+   "beda": "rain+umbrella / snow+cold / sun+hot",
+   "kunci": [
+    "polos__rain+umbrella",
+    "polos__snow+cold",
+    "polos__sun+hot"
+   ]
+  },
+  "R1-3": {
+   "tipe": "kategori",
+   "beda": "woman+cook / woman+book / woman+fruit",
+   "kunci": [
+    "home__woman+cook",
+    "shop__woman+book",
+    "shop__woman+fruit"
+   ]
+  },
+  "R1-4": {
+   "tipe": "satu-detail",
+   "beda": "ikon ke-2: bag / book / bed",
+   "kunci": [
+    "home__glasses+bag",
+    "home__glasses+book",
+    "home__glasses+bed"
+   ]
+  },
+  "R1-5": {
+   "tipe": "satu-detail",
+   "beda": "ikon ke-2: scooter / walk / bus",
+   "kunci": [
+    "rain__man+scooter",
+    "rain__man+walk",
+    "rain__man+bus"
+   ]
+  },
+  "R2A1-1": {
+   "tipe": "kategori",
+   "beda": "book+book / book+pen / book+book+pen",
+   "kunci": [
+    "polos__book+book",
+    "polos__book+pen",
+    "polos__book+book+pen"
+   ]
+  },
+  "R2A1-2": {
+   "tipe": "satu-detail",
+   "beda": "ikon ke-2: tea / coffee / milk",
+   "kunci": [
+    "polos__woman+tea",
+    "polos__woman+coffee",
+    "polos__woman+milk"
+   ]
+  },
+  "R2A1-3": {
+   "tipe": "satu-detail",
+   "beda": "ikon ke-2: basketball / tennis / basketball",
+   "kunci": [
+    "polos__man+basketball",
+    "polos__man+tennis",
+    "polos__man+basketball"
+   ]
+  }
+ },
+ "slot": {
+  "L1-1": {
+   "k": "rain__umbrella+rain"
+  },
+  "L1-2": {
+   "k": "home__cat+chair"
+  },
+  "L1-3": {
+   "k": "home__sick+medicine"
+  },
+  "L1-4": {
+   "k": "street__old_woman+bus"
+  },
+  "L1-5#0": {
+   "k": "polos__coffee"
+  },
+  "L1-5#1": {
+   "k": "polos__juice"
+  },
+  "L1-5#2": {
+   "k": "polos__tea"
+  },
+  "L1-6#0": {
+   "k": "street__train"
+  },
+  "L1-6#1": {
+   "k": "street__bus"
+  },
+  "L1-6#2": {
+   "k": "street__car"
+  },
+  "L2A1-1": {
+   "k": "polos__clock",
+   "b": "08:00"
+  },
+  "L2A1-2": {
+   "k": "polos__girl+swim"
+  },
+  "L2A1-3": {
+   "k": "home__family+eat"
+  },
+  "L2A1-4#0": {
+   "k": "home__phone+bag"
+  },
+  "L2A1-4#1": {
+   "k": "home__phone+bed"
+  },
+  "L2A1-4#2": {
+   "k": "home__phone+table"
+  },
+  "L2A1-5#0": {
+   "k": "polos__money",
+   "b": "60"
+  },
+  "L2A1-5#1": {
+   "k": "polos__money",
+   "b": "50"
+  },
+  "L2A1-5#2": {
+   "k": "polos__money",
+   "b": "30"
+  },
+  "L2A1-6#0": {
+   "k": "polos__teacher"
+  },
+  "L2A1-6#1": {
+   "k": "polos__student"
+  },
+  "L2A1-6#2": {
+   "k": "polos__doctor"
+  },
+  "L2A2-1#0": {
+   "k": "street__right_arrow"
+  },
+  "L2A2-1#1": {
+   "k": "street__left_arrow"
+  },
+  "L2A2-1#2": {
+   "k": "street__straight_arrow"
+  },
+  "L2A2-2#0": {
+   "k": "polos__beach"
+  },
+  "L2A2-2#1": {
+   "k": "polos__movie+ticket"
+  },
+  "L2A2-2#2": {
+   "k": "polos__mountain"
+  },
+  "L2B1-1#0": {
+   "k": "polos__airplane+ticket"
+  },
+  "L2B1-1#1": {
+   "k": "polos__camera"
+  },
+  "L2B1-1#2": {
+   "k": "polos__phone"
+  },
+  "L2B1-2#0": {
+   "k": "polos__basketball"
+  },
+  "L2B1-2#1": {
+   "k": "polos__swim"
+  },
+  "L2B1-2#2": {
+   "k": "polos__run"
+  },
+  "L3A1-1": {
+   "k": "park__boy+soccer"
+  },
+  "L3A1-2": {
+   "k": "polos__dumplings",
+   "b": "60元"
+  },
+  "L3A1-3#0": {
+   "k": "polos__cat"
+  },
+  "L3A1-3#1": {
+   "k": "polos__bird"
+  },
+  "L3A1-3#2": {
+   "k": "polos__dog"
+  },
+  "L3A1-4#0": {
+   "k": "polos__clock",
+   "b": "07:30"
+  },
+  "L3A1-4#1": {
+   "k": "polos__clock",
+   "b": "06:30"
+  },
+  "L3A1-4#2": {
+   "k": "polos__clock",
+   "b": "07:00"
+  },
+  "L3A1-5#0": {
+   "k": "polos__jacket"
+  },
+  "L3A1-5#1": {
+   "k": "polos__hat"
+  },
+  "L3A1-5#2": {
+   "k": "polos__shirt"
+  },
+  "L3A2-1#0": {
+   "k": "street__store"
+  },
+  "L3A2-1#1": {
+   "k": "park__park"
+  },
+  "L3A2-1#2": {
+   "k": "street__mrt"
+  },
+  "L3A2-2#0": {
+   "k": "polos__dress"
+  },
+  "L3A2-2#1": {
+   "k": "polos__skirt"
+  },
+  "L3A2-2#2": {
+   "k": "polos__pants"
+  },
+  "L3B1-1#0": {
+   "k": "street__scooter"
+  },
+  "L3B1-1#1": {
+   "k": "street__bus"
+  },
+  "L3B1-1#2": {
+   "k": "street__car"
+  },
+  "R1-1#0": {
+   "k": "home__boy+sleep"
+  },
+  "R1-1#1": {
+   "k": "home__boy+eat"
+  },
+  "R1-1#2": {
+   "k": "park__boy+run"
+  },
+  "R1-2#0": {
+   "k": "polos__rain+umbrella"
+  },
+  "R1-2#1": {
+   "k": "polos__snow+cold"
+  },
+  "R1-2#2": {
+   "k": "polos__sun+hot"
+  },
+  "R1-3#0": {
+   "k": "home__woman+cook"
+  },
+  "R1-3#1": {
+   "k": "shop__woman+book"
+  },
+  "R1-3#2": {
+   "k": "shop__woman+fruit"
+  },
+  "R1-4#0": {
+   "k": "home__glasses+bag"
+  },
+  "R1-4#1": {
+   "k": "home__glasses+book"
+  },
+  "R1-4#2": {
+   "k": "home__glasses+bed"
+  },
+  "R1-5#0": {
+   "k": "rain__man+scooter"
+  },
+  "R1-5#1": {
+   "k": "rain__man+walk"
+  },
+  "R1-5#2": {
+   "k": "rain__man+bus"
+  },
+  "R1-6": {
+   "k": "park__old_man+dog"
+  },
+  "R1-7": {
+   "k": "polos__train+clock",
+   "b": "10:20"
+  },
+  "R2A1-1#0": {
+   "k": "polos__book+book"
+  },
+  "R2A1-1#1": {
+   "k": "polos__book+pen"
+  },
+  "R2A1-1#2": {
+   "k": "polos__book+book+pen"
+  },
+  "R2A1-2#0": {
+   "k": "polos__woman+tea"
+  },
+  "R2A1-2#1": {
+   "k": "polos__woman+coffee"
+  },
+  "R2A1-2#2": {
+   "k": "polos__woman+milk"
+  },
+  "R2A1-3#0": {
+   "k": "polos__man+basketball",
+   "b": "SUN 3PM"
+  },
+  "R2A1-3#1": {
+   "k": "polos__man+tennis",
+   "b": "SUN 3PM"
+  },
+  "R2A1-3#2": {
+   "k": "polos__man+basketball",
+   "b": "SAT 3PM"
+  },
+  "R2A1-4": {
+   "k": "school__teacher+student"
+  },
+  "R2A1-5": {
+   "k": "polos__fish_food+rice"
+  },
+  "R3A1-1": {
+   "k": "home__woman+cook"
+  },
+  "R3A1-2": {
+   "k": "home__birthday+family"
+  }
+ },
+ "hilang": []
+}

@@ -7,6 +7,7 @@
    Suara: klip Hacimi (134) dipaksa menyala selama mocktest; semua kalimat menyimak sudah dirender. */
 const MQ_SUB_ID = 'Soal orisinal yang sudah dicek, bukan soal resmi TOCFL';
 const mqSub = () => hcL(MQ_SUB_ID, 'Original, checked questions, not official TOCFL questions');
+const mqLepas = () => hcL('Xiǎobù tidak berafiliasi dengan SC-TOP, penyelenggara TOCFL. "Terverifikasi" berarti setiap soal lolos pemeriksaan Xiǎobù di atas, bukan diverifikasi oleh SC-TOP.', 'Xiǎobù is not affiliated with SC-TOP, the organiser of TOCFL. "Verified" means every question passed Xiǎobù’s checks above; it is not verified by SC-TOP.');
 const MQ_LVN = [['Belum A1', 'Pre-A1'], ['A1', 'A1'], ['A2', 'A2'], ['B1', 'B1']];
 const mqLvTxt = k => (k ? MQ_LVN[k][0] : hcL('pra-A1', 'pre-A1'));
 const mqLvNama = lv => { const k = Math.max(0, ['pra-A1', 'A1', 'A2', 'B1'].indexOf(lv)); return hcL(MQ_LVN[k][0], MQ_LVN[k][1]); };
@@ -379,7 +380,7 @@ function mqHasil() {
   const lemah = R.length ? R.slice().sort((a, b) => a.res.th - b.res.th)[0].sec : 'L';
   $('#tfbody').innerHTML = `<div class="tf-result tf-in mq-res"><div class="tf-cert"><div class="tf-cert-h"><span class="tf-logo mq-mark">小步</span><div><b>${hcL('Hasil Mocktest', 'Mock test result')}</b><small>${new Date().toLocaleDateString(LOCALE[S.settings.ui] || 'id-ID', { day: 'numeric', month: 'long', year: 'numeric' })} · ${hcL('paket', 'set')} ${TF_MOCK.paket}</small></div></div>
       <div class="tf-scs">${R.map(mqKartu).join('')}</div>${mqJebakan(R)}
-      <p class="small muted" style="margin:10px 0 0">${hcL('Perkiraan level dari bank soal orisinal Xiǎobù yang dikalibrasi lewat simulasi. Ini bukan hasil atau nilai TOCFL resmi.', 'A level estimate from Xiǎobù’s original question bank, calibrated by simulation. It is not an official TOCFL result or score.')}</p></div>
+      <p class="small muted" style="margin:10px 0 0">${hcL('Perkiraan level dari bank soal orisinal Xiǎobù yang dikalibrasi lewat simulasi. Ini bukan hasil atau nilai TOCFL resmi. Xiǎobù tidak berafiliasi dengan SC-TOP.', 'A level estimate from Xiǎobù’s original question bank, calibrated by simulation. It is not an official TOCFL result or score. Xiǎobù is not affiliated with SC-TOP.')}</p></div>
     <div class="row wrap" style="gap:8px;justify-content:center;margin-top:14px"><button class="btn sec" data-t="quit">${t('Selesai')}</button><button class="btn sec" data-t="mqlatih" data-v="${lemah}">${ICON('target')} ${hcL('Latihan', 'Practice')} ${lemah === 'L' ? '聽力' : '閱讀'}</button><button class="btn pri" data-t="again">${ICON('refresh')} ${hcL('Tes lagi', 'Test again')}</button></div></div>`;
   $('#tfbody').scrollTop = 0;
   if (R.length && R.every(x => x.res.k >= 3) && !TF.mt.cf) { TF.mt.cf = 1; setTimeout(() => confetti(), 400); }
@@ -594,7 +595,7 @@ function vMq() {
         hcL('Gambar dari ikon app sendiri; tidak ada soal, gambar, atau audio TOCFL yang disalin', 'Pictures use the app’s own icons; no TOCFL questions, pictures or audio are copied'),
         hcL('Setiap klip suara Hacimi didengar ulang oleh pengenal suara sebelum dipakai', 'Every Hacimi audio clip is checked by speech recognition before use')
       ].map(x => `<li>${x}</li>`).join('')}</ul>
-      <p class="small muted">${hcL('Hasil mocktest adalah perkiraan level dari soal orisinal, bukan skor atau sertifikat TOCFL.', 'Mock test results are level estimates from original questions, not TOCFL scores or certificates.')}</p></details>`;
+      <p class="small muted">${hcL('Hasil mocktest adalah perkiraan level dari soal orisinal, bukan skor atau sertifikat TOCFL.', 'Mock test results are level estimates from original questions, not TOCFL scores or certificates.')} ${mqLepas()}</p></details>`;
 }
 const mqBanner0 = tfBanner;
 tfBanner = function () {

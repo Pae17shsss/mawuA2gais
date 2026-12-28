@@ -443,6 +443,26 @@
     try { const t0 = Date.now(); await new Promise(ok => { tfPlay([{ who: 'N', zh: '第一題。', gap: 10 }], ok); setTimeout(ok, 9000); }); eq(main, 1, 'klip diputar lewat HV'); eq(potong, 0, 'tidak dipotong'); ya(Date.now() - t0 >= 4400, 'menunggu klip selesai'); }
     finally { HV.play = p0; HV.halt = h0; tfStop(); TF = null; }
   });
+  await T('Mocktest: gambar dari paket tampil dengan badge di atasnya, dan SVG lama tetap jadi cadangan', async () => {
+    const idx = await mqgIndeks(); ya(idx && typeof idx.n === 'number', 'indeks gambar termuat');
+    ya((await (await fetch('sw.js', { cache: 'no-store' })).text()).includes("!k.startsWith('xb-gambar')"), 'sw.js tidak menghapus cache gambar saat rilis');
+    const sp = Object.values(TF_MOCK.modul).flat().find(x => x.id === 'L3A1-4').opts[0], k = mqgKunci(sp); eq(k, 'polos__clock', 'kunci sama dengan manifest');
+    const cv = document.createElement('canvas'); cv.width = 8; cv.height = 6; cv.getContext('2d').fillRect(0, 0, 8, 6);
+    const buf = await (await new Promise(ok => cv.toBlob(ok, 'image/webp'))).arrayBuffer(), n = buf.byteLength;
+    const s0 = { ...MQG }; await new Promise(ok => { loadTF(ok); setTimeout(ok, 8000); });
+    Object.assign(MQG, { st: 2, fmt: 'w', buf, url: new Map(), idx: { n: 1, g: { [k]: { t: 'Jam contoh', k: [0, 0, 0, n], b: [0, 0, 0, n], j: [0.5, 0.5, 0.2] } } } });
+    mqBaru({ sec: 'L', twice: 0 });
+    try {
+      TF.mt.g = null; let h = tfPic(sp); eq(TF.mt.g, 1, 'gaya gambar dipilih sekali per bagian');
+      ya(h.includes('tfp tfi') && h.includes('<img src="blob:'), 'lukisan dari paket'); ya(h.includes('aria-label="Jam contoh, tanda bertuliskan ' + sp.b + '"'), 'teks alt + isi badge');
+      ya(h.includes('class="tf-badge"') && h.includes('>' + sp.b + '<') && h.includes('tf-jarum'), 'badge dan jarum digambar kode');
+      ya(!tfPic({ i: ['cat'], bg: 'park' }).includes('tfi'), 'gambar yang belum ada memakai SVG');
+      TF.mt.g = 0; ya(!tfPic(sp).includes('tfi'), 'bagian yang dimulai sebelum paket siap tetap SVG');
+      const d = document.createElement('div'); TF.mt.g = 1; d.innerHTML = tfPic(sp, 'big'); document.body.appendChild(d);
+      const img = d.querySelector('img'); await new Promise(ok => { if (img.complete) ok(); img.onload = img.onerror = ok; }); ya(img.naturalWidth === 8, 'gambar bisa dibuka'); d.remove();
+    } finally { TF = null; Object.assign(MQG, s0); }
+    ya(!tfPic(sp).includes('tfi'), 'di luar mocktest tetap SVG');
+  });
   await T('Mocktest: hub, kartu masuk di Kelas dan Simulasi TOCFL tampil dengan subjudul wajib', async () => {
     const v0 = VK.view; try {
       ya(tfBanner().includes('data-a="mqopen"') && tfBanner().includes(mqSub()), 'kartu masuk di peta Kelas'); ya(U2_KL.mqopen, 'ikon ubin');

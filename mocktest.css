@@ -129,3 +129,9 @@
 .mq-siap{text-align:center;max-width:420px;margin:12vh auto 0}
 .mq-siap>.gi,.mq-siap>svg{width:40px;height:40px;color:var(--tf-blue,#14857f)}
 .mq-siap .mq-vstat{justify-content:center}
+
+/* V2.6.2 — gambar Mocktest dari paket (src/app/136): ukuran dan bingkai sama dengan .tfp SVG, lapisan badge/jarum di atasnya */
+.tfp.tfi{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#fbf8f2}
+.tfp.tfi>img{display:block;width:100%;height:auto;-webkit-user-drag:none;user-select:none}
+.tfp.tfi>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tf-jarum line{stroke:#2b2540;stroke-linecap:round}.tf-jarum circle{fill:#2b2540}

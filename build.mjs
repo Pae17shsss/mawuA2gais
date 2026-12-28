@@ -15,11 +15,12 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { cekMock } from './tools/mocktest-cek.mjs';
 import { cekPaketMock } from './tools/suara/mocktest-paket.mjs';
+import { cekPaketGambar } from './tools/gambar/kemas.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const mode = process.argv[2] || 'build';
 const MARK = 'k170';
-const DEPLOY = ['index.html', 'app.js', 'app.css', 'peak.js', 'peak.css', 'plus.js', 'plus.css', 'kompak.css', 'pasang-iphone.html', 'guru.html', 'guru.js', 'guru.css', 'guru.webmanifest', 'qr.js', 'data.js', 'sd.js', 'ctx.js', 'tocfl.js', 'mocktest.js', 'adaptif.js', 'mocktest.css', 'mocktest-suara.js', 'hw.js', 'mdict.js', 'paket.js', 'paket.css', 'hacimi3d.js', 'hacimi.css', 'suara.js', 'LICENSES-suara.txt', 'sw.js',
+const DEPLOY = ['index.html', 'app.js', 'app.css', 'peak.js', 'peak.css', 'plus.js', 'plus.css', 'kompak.css', 'pasang-iphone.html', 'guru.html', 'guru.js', 'guru.css', 'guru.webmanifest', 'qr.js', 'data.js', 'sd.js', 'ctx.js', 'tocfl.js', 'mocktest.js', 'adaptif.js', 'mocktest.css', 'mocktest-suara.js', 'mocktest-gambar.js', 'hw.js', 'mdict.js', 'paket.js', 'paket.css', 'hacimi3d.js', 'hacimi.css', 'suara.js', 'LICENSES-suara.txt', 'sw.js',
   'manifest.webmanifest', 'netlify.toml', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'LICENSES-kamus.txt'];
 const TEXT_STAMP = ['index.html', 'sw.js', 'app.js', 'peak.js', 'plus.js', 'guru.html', 'guru.js', 'pasang-iphone.html'];          // file yang memuat penanda versi
 
@@ -42,7 +43,7 @@ function iosSafe(files) {
   const bad = files.filter(f => /\(\?<[=!]/.test(fs.readFileSync(path.join(root, f), 'utf8')));
   if (bad.length) throw new Error('Regex lookbehind (?<= / (?<!) tidak didukung iPhone lama — ganti di: ' + bad.join(', '));
 }
-const SHIP_JS = ['app.js', 'peak.js', 'plus.js', 'guru.js', 'sw.js', 'qr.js', 'data.js', 'sd.js', 'ctx.js', 'tocfl.js', 'mocktest.js', 'adaptif.js', 'mocktest-suara.js', 'hw.js', 'mdict.js', 'paket.js', 'hacimi3d.js', 'suara.js'];
+const SHIP_JS = ['app.js', 'peak.js', 'plus.js', 'guru.js', 'sw.js', 'qr.js', 'data.js', 'sd.js', 'ctx.js', 'tocfl.js', 'mocktest.js', 'adaptif.js', 'mocktest-suara.js', 'mocktest-gambar.js', 'hw.js', 'mdict.js', 'paket.js', 'hacimi3d.js', 'suara.js'];
 
 /* Mocktest Terverifikasi: bank soal harus lolos cek struktur (tools/mocktest-cek.mjs); kosakata dicek terpisah: npm run mock */
 function mock() {
@@ -52,6 +53,9 @@ function mock() {
   const v = cekPaketMock(root);                                                // listening harus bisa diputar seluruhnya dari paket suara khusus mocktest
   if (!v.ok) throw new Error('paket suara mocktest: ' + v.alasan + ' (jalankan: node tools/suara/mocktest-paket.mjs)');
   console.log(`paket suara mocktest: ${v.n} klip, ${v.mb} MB${v.hilang.length ? `, ${v.hilang.length} ucapan tanpa klip` : ''}`);
+  const g = cekPaketGambar(root);                                              // gambar: hanya yang berstatus disetujui, paket cocok dengan indeks
+  if (!g.ok) throw new Error('paket gambar mocktest: ' + g.alasan + ' (jalankan: node tools/gambar/kemas.mjs)');
+  console.log(g.n ? `paket gambar mocktest: ${g.n} gambar, ${g.mb} MB` : 'paket gambar mocktest: kosong, soal memakai SVG');
 }
 
 /* Paket Harian: gabungkan src/paket/*.json (file berawalan _ dilewati) + daftar audio neural pra-render */
@@ -108,6 +112,8 @@ if (mode === 'rilis') {
   if (fs.existsSync(ad)) { const od = path.join(dest, 'audio', 'pk'); fs.mkdirSync(od, { recursive: true }); for (const f of fs.readdirSync(ad)) if (f.endsWith('.mp3')) fs.copyFileSync(path.join(ad, f), path.join(od, f)); }
   const sd = path.join(root, 'suara');                                          // paket suara Hacimi
   if (fs.existsSync(sd)) { const od = path.join(dest, 'suara'); fs.mkdirSync(od, { recursive: true }); for (const f of fs.readdirSync(sd)) if (f.endsWith('.bin')) fs.copyFileSync(path.join(sd, f), path.join(od, f)); }
+  const gd = path.join(root, 'gambar');                                         // paket gambar mocktest
+  if (fs.existsSync(gd)) { const od = path.join(dest, 'gambar'); fs.mkdirSync(od, { recursive: true }); for (const f of fs.readdirSync(gd)) if (f.endsWith('.bin')) fs.copyFileSync(path.join(gd, f), path.join(od, f)); }
   if (hits < 10) throw new Error(`penanda ${MARK} hanya ditemukan ${hits}× — periksa index.html, sw.js, app.js`);
   syntax([path.relative(root, path.join(dest, 'app.js')), path.relative(root, path.join(dest, 'sw.js'))]);
   const size = DEPLOY.reduce((a, f) => a + fs.statSync(path.join(dest, f)).size, 0);
