@@ -457,6 +457,8 @@
       ya(h.includes('tfp tfi') && h.includes('<img src="blob:'), 'lukisan dari paket'); ya(h.includes('aria-label="Jam contoh, tanda bertuliskan ' + sp.b + '"'), 'teks alt + isi badge');
       ya(h.includes('class="tf-badge"') && h.includes('>' + sp.b + '<') && h.includes('tf-jarum'), 'badge dan jarum digambar kode');
       ya(!tfPic({ i: ['cat'], bg: 'park' }).includes('tfi'), 'gambar yang belum ada memakai SVG');
+      const lain = { i: ['cat'], bg: 'park' }; TF.qs.push({ id: 'uji', type: 'Lpic', opts: [sp, lain, sp] }); const i0 = TF.i; TF.i = TF.qs.length - 1;
+      ya(!tfPic(sp).includes('tfi'), 'opsi satu soal tidak dicampur lukisan dan SVG'); TF.qs.pop(); TF.i = i0;
       TF.mt.g = 0; ya(!tfPic(sp).includes('tfi'), 'bagian yang dimulai sebelum paket siap tetap SVG');
       const d = document.createElement('div'); TF.mt.g = 1; d.innerHTML = tfPic(sp, 'big'); document.body.appendChild(d);
       const img = d.querySelector('img'); await new Promise(ok => { if (img.complete) ok(); img.onload = img.onerror = ok; }); ya(img.naturalWidth === 8, 'gambar bisa dibuka'); d.remove();

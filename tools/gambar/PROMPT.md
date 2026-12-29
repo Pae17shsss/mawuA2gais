@@ -36,7 +36,7 @@ looking sick, holding the forehead, medicine tablets and a glass of water, insid
 
 ### `street__old_woman+bus`
 
-Alt: Nenek dengan bus kota di jalan. Dipakai: L1-4. Ukuran: b. Status: svg.
+Alt: Nenek dengan bus kota di jalan. Dipakai: L1-4. Ukuran: b. Status: disetujui.
 
 ```
 an elderly woman (character GRANDMA), with a city bus, on a quiet Taiwanese street with low shophouses. Characters: GRANDMA = Taiwanese woman about 70, short grey permed hair, purple floral blouse, small handbag.
@@ -68,7 +68,7 @@ a boy (character BOY), playing soccer, in a city park. Characters: BOY = Taiwane
 
 ### `polos__dumplings`
 
-Alt: Pangsit. Dipakai: L3A1-2. Ukuran: b. Status: svg.
+Alt: Pangsit. Dipakai: L3A1-2. Ukuran: b. Status: disetujui.
 
 ```
 a plate of dumplings, on a plain light background.
@@ -84,7 +84,7 @@ an elderly man (character GRANDPA), with a dog, in a city park. Characters: GRAN
 
 ### `polos__train+clock`
 
-Alt: Kereta api dan jam dinding. Dipakai: R1-7. Ukuran: b. Status: svg.
+Alt: Kereta api dan jam dinding. Dipakai: R1-7. Ukuran: b. Status: disetujui.
 
 ```
 a passenger train, a wall clock with a blank face and no hands, on a plain light background. The clock face is completely blank: no hands, no numbers.
@@ -100,7 +100,7 @@ a teacher (character TEACHER) and a university student (character STUDENT), in a
 
 ### `polos__fish_food+rice`
 
-Alt: Ikan masak dan nasi. Dipakai: R2A1-5. Ukuran: b. Status: svg.
+Alt: Ikan masak dan nasi. Dipakai: R2A1-5. Ukuran: b. Status: disetujui.
 
 ```
 a cooked fish dish, a bowl of rice, on a plain light background.
@@ -120,7 +120,7 @@ Beda: ikon ke-1: coffee / juice / tea. Buat `polos__coffee` dulu, lalu sunting g
 
 ### `polos__coffee`
 
-Alt: Kopi. Dipakai: L1-5#0. Ukuran: k. Status: svg.
+Alt: Kopi. Dipakai: L1-5#0. Ukuran: k. Status: disetujui.
 
 ```
 a cup of coffee, on a plain light background.
@@ -128,7 +128,7 @@ a cup of coffee, on a plain light background.
 
 ### `polos__juice`
 
-Alt: Jus. Dipakai: L1-5#1. Ukuran: k. Status: svg.
+Alt: Jus. Dipakai: L1-5#1. Ukuran: k. Status: disetujui.
 
 ```
 a glass of fruit juice, on a plain light background.
@@ -136,7 +136,7 @@ a glass of fruit juice, on a plain light background.
 
 ### `polos__tea`
 
-Alt: Teh. Dipakai: L1-5#2. Ukuran: k. Status: svg.
+Alt: Teh. Dipakai: L1-5#2. Ukuran: k. Status: disetujui.
 
 ```
 a cup of tea, on a plain light background.
@@ -148,7 +148,7 @@ Beda: ikon ke-1: train / bus / car. Buat `street__train` dulu, lalu sunting gamb
 
 ### `street__train`
 
-Alt: Kereta api di jalan. Dipakai: L1-6#0. Ukuran: k. Status: svg.
+Alt: Kereta api di jalan. Dipakai: L1-6#0. Ukuran: k. Status: disetujui.
 
 ```
 a passenger train, on a quiet Taiwanese street with low shophouses.
@@ -164,7 +164,7 @@ Beda: ikon ke-2: bag / bed / table. Buat `home__phone+bag` dulu, lalu sunting ga
 
 ### `home__phone+bag`
 
-Alt: Ponsel dan tas di rumah. Dipakai: L2A1-4#0. Ukuran: k. Status: svg.
+Alt: Ponsel dan tas di rumah. Dipakai: L2A1-4#0. Ukuran: k. Status: disetujui.
 
 ```
 a smartphone, a bag, inside a simple Taiwanese apartment living room.
@@ -172,7 +172,7 @@ a smartphone, a bag, inside a simple Taiwanese apartment living room.
 
 ### `home__phone+bed`
 
-Alt: Ponsel dan tempat tidur di rumah. Dipakai: L2A1-4#1. Ukuran: k. Status: svg.
+Alt: Ponsel dan tempat tidur di rumah. Dipakai: L2A1-4#1. Ukuran: k. Status: disetujui.
 
 ```
 a smartphone, a bed, inside a simple Taiwanese apartment living room.
@@ -180,7 +180,7 @@ a smartphone, a bed, inside a simple Taiwanese apartment living room.
 
 ### `home__phone+table`
 
-Alt: Ponsel dan meja di rumah. Dipakai: L2A1-4#2. Ukuran: k. Status: svg.
+Alt: Ponsel dan meja di rumah. Dipakai: L2A1-4#2. Ukuran: k. Status: disetujui.
 
 ```
 a smartphone, a table, inside a simple Taiwanese apartment living room.
@@ -192,7 +192,7 @@ Beda: badge: 60 / 50 / 30. Cukup satu lukisan; jam/harga/hari digambar kode.
 
 ### `polos__money`
 
-Alt: Uang. Dipakai: L2A1-5#0, L2A1-5#1, L2A1-5#2. Ukuran: k. Status: svg.
+Alt: Uang. Dipakai: L2A1-5#0, L2A1-5#1, L2A1-5#2. Ukuran: k. Status: draf.
 
 ```
 banknotes and coins, on a plain light background. Any price tag, ticket or sign is a blank plain shape with nothing written on it.
@@ -204,7 +204,7 @@ Beda: ikon ke-1: teacher / student / doctor. Buat `polos__teacher` dulu, lalu su
 
 ### `polos__teacher`
 
-Alt: Guru. Dipakai: L2A1-6#0. Ukuran: k. Status: svg.
+Alt: Guru. Dipakai: L2A1-6#0. Ukuran: k. Status: disetujui.
 
 ```
 a teacher (character TEACHER), on a plain light background. Characters: TEACHER = Taiwanese woman about 45, bob haircut, navy blazer, holding a book.
@@ -212,7 +212,7 @@ a teacher (character TEACHER), on a plain light background. Characters: TEACHER 
 
 ### `polos__student`
 
-Alt: Mahasiswa. Dipakai: L2A1-6#1. Ukuran: k. Status: svg.
+Alt: Mahasiswa. Dipakai: L2A1-6#1. Ukuran: k. Status: disetujui.
 
 ```
 a university student (character STUDENT), on a plain light background. Characters: STUDENT = Indonesian university student about 20, light-blue hijab, white long-sleeve blouse, backpack.
@@ -220,7 +220,7 @@ a university student (character STUDENT), on a plain light background. Character
 
 ### `polos__doctor`
 
-Alt: Dokter. Dipakai: L2A1-6#2. Ukuran: k. Status: svg.
+Alt: Dokter. Dipakai: L2A1-6#2. Ukuran: k. Status: disetujui.
 
 ```
 a doctor (character DOCTOR), on a plain light background. Characters: DOCTOR = Taiwanese man about 50, white coat, stethoscope, short hair with grey temples.
@@ -232,7 +232,7 @@ Beda: ikon ke-1: right_arrow / left_arrow / straight_arrow. Buat `street__right_
 
 ### `street__right_arrow`
 
-Alt: Panah ke kanan di jalan. Dipakai: L2A2-1#0. Ukuran: k. Status: svg.
+Alt: Panah ke kanan di jalan. Dipakai: L2A2-1#0. Ukuran: k. Status: draf.
 
 ```
 a road sign arrow pointing right, on a quiet Taiwanese street with low shophouses. The road sign is a plain blank board; the arrow on it is a simple solid shape.
@@ -240,7 +240,7 @@ a road sign arrow pointing right, on a quiet Taiwanese street with low shophouse
 
 ### `street__left_arrow`
 
-Alt: Panah ke kiri di jalan. Dipakai: L2A2-1#1. Ukuran: k. Status: svg.
+Alt: Panah ke kiri di jalan. Dipakai: L2A2-1#1. Ukuran: k. Status: draf.
 
 ```
 a road sign arrow pointing left, on a quiet Taiwanese street with low shophouses. The road sign is a plain blank board; the arrow on it is a simple solid shape.
@@ -248,7 +248,7 @@ a road sign arrow pointing left, on a quiet Taiwanese street with low shophouses
 
 ### `street__straight_arrow`
 
-Alt: Panah lurus di jalan. Dipakai: L2A2-1#2. Ukuran: k. Status: svg.
+Alt: Panah lurus di jalan. Dipakai: L2A2-1#2. Ukuran: k. Status: draf.
 
 ```
 a road sign arrow pointing straight ahead, on a quiet Taiwanese street with low shophouses. The road sign is a plain blank board; the arrow on it is a simple solid shape.
@@ -260,7 +260,7 @@ Beda: beach / movie+ticket / mountain. Tiga adegan berbeda dengan tokoh, kamera,
 
 ### `polos__beach`
 
-Alt: Pantai. Dipakai: L2A2-2#0. Ukuran: k. Status: svg.
+Alt: Pantai. Dipakai: L2A2-2#0. Ukuran: k. Status: disetujui.
 
 ```
 at a beach, on a plain light background.
@@ -268,7 +268,7 @@ at a beach, on a plain light background.
 
 ### `polos__movie+ticket`
 
-Alt: Layar bioskop dan tiket. Dipakai: L2A2-2#1. Ukuran: k. Status: svg.
+Alt: Layar bioskop dan tiket. Dipakai: L2A2-2#1. Ukuran: k. Status: disetujui.
 
 ```
 a cinema screen with seats, a ticket, on a plain light background. Any price tag, ticket or sign is a blank plain shape with nothing written on it.
@@ -276,7 +276,7 @@ a cinema screen with seats, a ticket, on a plain light background. Any price tag
 
 ### `polos__mountain`
 
-Alt: Gunung. Dipakai: L2A2-2#2. Ukuran: k. Status: svg.
+Alt: Gunung. Dipakai: L2A2-2#2. Ukuran: k. Status: disetujui.
 
 ```
 in the mountains, on a plain light background.
@@ -288,7 +288,7 @@ Beda: airplane+ticket / camera / phone. Tiga adegan berbeda dengan tokoh, kamera
 
 ### `polos__airplane+ticket`
 
-Alt: Pesawat dan tiket. Dipakai: L2B1-1#0. Ukuran: k. Status: svg.
+Alt: Pesawat dan tiket. Dipakai: L2B1-1#0. Ukuran: k. Status: disetujui.
 
 ```
 an airplane, a ticket, on a plain light background. Any price tag, ticket or sign is a blank plain shape with nothing written on it.
@@ -296,7 +296,7 @@ an airplane, a ticket, on a plain light background. Any price tag, ticket or sig
 
 ### `polos__camera`
 
-Alt: Kamera. Dipakai: L2B1-1#1. Ukuran: k. Status: svg.
+Alt: Kamera. Dipakai: L2B1-1#1. Ukuran: k. Status: disetujui.
 
 ```
 a camera, on a plain light background.
@@ -304,7 +304,7 @@ a camera, on a plain light background.
 
 ### `polos__phone`
 
-Alt: Ponsel. Dipakai: L2B1-1#2. Ukuran: k. Status: svg.
+Alt: Ponsel. Dipakai: L2B1-1#2. Ukuran: k. Status: disetujui.
 
 ```
 a smartphone, on a plain light background.
@@ -316,7 +316,7 @@ Beda: ikon ke-1: basketball / swim / run. Buat `polos__basketball` dulu, lalu su
 
 ### `polos__basketball`
 
-Alt: Seseorang bermain basket. Dipakai: L2B1-2#0. Ukuran: k. Status: svg.
+Alt: Seseorang bermain basket. Dipakai: L2B1-2#0. Ukuran: k. Status: disetujui.
 
 ```
 playing basketball, on a plain light background.
@@ -324,7 +324,7 @@ playing basketball, on a plain light background.
 
 ### `polos__swim`
 
-Alt: Seseorang sedang berenang. Dipakai: L2B1-2#1. Ukuran: k. Status: svg.
+Alt: Seseorang sedang berenang. Dipakai: L2B1-2#1. Ukuran: k. Status: disetujui.
 
 ```
 swimming in a pool, on a plain light background.
@@ -332,7 +332,7 @@ swimming in a pool, on a plain light background.
 
 ### `polos__run`
 
-Alt: Seseorang sedang berlari. Dipakai: L2B1-2#2. Ukuran: k. Status: svg.
+Alt: Seseorang sedang berlari. Dipakai: L2B1-2#2. Ukuran: k. Status: disetujui.
 
 ```
 running, on a plain light background.
@@ -344,7 +344,7 @@ Beda: ikon ke-1: cat / bird / dog. Buat `polos__cat` dulu, lalu sunting gambar i
 
 ### `polos__cat`
 
-Alt: Kucing. Dipakai: L3A1-3#0. Ukuran: k. Status: svg.
+Alt: Kucing. Dipakai: L3A1-3#0. Ukuran: k. Status: disetujui.
 
 ```
 a cat, on a plain light background.
@@ -352,7 +352,7 @@ a cat, on a plain light background.
 
 ### `polos__bird`
 
-Alt: Burung. Dipakai: L3A1-3#1. Ukuran: k. Status: svg.
+Alt: Burung. Dipakai: L3A1-3#1. Ukuran: k. Status: disetujui.
 
 ```
 a bird, on a plain light background.
@@ -360,7 +360,7 @@ a bird, on a plain light background.
 
 ### `polos__dog`
 
-Alt: Anjing. Dipakai: L3A1-3#2. Ukuran: k. Status: svg.
+Alt: Anjing. Dipakai: L3A1-3#2. Ukuran: k. Status: disetujui.
 
 ```
 a dog, on a plain light background.
@@ -372,7 +372,7 @@ Beda: badge: 07:30 / 06:30 / 07:00. Cukup satu lukisan; jam/harga/hari digambar 
 
 ### `polos__clock`
 
-Alt: Jam dinding. Dipakai: L2A1-1, L3A1-4#0, L3A1-4#1, L3A1-4#2. Ukuran: b+k. Status: svg.
+Alt: Jam dinding. Dipakai: L2A1-1, L3A1-4#0, L3A1-4#1, L3A1-4#2. Ukuran: b+k. Status: disetujui.
 
 ```
 a wall clock with a blank face and no hands, on a plain light background. The clock face is completely blank: no hands, no numbers.
@@ -384,7 +384,7 @@ Beda: ikon ke-1: jacket / hat / shirt. Buat `polos__jacket` dulu, lalu sunting g
 
 ### `polos__jacket`
 
-Alt: Jaket. Dipakai: L3A1-5#0. Ukuran: k. Status: svg.
+Alt: Jaket. Dipakai: L3A1-5#0. Ukuran: k. Status: disetujui.
 
 ```
 a jacket, on a plain light background.
@@ -392,7 +392,7 @@ a jacket, on a plain light background.
 
 ### `polos__hat`
 
-Alt: Topi. Dipakai: L3A1-5#1. Ukuran: k. Status: svg.
+Alt: Topi. Dipakai: L3A1-5#1. Ukuran: k. Status: disetujui.
 
 ```
 a hat, on a plain light background.
@@ -400,7 +400,7 @@ a hat, on a plain light background.
 
 ### `polos__shirt`
 
-Alt: Kemeja. Dipakai: L3A1-5#2. Ukuran: k. Status: svg.
+Alt: Kemeja. Dipakai: L3A1-5#2. Ukuran: k. Status: disetujui.
 
 ```
 a shirt, on a plain light background.
@@ -412,7 +412,7 @@ Beda: store / park / mrt. Tiga adegan berbeda dengan tokoh, kamera, dan cahaya y
 
 ### `street__store`
 
-Alt: Toko di jalan. Dipakai: L3A2-1#0. Ukuran: k. Status: svg.
+Alt: Toko di jalan. Dipakai: L3A2-1#0. Ukuran: k. Status: disetujui.
 
 ```
 at a small shop counter, on a quiet Taiwanese street with low shophouses. Any price tag, ticket or sign is a blank plain shape with nothing written on it.
@@ -420,7 +420,7 @@ at a small shop counter, on a quiet Taiwanese street with low shophouses. Any pr
 
 ### `park__park`
 
-Alt: Taman. Dipakai: L3A2-1#1. Ukuran: k. Status: svg.
+Alt: Taman. Dipakai: L3A2-1#1. Ukuran: k. Status: disetujui.
 
 ```
 in a park, in a city park.
@@ -428,7 +428,7 @@ in a park, in a city park.
 
 ### `street__mrt`
 
-Alt: Kereta MRT di jalan. Dipakai: L3A2-1#2. Ukuran: k. Status: svg.
+Alt: Kereta MRT di jalan. Dipakai: L3A2-1#2. Ukuran: k. Status: disetujui.
 
 ```
 a metro train at a platform, on a quiet Taiwanese street with low shophouses.
@@ -440,7 +440,7 @@ Beda: ikon ke-1: dress / skirt / pants. Buat `polos__dress` dulu, lalu sunting g
 
 ### `polos__dress`
 
-Alt: Gaun. Dipakai: L3A2-2#0. Ukuran: k. Status: svg.
+Alt: Gaun. Dipakai: L3A2-2#0. Ukuran: k. Status: disetujui.
 
 ```
 a dress, on a plain light background.
@@ -448,7 +448,7 @@ a dress, on a plain light background.
 
 ### `polos__skirt`
 
-Alt: Rok. Dipakai: L3A2-2#1. Ukuran: k. Status: svg.
+Alt: Rok. Dipakai: L3A2-2#1. Ukuran: k. Status: disetujui.
 
 ```
 a skirt, on a plain light background.
@@ -456,7 +456,7 @@ a skirt, on a plain light background.
 
 ### `polos__pants`
 
-Alt: Celana panjang. Dipakai: L3A2-2#2. Ukuran: k. Status: svg.
+Alt: Celana panjang. Dipakai: L3A2-2#2. Ukuran: k. Status: disetujui.
 
 ```
 a pair of trousers, on a plain light background.
@@ -468,7 +468,7 @@ Beda: ikon ke-1: scooter / bus / car. Buat `street__scooter` dulu, lalu sunting 
 
 ### `street__scooter`
 
-Alt: Skuter di jalan. Dipakai: L3B1-1#0. Ukuran: k. Status: svg.
+Alt: Skuter di jalan. Dipakai: L3B1-1#0. Ukuran: k. Status: disetujui.
 
 ```
 a motor scooter, on a quiet Taiwanese street with low shophouses.
@@ -476,7 +476,7 @@ a motor scooter, on a quiet Taiwanese street with low shophouses.
 
 ### `street__bus`
 
-Alt: Bus kota di jalan. Dipakai: L1-6#1, L3B1-1#1. Ukuran: k. Status: svg.
+Alt: Bus kota di jalan. Dipakai: L1-6#1, L3B1-1#1. Ukuran: k. Status: disetujui.
 
 ```
 a city bus, on a quiet Taiwanese street with low shophouses.
@@ -484,7 +484,7 @@ a city bus, on a quiet Taiwanese street with low shophouses.
 
 ### `street__car`
 
-Alt: Mobil di jalan. Dipakai: L1-6#2, L3B1-1#2. Ukuran: k. Status: svg.
+Alt: Mobil di jalan. Dipakai: L1-6#2, L3B1-1#2. Ukuran: k. Status: disetujui.
 
 ```
 a car, on a quiet Taiwanese street with low shophouses.
@@ -496,7 +496,7 @@ Beda: boy+sleep / boy+eat / boy+run. Tiga adegan berbeda dengan tokoh, kamera, d
 
 ### `home__boy+sleep`
 
-Alt: Anak laki-laki sedang tidur di rumah. Dipakai: R1-1#0. Ukuran: k. Status: svg.
+Alt: Anak laki-laki sedang tidur di rumah. Dipakai: R1-1#0. Ukuran: k. Status: disetujui.
 
 ```
 a boy (character BOY), sleeping in bed, inside a simple Taiwanese apartment living room. Characters: BOY = Taiwanese boy about 8, short black hair, yellow T-shirt, navy shorts, white sneakers.
@@ -504,7 +504,7 @@ a boy (character BOY), sleeping in bed, inside a simple Taiwanese apartment livi
 
 ### `home__boy+eat`
 
-Alt: Anak laki-laki sedang makan di rumah. Dipakai: R1-1#1. Ukuran: k. Status: svg.
+Alt: Anak laki-laki sedang makan di rumah. Dipakai: R1-1#1. Ukuran: k. Status: disetujui.
 
 ```
 a boy (character BOY), eating a meal, inside a simple Taiwanese apartment living room. Characters: BOY = Taiwanese boy about 8, short black hair, yellow T-shirt, navy shorts, white sneakers.
@@ -512,7 +512,7 @@ a boy (character BOY), eating a meal, inside a simple Taiwanese apartment living
 
 ### `park__boy+run`
 
-Alt: Anak laki-laki sedang berlari di taman. Dipakai: R1-1#2. Ukuran: k. Status: svg.
+Alt: Anak laki-laki sedang berlari di taman. Dipakai: R1-1#2. Ukuran: k. Status: disetujui.
 
 ```
 a boy (character BOY), running, in a city park. Characters: BOY = Taiwanese boy about 8, short black hair, yellow T-shirt, navy shorts, white sneakers.
@@ -524,7 +524,7 @@ Beda: rain+umbrella / snow+cold / sun+hot. Tiga adegan berbeda dengan tokoh, kam
 
 ### `polos__rain+umbrella`
 
-Alt: Hujan dan payung. Dipakai: R1-2#0. Ukuran: k. Status: svg.
+Alt: Hujan dan payung. Dipakai: R1-2#0. Ukuran: k. Status: disetujui.
 
 ```
 rain falling, an umbrella, on a plain light background.
@@ -532,7 +532,7 @@ rain falling, an umbrella, on a plain light background.
 
 ### `polos__snow+cold`
 
-Alt: Salju dan udara dingin. Dipakai: R1-2#1. Ukuran: k. Status: svg.
+Alt: Salju dan udara dingin. Dipakai: R1-2#1. Ukuran: k. Status: disetujui.
 
 ```
 snow falling, a very cold day, shivering, on a plain light background.
@@ -540,7 +540,7 @@ snow falling, a very cold day, shivering, on a plain light background.
 
 ### `polos__sun+hot`
 
-Alt: Cerah dan udara panas. Dipakai: R1-2#2. Ukuran: k. Status: svg.
+Alt: Cerah dan udara panas. Dipakai: R1-2#2. Ukuran: k. Status: disetujui.
 
 ```
 bright sunshine, a very hot day, sweating, on a plain light background.
@@ -552,7 +552,7 @@ Beda: woman+cook / woman+book / woman+fruit. Tiga adegan berbeda dengan tokoh, k
 
 ### `home__woman+cook`
 
-Alt: Wanita dewasa sedang memasak di rumah. Dipakai: R1-3#0, R3A1-1. Ukuran: k+b. Status: svg.
+Alt: Wanita dewasa sedang memasak di rumah. Dipakai: R1-3#0, R3A1-1. Ukuran: k+b. Status: disetujui.
 
 ```
 an adult woman (character WOMAN), cooking at a stove, inside a simple Taiwanese apartment living room. Characters: WOMAN = Taiwanese woman about 32, black hair in a low ponytail, coral cardigan over a white top, beige trousers.
@@ -560,7 +560,7 @@ an adult woman (character WOMAN), cooking at a stove, inside a simple Taiwanese 
 
 ### `shop__woman+book`
 
-Alt: Wanita dewasa dengan buku di toko. Dipakai: R1-3#1. Ukuran: k. Status: svg.
+Alt: Wanita dewasa dengan buku di toko. Dipakai: R1-3#1. Ukuran: k. Status: disetujui.
 
 ```
 an adult woman (character WOMAN), with a book, inside a small neighbourhood shop. Characters: WOMAN = Taiwanese woman about 32, black hair in a low ponytail, coral cardigan over a white top, beige trousers.
@@ -568,7 +568,7 @@ an adult woman (character WOMAN), with a book, inside a small neighbourhood shop
 
 ### `shop__woman+fruit`
 
-Alt: Wanita dewasa dengan buah-buahan di toko. Dipakai: R1-3#2. Ukuran: k. Status: svg.
+Alt: Wanita dewasa dengan buah-buahan di toko. Dipakai: R1-3#2. Ukuran: k. Status: disetujui.
 
 ```
 an adult woman (character WOMAN), with a bowl of fruit, inside a small neighbourhood shop. Characters: WOMAN = Taiwanese woman about 32, black hair in a low ponytail, coral cardigan over a white top, beige trousers.
@@ -580,7 +580,7 @@ Beda: ikon ke-2: bag / book / bed. Buat `home__glasses+bag` dulu, lalu sunting g
 
 ### `home__glasses+bag`
 
-Alt: Kacamata dan tas di rumah. Dipakai: R1-4#0. Ukuran: k. Status: svg.
+Alt: Kacamata dan tas di rumah. Dipakai: R1-4#0. Ukuran: k. Status: disetujui.
 
 ```
 a pair of glasses, a bag, inside a simple Taiwanese apartment living room.
@@ -588,7 +588,7 @@ a pair of glasses, a bag, inside a simple Taiwanese apartment living room.
 
 ### `home__glasses+book`
 
-Alt: Kacamata dan buku di rumah. Dipakai: R1-4#1. Ukuran: k. Status: svg.
+Alt: Kacamata dan buku di rumah. Dipakai: R1-4#1. Ukuran: k. Status: disetujui.
 
 ```
 a pair of glasses, a book, inside a simple Taiwanese apartment living room.
@@ -596,7 +596,7 @@ a pair of glasses, a book, inside a simple Taiwanese apartment living room.
 
 ### `home__glasses+bed`
 
-Alt: Kacamata dan tempat tidur di rumah. Dipakai: R1-4#2. Ukuran: k. Status: svg.
+Alt: Kacamata dan tempat tidur di rumah. Dipakai: R1-4#2. Ukuran: k. Status: disetujui.
 
 ```
 a pair of glasses, a bed, inside a simple Taiwanese apartment living room.
@@ -608,7 +608,7 @@ Beda: ikon ke-2: scooter / walk / bus. Buat `rain__man+scooter` dulu, lalu sunti
 
 ### `rain__man+scooter`
 
-Alt: Pria dewasa dengan skuter saat hujan. Dipakai: R1-5#0. Ukuran: k. Status: svg.
+Alt: Pria dewasa dengan skuter saat hujan. Dipakai: R1-5#0. Ukuran: k. Status: disetujui.
 
 ```
 an adult man (character MAN), with a motor scooter, outdoors on a rainy day. Characters: MAN = Taiwanese man about 35, short black hair, light-blue shirt with rolled sleeves, grey trousers.
@@ -616,7 +616,7 @@ an adult man (character MAN), with a motor scooter, outdoors on a rainy day. Cha
 
 ### `rain__man+walk`
 
-Alt: Pria dewasa sedang berjalan saat hujan. Dipakai: R1-5#1. Ukuran: k. Status: svg.
+Alt: Pria dewasa sedang berjalan saat hujan. Dipakai: R1-5#1. Ukuran: k. Status: disetujui.
 
 ```
 an adult man (character MAN), walking, outdoors on a rainy day. Characters: MAN = Taiwanese man about 35, short black hair, light-blue shirt with rolled sleeves, grey trousers.
@@ -624,7 +624,7 @@ an adult man (character MAN), walking, outdoors on a rainy day. Characters: MAN 
 
 ### `rain__man+bus`
 
-Alt: Pria dewasa dengan bus kota saat hujan. Dipakai: R1-5#2. Ukuran: k. Status: svg.
+Alt: Pria dewasa dengan bus kota saat hujan. Dipakai: R1-5#2. Ukuran: k. Status: disetujui.
 
 ```
 an adult man (character MAN), with a city bus, outdoors on a rainy day. Characters: MAN = Taiwanese man about 35, short black hair, light-blue shirt with rolled sleeves, grey trousers.
@@ -636,7 +636,7 @@ Beda: book+book / book+pen / book+book+pen. Tiga adegan berbeda dengan tokoh, ka
 
 ### `polos__book+book`
 
-Alt: Buku dan buku. Dipakai: R2A1-1#0. Ukuran: k. Status: svg.
+Alt: Buku dan buku. Dipakai: R2A1-1#0. Ukuran: k. Status: disetujui.
 
 ```
 a book, a book, on a plain light background.
@@ -644,7 +644,7 @@ a book, a book, on a plain light background.
 
 ### `polos__book+pen`
 
-Alt: Buku dan pulpen. Dipakai: R2A1-1#1. Ukuran: k. Status: svg.
+Alt: Buku dan pulpen. Dipakai: R2A1-1#1. Ukuran: k. Status: disetujui.
 
 ```
 a book, a pen, on a plain light background.
@@ -652,7 +652,7 @@ a book, a pen, on a plain light background.
 
 ### `polos__book+book+pen`
 
-Alt: Buku, buku dan pulpen. Dipakai: R2A1-1#2. Ukuran: k. Status: svg.
+Alt: Buku, buku dan pulpen. Dipakai: R2A1-1#2. Ukuran: k. Status: disetujui.
 
 ```
 a book, a book, a pen, on a plain light background.
@@ -664,7 +664,7 @@ Beda: ikon ke-2: tea / coffee / milk. Buat `polos__woman+tea` dulu, lalu sunting
 
 ### `polos__woman+tea`
 
-Alt: Wanita dewasa dengan teh. Dipakai: R2A1-2#0. Ukuran: k. Status: svg.
+Alt: Wanita dewasa dengan teh. Dipakai: R2A1-2#0. Ukuran: k. Status: draf.
 
 ```
 an adult woman (character WOMAN), with a cup of tea, on a plain light background. Characters: WOMAN = Taiwanese woman about 32, black hair in a low ponytail, coral cardigan over a white top, beige trousers.

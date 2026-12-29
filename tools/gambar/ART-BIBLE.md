@@ -93,7 +93,7 @@ Tiga opsi harus sama "rapinya". Opsi yang lebih detail, lebih terang, atau lebih
 
 ## 9. File master
 
-- PNG atau WebP lossless, 4:3, minimal **1440 × 1080**, sRGB, tanpa transparansi.
+- PNG atau WebP lossless, 4:3, minimal **1152 × 864** (ukuran salinan Gemini; ukuran terbesar di app 720 × 540), sRGB, tanpa transparansi.
 - Nama file = kunci di manifest + `.png`, misalnya `street__old_woman+bus.png`, disimpan di `tools/gambar/master/`.
 - Folder `master/` tidak masuk git (terlalu besar). Folder proyek ada di OneDrive, jadi tetap tercadang. Yang masuk git hanya paket hasil kemas di `gambar/`.
 

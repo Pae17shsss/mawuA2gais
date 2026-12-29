@@ -90,7 +90,7 @@
    "set": null,
    "tipe": "tunggal",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -112,7 +112,7 @@
    "set": "L1-5",
    "tipe": "satu-detail",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -134,7 +134,7 @@
    "set": "L1-5",
    "tipe": "satu-detail",
    "metode": "ai-sunting:polos__coffee",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -156,7 +156,7 @@
    "set": "L1-5",
    "tipe": "satu-detail",
    "metode": "ai-sunting:polos__coffee",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -178,7 +178,7 @@
    "set": "L1-6",
    "tipe": "satu-detail",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -201,7 +201,7 @@
    "set": "L3B1-1",
    "tipe": "satu-detail",
    "metode": "ai-sunting:street__scooter",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -224,7 +224,7 @@
    "set": "L3B1-1",
    "tipe": "satu-detail",
    "metode": "ai-sunting:street__scooter",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -250,8 +250,14 @@
    "set": "L3A1-4",
    "tipe": "overlay",
    "metode": "ai-baru",
-   "status": "svg",
-   "overlay": {},
+   "status": "disetujui",
+   "overlay": {
+    "jam": {
+     "x": 0.499,
+     "y": 0.5,
+     "r": 0.239
+    }
+   },
    "catatan": ""
   },
   "polos__girl+swim": {
@@ -319,7 +325,7 @@
    "set": "L2A1-4",
    "tipe": "satu-detail",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -342,7 +348,7 @@
    "set": "L2A1-4",
    "tipe": "satu-detail",
    "metode": "ai-sunting:home__phone+bag",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -365,7 +371,7 @@
    "set": "L2A1-4",
    "tipe": "satu-detail",
    "metode": "ai-sunting:home__phone+bag",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -389,9 +395,9 @@
    "set": "L2A1-5",
    "tipe": "overlay",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "draf",
    "overlay": {},
-   "catatan": ""
+   "catatan": "ulang: lembar uang memuat angka 1"
   },
   "polos__teacher": {
    "spec": {
@@ -411,7 +417,7 @@
    "set": "L2A1-6",
    "tipe": "satu-detail",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -433,7 +439,7 @@
    "set": "L2A1-6",
    "tipe": "satu-detail",
    "metode": "ai-sunting:polos__teacher",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -455,7 +461,7 @@
    "set": "L2A1-6",
    "tipe": "satu-detail",
    "metode": "ai-sunting:polos__teacher",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -477,7 +483,7 @@
    "set": "L2A2-1",
    "tipe": "satu-detail",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "draf",
    "overlay": {},
    "catatan": ""
   },
@@ -499,7 +505,7 @@
    "set": "L2A2-1",
    "tipe": "satu-detail",
    "metode": "ai-sunting:street__right_arrow",
-   "status": "svg",
+   "status": "draf",
    "overlay": {},
    "catatan": ""
   },
@@ -521,7 +527,7 @@
    "set": "L2A2-1",
    "tipe": "satu-detail",
    "metode": "ai-sunting:street__right_arrow",
-   "status": "svg",
+   "status": "draf",
    "overlay": {},
    "catatan": ""
   },
@@ -543,7 +549,7 @@
    "set": "L2A2-2",
    "tipe": "kategori",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -566,7 +572,7 @@
    "set": "L2A2-2",
    "tipe": "kategori",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -588,7 +594,7 @@
    "set": "L2A2-2",
    "tipe": "kategori",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -611,7 +617,7 @@
    "set": "L2B1-1",
    "tipe": "kategori",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -633,7 +639,7 @@
    "set": "L2B1-1",
    "tipe": "kategori",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -655,7 +661,7 @@
    "set": "L2B1-1",
    "tipe": "kategori",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -677,7 +683,7 @@
    "set": "L2B1-2",
    "tipe": "satu-detail",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -699,7 +705,7 @@
    "set": "L2B1-2",
    "tipe": "satu-detail",
    "metode": "ai-sunting:polos__basketball",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -721,7 +727,7 @@
    "set": "L2B1-2",
    "tipe": "satu-detail",
    "metode": "ai-sunting:polos__basketball",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -766,7 +772,7 @@
    "set": null,
    "tipe": "tunggal",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -788,7 +794,7 @@
    "set": "L3A1-3",
    "tipe": "satu-detail",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -810,7 +816,7 @@
    "set": "L3A1-3",
    "tipe": "satu-detail",
    "metode": "ai-sunting:polos__cat",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -832,7 +838,7 @@
    "set": "L3A1-3",
    "tipe": "satu-detail",
    "metode": "ai-sunting:polos__cat",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -854,7 +860,7 @@
    "set": "L3A1-5",
    "tipe": "satu-detail",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -876,7 +882,7 @@
    "set": "L3A1-5",
    "tipe": "satu-detail",
    "metode": "ai-sunting:polos__jacket",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -898,7 +904,7 @@
    "set": "L3A1-5",
    "tipe": "satu-detail",
    "metode": "ai-sunting:polos__jacket",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -920,7 +926,7 @@
    "set": "L3A2-1",
    "tipe": "kategori",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -942,7 +948,7 @@
    "set": "L3A2-1",
    "tipe": "kategori",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -964,7 +970,7 @@
    "set": "L3A2-1",
    "tipe": "kategori",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -986,7 +992,7 @@
    "set": "L3A2-2",
    "tipe": "satu-detail",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -1008,7 +1014,7 @@
    "set": "L3A2-2",
    "tipe": "satu-detail",
    "metode": "ai-sunting:polos__dress",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -1030,7 +1036,7 @@
    "set": "L3A2-2",
    "tipe": "satu-detail",
    "metode": "ai-sunting:polos__dress",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -1052,7 +1058,7 @@
    "set": "L3B1-1",
    "tipe": "satu-detail",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -1075,7 +1081,7 @@
    "set": "R1-1",
    "tipe": "kategori",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -1098,7 +1104,7 @@
    "set": "R1-1",
    "tipe": "kategori",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -1121,7 +1127,7 @@
    "set": "R1-1",
    "tipe": "kategori",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -1144,7 +1150,7 @@
    "set": "R1-2",
    "tipe": "kategori",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -1167,7 +1173,7 @@
    "set": "R1-2",
    "tipe": "kategori",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -1190,7 +1196,7 @@
    "set": "R1-2",
    "tipe": "kategori",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -1215,7 +1221,7 @@
    "set": "R1-3",
    "tipe": "kategori",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -1238,7 +1244,7 @@
    "set": "R1-3",
    "tipe": "kategori",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -1261,7 +1267,7 @@
    "set": "R1-3",
    "tipe": "kategori",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -1284,7 +1290,7 @@
    "set": "R1-4",
    "tipe": "satu-detail",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -1307,7 +1313,7 @@
    "set": "R1-4",
    "tipe": "satu-detail",
    "metode": "ai-sunting:home__glasses+bag",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -1330,7 +1336,7 @@
    "set": "R1-4",
    "tipe": "satu-detail",
    "metode": "ai-sunting:home__glasses+bag",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -1353,7 +1359,7 @@
    "set": "R1-5",
    "tipe": "satu-detail",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -1376,7 +1382,7 @@
    "set": "R1-5",
    "tipe": "satu-detail",
    "metode": "ai-sunting:rain__man+scooter",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -1399,7 +1405,7 @@
    "set": "R1-5",
    "tipe": "satu-detail",
    "metode": "ai-sunting:rain__man+scooter",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -1445,8 +1451,14 @@
    "set": null,
    "tipe": "tunggal",
    "metode": "ai-baru",
-   "status": "svg",
-   "overlay": {},
+   "status": "disetujui",
+   "overlay": {
+    "jam": {
+     "x": 0.625,
+     "y": 0.332,
+     "r": 0.059
+    }
+   },
    "catatan": ""
   },
   "polos__book+book": {
@@ -1468,7 +1480,7 @@
    "set": "R2A1-1",
    "tipe": "kategori",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -1491,7 +1503,7 @@
    "set": "R2A1-1",
    "tipe": "kategori",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -1515,7 +1527,7 @@
    "set": "R2A1-1",
    "tipe": "kategori",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },
@@ -1538,7 +1550,7 @@
    "set": "R2A1-2",
    "tipe": "satu-detail",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "draf",
    "overlay": {},
    "catatan": ""
   },
@@ -1677,7 +1689,7 @@
    "set": null,
    "tipe": "tunggal",
    "metode": "ai-baru",
-   "status": "svg",
+   "status": "disetujui",
    "overlay": {},
    "catatan": ""
   },

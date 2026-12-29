@@ -28,7 +28,7 @@ export async function cek({ master = path.join(ROOT, 'tools/gambar/master'), sem
   for (const [k, g] of periksa) {
     const p = cari(master, k); if (!p) { err.push(`${k}: status ${g.status} tetapi master tidak ada`); continue; }
     const meta = await sharp(p).metadata(), r = meta.width / meta.height;
-    if (meta.width < 1440 || meta.height < 1080) (semua ? warn : err).push(`${k}: ${meta.width}×${meta.height}, minimal 1440×1080`);
+    if (meta.width < 1152 || meta.height < 864) (semua ? warn : err).push(`${k}: ${meta.width}×${meta.height}, minimal 1152×864`);
     if (Math.abs(r - 4 / 3) > 0.02) err.push(`${k}: rasio ${r.toFixed(3)}, harus 4:3`);
     if (meta.hasAlpha) { const st = await sharp(p).extractChannel('alpha').stats(); if (st.channels[0].min < 255) err.push(`${k}: ada bagian transparan`); }
     kecil[k] = await sharp(p).resize(32, 24, { fit: 'fill' }).greyscale().raw().toBuffer();
@@ -37,6 +37,10 @@ export async function cek({ master = path.join(ROOT, 'tools/gambar/master'), sem
       const st = await sharp(p).extract({ left: meta.width - w, top: 0, width: w, height: h }).greyscale().stats();
       if (st.channels[0].stdev / 255 > AMBANG.pojok) warn.push(`${k}: pojok kanan atas ramai (simpangan ${(st.channels[0].stdev / 255).toFixed(3)}); badge bisa menutupi detail`);
     }
+  }
+  for (const [id, s] of Object.entries(m.set)) {
+    const ada = [...new Set(s.kunci)].filter(k => m.gambar[k].status !== 'svg' || (semua && kecil[k]));
+    if (ada.length && ada.length < new Set(s.kunci).size) warn.push(`set ${id}: baru ${ada.length} dari ${new Set(s.kunci).size} opsi punya gambar; app memakai SVG untuk soal ini sampai lengkap`);
   }
   const beda = (x, y) => { let s = 0; for (let i = 0; i < x.length; i++) s += Math.abs(x[i] - y[i]); return s / x.length / 255; };
   const hasil = {};

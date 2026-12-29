@@ -59,12 +59,19 @@ function mqgLapisan(b, j) {
   if (b) { const bw = b.length * 12.4 + 16; s += `<g class="tf-badge"><rect x="${154 - bw}" y="5" width="${bw}" height="32" rx="10"/><text x="${154 - bw / 2}" y="28" text-anchor="middle">${esc(b)}</text></g>`; }
   return s ? `<svg viewBox="0 0 160 120" aria-hidden="true" focusable="false">${s}</svg>` : '';
 }
+/* opsi satu soal tampil seragam: lukisan hanya bila ketiga opsinya punya lukisan, selain itu semuanya SVG.
+   Satu opsi yang gayanya beda membocorkan jawaban. Gambar tunggal (L1, Rfill) tidak punya pembanding, jadi tidak dicek. */
+function mqgSetLengkap(spec) {
+  const qs = (TF && TF.qs) || [], cur = qs[TF.i], punya = q => q && Array.isArray(q.opts) && q.opts.includes(spec);
+  const q = punya(cur) ? cur : qs.find(punya);
+  return !q || q.opts.every(o => o && o.i && MQG.idx.g[mqgKunci(o)]);
+}
 const mqgPic0 = tfPic;
 tfPic = function (spec, cls = '') {
   if (spec && TF && TF.mt && TF.mt.g == null) TF.mt.g = MQG.st === 2 && MQG.buf ? 1 : 0;
   if (!spec || !TF || !TF.mt || !TF.mt.g || MQG.st !== 2 || !MQG.buf) return mqgPic0(spec, cls);
   const k = mqgKunci(spec), e = MQG.idx.g[k], u = cls ? 'b' : 'k', r = e && (e[u] || e.b || e.k);
-  if (!r) return mqgPic0(spec, cls);
+  if (!r || !mqgSetLengkap(spec)) return mqgPic0(spec, cls);
   const b = spec.b ? String(spec.b).slice(0, 9) : '';
   const alt = e.t + (b ? hcL(`, tanda bertuliskan ${b}`, `, a sign reading ${b}`) : '');
   return `<span class="tfp tfi ${cls}" role="img" aria-label="${esc(alt)}"><img src="${mqgSrc(k, e[u] ? u : (e.b ? 'b' : 'k'), r)}" alt="" decoding="async" draggable="false">${mqgLapisan(b, e.j)}</span>`;

@@ -3,7 +3,7 @@
 //           node tools/gambar/kemas.mjs --cek      → hanya memeriksa paket yang ada (dipakai build.mjs)
 //           node tools/gambar/kemas.mjs --contoh <folder>  → uji lokal dengan master dari folder lain, status diabaikan.
 //                                                    Build menolak paket seperti ini, jadi jalankan kemas.mjs biasa sesudahnya.
-// Master: tools/gambar/master/<kunci>.png|webp|jpg (4:3, ≥ 1440×1080). Lihat ART-BIBLE.md.
+// Master: tools/gambar/master/<kunci>.png|webp|jpg (4:3, ≥ 1152×864). Lihat ART-BIBLE.md.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -16,7 +16,7 @@ const INDEX = path.join(ROOT, 'mocktest-gambar.js');
 const DIR = path.join(ROOT, 'gambar');
 export const UKURAN = { b: [720, 540], k: [360, 270] };                 // b = gambar soal (lebar tampil ≤ 420 px), k = opsi 3 kolom
 export const ANGGARAN = { b: 60 * 1024, k: 15 * 1024 };                 // batas per gambar AVIF; WebP boleh 2×
-const MIN_MASTER = [1440, 1080];
+const MIN_MASTER = [1152, 864];
 
 export function bacaIndeks(root = ROOT) {
   const p = path.join(root, 'mocktest-gambar.js'); if (!fs.existsSync(p)) return null;
